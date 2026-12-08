@@ -6,8 +6,8 @@
 
 | 服务 | mihomo (Clash Meta) | Surge |
 | --- | --- | --- |
-| Netflix | classical / domain / ipcidr | RULE-SET / DOMAIN-SET |
-| Spotify | classical / domain | RULE-SET / DOMAIN-SET |
+| Netflix | classical / domain / ipcidr | RULE-SET |
+| Spotify | classical / domain | RULE-SET |
 
 ## 目录结构
 
@@ -19,11 +19,12 @@ scripts/
   update_asn.py           # 从 ipverse/as-ip-blocks 刷新 ASN 前缀
   build.py                # 源文件 → rules/；--check 用于 CI 校验
 rules/                    # 生成产物，供客户端直接引用（勿手改）
-  mihomo/classical/<服务>.yaml   # behavior: classical，含全部规则类型
-  mihomo/domain/<服务>.txt       # behavior: domain，仅域名
-  mihomo/ipcidr/<服务>.txt       # behavior: ipcidr，仅 IP
-  surge/ruleset/<服务>.list      # RULE-SET，含全部规则类型
-  surge/domainset/<服务>.txt     # DOMAIN-SET，仅域名
+  mihomo/<服务>/
+    <服务>.yaml           # behavior: classical，含全部规则类型（推荐）
+    <服务>_domain.txt     # behavior: domain，仅域名
+    <服务>_ipcidr.txt     # behavior: ipcidr，仅 IP（服务有 IP 规则时才有）
+  surge/<服务>/
+    <服务>.list           # RULE-SET，含全部规则类型
 ```
 
 ## 使用
@@ -40,14 +41,14 @@ rule-providers:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/classical/netflix.yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/netflix/netflix.yaml
     path: ./rules/netflix.yaml
     interval: 86400
   spotify:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/classical/spotify.yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/spotify/spotify.yaml
     path: ./rules/spotify.yaml
     interval: 86400
 
@@ -64,14 +65,14 @@ rule-providers:
     type: http
     behavior: domain
     format: text
-    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/domain/netflix.txt
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/netflix/netflix_domain.txt
     path: ./rules/netflix-domain.txt
     interval: 86400
   netflix-ip:
     type: http
     behavior: ipcidr
     format: text
-    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ipcidr/netflix.txt
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/netflix/netflix_ipcidr.txt
     path: ./rules/netflix-ip.txt
     interval: 86400
 
@@ -84,11 +85,9 @@ rules:
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/ruleset/netflix.list,Netflix
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/ruleset/spotify.list,Spotify
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/netflix/netflix.list,Netflix
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/spotify/spotify.list,Spotify
 ```
-
-`surge/domainset/` 下的 DOMAIN-SET 只含域名，可与 RULE-SET 搭配使用以提升大列表的匹配速度。
 
 ## 源文件格式
 
@@ -98,7 +97,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 | --- | --- | --- | --- |
 | `domain` | 完整域名 | `DOMAIN` / `example.com` | `DOMAIN` / `example.com` |
 | `suffix` | 域名及其子域 | `DOMAIN-SUFFIX` / `+.example.com` | `DOMAIN-SUFFIX` / `.example.com` |
-| `keyword` | 域名关键词 | `DOMAIN-KEYWORD`（仅 classical） | `DOMAIN-KEYWORD`（仅 RULE-SET） |
+| `keyword` | 域名关键词 | `DOMAIN-KEYWORD`（仅 classical） | `DOMAIN-KEYWORD` |
 | `ip-cidr` | IPv4 / IPv6 网段 | `IP-CIDR(6),…,no-resolve` | `IP-CIDR(6),…,no-resolve` |
 | `asn` | 自治系统号，构建时展开为网段 | 同上 | 同上 |
 | `process` | 进程名 / Android 包名 | `PROCESS-NAME` | `PROCESS-NAME`（仅 macOS） |

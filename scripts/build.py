@@ -124,17 +124,18 @@ def render_mihomo(svc: Service) -> dict[str, str]:
     rules = mihomo_classical(svc)
     counts = {k: sum(r.startswith(k + ",") for r in rules)
               for k in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6", "PROCESS-NAME")}
-    files[f"mihomo/classical/{svc.name}.yaml"] = "\n".join(
+    base = f"mihomo/{svc.name}/{svc.name}"
+    files[f"{base}.yaml"] = "\n".join(
         header(svc, "#", counts) + ["payload:"] + [f"  - {r}" for r in rules]) + "\n"
 
     # behavior: domain 不支持关键词，会丢失 DOMAIN-KEYWORD，所以只在 classical 中提供
     domains = svc.domain + [f"+.{d}" for d in svc.suffix]
     if domains:
-        files[f"mihomo/domain/{svc.name}.txt"] = "\n".join(
+        files[f"{base}_domain.txt"] = "\n".join(
             header(svc, "#", {"DOMAIN": len(svc.domain), "DOMAIN-SUFFIX": len(svc.suffix)}) + domains) + "\n"
     ips = svc.ip4 + svc.ip6
     if ips:
-        files[f"mihomo/ipcidr/{svc.name}.txt"] = "\n".join(
+        files[f"{base}_ipcidr.txt"] = "\n".join(
             header(svc, "#", {"IP-CIDR": len(svc.ip4), "IP-CIDR6": len(svc.ip6)}) + ips) + "\n"
     return files
 
@@ -151,13 +152,7 @@ def render_surge(svc: Service) -> dict[str, str]:
              + [f"PROCESS-NAME,{p}" for p in svc.process])
     counts = {k: sum(r.startswith(k + ",") for r in rules)
               for k in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6", "PROCESS-NAME")}
-    files[f"surge/ruleset/{svc.name}.list"] = "\n".join(header(svc, "#", counts) + rules) + "\n"
-
-    # DOMAIN-SET：大列表匹配更快；同样不含关键词 / IP / 进程
-    domains = svc.domain + [f".{d}" for d in svc.suffix]
-    if domains:
-        files[f"surge/domainset/{svc.name}.txt"] = "\n".join(
-            header(svc, "#", {"DOMAIN": len(svc.domain), "DOMAIN-SUFFIX": len(svc.suffix)}) + domains) + "\n"
+    files[f"surge/{svc.name}/{svc.name}.list"] = "\n".join(header(svc, "#", counts) + rules) + "\n"
     return files
 
 
