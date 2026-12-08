@@ -294,8 +294,8 @@ def extract_hosts(text: str) -> list[str]:
 
 
 def doh(name: str, rtype: str = "A") -> dict[str, int | list]:
-    """用两个 DoH 解析器查询，返回 {解析器: Status 或 None}，以及合并后的应答。"""
-    out: dict = {"status": {}, "answer": []}
+    """用两个 DoH 解析器查询。status: {解析器: Status 或 None}；answer: 应答数据；records: (类型号, 数据)，5 为 CNAME。"""
+    out: dict = {"status": {}, "answer": [], "records": []}
     q = urllib.parse.urlencode({"name": name, "type": rtype})
     for resolver, url in (("cloudflare", f"https://cloudflare-dns.com/dns-query?{q}"),
                           ("google", f"https://dns.google/resolve?{q}")):
@@ -304,6 +304,54 @@ def doh(name: str, rtype: str = "A") -> dict[str, int | list]:
             _cache.pop(url, None)
             out["status"][resolver] = data.get("Status")
             out["answer"] += [a.get("data", "") for a in data.get("Answer", []) or []]
+            out["records"] += [(a.get("type"), a.get("data", "").rstrip(".").lower()) for a in data.get("Answer", []) or []]
         except Exception:
             out["status"][resolver] = None
     return out
+
+
+def tls_sans(host: str, timeout: int = 8) -> list[str]:
+    """连接 host:443，读取对方证书里的域名（不校验证书，只用来看证书属于谁）。"""
+    import os
+    import ssl
+    import tempfile
+    pem = ssl.get_server_certificate((host, 443), timeout=timeout)
+    with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as fh:
+        fh.write(pem)
+    try:
+        info = ssl._ssl._test_decode_cert(fh.name)
+    finally:
+        os.unlink(fh.name)
+    return [v.lower().removeprefix("*.") for k, v in info.get("subjectAltName", ()) if k == "DNS"]
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def redirect_target(host: str, timeout: int = 8) -> str | None:
+    """访问 https://host/（失败再试 http），返回首页 30x 跳转到的主机名；不跳转返回 None。"""
+    opener = urllib.request.build_opener(_NoRedirect)
+    for scheme in ("https", "http"):
+        try:
+            opener.open(urllib.request.Request(f"{scheme}://{host}/", headers={"User-Agent": UA}), timeout=timeout)
+            return None
+        except urllib.error.HTTPError as e:
+            if 300 <= e.code < 400 and e.headers.get("Location"):
+                loc = urllib.parse.urljoin(f"{scheme}://{host}/", e.headers["Location"])
+                return (urllib.parse.urlsplit(loc).hostname or "").lower() or None
+            return None
+        except Exception:
+            continue
+    return None
+
+
+def edit_distance(a: str, b: str) -> int:
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]

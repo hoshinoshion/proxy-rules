@@ -20,6 +20,10 @@
         "netflix",
         "nflx",
         "as-ssi"
+      ],
+      "brands": [
+        "netflix",
+        "nflx"
       ]
     },
     "spotify": {
@@ -35,7 +39,10 @@
           "spotify.com"
         ],
         "org": "Spotify AB"
-      }
+      },
+      "brands": [
+        "spotify"
+      ]
     },
     "facebook": {
       "sources": {
@@ -43,13 +50,20 @@
         "metacubex": "facebook",
         "blackmatrix7": "Facebook",
         "acl4ssr": "Facebook"
-      }
+      },
+      "brands": [
+        "facebook",
+        "fb"
+      ]
     },
     "messenger": {
       "sources": {
         "v2fly": "messenger",
         "metacubex": "messenger"
-      }
+      },
+      "brands": [
+        "messenger"
+      ]
     },
     "instagram": {
       "sources": {
@@ -57,7 +71,12 @@
         "metacubex": "instagram",
         "blackmatrix7": "Instagram",
         "acl4ssr": "Instagram"
-      }
+      },
+      "brands": [
+        "instagram",
+        "insta",
+        "stagram"
+      ]
     },
     "whatsapp": {
       "sources": {
@@ -65,20 +84,29 @@
         "metacubex": "whatsapp",
         "blackmatrix7": "Whatsapp",
         "acl4ssr": "Whatsapp"
-      }
+      },
+      "brands": [
+        "whatsapp"
+      ]
     },
     "threads": {
       "sources": {
         "v2fly": "threads",
         "metacubex": "threads",
         "blackmatrix7": "Threads"
-      }
+      },
+      "brands": [
+        "threads"
+      ]
     },
     "quest": {
       "sources": {
         "v2fly": "oculus",
         "metacubex": "oculus"
-      }
+      },
+      "brands": [
+        "oculus"
+      ]
     },
     "meta": {
       "sources": {
@@ -96,6 +124,16 @@
       "asn_owner": [
         "facebook",
         "meta"
+      ],
+      "brands": [
+        "facebook",
+        "fb",
+        "instagram",
+        "insta",
+        "stagram",
+        "whatsapp",
+        "oculus",
+        "messenger"
       ]
     },
     "ads": {

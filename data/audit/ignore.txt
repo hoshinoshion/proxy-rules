@@ -1,3 +1,8 @@
 # 自动审计的忽略清单：这里列出的条目不会再被提议加入规则。
 # 格式：<规则 ID 或 *>,<域名>  # 原因
 # 审 PR 时如果某个自动发现的条目不该收录，把它从 PR 中删掉，并在这里加一行，下周就不会再出现。
+
+# Netflix：多个网站共用的第三方服务，见 data/services/netflix.txt 的 @note
+netflix,cookielaw.org  # OneTrust 的 Cookie 同意服务，多家网站共用
+netflix,onetrust.com  # 同上
+netflix,us-west-2.amazonaws.com  # AWS 区域域名，范围过大
