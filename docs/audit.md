@@ -13,8 +13,8 @@
 | [SukkaW/Surge](https://github.com/SukkaW/Surge) | 流媒体规则（`Source/stream.ts`，含 Netflix、Spotify） | Sukka |
 | [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)、[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、v2fly `category-ads-all` | 核对广告规则 | 各自一组 |
 | [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) | ASN 对应的 IP 段（BGP / RIR 数据，每日更新） | — |
-| [crt.sh](https://crt.sh) | 证书透明日志 | — |
-| Cloudflare、Google 的 DNS-over-HTTPS | DNS 存活检查 | — |
+| [crt.sh](https://crt.sh)，备用 [Cert Spotter](https://sslmate.com/ct_search_api/) | 证书透明日志（crt.sh 查询失败、超时或证书下载不下来时自动改用 Cert Spotter） | — |
+| Cloudflare、Google 的 DNS-over-HTTPS；国内的阿里 DNS、腾讯 DNSPod | DNS 存活检查（海外解析不到时用国内解析器交叉确认） | — |
 
 **来源组**：MetaCubeX 的 geosite 由 v2fly 编译而来，blackmatrix7 也合并了 v2fly 的数据，三者实际上高度重合，所以交叉对比时算作**同一票**。否则 v2fly 里几百个 Facebook 品牌保护域名（如 `facebok.com`）会因为被抄录了几次而显得「多个来源都认可」。
 
@@ -32,8 +32,8 @@
 | 字段 | 含义 |
 | --- | --- |
 | `sources` | 来源名 → 该来源里的文件名 / 服务名。可用来源见 `scripts/sources.py` 的 `SOURCES` |
-| `crtsh.names` | 在 crt.sh 上搜索包含这些域名的证书 |
-| `crtsh.org` | 可选，再按证书主体里的组织名搜索（大公司证书太多时 crt.sh 会超时，此时只用 `names`） |
+| `crtsh.names` | 在 crt.sh 上搜索包含这些域名的证书；crt.sh 不可用时在 Cert Spotter 上搜索同样的域名 |
+| `crtsh.org` | 可选，再按证书主体里的组织名搜索（只有 crt.sh 支持；大公司证书太多时 crt.sh 会超时，此时只用 `names`） |
 | `asn_owner` | ASN 登记信息里应包含的关键词，不含时提示 ASN 可能易主 |
 | `min_votes` | 至少几个来源组收录就直接加入（仍需 DNS 能解析），默认 2；不足的走「单一来源验证」 |
 | `brands` | 品牌词，用于识别仿冒 / 品牌保护域名 |
@@ -46,7 +46,7 @@
 | 多来源对比 | 至少 2 个来源组都收录、DNS 能解析、且不在其他规则和忽略清单里的域名 | 上游的关键词规则；上游有、本仓库 ASN 没覆盖的 IP 段；只有本仓库收录的条目 |
 | 单一来源验证 | 只有 1 个来源组收录、但自动验证确认属于该服务的域名（见下节） | 域名有效但无法确认归属的，列为「待你决定」 |
 | 证书透明日志 | — | 下载该服务最近签发的证书（每个查询最多 25 张），读出证书里的全部域名（SAN）。同一张证书里出现、但还没有任何规则覆盖的域名就是候选，比如 `*.facebook.com` 的证书里同时写着 `*.fbcdn.net` |
-| DNS 存活 | Cloudflare 和 Google 两个解析器复查后都返回 NXDOMAIN 时删除：`domain` 条目，以及本身就是可注册域名（如 `example.com`）的 `suffix` 条目 | 子域名形式的 `suffix` 条目（如 `ad.xiaomi.com`）解析不到：不少 CDN 的权威 DNS 对「只有下级记录」的名字也回 NXDOMAIN，所以只报告；域名服务器指向停放服务（可能已过期转手）；NXDOMAIN 数量异常时一律不删 |
+| DNS 存活 | 海外（Cloudflare、Google）复查后都返回 NXDOMAIN，**且国内（阿里、DNSPod）也确认不存在**时删除（见下方「国内交叉确认」）：`domain` 条目，以及本身就是可注册域名（如 `example.com`）的 `suffix` 条目 | 子域名形式的 `suffix` 条目（如 `ad.xiaomi.com`）解析不到：不少 CDN 的权威 DNS 对「只有下级记录」的名字也回 NXDOMAIN，所以只报告；域名服务器指向停放服务（可能已过期转手）；NXDOMAIN 数量异常、或国内解析器无响应时一律不删 |
 | 广告规则核对 | 从不自动增加 | 已经不在任何上游广告列表里的条目 |
 | ASN 归属 | — | ASN 登记的组织名对不上 |
 
@@ -82,6 +82,19 @@
 5. 修改源文件后记得运行 `python3 scripts/build.py` 重新生成 `rules/`。
 6. 合并。
 
+### 证书透明日志的备用来源
+
+crt.sh 经常 502、超时。某个域名在 crt.sh 上查询失败，或者查到的证书有一半以上下载不下来时，改用 Cert Spotter 的接口查同一个域名：它直接返回每张未过期证书的 SAN，不用逐张下载。免费接口每小时次数有限，所以每个域名最多翻 5 页，并且结果按发现时间从旧到新排列，覆盖面不如 crt.sh 的「最新 25 张」，只作补位。想要更宽松的额度，可以在仓库 Secrets 里加 `CERTSPOTTER_API_KEY`（SSLMate 免费注册），不加也能用。
+
+### 国内交叉确认
+
+GitHub 的服务器在国外，只在国内解析的域名（国内广告平台、按地区解析的域名）用海外解析器查会得到 NXDOMAIN。所以海外两个解析器都说不存在时，再用阿里 DNS（`dns.alidns.com`）和腾讯 DNSPod（`doh.pub`）查一次：
+
+- 国内也返回 NXDOMAIN：确认失效，删除。
+- 国内能解析：保留，不报告。
+- 国内给出了 IP，但对同一域名下随机生成的、肯定不存在的名字（如 `audit-1a2b3c4d.facebook.com`）也给出 IP：说明国内的应答是 DNS 污染或泛解析，不可信，以海外结果为准。被墙的服务（Facebook 等）属于这种情况。
+- 国内解析器都无响应：不删，在报告里注明。
+
 PR 上有你的手动提交时，下周的审计不会覆盖它；合并或关闭后才会生成新的审计 PR。
 
 > 第一次使用需要在仓库 **Settings → Actions → General → Workflow permissions** 勾选「Allow GitHub Actions to create and approve pull requests」，否则任务只能推送分支、无法开 PR。
@@ -92,10 +105,11 @@ PR 上有你的手动提交时，下周的审计不会覆盖它；合并或关�
 python3 scripts/audit.py                         # 全部检查，报告输出到终端
 python3 scripts/audit.py --only netflix          # 只查一个规则
 python3 scripts/audit.py --no-dns --no-crtsh     # 跳过较慢的联网检查
+python3 scripts/audit.py --certspotter           # 跳过 crt.sh，只用备用的 Cert Spotter
 python3 scripts/audit.py --apply && python3 scripts/build.py   # 写回源文件并重新生成
 ```
 
-也可以在 Actions 页面手动运行 build 工作流，勾选 `dry_run` 只看报告、不开 PR。
+也可以在 Actions 页面手动运行 build 工作流，勾选 `dry_run` 只看报告、不开 PR；勾选 `certspotter` 可以测试备用证书来源。
 
 ## 抓包补充
 

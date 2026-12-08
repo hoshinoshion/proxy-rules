@@ -11,7 +11,7 @@
 --apply 只做三类改动，其余发现都只写进报告供人工判断：
   1. 加入至少 min_votes 个独立来源（默认 2）都收录、且 DNS 能解析的域名；
   2. 加入只有一个来源收录、但自动验证（CNAME / IP 归属 / 证书）确认属于该服务的域名；
-  3. 删除两个 DNS 解析器都返回 NXDOMAIN（域名已不存在）的条目。
+  3. 删除海外和国内 DNS 解析器都确认不存在（NXDOMAIN）的条目。
 广告规则只做核对，不会自动增加条目。方法说明见 docs/audit.md。
 """
 from __future__ import annotations
@@ -21,6 +21,7 @@ import datetime as dt
 import ipaddress
 import json
 import os
+import random
 import ssl
 import sys
 import tempfile
@@ -33,7 +34,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
-from sources import (PSL, SOURCES, FetchError, RuleSet, doh, edit_distance, fetch,  # noqa: E402
+from sources import (PSL, SOURCES, FetchError, RuleSet, doh, doh_cn, edit_distance, fetch,  # noqa: E402
                      redirect_target, tls_sans)
 
 ROOT = build.ROOT
@@ -46,6 +47,9 @@ PARKING_IP_MIN = 10  # 单来源候选中有这么多个解析到同一 IP，就
 PARKING_IP_COUNT: dict[str, int] = defaultdict(int)
 CRTSH_CERTS = 25    # 每个查询最多下载的证书数
 CRTSH_BUDGET = 480  # 每个服务的 crt.sh 总耗时上限（秒），crt.sh 经常很慢，超时就跳过剩下的
+CERTSPOTTER_PAGES = 5  # crt.sh 失败时改用 Cert Spotter，每个域名最多翻几页（免费接口每小时次数有限）
+CERTSPOTTER_LIMITED: list[str] = []
+FORCE_CERTSPOTTER = False  # --certspotter：跳过 crt.sh，只用 Cert Spotter（测试备用来源用）
 
 
 @dataclass
@@ -265,6 +269,40 @@ def cert_sans(cert_id: int) -> list[str]:
     return [v for k, v in info.get("subjectAltName", ()) if k == "DNS"]
 
 
+def certspotter(domain: str, f: Finding) -> list[list[str]] | None:
+    """Cert Spotter（SSLMate）证书透明日志接口，crt.sh 不可用时的备用来源。
+    直接返回每张未过期证书的 SAN 域名列表，不用再逐张下载；失败返回 None。"""
+    if CERTSPOTTER_LIMITED:
+        f.errors.append(f"Cert Spotter 本小时查询次数已用完，跳过 {domain}（可设置 CERTSPOTTER_API_KEY 放宽额度）")
+        return None
+    certs: list[list[str]] = []
+    after = None
+    for page in range(CERTSPOTTER_PAGES):
+        q = {"domain": domain, "include_subdomains": "true", "expand": "dns_names"}
+        if after:
+            q["after"] = after
+        try:
+            key = os.environ.get("CERTSPOTTER_API_KEY")  # 可选：仓库 Secret，有了次数限制更宽松
+            rows = json.loads(fetch("https://api.certspotter.com/v1/issuances?" + urllib.parse.urlencode(q),
+                                    timeout=60, retries=1,
+                                    headers={"Authorization": f"Bearer {key}"} if key else None) or "[]")
+        except Exception as e:
+            print(f"  Cert Spotter {domain}: 第 {page + 1} 页失败 {e}", file=sys.stderr)
+            if "429" in str(e):
+                CERTSPOTTER_LIMITED.append(domain)  # 本小时额度用完，后面的域名不再尝试
+            if not certs:
+                f.errors.append(f"Cert Spotter 查询 {domain} 也失败：{e}")
+                return None
+            break  # 已拿到部分结果，用已有的
+        if not rows:
+            break
+        certs += [r.get("dns_names") or [] for r in rows]
+        after = rows[-1].get("id")
+        time.sleep(1)
+    print(f"  Cert Spotter {domain}: {len(certs)} 张证书（{page + 1} 页）", file=sys.stderr)
+    return certs
+
+
 def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Finding) -> None:
     """证书透明日志：取该服务主域名 / 公司名下最近签发的证书，读出证书里的全部域名（SAN），
     找出同一张证书里出现、但还没有任何规则覆盖的域名。"""
@@ -273,17 +311,23 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
     if org := cfg.get("org"):
         queries.append({"O": org})
     ids: set[int] = set()
+    fallback: list[str] = []  # crt.sh 查不了、改用 Cert Spotter 的域名
     for q in queries:
+        if FORCE_CERTSPOTTER and "q" in q:
+            fallback.append(q["q"])
+            continue
         if time.time() > deadline:
             f.errors.append(f"crt.sh 超出时间上限，跳过查询 {q}")
+            fallback += [q["q"]] if "q" in q else []
             continue
         t0 = time.time()
         url = "https://crt.sh/?" + urllib.parse.urlencode({**q, "output": "json", "exclude": "expired"})
         try:
             rows = json.loads(fetch(url, timeout=120, retries=0) or "[]")
         except Exception as e:
-            f.errors.append(f"crt.sh 查询 {q} 失败：{e}")
+            f.errors.append(f"crt.sh 查询 {q} 失败：{e}" + ("，改用 Cert Spotter" if "q" in q else ""))
             print(f"  crt.sh {q}: 失败（{time.time() - t0:.0f}s）{e}", file=sys.stderr)
+            fallback += [q["q"]] if "q" in q else []  # 按组织名搜索 Cert Spotter 不支持
             continue
         new = sorted({r["id"] for r in rows if "id" in r}, reverse=True)[:CRTSH_CERTS]
         print(f"  crt.sh {q}: {len(rows)} 条记录，取最新 {len(new)} 张证书（{time.time() - t0:.0f}s）", file=sys.stderr)
@@ -291,17 +335,9 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
 
     found: dict[str, set[str]] = defaultdict(set)
     hits: dict[str, int] = defaultdict(int)
-    failed = 0
-    for cid in sorted(ids, reverse=True):
-        if time.time() > deadline:
-            failed += 1
-            continue
-        time.sleep(1.5)  # crt.sh 对频繁请求会限流
-        try:
-            names = cert_sans(cid)
-        except Exception:
-            failed += 1
-            continue
+
+    def tally(names: list[str]) -> None:
+        """一张证书里的 SAN：没被任何规则覆盖的，按可注册域名计数。"""
         regs = set()
         for n in names:
             n = n.strip().lower().removeprefix("*.").strip(".")
@@ -313,10 +349,26 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
                 regs.add(reg)
         for reg in regs:
             hits[reg] += 1
+
+    failed = 0
+    for cid in sorted(ids, reverse=True):
+        if time.time() > deadline:
+            failed += 1
+            continue
+        time.sleep(1.5)  # crt.sh 对频繁请求会限流
+        try:
+            tally(cert_sans(cid))
+        except Exception:
+            failed += 1
     if ids:
         print(f"  crt.sh：解析 {len(ids) - failed}/{len(ids)} 张证书，候选 {len(found)} 个", file=sys.stderr)
     if failed > len(ids) // 2:
-        f.errors.append(f"crt.sh 证书下载失败 {failed}/{len(ids)} 张")
+        # 查到了证书编号但下载不下来：这些域名也改用 Cert Spotter
+        f.errors.append(f"crt.sh 证书下载失败 {failed}/{len(ids)} 张，改用 Cert Spotter")
+        fallback += [q["q"] for q in queries if "q" in q and q["q"] not in fallback]
+    for domain in fallback:
+        for names in certspotter(domain, f) or []:
+            tally(names)
     f.crtsh = sorted(((reg, hits[reg], sorted(found[reg])[:3]) for reg in found), key=lambda x: (-x[1], x[0]))
     for reg, c, ex in f.crtsh:
         print(f"    候选 {reg}（{c} 张证书）：{', '.join(ex)}", file=sys.stderr)
@@ -326,15 +378,55 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
 # DNS
 # ---------------------------------------------------------------------------
 
+def cn_confirms_dead(h: str, psl: PSL) -> str:
+    """海外两个解析器都说 NXDOMAIN 时，再问国内解析器（阿里、腾讯 DNSPod）。
+
+    返回 'dead'：国内也不存在，或国内给出的 IP 不可信（对同一域名下随机生成、肯定不存在的名字也给出 IP，
+    说明是污染或泛解析，这时以海外结果为准）；'alive'：只在国内能解析，保留；'unknown'：国内解析器都无响应。
+    """
+    r = doh_cn(h, "A")
+    st = [v for v in r["status"].values() if v is not None]
+    if not st:
+        return "unknown"
+    if all(v == 3 for v in st):
+        return "dead"
+    if not any(t in (1, 5, 28) for t, _ in r["records"]):
+        # NOERROR 但没有 A 记录：名字存在（只有下级域名或其他类型记录），污染不会给出这种应答
+        return "alive" if 0 in st else "unknown"
+    base = psl.registrable(h) or h
+    canary = f"audit-{random.randrange(16**8):08x}.{base}"
+    c = doh_cn(canary, "A")
+    if any(t in (1, 5, 28) for t, _ in c["records"]):
+        return "dead"
+    return "alive"
+
+
 def dns_check(hosts: list[str], psl: PSL) -> tuple[dict[str, str], list[str]]:
-    """返回 ({域名: 'nxdomain' | 'parked:<ns>' | 'unknown'}, 错误)。正常的域名不出现在结果里。"""
+    """返回 ({域名: 'nxdomain' | 'nxdomain-cn?' | 'parked:<ns>' | 'unknown'}, 错误)。正常的域名不出现在结果里。
+
+    只有海外（Cloudflare、Google）和国内（阿里、DNSPod）都确认不存在，才算 nxdomain。
+    """
+    cn_alive: list[str] = []
+    errors: list[str] = []
+    # 自检：国内解析器能否访问；被墙域名下随机名字的应答是否被识别为不可信
+    probe = doh_cn("www.taobao.com")
+    canary = doh_cn(f"audit-{random.randrange(16**8):08x}.facebook.com")
+    print(f"国内 DoH 自检：www.taobao.com {probe['status']} {probe['answer'][:2]}；"
+          f"随机 facebook.com 子域 {canary['status']} {canary['answer'][:2]}", file=sys.stderr)
+    if all(v is None for v in probe["status"].values()):
+        errors.append("国内 DoH 解析器（阿里、DNSPod）都无法访问，海外解析不到的域名本次不删除")
+
     def one(h: str) -> tuple[str, str | None]:
         r = doh(h, "A")
         st = r["status"]
         if all(v is None for v in st.values()):
             return h, "unknown"
         if all(v == 3 for v in st.values()):
-            return h, "nxdomain"
+            cn = cn_confirms_dead(h, psl)
+            if cn == "alive":
+                cn_alive.append(h)
+                return h, None
+            return h, ("nxdomain" if cn == "dead" else "nxdomain-cn?")
         if psl.registrable(h) == h:
             ns = doh(h, "NS")["answer"]
             bad = next((n for n in ns if any(p in n.lower() for p in PARKING_NS)), None)
@@ -344,10 +436,9 @@ def dns_check(hosts: list[str], psl: PSL) -> tuple[dict[str, str], list[str]]:
 
     with ThreadPoolExecutor(12) as ex:
         res = {h: s for h, s in ex.map(one, hosts) if s}
-    errors = []
     unknown = [h for h, s in res.items() if s == "unknown"]
     if len(unknown) > len(hosts) // 2:
-        return {}, [f"DNS 检查未完成：{len(unknown)}/{len(hosts)} 个域名两个 DoH 解析器都无响应"]
+        return {}, errors + [f"DNS 检查未完成：{len(unknown)}/{len(hosts)} 个域名两个 DoH 解析器都无响应"]
     # NXDOMAIN 复查一次，避免偶发错误导致误删
     nx = [h for h, s in res.items() if s == "nxdomain"]
     if nx:
@@ -356,7 +447,12 @@ def dns_check(hosts: list[str], psl: PSL) -> tuple[dict[str, str], list[str]]:
             again = dict(ex.map(one, nx))
         for h in nx:
             if again.get(h) != "nxdomain":
-                res[h] = "unknown"
+                res[h] = "nxdomain-cn?" if again.get(h) == "nxdomain-cn?" else "unknown"
+    if cn_alive:
+        print(f"  海外 NXDOMAIN、国内可解析（保留）：{', '.join(sorted(set(cn_alive)))}", file=sys.stderr)
+    cn_unknown = [h for h, s in res.items() if s == "nxdomain-cn?"]
+    if cn_unknown:
+        errors.append(f"国内 DoH 解析器无响应，{len(cn_unknown)} 个海外解析不到的域名无法交叉确认，本次不删除")
     if len([h for h, s in res.items() if s == "nxdomain"]) > max(5, len(hosts) // 10):
         errors.append("NXDOMAIN 数量异常（超过 10%），可能是解析器故障，本次不删除任何条目")
         res = {h: ("nxdomain?" if s == "nxdomain" else s) for h, s in res.items()}
@@ -429,11 +525,12 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
                      "确认属于该服务就加进 `data/services/`，否则加进 `data/audit/ignore.txt`", ""]
             body += cap([f"- `{k},{h}`（{'、'.join(s)}；{note}）" for k, h, s, note in f.pending]) + [""]
         if dead.get(sid):
-            body += [f"**{del_v}**（两个 DNS 解析器复查均返回 NXDOMAIN，域名已不存在）：", ""]
+            body += [f"**{del_v}**（海外 Cloudflare、Google 与国内阿里、DNSPod 解析器复查均确认不存在）：", ""]
             body += [f"- `{x}`" for x in dead[sid]] + [""]
         if f.add_nxdomain:
             body += ["多来源收录但域名已不存在，未加入：" + "、".join(f"`{h}`" for h, _ in f.add_nxdomain), ""]
         why = {"nxdomain?": "NXDOMAIN（本次 NXDOMAIN 数量异常，未删除）",
+               "nxdomain-cn?": "海外解析器返回 NXDOMAIN，但国内解析器无响应，无法交叉确认，未删除",
                "nxdomain-sub": "本身解析不到（NXDOMAIN），但它是子域名后缀，下级域名可能仍在使用，未删除"}
         flagged = [f"- `{h}`：" + ("NS 指向域名停放服务 " + s.split(":", 1)[1] if s.startswith("parked") else why[s])
                    for h, s in sorted(dns.items()) if (s.startswith("parked") or s in why) and h in own_hosts.get(sid, ())
@@ -506,9 +603,12 @@ def main() -> int:
     ap.add_argument("--only", action="append", default=[])
     ap.add_argument("--no-dns", action="store_true")
     ap.add_argument("--no-crtsh", action="store_true")
+    ap.add_argument("--certspotter", action="store_true", help="跳过 crt.sh，直接用备用的 Cert Spotter")
     ap.add_argument("--report", type=Path, help="只含需要处理的发现（提交到仓库用）")
     ap.add_argument("--full-report", type=Path, help="完整报告，含参考信息")
     args = ap.parse_args()
+    global FORCE_CERTSPOTTER
+    FORCE_CERTSPOTTER = args.certspotter
 
     cfgs = json.loads(CONFIG.read_text(encoding="utf-8"))["services"]
     own, resolved = load_services()
