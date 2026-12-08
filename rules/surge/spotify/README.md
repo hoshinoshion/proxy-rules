@@ -14,17 +14,17 @@ Spotify 网页、客户端、API 与音频 CDN
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 7 |
+| DOMAIN | 6 |
 | DOMAIN-SUFFIX | 22 |
 | DOMAIN-KEYWORD | 1 |
 | PROCESS-NAME | 3 |
-| **合计** | **33** |
+| **合计** | **32** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [spotify.list](./spotify.list) | RULE-SET | 33 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/spotify/spotify.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/spotify/spotify.list) |
+| [spotify.list](./spotify.list) | RULE-SET | 32 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/spotify/spotify.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/spotify/spotify.list) |
 
 ## 使用
 

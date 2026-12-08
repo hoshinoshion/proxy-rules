@@ -15,8 +15,8 @@ Netflix 网页、客户端、API 与 Open Connect 视频 CDN
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 1 |
-| DOMAIN-SUFFIX | 26 |
+| DOMAIN | 2 |
+| DOMAIN-SUFFIX | 25 |
 | DOMAIN-KEYWORD | 4 |
 | IP-CIDR | 16 |
 | IP-CIDR6 | 7 |

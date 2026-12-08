@@ -14,18 +14,18 @@ Spotify 网页、客户端、API 与音频 CDN
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 7 |
+| DOMAIN | 6 |
 | DOMAIN-SUFFIX | 22 |
 | DOMAIN-KEYWORD | 1 |
 | PROCESS-NAME | 3 |
-| **合计** | **33** |
+| **合计** | **32** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [spotify.yaml](./spotify.yaml) | classical | 33 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/spotify/spotify.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/spotify/spotify.yaml) |
-| [spotify_domain.txt](./spotify_domain.txt) | domain | 29 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/spotify/spotify_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/spotify/spotify_domain.txt) |
+| [spotify.yaml](./spotify.yaml) | classical | 32 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/spotify/spotify.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/spotify/spotify.yaml) |
+| [spotify_domain.txt](./spotify_domain.txt) | domain | 28 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/spotify/spotify_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/spotify/spotify_domain.txt) |
 
 ## 使用
 

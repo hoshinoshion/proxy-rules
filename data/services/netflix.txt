@@ -30,7 +30,6 @@ suffix,nflxvideo.net
 suffix,netflix.com.edgesuite.net
 
 # 客户端 DNS / 区域探测
-suffix,netflixdnstest0.com
 suffix,netflixdnstest1.com
 suffix,netflixdnstest2.com
 suffix,netflixdnstest3.com
@@ -58,3 +57,6 @@ asn,55095
 
 # 进程
 process,com.netflix.mediaclient
+
+# 自动发现 2026-12-08：单一来源收录，已自动验证归属，待审
+domain,e13252.dscg.akamaiedge.net  # v2fly；证书含 cast.netflix.com

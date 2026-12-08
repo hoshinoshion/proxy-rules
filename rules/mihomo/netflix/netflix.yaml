@@ -1,8 +1,8 @@
 # NAME: Netflix
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # ASN: AS2906, AS40027, AS55095
-# DOMAIN: 1
-# DOMAIN-SUFFIX: 26
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 25
 # DOMAIN-KEYWORD: 4
 # IP-CIDR: 16
 # IP-CIDR6: 7
@@ -10,6 +10,7 @@
 # TOTAL: 55
 payload:
   - DOMAIN,h-netflix.online-metrix.net
+  - DOMAIN,e13252.dscg.akamaiedge.net
   - DOMAIN-SUFFIX,netflix.com
   - DOMAIN-SUFFIX,netflix.net
   - DOMAIN-SUFFIX,netflix.ca
@@ -25,7 +26,6 @@ payload:
   - DOMAIN-SUFFIX,nflxso.net
   - DOMAIN-SUFFIX,nflxvideo.net
   - DOMAIN-SUFFIX,netflix.com.edgesuite.net
-  - DOMAIN-SUFFIX,netflixdnstest0.com
   - DOMAIN-SUFFIX,netflixdnstest1.com
   - DOMAIN-SUFFIX,netflixdnstest2.com
   - DOMAIN-SUFFIX,netflixdnstest3.com

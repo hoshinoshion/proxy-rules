@@ -2,13 +2,11 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: facebook, instagram, whatsapp, threads, meta-ai, quest
 # ASN: AS32934, AS63293, AS54115
-# DOMAIN: 1
 # DOMAIN-SUFFIX: 53
 # IP-CIDR: 81
 # IP-CIDR6: 45
 # PROCESS-NAME: 12
-# TOTAL: 192
-DOMAIN,fbcdn-a.akamaihd.net
+# TOTAL: 191
 DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,atmeta.com
 DOMAIN-SUFFIX,facebookwork.com

@@ -16,19 +16,18 @@ Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、M
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 1 |
 | DOMAIN-SUFFIX | 53 |
 | IP-CIDR | 81 |
 | IP-CIDR6 | 45 |
 | PROCESS-NAME | 12 |
-| **合计** | **192** |
+| **合计** | **191** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [meta.yaml](./meta.yaml) | classical | 192 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/meta/meta.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/meta/meta.yaml) |
-| [meta_domain.txt](./meta_domain.txt) | domain | 54 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/meta/meta_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/meta/meta_domain.txt) |
+| [meta.yaml](./meta.yaml) | classical | 191 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/meta/meta.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/meta/meta.yaml) |
+| [meta_domain.txt](./meta_domain.txt) | domain | 53 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/meta/meta_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/meta/meta_domain.txt) |
 | [meta_ipcidr.txt](./meta_ipcidr.txt) | ipcidr | 126 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/meta/meta_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/meta/meta_ipcidr.txt) |
 
 ## 使用
