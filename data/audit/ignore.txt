@@ -86,3 +86,7 @@ netflix,us-west-2.amazonaws.com  # AWS 区域域名，范围过大
 
 # 与服务无关
 *,bintray.com  # JFrog 已停用的软件仓库，不属于 WhatsApp
+
+# 2026-12-08 审核首轮待审项
+*,vibes.ai  # 无法确认属于 Meta；Meta 的 Vibes 功能在 meta.ai 内，已由 Meta AI 规则覆盖
+*,muse.ai  # 解析到 Meta 的统一跳转服务器（57.144.x.141），属于品牌保护域名，不是功能域名

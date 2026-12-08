@@ -43,6 +43,7 @@ PARKING_NS = ("sedoparking", "parkingcrew", "bodis", "above.com", "dan.com", "af
               "parklogic", "domaincontrol.com.parked", "hugedomains", "namebrightdns", "dnsowl")
 MAX_LIST = 60
 PARKING_IP_MIN = 10  # 单来源候选中有这么多个解析到同一 IP，就把该 IP 视为品牌保护服务器
+PARKING_IP_COUNT: dict[str, int] = defaultdict(int)
 CRTSH_CERTS = 25    # 每个查询最多下载的证书数
 CRTSH_BUDGET = 480  # 每个服务的 crt.sh 总耗时上限（秒），crt.sh 经常很慢，超时就跳过剩下的
 
@@ -209,7 +210,7 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
     with ThreadPoolExecutor(12) as ex:
         results = list(ex.map(lambda x: evidence(x[1]), todo))
     # 大量候选解析到同一个 IP（如 Meta 的 57.144.216.141），说明那是公司统一的品牌保护 / 跳转服务器
-    ip_count: dict[str, int] = defaultdict(int)
+    ip_count = PARKING_IP_COUNT  # 跨规则累计：合集里的少量候选也能用子规则里发现的跳转服务器 IP 判断
     for state, ev in results:
         if state == "ok" and ev.startswith("IP "):
             ip_count[ev.split()[1]] += 1
