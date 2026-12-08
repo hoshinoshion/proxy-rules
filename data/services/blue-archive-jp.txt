@@ -1,0 +1,21 @@
+# 蔚蓝档案 日服（Yostar）
+@name: 蔚蓝档案 日服
+@category: 游戏
+@desc: Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游戏服务器、资源下载、公告与 Yostar 登录 SDK
+@url: https://bluearchive.jp
+@note: 只收日服专用域名。登录用的 `jp-sdk-api.yostarplat.com` 是 Yostar 日服账号平台的公共接口，Yostar 旗下其他日服游戏也会用到；没有收 `yostarplat.com`、`yostar.co.jp` 整个域名，避免把其他 Yostar 游戏也带进来。
+@note: 国服（`bluearchive-cn.com`）不在本规则内；国际服见「蔚蓝档案 国际服」规则，两者域名不重叠，可以分别走不同节点。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/bluearchive)
+@source: 社区私服与资源工具抓包记录（[BanterSR/ci](https://github.com/BanterSR/ci/blob/main/BaPs/README.md)、[respectZ/blue-archive-viewer](https://github.com/respectZ/blue-archive-viewer)、[BA-SDKURL](https://github.com/BlueArchive-Translation/BA-SDKURL)）
+
+# 官网 / 登录 SDK 网关（ba-jp-sdk.bluearchive.jp）
+suffix,bluearchive.jp
+
+# 游戏服务器、资源下载、公告、服务器列表、反作弊（prod-game / prod-clientpatch / prod-noticeindex / yostar-serverinfo / prod-xigncode）
+suffix,bluearchiveyostar.com
+
+# Yostar 日服账号平台（Yostar 日服游戏共用）
+domain,jp-sdk-api.yostarplat.com
+
+# 进程（Android 包名）
+process,com.YostarJP.BlueArchive

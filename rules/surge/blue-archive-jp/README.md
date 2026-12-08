@@ -1,0 +1,43 @@
+<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
+
+# 蔚蓝档案 日服
+
+Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游戏服务器、资源下载、公告与 Yostar 登录 SDK
+
+| 项目 | 内容 |
+| --- | --- |
+| 分类 | 游戏 |
+| 官网 | https://bluearchive.jp |
+| 源文件 | [`data/services/blue-archive-jp.txt`](../../../data/services/blue-archive-jp.txt) |
+
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 2 |
+| PROCESS-NAME | 1 |
+| **合计** | **4** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [blue-archive-jp.list](./blue-archive-jp.list) | RULE-SET | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/blue-archive-jp/blue-archive-jp.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/blue-archive-jp/blue-archive-jp.list) |
+
+## 使用
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/blue-archive-jp/blue-archive-jp.list,蔚蓝档案 日服
+```
+
+## 注意事项
+
+- 只收日服专用域名。登录用的 `jp-sdk-api.yostarplat.com` 是 Yostar 日服账号平台的公共接口，Yostar 旗下其他日服游戏也会用到；没有收 `yostarplat.com`、`yostar.co.jp` 整个域名，避免把其他 Yostar 游戏也带进来。
+- 国服（`bluearchive-cn.com`）不在本规则内；国际服见「蔚蓝档案 国际服」规则，两者域名不重叠，可以分别走不同节点。
+
+## 数据来源
+
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/bluearchive)
+- 社区私服与资源工具抓包记录（[BanterSR/ci](https://github.com/BanterSR/ci/blob/main/BaPs/README.md)、[respectZ/blue-archive-viewer](https://github.com/respectZ/blue-archive-viewer)、[BA-SDKURL](https://github.com/BlueArchive-Translation/BA-SDKURL)）

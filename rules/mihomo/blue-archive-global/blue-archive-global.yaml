@@ -1,0 +1,29 @@
+# NAME: 蔚蓝档案 国际服
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 18
+# DOMAIN-SUFFIX: 3
+# PROCESS-NAME: 1
+# TOTAL: 22
+payload:
+  - DOMAIN,nxm-asia-bagl.nexon.com
+  - DOMAIN,nxm-eu-bagl.nexon.com
+  - DOMAIN,nxm-global-bagl.nexon.com
+  - DOMAIN,nxm-ios-bagl.nexon.com
+  - DOMAIN,nxm-kr-bagl.nexon.com
+  - DOMAIN,nxm-na-bagl.nexon.com
+  - DOMAIN,nxm-or-bagl.nexon.com
+  - DOMAIN,nxm-th-bagl.nexon.com
+  - DOMAIN,nxm-tw-bagl.nexon.com
+  - DOMAIN,d2vaidpni345rp.cloudfront.net
+  - DOMAIN,signin.nexon.com
+  - DOMAIN,m-api.nexon.com
+  - DOMAIN,public.api.nexon.com
+  - DOMAIN,api-pub.nexon.com
+  - DOMAIN,gtable.inface.nexon.com
+  - DOMAIN,config.na.nexon.com
+  - DOMAIN,sdk-push.mp.nexon.com
+  - DOMAIN,toy.log.nexon.io
+  - DOMAIN-SUFFIX,bluearchive.nexon.com
+  - DOMAIN-SUFFIX,ba.dn.nexoncdn.co.kr
+  - DOMAIN-SUFFIX,ngs.nexon.com
+  - PROCESS-NAME,com.nexon.bluearchive

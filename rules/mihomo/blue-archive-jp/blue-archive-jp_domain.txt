@@ -1,0 +1,8 @@
+# NAME: 蔚蓝档案 日服
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 2
+# TOTAL: 3
+jp-sdk-api.yostarplat.com
++.bluearchive.jp
++.bluearchiveyostar.com
