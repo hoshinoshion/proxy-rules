@@ -12,9 +12,9 @@
       },
       "crtsh": {
         "names": [
-          "netflix.com"
-        ],
-        "org": "Netflix, Inc."
+          "netflix.com",
+          "nflxvideo.net"
+        ]
       },
       "asn_owner": [
         "netflix",

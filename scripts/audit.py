@@ -40,7 +40,8 @@ IGNORE = ROOT / "data" / "audit" / "ignore.txt"
 PARKING_NS = ("sedoparking", "parkingcrew", "bodis", "above.com", "dan.com", "afternic", "uniregistrymarket",
               "parklogic", "domaincontrol.com.parked", "hugedomains", "namebrightdns", "dnsowl")
 MAX_LIST = 60
-CRTSH_CERTS = 25  # 每个查询最多下载的证书数
+CRTSH_CERTS = 25    # 每个查询最多下载的证书数
+CRTSH_BUDGET = 480  # 每个服务的 crt.sh 总耗时上限（秒），crt.sh 经常很慢，超时就跳过剩下的
 
 
 @dataclass
@@ -159,7 +160,7 @@ def verify_ads(cfg: dict, own: build.Service, f: Finding) -> None:
 
 def cert_sans(cert_id: int) -> list[str]:
     """从 crt.sh 下载证书，用标准库解析出 SAN 里的全部域名。"""
-    pem = fetch(f"https://crt.sh/?d={cert_id}", timeout=60, retries=1)
+    pem = fetch(f"https://crt.sh/?d={cert_id}", timeout=30, retries=0)
     with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as fh:
         fh.write(pem)
     try:
@@ -172,15 +173,19 @@ def cert_sans(cert_id: int) -> list[str]:
 def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Finding) -> None:
     """证书透明日志：取该服务主域名 / 公司名下最近签发的证书，读出证书里的全部域名（SAN），
     找出同一张证书里出现、但还没有任何规则覆盖的域名。"""
+    deadline = time.time() + CRTSH_BUDGET
     queries = [{"q": n} for n in cfg.get("names", [])]
     if org := cfg.get("org"):
         queries.append({"O": org})
     ids: set[int] = set()
     for q in queries:
+        if time.time() > deadline:
+            f.errors.append(f"crt.sh 超出时间上限，跳过查询 {q}")
+            continue
         t0 = time.time()
         url = "https://crt.sh/?" + urllib.parse.urlencode({**q, "output": "json", "exclude": "expired"})
         try:
-            rows = json.loads(fetch(url, timeout=150, retries=1) or "[]")
+            rows = json.loads(fetch(url, timeout=120, retries=0) or "[]")
         except Exception as e:
             f.errors.append(f"crt.sh 查询 {q} 失败：{e}")
             print(f"  crt.sh {q}: 失败（{time.time() - t0:.0f}s）{e}", file=sys.stderr)
@@ -193,6 +198,9 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
     hits: dict[str, int] = defaultdict(int)
     failed = 0
     for cid in sorted(ids, reverse=True):
+        if time.time() > deadline:
+            failed += 1
+            continue
         try:
             names = cert_sans(cid)
         except Exception:
