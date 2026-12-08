@@ -1,0 +1,92 @@
+# 自动审计的忽略清单：这里列出的条目不会再被提议加入规则。
+# 格式：<规则 ID 或 *>,<域名>  # 原因
+# 审 PR 时如果某个自动发现的条目不该收录，把它从 PR 中删掉，并在这里加一行，下周就不会再出现。
+
+# Netflix：多个网站共用的第三方服务，见 data/services/netflix.txt 的 @note
+netflix,cookielaw.org  # OneTrust 的 Cookie 同意服务，多家网站共用
+netflix,onetrust.com  # 同上
+netflix,us-west-2.amazonaws.com  # AWS 区域域名，范围过大
+
+# Meta 开源项目 / 会议官网：属于 Meta，但不是 Facebook 等服务本身的流量（多托管在 GitHub Pages、Vercel 等）
+*,atscaleconference.com
+*,botorch.org
+*,buck.build
+*,buckbuild.com
+*,componentkit.org
+*,draftjs.org
+*,fasttext.cc
+*,flow.org
+*,frescolib.org
+*,hacklang.org
+*,hhvm.com
+*,makeitopen.com
+*,mcrouter.net
+*,mcrouter.org
+*,ogp.me
+*,opengraphprotocol.com
+*,opengraphprotocol.org
+*,pyrobot.org
+*,react.com
+*,reactjs.com
+*,reactjs.org
+*,recoiljs.org
+*,rocksdb.com
+*,rocksdb.net
+*,rocksdb.org
+*,terragraph.com
+*,yogalayout.com
+
+# Meta 的品牌保护 / 已停用旧品牌域名：解析到 Meta 的统一跳转服务器，首页只跳转到主站（2026-12 审计实测）
+*,advancediddetection.com
+*,atdmt2.com
+*,atlasdmt.com
+*,atlasonepoint.com
+*,celebgramme.com
+*,click-url.com
+*,f8.com
+*,facesounds.com
+*,faciometrics.com
+*,freeb.com
+*,freebasics.com
+*,freebasics.net
+*,freebs.com
+*,freindfeed.com
+*,friendbook.info
+*,friendfed.com
+*,friendfeed-api.com
+*,friendfeed-media.com
+*,friendfeed.com
+*,friendfeedmedia.com
+*,gameroom.com
+*,groups.com
+*,i.org
+*,internet.org
+*,klik.me
+*,liverail.com
+*,liverail.tv
+*,login-account.net
+*,markzuckerberg.com
+*,messengerdevelopers.com
+*,midentsolutions.com
+*,nbabot.net
+*,newsfeed.com
+*,nextstop.com
+*,online-deals.net
+*,opencreate.org
+*,parse.com
+*,powersunitedvr.com
+*,redkix.com
+*,thefind.com
+*,toplayerserver.com
+*,workplaceusecases.com
+*,worldhack.com
+*,wwwfacebok.com
+*,zuckerberg.com
+*,zuckerberg.net
+
+# 与服务无关
+*,bintray.com  # JFrog 已停用的软件仓库，不属于 WhatsApp
+
+# 2026-12-08 审核首轮待审项
+*,vibes.ai  # 无法确认属于 Meta；Meta 的 Vibes 功能在 meta.ai 内，已由 Meta AI 规则覆盖
+*,muse.ai  # 解析到 Meta 的统一跳转服务器（57.144.x.141），属于品牌保护域名，不是功能域名

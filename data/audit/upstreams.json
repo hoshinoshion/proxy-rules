@@ -1,0 +1,149 @@
+{
+  "_说明": "每个服务对应的上游来源与证书透明日志查询。字段含义见 docs/audit.md。",
+  "services": {
+    "netflix": {
+      "sources": {
+        "v2fly": "netflix",
+        "metacubex": "netflix",
+        "blackmatrix7": "Netflix",
+        "acl4ssr": "Netflix",
+        "sukka": "Netflix",
+        "metacubex-ip": "netflix"
+      },
+      "crtsh": {
+        "names": [
+          "netflix.com",
+          "nflxvideo.net"
+        ]
+      },
+      "asn_owner": [
+        "netflix",
+        "nflx",
+        "as-ssi"
+      ],
+      "brands": [
+        "netflix",
+        "nflx"
+      ]
+    },
+    "spotify": {
+      "sources": {
+        "v2fly": "spotify",
+        "metacubex": "spotify",
+        "blackmatrix7": "Spotify",
+        "acl4ssr": "Spotify",
+        "sukka": "Spotify"
+      },
+      "crtsh": {
+        "names": [
+          "spotify.com"
+        ],
+        "org": "Spotify AB"
+      },
+      "brands": [
+        "spotify"
+      ]
+    },
+    "facebook": {
+      "sources": {
+        "v2fly": "facebook",
+        "metacubex": "facebook",
+        "blackmatrix7": "Facebook",
+        "acl4ssr": "Facebook"
+      },
+      "brands": [
+        "facebook",
+        "fb"
+      ]
+    },
+    "messenger": {
+      "sources": {
+        "v2fly": "messenger",
+        "metacubex": "messenger"
+      },
+      "brands": [
+        "messenger"
+      ]
+    },
+    "instagram": {
+      "sources": {
+        "v2fly": "instagram",
+        "metacubex": "instagram",
+        "blackmatrix7": "Instagram",
+        "acl4ssr": "Instagram"
+      },
+      "brands": [
+        "instagram",
+        "insta",
+        "stagram"
+      ]
+    },
+    "whatsapp": {
+      "sources": {
+        "v2fly": "whatsapp",
+        "metacubex": "whatsapp",
+        "blackmatrix7": "Whatsapp",
+        "acl4ssr": "Whatsapp"
+      },
+      "brands": [
+        "whatsapp"
+      ]
+    },
+    "threads": {
+      "sources": {
+        "v2fly": "threads",
+        "metacubex": "threads",
+        "blackmatrix7": "Threads"
+      },
+      "brands": [
+        "threads"
+      ]
+    },
+    "quest": {
+      "sources": {
+        "v2fly": "oculus",
+        "metacubex": "oculus"
+      },
+      "brands": [
+        "oculus"
+      ]
+    },
+    "meta": {
+      "sources": {
+        "v2fly": "meta",
+        "metacubex": "meta",
+        "metacubex-ip": "facebook"
+      },
+      "crtsh": {
+        "names": [
+          "facebook.com",
+          "instagram.com",
+          "whatsapp.com"
+        ]
+      },
+      "asn_owner": [
+        "facebook",
+        "meta"
+      ],
+      "brands": [
+        "facebook",
+        "fb",
+        "instagram",
+        "insta",
+        "stagram",
+        "whatsapp",
+        "oculus",
+        "messenger"
+      ]
+    },
+    "ads": {
+      "mode": "verify",
+      "sources": {
+        "stevenblack": "hosts",
+        "anti-ad": "anti-ad-domains",
+        "loyalsoldier": "reject",
+        "v2fly-ads": "category-ads-all"
+      }
+    }
+  }
+}

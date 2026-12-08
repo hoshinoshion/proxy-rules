@@ -1,0 +1,116 @@
+# 规则审计：数据来源与校验方法
+
+规则的准确性靠三件事保证：**多个来源交叉对比**（减少遗漏和误收）、**证书透明日志**（发现新域名）、**DNS 存活检查**（发现失效或转手的域名）。这些检查由 [`scripts/audit.py`](../scripts/audit.py) 完成，GitHub Actions 每周一自动运行一次，有结果就开 PR 给你审，**从不自动合并**。
+
+## 数据来源
+
+| 来源 | 用途 | 来源组 |
+| --- | --- | --- |
+| [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | 各服务域名 | v2fly 系 |
+| [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | mihomo 官方组织维护的 geosite / geoip，按服务分文件 | v2fly 系 |
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | 各服务的 Surge 规则 | v2fly 系 |
+| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | 各服务的 Clash 规则（更新较少，主要用于佐证） | ACL4SSR |
+| [SukkaW/Surge](https://github.com/SukkaW/Surge) | 流媒体规则（`Source/stream.ts`，含 Netflix、Spotify） | Sukka |
+| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)、[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、v2fly `category-ads-all` | 核对广告规则 | 各自一组 |
+| [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) | ASN 对应的 IP 段（BGP / RIR 数据，每日更新） | — |
+| [crt.sh](https://crt.sh) | 证书透明日志 | — |
+| Cloudflare、Google 的 DNS-over-HTTPS | DNS 存活检查 | — |
+
+**来源组**：MetaCubeX 的 geosite 由 v2fly 编译而来，blackmatrix7 也合并了 v2fly 的数据，三者实际上高度重合，所以交叉对比时算作**同一票**。否则 v2fly 里几百个 Facebook 品牌保护域名（如 `facebok.com`）会因为被抄录了几次而显得「多个来源都认可」。
+
+每个规则对应哪些上游文件，写在 [`data/audit/upstreams.json`](../data/audit/upstreams.json)：
+
+```json
+"netflix": {
+  "sources": {"v2fly": "netflix", "metacubex": "netflix", "blackmatrix7": "Netflix", "acl4ssr": "Netflix", "sukka": "Netflix"},
+  "crtsh": {"names": ["netflix.com"], "org": "Netflix, Inc."},
+  "asn_owner": ["netflix", "nflx", "as-ssi"],
+  "min_votes": 2
+}
+```
+
+| 字段 | 含义 |
+| --- | --- |
+| `sources` | 来源名 → 该来源里的文件名 / 服务名。可用来源见 `scripts/sources.py` 的 `SOURCES` |
+| `crtsh.names` | 在 crt.sh 上搜索包含这些域名的证书 |
+| `crtsh.org` | 可选，再按证书主体里的组织名搜索（大公司证书太多时 crt.sh 会超时，此时只用 `names`） |
+| `asn_owner` | ASN 登记信息里应包含的关键词，不含时提示 ASN 可能易主 |
+| `min_votes` | 至少几个来源组收录就直接加入（仍需 DNS 能解析），默认 2；不足的走「单一来源验证」 |
+| `brands` | 品牌词，用于识别仿冒 / 品牌保护域名 |
+| `mode: "verify"` | 只核对现有条目，不增加（广告规则用） |
+
+## 检查内容与处理方式
+
+| 检查 | 会自动写进 PR | 只列在报告里 |
+| --- | --- | --- |
+| 多来源对比 | 至少 2 个来源组都收录、DNS 能解析、且不在其他规则和忽略清单里的域名 | 上游的关键词规则；上游有、本仓库 ASN 没覆盖的 IP 段；只有本仓库收录的条目 |
+| 单一来源验证 | 只有 1 个来源组收录、但自动验证确认属于该服务的域名（见下节） | 域名有效但无法确认归属的，列为「待你决定」 |
+| 证书透明日志 | — | 下载该服务最近签发的证书（每个查询最多 25 张），读出证书里的全部域名（SAN）。同一张证书里出现、但还没有任何规则覆盖的域名就是候选，比如 `*.facebook.com` 的证书里同时写着 `*.fbcdn.net` |
+| DNS 存活 | Cloudflare 和 Google 两个解析器复查后都返回 NXDOMAIN 时删除：`domain` 条目，以及本身就是可注册域名（如 `example.com`）的 `suffix` 条目 | 子域名形式的 `suffix` 条目（如 `ad.xiaomi.com`）解析不到：不少 CDN 的权威 DNS 对「只有下级记录」的名字也回 NXDOMAIN，所以只报告；域名服务器指向停放服务（可能已过期转手）；NXDOMAIN 数量异常时一律不删 |
+| 广告规则核对 | 从不自动增加 | 已经不在任何上游广告列表里的条目 |
+| ASN 归属 | — | ASN 登记的组织名对不上 |
+
+### 单一来源的域名怎么处理
+
+不同仓库各自收录的有效域名不会因为「只有一家收录」就被漏掉，而是逐个自动验证：
+
+1. **排除仿冒**：拼写变体（如 `facebok.com`、`instagran.com`，与品牌词只差几个字母）直接排除，不进待审清单。
+2. **DNS**：解析不到的不收。
+3. **验证归属**，满足任意一条即可：
+   - CNAME 指向本服务已收录的域名（如 `xxx.com → star.c10r.facebook.com`）；
+   - 解析到的 IP 在本服务或所属合集的 ASN 网段内（如 Facebook 的域名解析到 Meta 的 AS32934）；
+   - 该域名 443 端口的证书里写着本服务已收录的其他域名。
+4. **排除品牌保护域名**：公司为防仿冒注册的域名也指向自家服务器，但只做跳转。验证通过的再访问一次首页（跟随跳转），最终跳到主站的（如 `facebook-corp.com → www.facebook.com`）视为品牌保护；另外，如果 10 个以上候选域名解析到同一个 IP（如 Meta 的 `57.144.216.141`），这个 IP 就是统一的跳转服务器，落在上面的域名同样视为品牌保护。
+5. 结果：
+   - 验证通过、不是单纯跳转 → **自动加入**，行尾注明证据；
+   - 含品牌词（如 `buy-instagram-followers.com`）但无法证明归属，或属于品牌保护 → 排除；
+   - 不含品牌词、但属于品牌保护（多是收购来的旧品牌，如 `friendfeed.com`）→ 列入「待你决定」；
+   - 其余解析正常但无法确认归属的（比如托管在 GitHub Pages、Vercel 上的项目官网）→ 列入审计 PR 的 **「待你决定」**，你确认后加入规则或加进忽略清单。
+
+被排除的域名列在 Actions 运行摘要里，方便抽查。
+
+自动加入的条目会放在源文件末尾的「自动发现 <日期>」小节里（多来源一致和单一来源已验证分两节），并在行尾注明来源，方便审核。
+
+**PR 里的报告**（[`reports/audit.md`](../reports/audit.md)）只列需要处理的内容；单一来源、关键词、IP 段等参考信息在 Actions 运行的摘要页里（PR 正文有链接）。
+
+## 审核审计 PR
+
+1. 看 PR 正文里的报告和文件改动。
+2. 不该收录的条目：在 PR 里删掉那一行，并在 [`data/audit/ignore.txt`](../data/audit/ignore.txt) 里加一行，格式为 `<规则 ID 或 *>,<域名>  # 原因`，以后就不会再被提议。
+3. 「待你决定」和证书透明日志的候选域名：确认属于该服务就手动加进 `data/services/<规则>.txt`，否则加进忽略清单。
+4. 修改源文件后记得运行 `python3 scripts/build.py` 重新生成 `rules/`。
+5. 合并。
+
+PR 上有你的手动提交时，下周的审计不会覆盖它；合并或关闭后才会生成新的审计 PR。
+
+> 第一次使用需要在仓库 **Settings → Actions → General → Workflow permissions** 勾选「Allow GitHub Actions to create and approve pull requests」，否则任务只能推送分支、无法开 PR。
+
+## 本地运行
+
+```bash
+python3 scripts/audit.py                         # 全部检查，报告输出到终端
+python3 scripts/audit.py --only netflix          # 只查一个规则
+python3 scripts/audit.py --no-dns --no-crtsh     # 跳过较慢的联网检查
+python3 scripts/audit.py --apply && python3 scripts/build.py   # 写回源文件并重新生成
+```
+
+也可以在 Actions 页面手动运行 build 工作流，勾选 `dry_run` 只看报告、不开 PR。
+
+## 抓包补充
+
+最准确的来源是 App 实际发出的请求。上游列表和证书都可能漏掉的域名（比如第三方 CDN 上的专用主机名），只能从请求日志里找。
+
+**导出日志：**
+
+- **mihomo**：把 `log-level` 设为 `info`（或在 Clash Verge / FlClash 等客户端的「日志」页面），打开目标 App 正常使用几分钟（登录、播放、搜索、切换页面），然后复制或导出日志。日志里每条连接形如 `[TCP] 192.168.1.5:50123(Netflix) --> api.netflix.com:443 match ...`。
+- **Surge**：Mac 上打开 Dashboard（或 iOS 上的「最近请求」），筛选目标 App 的请求，全选后复制或导出。
+
+**处理日志：**
+
+```bash
+python3 scripts/import_log.py mihomo.log --grep Netflix
+```
+
+脚本从日志中提取所有域名，去掉已被任何规则覆盖的，按可注册域名分组列出剩下的，并统计出现次数。`--grep` 只处理包含指定文字（App 名、进程名、策略组名）的行，`--covered` 同时列出已覆盖的域名和所属规则。
+
+也可以直接把日志文件发到项目对话里，由 Claude 运行脚本、核对后提 PR。日志可能包含你访问过的其他网站和局域网 IP，发送前可以先用 `--grep` 只保留目标 App 的行。

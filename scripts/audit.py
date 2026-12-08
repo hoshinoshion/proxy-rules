@@ -1,0 +1,610 @@
+#!/usr/bin/env python3
+"""规则审计：多来源交叉对比、证书透明日志发现、DNS 存活检查。
+
+用法：
+  python3 scripts/audit.py                      # 全部检查，只输出报告
+  python3 scripts/audit.py --apply              # 同时把结果写回 data/services/（之后需运行 build.py）
+  python3 scripts/audit.py --only netflix       # 只检查指定规则（可重复）
+  python3 scripts/audit.py --no-dns --no-crtsh  # 跳过联网较慢的检查
+  python3 scripts/audit.py --report reports/audit.md
+
+--apply 只做三类改动，其余发现都只写进报告供人工判断：
+  1. 加入至少 min_votes 个独立来源（默认 2）都收录、且 DNS 能解析的域名；
+  2. 加入只有一个来源收录、但自动验证（CNAME / IP 归属 / 证书）确认属于该服务的域名；
+  3. 删除两个 DNS 解析器都返回 NXDOMAIN（域名已不存在）的条目。
+广告规则只做核对，不会自动增加条目。方法说明见 docs/audit.md。
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import ipaddress
+import json
+import os
+import ssl
+import sys
+import tempfile
+import time
+import urllib.parse
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build  # noqa: E402
+from sources import (PSL, SOURCES, FetchError, RuleSet, doh, edit_distance, fetch,  # noqa: E402
+                     redirect_target, tls_sans)
+
+ROOT = build.ROOT
+CONFIG = ROOT / "data" / "audit" / "upstreams.json"
+IGNORE = ROOT / "data" / "audit" / "ignore.txt"
+PARKING_NS = ("sedoparking", "parkingcrew", "bodis", "above.com", "dan.com", "afternic", "uniregistrymarket",
+              "parklogic", "domaincontrol.com.parked", "hugedomains", "namebrightdns", "dnsowl")
+MAX_LIST = 60
+PARKING_IP_MIN = 10  # 单来源候选中有这么多个解析到同一 IP，就把该 IP 视为品牌保护服务器
+PARKING_IP_COUNT: dict[str, int] = defaultdict(int)
+CRTSH_CERTS = 25    # 每个查询最多下载的证书数
+CRTSH_BUDGET = 480  # 每个服务的 crt.sh 总耗时上限（秒），crt.sh 经常很慢，超时就跳过剩下的
+
+
+@dataclass
+class Finding:
+    add: list[tuple[str, str, list[str]]] = field(default_factory=list)       # (kind, host, 支持的来源)
+    weak: list[tuple[str, str, list[str]]] = field(default_factory=list)      # 只有一个来源组 (kind, host, 来源)
+    verified: list[tuple[str, str, list[str], str]] = field(default_factory=list)  # 单来源、已验证归属 (+证据)
+    pending: list[tuple[str, str, list[str], str]] = field(default_factory=list)   # 单来源、无法自动确认，待审
+    lookalike: list[str] = field(default_factory=list)                        # 仿冒 / 品牌保护，排除
+    weak_dead: list[str] = field(default_factory=list)                        # 单来源、解析不到
+    add_nxdomain: list[tuple[str, list[str]]] = field(default_factory=list)   # 多来源但已解析不到
+    elsewhere: int = 0
+    keywords: list[tuple[str, list[str]]] = field(default_factory=list)
+    nets: list[tuple[str, list[str]]] = field(default_factory=list)
+    ours_only: list[str] = field(default_factory=list)
+    unlisted: list[str] = field(default_factory=list)                         # 广告：上游都没收录
+    crtsh: list[tuple[str, int, list[str]]] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+
+
+def load_ignore() -> dict[str, set[str]]:
+    out: dict[str, set[str]] = defaultdict(set)
+    if IGNORE.exists():
+        for line in IGNORE.read_text(encoding="utf-8").splitlines():
+            line = line.split("#", 1)[0].strip()
+            if "," in line:
+                svc, value = (s.strip().lower() for s in line.split(",", 1))
+                out[svc].add(value.strip("."))
+    return out
+
+
+def ruleset_of(svc: build.Service) -> RuleSet:
+    rs = RuleSet(domain=set(svc.domain), suffix=set(svc.suffix), keyword=set(svc.keyword))
+    rs.nets = [ipaddress.ip_network(n) for n in svc.ip4 + svc.ip6]
+    return rs
+
+
+def load_services() -> tuple[dict[str, build.Service], dict[str, build.Service]]:
+    """返回 (源文件自身条目, 展开 include 后的结果)。"""
+    own = {p.stem: build.parse(p) for p in sorted(build.SERVICES_DIR.glob("*.txt"))}
+    resolved = {p.stem: build.parse(p) for p in sorted(build.SERVICES_DIR.glob("*.txt"))}
+    build.resolve(resolved)
+    return own, resolved
+
+
+def fetch_families(cfg: dict, f: Finding) -> dict[str, RuleSet]:
+    fams: dict[str, RuleSet] = {}
+    for key, name in cfg.get("sources", {}).items():
+        src = SOURCES[key]
+        try:
+            rs = src["load"](name)
+        except (FetchError, Exception) as e:  # 单个来源失败不影响其他来源
+            f.errors.append(f"{src['title']}（{name}）获取失败：{e}")
+            continue
+        fam = fams.setdefault(src["family"], RuleSet())
+        fam.domain |= rs.domain
+        fam.suffix |= rs.suffix
+        fam.keyword |= rs.keyword
+        fam.nets += rs.nets
+    return fams
+
+
+def compare(sid: str, cfg: dict, own: build.Service, ours: RuleSet, others: list[RuleSet],
+            ignore: set[str], claimed: set[str], f: Finding) -> None:
+    fams = fetch_families(cfg, f)
+    if not fams:
+        return
+    min_votes = cfg.get("min_votes", 2)
+    added: set[str] = set()
+    hosts = sorted(set().union(*(r.hosts() for r in fams.values())), key=lambda h: (h.count("."), h))
+    for h in hosts:
+        if ours.matches(h) or ours.matches_keyword(h) or any(h.endswith("." + a) or h == a for a in added):
+            continue
+        if h in ignore or any(h.endswith("." + i) for i in ignore):
+            continue
+        if any(o.matches(h) for o in others) or h in claimed:
+            f.elsewhere += 1  # 已在其他规则中，或已作为子规则的候选处理过（合集不重复提议）
+            continue
+        claimed.add(h)
+        support = sorted(k for k, r in fams.items() if r.matches(h))
+        as_suffix = sum(1 for k in support if fams[k].match_suffix(h))
+        kind = "suffix" if as_suffix * 2 >= len(support) else "domain"
+        if len(support) >= min_votes:
+            f.add.append((kind, h, support))
+            if kind == "suffix":
+                added.add(h)
+        else:
+            f.weak.append((kind, h, support))
+
+    kws = sorted(set().union(*(r.keyword for r in fams.values())) - ours.keyword)
+    f.keywords = [(k, sorted(n for n, r in fams.items() if k in r.keyword)) for k in kws if k not in ignore]
+
+    our_nets = ours.nets
+    seen_nets: dict[str, list[str]] = defaultdict(list)
+    for name, r in fams.items():
+        for n in r.nets:
+            if not any(n.version == o.version and n.subnet_of(o) for o in our_nets):
+                seen_nets[str(n)].append(name)
+    f.nets = sorted(seen_nets.items()) if our_nets else []  # 本规则不含 IP（如 Facebook 的 IP 在 Meta 合集里）时不比较
+
+    for kind in ("domain", "suffix"):
+        for h in getattr(own, kind):
+            if not any(r.matches(h) or r.matches_keyword(h) for r in fams.values()):
+                f.ours_only.append(f"{kind},{h}")
+
+
+def lookalike(host: str, brands: list[str], psl: PSL, own_labels: set[str]) -> str | None:
+    """判断是否像仿冒 / 品牌保护域名。返回 'typo'（拼写变体）、'brand'（含品牌词）或 None。"""
+    reg = psl.registrable(host, icann_only=True) or host
+    label = reg.split(".")[0]
+    if label in own_labels:  # 与已收录域名同名、只是后缀不同（如 facebook.hu），按含品牌词处理
+        return "brand"
+    plain = label.replace("-", "")
+    for b in brands:
+        if b in plain:
+            return "brand"
+        if len(b) >= 5 and edit_distance(plain, b) <= (3 if len(b) >= 8 else 2):
+            return "typo"
+    return None
+
+
+def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own_labels: set[str]) -> None:
+    """只有一个来源组收录的域名：自动验证是否确实属于该服务。
+
+    归属证据（任一即可）：CNAME 指向本服务已收录的域名；解析到的 IP 在本服务（或所属合集）的 ASN 网段内；
+    该域名 443 端口的证书里写着本服务已收录的其他域名。
+    排除：拼写变体（typo）一律排除；含品牌词的域名无法证明归属、或首页只是跳转到主站的，视为仿冒 / 品牌保护排除。
+    其余：验证通过且不是单纯跳转的自动加入；解析得到但无法确认归属、或只做跳转的，列入待审。
+    """
+    def evidence(h: str) -> tuple[str, str | None]:
+        r = doh(h, "A")
+        if all(v == 3 for v in r["status"].values()) or not any(t in (1, 5, 28) for t, _ in r["records"]):
+            r6 = doh(h, "AAAA")
+            if not any(t in (1, 5, 28) for t, _ in r6["records"]):
+                return "dead", None
+            r["records"] += r6["records"]
+        for t, d in r["records"]:
+            if t == 5 and (related.matches(d) or related.matches_keyword(d)):
+                return "ok", f"CNAME → {d}"
+            if t in (1, 28):
+                try:
+                    ip = ipaddress.ip_address(d)
+                except ValueError:
+                    continue
+                if any(ip.version == n.version and ip in n for n in related.nets):
+                    return "ok", f"IP {d} 属于本服务 ASN"
+        try:
+            for san in tls_sans(h):
+                if san != h and not san.endswith("." + h) and related.matches(san):
+                    return "ok", f"证书含 {san}"
+        except Exception:
+            pass
+        return "unverified", None
+
+    todo = []
+    for kind, h, src in f.weak:
+        lk = lookalike(h, brands, psl, own_labels)
+        if lk == "typo":
+            f.lookalike.append(h)
+        else:
+            todo.append((kind, h, src, lk))
+    with ThreadPoolExecutor(12) as ex:
+        results = list(ex.map(lambda x: evidence(x[1]), todo))
+    # 大量候选解析到同一个 IP（如 Meta 的 57.144.216.141），说明那是公司统一的品牌保护 / 跳转服务器
+    ip_count = PARKING_IP_COUNT  # 跨规则累计：合集里的少量候选也能用子规则里发现的跳转服务器 IP 判断
+    for state, ev in results:
+        if state == "ok" and ev.startswith("IP "):
+            ip_count[ev.split()[1]] += 1
+    parking = {ip for ip, n in ip_count.items() if n >= PARKING_IP_MIN}
+    redirect_todo = []
+    for (kind, h, src, lk), (state, ev) in zip(todo, results):
+        if state == "dead":
+            f.weak_dead.append(h)
+        elif state == "unverified":
+            (f.lookalike.append(h) if lk else f.pending.append((kind, h, src, "解析正常，但无法自动确认归属")))
+        else:
+            redirect_todo.append((kind, h, src, lk, ev))
+    with ThreadPoolExecutor(12) as ex:
+        targets = list(ex.map(lambda x: redirect_target(x[1]), redirect_todo))
+    for (kind, h, src, lk, ev), tgt in zip(redirect_todo, targets):
+        to_main = tgt and psl.registrable(tgt) != psl.registrable(h) and related.matches(tgt)
+        shared = ev.startswith("IP ") and ev.split()[1] in parking
+        if (to_main or shared) and lk:
+            f.lookalike.append(h)  # 含品牌词、只跳转到主站或落在品牌保护服务器上
+        elif to_main:
+            f.pending.append((kind, h, src, f"{ev}，但首页只是跳转到 {tgt}，可能是品牌保护域名"))
+        elif shared:
+            f.pending.append((kind, h, src, f"{ev}，但该 IP 上有 {ip_count[ev.split()[1]]} 个同类域名，可能是品牌保护服务器"))
+        else:
+            f.verified.append((kind, h, src, ev))
+
+
+def verify_ads(cfg: dict, own: build.Service, f: Finding) -> None:
+    fams = fetch_families(cfg, f)
+    if not fams:
+        return
+    for kind in ("domain", "suffix"):
+        for h in getattr(own, kind):
+            hit = False
+            for r in fams.values():
+                if r.matches(h) or (kind == "suffix" and any(x.endswith("." + h) for x in r.hosts())):
+                    hit = True
+                    break
+            if not hit:
+                f.unlisted.append(f"{kind},{h}")
+
+
+def cert_sans(cert_id: int) -> list[str]:
+    """从 crt.sh 下载证书，用标准库解析出 SAN 里的全部域名。"""
+    pem = fetch(f"https://crt.sh/?d={cert_id}", timeout=30, retries=0)
+    with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as fh:
+        fh.write(pem)
+    try:
+        info = ssl._ssl._test_decode_cert(fh.name)  # 标准库内部函数，可解析 PEM 证书
+    finally:
+        os.unlink(fh.name)
+    return [v for k, v in info.get("subjectAltName", ()) if k == "DNS"]
+
+
+def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Finding) -> None:
+    """证书透明日志：取该服务主域名 / 公司名下最近签发的证书，读出证书里的全部域名（SAN），
+    找出同一张证书里出现、但还没有任何规则覆盖的域名。"""
+    deadline = time.time() + CRTSH_BUDGET
+    queries = [{"q": n} for n in cfg.get("names", [])]
+    if org := cfg.get("org"):
+        queries.append({"O": org})
+    ids: set[int] = set()
+    for q in queries:
+        if time.time() > deadline:
+            f.errors.append(f"crt.sh 超出时间上限，跳过查询 {q}")
+            continue
+        t0 = time.time()
+        url = "https://crt.sh/?" + urllib.parse.urlencode({**q, "output": "json", "exclude": "expired"})
+        try:
+            rows = json.loads(fetch(url, timeout=120, retries=0) or "[]")
+        except Exception as e:
+            f.errors.append(f"crt.sh 查询 {q} 失败：{e}")
+            print(f"  crt.sh {q}: 失败（{time.time() - t0:.0f}s）{e}", file=sys.stderr)
+            continue
+        new = sorted({r["id"] for r in rows if "id" in r}, reverse=True)[:CRTSH_CERTS]
+        print(f"  crt.sh {q}: {len(rows)} 条记录，取最新 {len(new)} 张证书（{time.time() - t0:.0f}s）", file=sys.stderr)
+        ids.update(new)
+
+    found: dict[str, set[str]] = defaultdict(set)
+    hits: dict[str, int] = defaultdict(int)
+    failed = 0
+    for cid in sorted(ids, reverse=True):
+        if time.time() > deadline:
+            failed += 1
+            continue
+        time.sleep(1.5)  # crt.sh 对频繁请求会限流
+        try:
+            names = cert_sans(cid)
+        except Exception:
+            failed += 1
+            continue
+        regs = set()
+        for n in names:
+            n = n.strip().lower().removeprefix("*.").strip(".")
+            if not n or "." not in n or any(r.matches(n) or r.matches_keyword(n) for r in all_rules):
+                continue
+            reg = psl.registrable(n)
+            if reg and reg not in ignore and not any(reg.endswith("." + i) for i in ignore):
+                found[reg].add(n)
+                regs.add(reg)
+        for reg in regs:
+            hits[reg] += 1
+    if ids:
+        print(f"  crt.sh：解析 {len(ids) - failed}/{len(ids)} 张证书，候选 {len(found)} 个", file=sys.stderr)
+    if failed > len(ids) // 2:
+        f.errors.append(f"crt.sh 证书下载失败 {failed}/{len(ids)} 张")
+    f.crtsh = sorted(((reg, hits[reg], sorted(found[reg])[:3]) for reg in found), key=lambda x: (-x[1], x[0]))
+    for reg, c, ex in f.crtsh:
+        print(f"    候选 {reg}（{c} 张证书）：{', '.join(ex)}", file=sys.stderr)
+
+
+# ---------------------------------------------------------------------------
+# DNS
+# ---------------------------------------------------------------------------
+
+def dns_check(hosts: list[str], psl: PSL) -> tuple[dict[str, str], list[str]]:
+    """返回 ({域名: 'nxdomain' | 'parked:<ns>' | 'unknown'}, 错误)。正常的域名不出现在结果里。"""
+    def one(h: str) -> tuple[str, str | None]:
+        r = doh(h, "A")
+        st = r["status"]
+        if all(v is None for v in st.values()):
+            return h, "unknown"
+        if all(v == 3 for v in st.values()):
+            return h, "nxdomain"
+        if psl.registrable(h) == h:
+            ns = doh(h, "NS")["answer"]
+            bad = next((n for n in ns if any(p in n.lower() for p in PARKING_NS)), None)
+            if bad:
+                return h, f"parked:{bad.rstrip('.')}"
+        return h, None
+
+    with ThreadPoolExecutor(12) as ex:
+        res = {h: s for h, s in ex.map(one, hosts) if s}
+    errors = []
+    unknown = [h for h, s in res.items() if s == "unknown"]
+    if len(unknown) > len(hosts) // 2:
+        return {}, [f"DNS 检查未完成：{len(unknown)}/{len(hosts)} 个域名两个 DoH 解析器都无响应"]
+    # NXDOMAIN 复查一次，避免偶发错误导致误删
+    nx = [h for h, s in res.items() if s == "nxdomain"]
+    if nx:
+        time.sleep(10)
+        with ThreadPoolExecutor(12) as ex:
+            again = dict(ex.map(one, nx))
+        for h in nx:
+            if again.get(h) != "nxdomain":
+                res[h] = "unknown"
+    if len([h for h, s in res.items() if s == "nxdomain"]) > max(5, len(hosts) // 10):
+        errors.append("NXDOMAIN 数量异常（超过 10%），可能是解析器故障，本次不删除任何条目")
+        res = {h: ("nxdomain?" if s == "nxdomain" else s) for h, s in res.items()}
+    return res, errors
+
+
+# ---------------------------------------------------------------------------
+# 写回与报告
+# ---------------------------------------------------------------------------
+
+def apply(sid: str, add: list[tuple[str, str, list[str]]], verified: list[tuple[str, str, list[str], str]],
+          remove: list[str], date: str) -> None:
+    path = build.SERVICES_DIR / f"{sid}.txt"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if remove:
+        drop = set(remove)
+        lines = [l for l in lines if l.split("#", 1)[0].strip().lower().replace(" ", "") not in drop]
+    if add or verified:
+        while lines and not lines[-1].strip():
+            lines.pop()
+    if add:
+        lines += ["", f"# 自动发现 {date}：多个独立来源一致收录，待审"]
+        lines += [f"{k},{h}  # {', '.join(s)}" for k, h, s in add]
+    if verified:
+        lines += ["", f"# 自动发现 {date}：单一来源收录，已自动验证归属，待审"]
+        lines += [f"{k},{h}  # {', '.join(s)}；{ev}" for k, h, s, ev in verified]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def cap(items: list[str]) -> list[str]:
+    return items[:MAX_LIST] + ([f"- ……另有 {len(items) - MAX_LIST} 条"] if len(items) > MAX_LIST else [])
+
+
+def details(title: str, items: list[str]) -> list[str]:
+    if not items:
+        return []
+    return ["<details>", f"<summary>{title}（{len(items)}）</summary>", "", *cap(items), "", "</details>", ""]
+
+
+def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, list[str]],
+           dns: dict[str, str], dns_errors: list[str], asn_issues: list[str], applied: bool,
+           full: bool) -> tuple[str, bool]:
+    """生成报告，返回 (Markdown, 是否有需要处理的发现)。
+
+    full=False 时只含需要处理的内容，且不含每周都会波动的数字，供提交到仓库、决定是否开 PR；
+    full=True 时附带参考信息（单一来源、关键词、IP 段、抓取错误等），用于 Actions 运行摘要。
+    """
+    verb = "已写入本 PR" if applied else "建议"
+    sections: list[str] = []
+    actionable = False
+
+    notes = list(asn_issues)
+    if full:
+        notes += dns_errors + [f"{names[s]}：{e}" for s, f in findings.items() for e in f.errors]
+    if notes:
+        sections += ["## 需要注意", "", *[f"- {e}" for e in notes], ""]
+        actionable = actionable or bool(asn_issues)
+
+    for sid in sorted(findings, key=lambda s: names[s].lower()):
+        f = findings[sid]
+        body: list[str] = []
+        if f.add:
+            body += [f"**{verb}加入**（多个独立来源一致收录，括号内为来源）：", ""]
+            body += [f"- `{k},{h}`（{'、'.join(s)}）" for k, h, s in f.add] + [""]
+        if f.verified:
+            body += [f"**{verb}加入**（只有一个来源收录，但已自动验证属于该服务）：", ""]
+            body += [f"- `{k},{h}`（{'、'.join(s)}；{ev}）" for k, h, s, ev in f.verified] + [""]
+        if f.pending:
+            body += ["**待你决定**（只有一个来源收录，域名有效，但无法自动确认归属）："
+                     "确认属于该服务就加进 `data/services/`，否则加进 `data/audit/ignore.txt`", ""]
+            body += cap([f"- `{k},{h}`（{'、'.join(s)}；{note}）" for k, h, s, note in f.pending]) + [""]
+        if dead.get(sid):
+            body += [f"**{verb}删除**（两个 DNS 解析器复查均返回 NXDOMAIN，域名已不存在）：", ""]
+            body += [f"- `{x}`" for x in dead[sid]] + [""]
+        if f.add_nxdomain:
+            body += ["多来源收录但域名已不存在，未加入：" + "、".join(f"`{h}`" for h, _ in f.add_nxdomain), ""]
+        why = {"nxdomain?": "NXDOMAIN（本次 NXDOMAIN 数量异常，未删除）",
+               "nxdomain-sub": "本身解析不到（NXDOMAIN），但它是子域名后缀，下级域名可能仍在使用，未删除"}
+        flagged = [f"- `{h}`：" + ("NS 指向域名停放服务 " + s.split(":", 1)[1] if s.startswith("parked") else why[s])
+                   for h, s in sorted(dns.items()) if (s.startswith("parked") or s in why) and h in own_hosts.get(sid, ())]
+        if flagged:
+            body += ["**DNS 异常，请人工确认**：", "", *flagged, ""]
+        if f.crtsh:
+            body += ["**证书透明日志发现的候选域名**（只报告，不自动加入；确认属于该服务后手动加入，否则加进 `data/audit/ignore.txt`）：", ""]
+            body += cap([f"- `{r}`" + (f"：{c} 张证书，如 {'、'.join(f'`{e}`' for e in ex)}" if full else "")
+                         for r, c, ex in f.crtsh]) + [""]
+        if f.unlisted:
+            body += ["**以下广告条目已不在任何上游广告列表中**，请复核是否仍是广告域名：", ""]
+            body += [f"- `{x}`" for x in f.unlisted] + [""]
+        if body:
+            actionable = True
+        if full:
+            body += details("排除的仿冒 / 品牌保护域名（拼写变体，或含品牌词但无法证明归属 / 首页只跳转到主站）",
+                            [f"- `{h}`" for h in sorted(f.lookalike)])
+            body += details("单一来源、已解析不到的域名（未加入）", [f"- `{h}`" for h in sorted(f.weak_dead)])
+            if not (f.verified or f.pending or f.lookalike or f.weak_dead):  # 跳过 DNS 时未做验证
+                body += details("只有一个来源收录的域名（未验证）",
+                                [f"- `{k},{h}`（{'、'.join(s)}）" for k, h, s in f.weak])
+            body += details("上游有、本仓库没有的关键词规则（关键词容易误伤，不自动加入）",
+                            [f"- `keyword,{k}`（{'、'.join(s)}）" for k, s in f.keywords])
+            multi = [(n, s) for n, s in f.nets if len(s) > 1]
+            body += details(f"上游有、本仓库 ASN 未覆盖、且至少两个来源收录的 IP 段（另有 {len(f.nets) - len(multi)} 个单一来源）",
+                            [f"- `{n}`（{'、'.join(s)}）" for n, s in multi])
+            body += details("只有本仓库收录、所有上游都没有的条目（不代表有误，供复核）",
+                            [f"- `{x}`" for x in f.ours_only])
+            if f.elsewhere:
+                body += [f"另有 {f.elsewhere} 个上游域名已在本仓库其他规则中，已跳过。", ""]
+        if body:
+            sections += [f"## {names[sid]}", "", *body]
+
+    n_add = sum(len(f.add) + len(f.verified) for f in findings.values())
+    n_dead = sum(len(v) for v in dead.values())
+    out = ["# 规则审计报告", "", "<!-- 本文件由 scripts/audit.py 自动生成。方法说明见 docs/audit.md -->", "",
+           "## 概要", "",
+           f"- {verb}加入：**{n_add}** 条（多来源一致，或单一来源但已验证归属）",
+           f"- 单一来源、待你决定：**{sum(len(f.pending) for f in findings.values())}** 条",
+           f"- 域名已不存在、{verb}删除：**{n_dead}** 条",
+           f"- 证书透明日志候选域名：{sum(len(f.crtsh) for f in findings.values())} 个（只报告）",
+           f"- 广告规则中上游已不再收录的条目：{sum(len(f.unlisted) for f in findings.values())} 条（只报告）", ""]
+    if not actionable:
+        out += ["没有需要处理的发现。", ""]
+    return "\n".join(out + sections).rstrip() + "\n", actionable
+
+
+own_hosts: dict[str, set[str]] = {}
+
+
+def check_asn(cfgs: dict, resolved: dict[str, build.Service]) -> list[str]:
+    issues = []
+    for sid, cfg in cfgs.items():
+        kws = [k.lower() for k in cfg.get("asn_owner", [])]
+        if not kws or sid not in resolved:
+            continue
+        for a in resolved[sid].asn:
+            p = build.ASN_DIR / f"AS{a}.txt"
+            head = p.read_text(encoding="utf-8").splitlines()[0].lower() if p.exists() else ""
+            if not any(k in head for k in kws):
+                issues.append(f"AS{a} 的登记信息「{head.lstrip('# ')}」不含 {'/'.join(kws)}，ASN 可能已易主，请核实")
+    return issues
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--only", action="append", default=[])
+    ap.add_argument("--no-dns", action="store_true")
+    ap.add_argument("--no-crtsh", action="store_true")
+    ap.add_argument("--report", type=Path, help="只含需要处理的发现（提交到仓库用）")
+    ap.add_argument("--full-report", type=Path, help="完整报告，含参考信息")
+    args = ap.parse_args()
+
+    cfgs = json.loads(CONFIG.read_text(encoding="utf-8"))["services"]
+    own, resolved = load_services()
+    unknown = [s for s in cfgs if s not in own]
+    if unknown:
+        print(f"{CONFIG.relative_to(ROOT)} 中的规则不存在：{', '.join(unknown)}", file=sys.stderr)
+        return 1
+    # 子规则先于合集处理：同一个域名只在最具体的规则里提议一次
+    targets = sorted((s for s in own if (not args.only or s in args.only)), key=lambda s: (len(resolved[s].includes), s))
+    claimed: set[str] = set()
+    ignore = load_ignore()
+    rulesets = {s: ruleset_of(v) for s, v in resolved.items()}
+    psl = PSL()
+    findings: dict[str, Finding] = {}
+
+    for sid in targets:
+        f = findings[sid] = Finding()
+        own_hosts[sid] = set(own[sid].domain) | set(own[sid].suffix)
+        cfg = cfgs.get(sid, {})
+        ign = ignore.get(sid, set()) | ignore.get("*", set())
+        if cfg.get("mode") == "verify":
+            verify_ads(cfg, own[sid], f)
+            continue
+        if cfg.get("sources"):
+            related = {sid, *resolved[sid].includes, *resolved[sid].included_by}
+            others = [r for s, r in rulesets.items() if s not in related and s != "ads"]
+            compare(sid, cfg, own[sid], rulesets[sid], others, ign, claimed, f)
+        if cfg.get("crtsh") and not args.no_crtsh:
+            crtsh(cfg["crtsh"], psl, [r for s, r in rulesets.items() if s != "ads"], ign, f)
+        print(f"{sid}: +{len(f.add)} 单来源 {len(f.weak)} crt.sh {len(f.crtsh)} 错误 {len(f.errors)}", file=sys.stderr)
+
+    dns: dict[str, str] = {}
+    dns_errors: list[str] = []
+    dead: dict[str, list[str]] = {}
+    if not args.no_dns:
+        hosts = sorted(set().union(*own_hosts.values(), *({h for _, h, _ in f.add} for f in findings.values())))
+        dns, dns_errors = dns_check(hosts, psl)
+        for sid, f in findings.items():
+            keep = []
+            for k, h, s in f.add:
+                (f.add_nxdomain.append((h, s)) if dns.get(h, "").startswith("nxdomain") else keep.append((k, h, s)))
+            f.add = keep
+            # 只删除两种可靠的情况：完整域名不存在；在注册局登记的域名（如 example.com）查不到。
+            # 后缀规则若是 CDN / 大公司的子域（如 ad.xiaomi.com），不少权威 DNS 对「只有下级记录」的名字也回 NXDOMAIN，只报告不删除。
+            dead[sid] = [f"{k},{h}" for k in ("domain", "suffix") for h in getattr(own[sid], k)
+                         if dns.get(h) == "nxdomain" and (k == "domain" or psl.registrable(h, icann_only=True) == h)]
+            for h in own[sid].suffix:
+                if dns.get(h) == "nxdomain" and psl.registrable(h, icann_only=True) != h:
+                    dns[h] = "nxdomain-sub"
+        print(f"DNS：检查 {len(hosts)} 个域名，异常 {len(dns)} 个", file=sys.stderr)
+        for h, s in sorted(dns.items()):
+            print(f"  {h}: {s}", file=sys.stderr)
+
+        for sid, f in findings.items():
+            if not f.weak:
+                continue
+            group = {sid, *resolved[sid].includes, *resolved[sid].included_by}
+            for s in list(group):  # 合集的子规则也算同一家（如 Facebook ↔ Meta ↔ Messenger）
+                group |= set(resolved[s].includes)
+            related = RuleSet()
+            for s in group:
+                related.domain |= rulesets[s].domain
+                related.suffix |= rulesets[s].suffix
+                related.keyword |= rulesets[s].keyword
+                related.nets += rulesets[s].nets
+            labels = {(psl.registrable(h, icann_only=True) or h).split(".")[0] for h in related.hosts()}
+            verify_single(f, related, cfgs.get(sid, {}).get("brands", []), psl, labels)
+            print(f"{sid}: 单来源 {len(f.weak)} → 已验证 {len(f.verified)}、待审 {len(f.pending)}、"
+                  f"仿冒/品牌保护 {len(f.lookalike)}、解析不到 {len(f.weak_dead)}", file=sys.stderr)
+            for k, h, s, ev in f.verified:
+                print(f"  + {k},{h}：{ev}", file=sys.stderr)
+            for k, h, s, note in f.pending:
+                print(f"  ? {k},{h}：{note}", file=sys.stderr)
+
+    asn_issues = check_asn(cfgs, resolved)
+    applied = False
+    if args.apply:
+        date = dt.date.today().isoformat()
+        for sid, f in findings.items():
+            if f.add or f.verified or dead.get(sid):
+                apply(sid, f.add, f.verified, dead.get(sid, []), date)
+                applied = True
+
+    names = {s: own[s].name for s in own}
+    text, actionable = report(findings, names, dead, dns, dns_errors, asn_issues, args.apply, full=False)
+    full_text, _ = report(findings, names, dead, dns, dns_errors, asn_issues, args.apply, full=True)
+    for path, content in ((args.report, text), (args.full_report, full_text)):
+        if path:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+            print(f"报告已写入 {path}", file=sys.stderr)
+    if not args.report and not args.full_report:
+        print(full_text)
+    if gh := os.environ.get("GITHUB_OUTPUT"):
+        with open(gh, "a", encoding="utf-8") as fh:
+            fh.write(f"actionable={'true' if actionable else 'false'}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
