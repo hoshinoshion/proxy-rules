@@ -1,0 +1,28 @@
+# NAME: Facebook
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 22
+# TOTAL: 23
+fbcdn-a.akamaihd.net
++.facebook.com
++.facebook.net
++.fb.com
++.fb.me
++.fb.gg
++.fb.watch
++.fbwat.ch
++.fburl.com
++.thefacebook.com
++.fbcdn.com
++.fbcdn.net
++.fbsbx.com
++.fbsbx.net
++.tfbnw.net
++.facebookmail.com
++.accountkit.com
++.messenger.com
++.fbmessenger.com
++.m.me
++.facebookblueprint.net
++.facebookpay.com
++.crowdtangle.com

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""把 data/services/*.txt 编译成各代理工具的规则文件，输出到 rules/。
+"""把 data/services/*.txt 编译成各代理工具的规则文件与说明文档，输出到 rules/。
 
 用法：python3 scripts/build.py          # 生成
       python3 scripts/build.py --check  # 只校验源文件并确认 rules/ 已是最新（CI 用）
 
-只依赖 Python 3.9+ 标准库。新增工具：写一个 render_xxx() 并登记到 TARGETS。
+只依赖 Python 3.9+ 标准库。新增工具：写一个 Target 子类并登记到 TARGETS。
 """
 from __future__ import annotations
 
@@ -18,28 +18,47 @@ SERVICES_DIR = ROOT / "data" / "services"
 ASN_DIR = ROOT / "data" / "asn"
 OUT_DIR = ROOT / "rules"
 REPO = "https://github.com/hoshinoshion/proxy-rules"
+RAW = "https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules"
+CDN = "https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules"
 
-TYPES = ("domain", "suffix", "keyword", "ip-cidr", "asn", "process")
+RULE_TYPES = ("domain", "suffix", "keyword", "ip-cidr", "asn", "process", "include")
+META_KEYS = ("name", "category", "desc", "url", "note", "source")
+CATEGORY_ORDER = ["流媒体", "音乐", "社交"]
 
-
-@dataclass
-class Service:
-    name: str          # 文件名（小写）
-    title: str         # 显示名，取源文件第一行注释
-    domain: list[str] = field(default_factory=list)
-    suffix: list[str] = field(default_factory=list)
-    keyword: list[str] = field(default_factory=list)
-    ip4: list[str] = field(default_factory=list)
-    ip6: list[str] = field(default_factory=list)
-    asn: list[int] = field(default_factory=list)
-    process: list[str] = field(default_factory=list)
+GENERATED = "<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->"
 
 
 class SourceError(Exception):
     pass
 
 
-def load_asn(asn: int) -> list[ipaddress._BaseNetwork]:
+@dataclass
+class Service:
+    id: str
+    name: str = ""
+    category: str = "其他"
+    desc: str = ""
+    url: str = ""
+    notes: list[str] = field(default_factory=list)
+    sources: list[str] = field(default_factory=list)
+    includes: list[str] = field(default_factory=list)
+    included_by: list[str] = field(default_factory=list)
+    domain: list[str] = field(default_factory=list)
+    suffix: list[str] = field(default_factory=list)
+    keyword: list[str] = field(default_factory=list)
+    nets: list = field(default_factory=list)
+    asn: list[int] = field(default_factory=list)
+    process: list[str] = field(default_factory=list)
+    # 展开 include 并去重后的结果
+    ip4: list[str] = field(default_factory=list)
+    ip6: list[str] = field(default_factory=list)
+
+    @property
+    def has_ip(self) -> bool:
+        return bool(self.ip4 or self.ip6)
+
+
+def load_asn(asn: int) -> list:
     f = ASN_DIR / f"AS{asn}.txt"
     if not f.exists():
         raise SourceError(f"缺少 {f.relative_to(ROOT)}，请先运行 scripts/update_asn.py")
@@ -47,27 +66,42 @@ def load_asn(asn: int) -> list[ipaddress._BaseNetwork]:
             if l.strip() and not l.startswith("#")]
 
 
+def covered(d: str, suffixes: list[str]) -> str | None:
+    return next((s for s in suffixes if d != s and d.endswith("." + s)), None)
+
+
 def parse(path: Path) -> Service:
-    lines = path.read_text(encoding="utf-8").splitlines()
-    title = lines[0].lstrip("# ").strip() if lines and lines[0].startswith("#") else path.stem
-    svc = Service(name=path.stem, title=title)
+    svc = Service(id=path.stem)
+    rel = path.relative_to(ROOT)
     seen: set[tuple[str, str]] = set()
-    nets: list[ipaddress._BaseNetwork] = []
     errors: list[str] = []
-    for no, raw in enumerate(lines, 1):
+    for no, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        where = f"{rel}:{no}"
+        stripped = raw.strip()
+        if stripped.startswith("@"):
+            key, _, value = stripped[1:].partition(":")
+            key, value = key.strip().lower(), value.strip()
+            if key not in META_KEYS:
+                errors.append(f"{where}: 未知元数据 @{key}，可用：{', '.join('@' + k for k in META_KEYS)}")
+            elif key == "note":
+                svc.notes.append(value)
+            elif key == "source":
+                svc.sources.append(value)
+            else:
+                setattr(svc, key, value)
+            continue
         line = raw.split("#", 1)[0].strip()
         if not line:
             continue
-        where = f"{path.relative_to(ROOT)}:{no}"
         if "," not in line:
             errors.append(f"{where}: 缺少逗号：{raw!r}")
             continue
         kind, value = (s.strip() for s in line.split(",", 1))
         kind = kind.lower()
-        if kind not in TYPES:
-            errors.append(f"{where}: 未知类型 {kind!r}，可用：{', '.join(TYPES)}")
+        if kind not in RULE_TYPES:
+            errors.append(f"{where}: 未知类型 {kind!r}，可用：{', '.join(RULE_TYPES)}")
             continue
-        if kind in ("domain", "suffix", "keyword"):
+        if kind in ("domain", "suffix", "keyword", "include"):
             value = value.lower().strip(".")
         if (kind, value) in seen:
             errors.append(f"{where}: 重复条目 {kind},{value}")
@@ -75,42 +109,56 @@ def parse(path: Path) -> Service:
         seen.add((kind, value))
         try:
             if kind == "ip-cidr":
-                nets.append(ipaddress.ip_network(value))
+                svc.nets.append(ipaddress.ip_network(value))
             elif kind == "asn":
-                n = int(value.upper().removeprefix("AS"))
-                svc.asn.append(n)
-                nets.extend(load_asn(n))
+                svc.asn.append(int(value.upper().removeprefix("AS")))
+            elif kind == "include":
+                svc.includes.append(value)
             else:
                 getattr(svc, kind).append(value)
-        except (ValueError, SourceError) as e:
+        except ValueError as e:
             errors.append(f"{where}: {e}")
-
-    # 被后缀覆盖的条目属于冗余，报错提醒清理
+    if not svc.name:
+        errors.append(f"{rel}: 缺少 @name")
     for kind in ("domain", "suffix"):
         for d in getattr(svc, kind):
-            for s in svc.suffix:
-                if d != s and d.endswith("." + s):
-                    errors.append(f"{path.relative_to(ROOT)}: {kind},{d} 已被 suffix,{s} 覆盖")
+            if s := covered(d, svc.suffix):
+                errors.append(f"{rel}: {kind},{d} 已被 suffix,{s} 覆盖")
     if errors:
         raise SourceError("\n".join(errors))
-
-    svc.ip4 = [str(n) for n in ipaddress.collapse_addresses(n for n in nets if n.version == 4)]
-    svc.ip6 = [str(n) for n in ipaddress.collapse_addresses(n for n in nets if n.version == 6)]
     return svc
 
 
-def header(svc: Service, comment: str, counts: dict[str, int]) -> list[str]:
-    out = [f"{comment} NAME: {svc.title}", f"{comment} REPO: {REPO}"]
-    if svc.asn:
-        out.append(f"{comment} ASN: " + ", ".join(f"AS{a}" for a in svc.asn))
-    out += [f"{comment} {k}: {v}" for k, v in counts.items() if v]
-    out.append(f"{comment} TOTAL: {sum(counts.values())}")
-    return out
+def resolve(services: dict[str, Service]) -> None:
+    """展开 include（可递归），合并去重，算出最终 IP 段。"""
+    def expand(sid: str, stack: tuple[str, ...]) -> tuple[list, list, list, list, list, list]:
+        if sid in stack:
+            raise SourceError("include 循环：" + " → ".join(stack + (sid,)))
+        if sid not in services:
+            raise SourceError(f"{stack[-1]} include 了不存在的服务 {sid}")
+        s = services[sid]
+        dom, suf, kw, nets, asn, proc = (list(s.domain), list(s.suffix), list(s.keyword),
+                                         list(s.nets), list(s.asn), list(s.process))
+        for child in s.includes:
+            c = expand(child, stack + (sid,))
+            for acc, extra in zip((dom, suf, kw, nets, asn, proc), c):
+                acc.extend(x for x in extra if x not in acc)
+        return dom, suf, kw, nets, asn, proc
+
+    for sid, s in services.items():
+        dom, suf, kw, nets, asn, proc = expand(sid, ())
+        s.suffix = [d for d in suf if not covered(d, suf)]
+        s.domain = [d for d in dom if d not in s.suffix and not covered(d, s.suffix)]
+        s.keyword, s.process, s.asn = kw, proc, asn
+        for a in asn:
+            nets = nets + load_asn(a)
+        s.ip4 = [str(n) for n in ipaddress.collapse_addresses(n for n in nets if n.version == 4)]
+        s.ip6 = [str(n) for n in ipaddress.collapse_addresses(n for n in nets if n.version == 6)]
+        for child in s.includes:
+            services[child].included_by.append(sid)
 
 
-# ---------- mihomo ----------
-
-def mihomo_classical(svc: Service) -> list[str]:
+def classical_rules(svc: Service) -> list[str]:
     return ([f"DOMAIN,{d}" for d in svc.domain]
             + [f"DOMAIN-SUFFIX,{d}" for d in svc.suffix]
             + [f"DOMAIN-KEYWORD,{d}" for d in svc.keyword]
@@ -119,59 +167,206 @@ def mihomo_classical(svc: Service) -> list[str]:
             + [f"PROCESS-NAME,{p}" for p in svc.process])
 
 
-def render_mihomo(svc: Service) -> dict[str, str]:
-    files: dict[str, str] = {}
-    rules = mihomo_classical(svc)
-    counts = {k: sum(r.startswith(k + ",") for r in rules)
-              for k in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6", "PROCESS-NAME")}
-    base = f"mihomo/{svc.name}/{svc.name}"
-    files[f"{base}.yaml"] = "\n".join(
-        header(svc, "#", counts) + ["payload:"] + [f"  - {r}" for r in rules]) + "\n"
-
-    # behavior: domain 不支持关键词，会丢失 DOMAIN-KEYWORD，所以只在 classical 中提供
-    domains = svc.domain + [f"+.{d}" for d in svc.suffix]
-    if domains:
-        files[f"{base}_domain.txt"] = "\n".join(
-            header(svc, "#", {"DOMAIN": len(svc.domain), "DOMAIN-SUFFIX": len(svc.suffix)}) + domains) + "\n"
-    ips = svc.ip4 + svc.ip6
-    if ips:
-        files[f"{base}_ipcidr.txt"] = "\n".join(
-            header(svc, "#", {"IP-CIDR": len(svc.ip4), "IP-CIDR6": len(svc.ip6)}) + ips) + "\n"
-    return files
+def counts(svc: Service) -> dict[str, int]:
+    return {"DOMAIN": len(svc.domain), "DOMAIN-SUFFIX": len(svc.suffix), "DOMAIN-KEYWORD": len(svc.keyword),
+            "IP-CIDR": len(svc.ip4), "IP-CIDR6": len(svc.ip6), "PROCESS-NAME": len(svc.process)}
 
 
-# ---------- Surge ----------
-
-def render_surge(svc: Service) -> dict[str, str]:
-    files: dict[str, str] = {}
-    rules = ([f"DOMAIN,{d}" for d in svc.domain]
-             + [f"DOMAIN-SUFFIX,{d}" for d in svc.suffix]
-             + [f"DOMAIN-KEYWORD,{d}" for d in svc.keyword]
-             + [f"IP-CIDR,{n},no-resolve" for n in svc.ip4]
-             + [f"IP-CIDR6,{n},no-resolve" for n in svc.ip6]
-             + [f"PROCESS-NAME,{p}" for p in svc.process])
-    counts = {k: sum(r.startswith(k + ",") for r in rules)
-              for k in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6", "PROCESS-NAME")}
-    files[f"surge/{svc.name}/{svc.name}.list"] = "\n".join(header(svc, "#", counts) + rules) + "\n"
-    return files
+def header(svc: Service, c: dict[str, int]) -> list[str]:
+    out = [f"# NAME: {svc.name}", f"# REPO: {REPO}"]
+    if svc.includes:
+        out.append("# INCLUDES: " + ", ".join(svc.includes))
+    if svc.asn:
+        out.append("# ASN: " + ", ".join(f"AS{a}" for a in svc.asn))
+    out += [f"# {k}: {v}" for k, v in c.items() if v]
+    out.append(f"# TOTAL: {sum(c.values())}")
+    return out
 
 
-TARGETS = [render_mihomo, render_surge]
+def md_table(rows: list[list[str]]) -> list[str]:
+    out = ["| " + " | ".join(rows[0]) + " |", "|" + " --- |" * len(rows[0])]
+    return out + ["| " + " | ".join(r) + " |" for r in rows[1:]]
+
+
+def by_category(services: list[Service]) -> list[tuple[str, list[Service]]]:
+    cats = sorted({s.category for s in services},
+                  key=lambda c: (CATEGORY_ORDER.index(c) if c in CATEGORY_ORDER else len(CATEGORY_ORDER), c))
+    return [(c, sorted((s for s in services if s.category == c), key=lambda s: (not s.includes, s.name.lower()))) for c in cats]
+
+
+# ---------------------------------------------------------------------------
+# 工具输出
+# ---------------------------------------------------------------------------
+
+@dataclass
+class RuleFile:
+    filename: str
+    kind: str      # 显示用：类型说明
+    count: int
+    text: str
+
+
+class Target:
+    id = ""
+    name = ""
+    intro: list[str] = []
+
+    def files(self, svc: Service) -> list[RuleFile]:
+        raise NotImplementedError
+
+    def usage(self, svc: Service, files: list[RuleFile]) -> list[str]:
+        raise NotImplementedError
+
+    def link(self, svc: Service, f: RuleFile, base: str = RAW) -> str:
+        return f"{base}/{self.id}/{svc.id}/{f.filename}"
+
+    def render(self, services: list[Service]) -> dict[str, str]:
+        out: dict[str, str] = {}
+        built = {s.id: self.files(s) for s in services}
+        for s in services:
+            for f in built[s.id]:
+                out[f"{self.id}/{s.id}/{f.filename}"] = f.text
+            out[f"{self.id}/{s.id}/README.md"] = self.service_md(s, built[s.id], {x.id: x for x in services})
+        out[f"{self.id}/README.md"] = self.index_md(services, built)
+        return out
+
+    def index_md(self, services: list[Service], built: dict[str, list[RuleFile]]) -> str:
+        lines = [GENERATED, "", f"# {self.name} 规则", "", *self.intro, "",
+                 f"共 {len(services)} 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。", ""]
+        for cat, items in by_category(services):
+            lines += [f"## {cat}", ""]
+            rows = [["名称", "说明", "规则数", "文件"]]
+            for s in items:
+                name = f"[{s.name}](./{s.id}/)"
+                if s.includes:
+                    name += "（合集）"
+                files = " · ".join(f"[{f.filename}](./{s.id}/{f.filename})" for f in built[s.id])
+                rows.append([name, s.desc, str(sum(counts(s).values())), files])
+            lines += md_table(rows) + [""]
+        lines += ["## 说明", "",
+                  "- 所有 IP 规则都带 `no-resolve`，不会为了匹配 IP 而触发 DNS 解析。",
+                  "- 标注「合集」的规则包含其他规则的全部内容，二者选其一即可，不必重复添加。",
+                  f"- 规则源文件在 [`data/services/`](../../data/services/)，每周自动刷新 ASN 对应的 IP 段。", ""]
+        return "\n".join(lines)
+
+    def service_md(self, s: Service, files: list[RuleFile], all_: dict[str, Service]) -> str:
+        c = counts(s)
+        lines = [GENERATED, "", f"# {s.name}", ""]
+        if s.desc:
+            lines += [s.desc, ""]
+        meta = [["项目", "内容"], ["分类", s.category]]
+        if s.url:
+            meta.append(["官网", s.url])
+        if s.includes:
+            meta.append(["包含", "、".join(f"[{all_[i].name}](../{i}/)" for i in s.includes)])
+        if s.included_by:
+            meta.append(["被包含于", "、".join(f"[{all_[i].name}](../{i}/)" for i in s.included_by)])
+        if s.asn:
+            meta.append(["ASN", "、".join(f"AS{a}" for a in s.asn)])
+        meta.append(["源文件", f"[`data/services/{s.id}.txt`](../../../data/services/{s.id}.txt)"])
+        lines += md_table(meta) + [""]
+
+        lines += ["## 规则统计", ""]
+        lines += md_table([["类型", "数量"]] + [[k, str(v)] for k, v in c.items() if v]
+                          + [["**合计**", f"**{sum(c.values())}**"]]) + [""]
+
+        lines += ["## 文件", ""]
+        rows = [["文件", "类型", "条数", "订阅链接"]]
+        for f in files:
+            rows.append([f"[{f.filename}](./{f.filename})", f.kind, str(f.count),
+                         f"[GitHub]({self.link(s, f)}) · [jsDelivr]({self.link(s, f, CDN)})"])
+        lines += md_table(rows) + [""]
+
+        lines += ["## 使用", "", *self.usage(s, files), ""]
+        if s.included_by:
+            lines += [f"> 已使用 {'、'.join(all_[i].name for i in s.included_by)} 规则时无需再添加本规则。", ""]
+        if s.notes:
+            lines += ["## 注意事项", "", *[f"- {n}" for n in s.notes], ""]
+        if s.sources:
+            lines += ["## 数据来源", "", *[f"- {x}" for x in s.sources], ""]
+        return "\n".join(lines)
+
+
+class Mihomo(Target):
+    id = "mihomo"
+    name = "mihomo (Clash Meta)"
+    intro = [
+        "每个规则目录下最多有三个文件，按需选择：",
+        "",
+        "| 文件 | rule-provider behavior | 内容 |",
+        "| --- | --- | --- |",
+        "| `<规则>.yaml` | `classical` | 全部规则类型（推荐，最完整） |",
+        "| `<规则>_domain.txt` | `domain` | 仅域名，匹配最快，但不含关键词规则 |",
+        "| `<规则>_ipcidr.txt` | `ipcidr` | 仅 IP 段，规则有 IP 时才提供 |",
+    ]
+
+    def files(self, s: Service) -> list[RuleFile]:
+        c = counts(s)
+        rules = classical_rules(s)
+        out = [RuleFile(f"{s.id}.yaml", "classical", len(rules),
+                        "\n".join(header(s, c) + ["payload:"] + [f"  - {r}" for r in rules]) + "\n")]
+        domains = s.domain + [f"+.{d}" for d in s.suffix]
+        if domains:
+            out.append(RuleFile(f"{s.id}_domain.txt", "domain", len(domains), "\n".join(
+                header(s, {"DOMAIN": len(s.domain), "DOMAIN-SUFFIX": len(s.suffix)}) + domains) + "\n"))
+        if s.has_ip:
+            ips = s.ip4 + s.ip6
+            out.append(RuleFile(f"{s.id}_ipcidr.txt", "ipcidr", len(ips), "\n".join(
+                header(s, {"IP-CIDR": len(s.ip4), "IP-CIDR6": len(s.ip6)}) + ips) + "\n"))
+        return out
+
+    def usage(self, s: Service, files: list[RuleFile]) -> list[str]:
+        f = files[0]
+        out = ["推荐用 classical 规则集，一个文件包含全部规则：", "", "```yaml", "rule-providers:",
+               f"  {s.id}:", "    type: http", "    behavior: classical", "    format: yaml",
+               f"    url: {self.link(s, f)}", f"    path: ./rules/{f.filename}", "    interval: 86400", "",
+               "rules:", f"  - RULE-SET,{s.id},{s.name}", "```"]
+        split = [x for x in files if x.kind in ("domain", "ipcidr")]
+        if split:
+            lost = [n for n, v in (("关键词规则", s.keyword), ("进程规则", s.process)) if v]
+            out += ["", "追求匹配性能时，可改用分开的 domain" + (" + ipcidr" if s.has_ip else "") + " 规则集"
+                    + (f"（注意：会少掉{'和'.join(lost)}）" if lost else "") + "：",
+                    "", "```yaml", "rule-providers:"]
+            for x in split:
+                out += [f"  {s.id}-{x.kind}:", "    type: http", f"    behavior: {x.kind}", "    format: text",
+                        f"    url: {self.link(s, x)}", f"    path: ./rules/{x.filename}", "    interval: 86400"]
+            out += ["", "rules:"]
+            for x in split:
+                out.append(f"  - RULE-SET,{s.id}-{x.kind},{s.name}" + (",no-resolve" if x.kind == "ipcidr" else ""))
+            out.append("```")
+        return out
+
+
+class Surge(Target):
+    id = "surge"
+    name = "Surge"
+    intro = ["每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。"
+             "`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。"]
+
+    def files(self, s: Service) -> list[RuleFile]:
+        rules = classical_rules(s)
+        return [RuleFile(f"{s.id}.list", "RULE-SET", len(rules), "\n".join(header(s, counts(s)) + rules) + "\n")]
+
+    def usage(self, s: Service, files: list[RuleFile]) -> list[str]:
+        return ["```ini", "[Rule]", f"RULE-SET,{self.link(s, files[0])},{s.name}", "```"]
+
+
+TARGETS: list[Target] = [Mihomo(), Surge()]
 
 
 def main() -> int:
     check = "--check" in sys.argv[1:]
     try:
-        services = [parse(p) for p in sorted(SERVICES_DIR.glob("*.txt"))]
+        services = {p.stem: parse(p) for p in sorted(SERVICES_DIR.glob("*.txt"))}
+        resolve(services)
     except SourceError as e:
         print(e, file=sys.stderr)
         return 1
 
     wanted: dict[Path, str] = {}
-    for svc in services:
-        for render in TARGETS:
-            for rel, text in render(svc).items():
-                wanted[OUT_DIR / rel] = text
+    for t in TARGETS:
+        for rel, text in t.render(list(services.values())).items():
+            wanted[OUT_DIR / rel] = text
 
     existing = {p for p in OUT_DIR.rglob("*") if p.is_file()} if OUT_DIR.exists() else set()
     stale = sorted(p for p in existing if p not in wanted)
@@ -184,7 +379,7 @@ def main() -> int:
         if changed or stale:
             print("rules/ 与源文件不一致，请运行 python3 scripts/build.py", file=sys.stderr)
             return 1
-        print(f"OK：{len(services)} 个服务，{len(wanted)} 个规则文件均为最新")
+        print(f"OK：{len(services)} 个服务，{len(wanted)} 个文件均为最新")
         return 0
 
     for p in changed:
@@ -192,6 +387,9 @@ def main() -> int:
         p.write_text(wanted[p], encoding="utf-8")
     for p in stale:
         p.unlink()
+    for d in sorted((d for d in OUT_DIR.rglob("*") if d.is_dir()), reverse=True):
+        if not any(d.iterdir()):
+            d.rmdir()
     print(f"{len(services)} 个服务 → {len(wanted)} 个文件（更新 {len(changed)}，删除 {len(stale)}）")
     return 0
 

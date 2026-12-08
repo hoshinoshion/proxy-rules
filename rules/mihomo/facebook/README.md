@@ -1,0 +1,73 @@
+<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
+
+# Facebook
+
+Facebook 与 Messenger 的网页、客户端、API 与图片视频 CDN
+
+| 项目 | 内容 |
+| --- | --- |
+| 分类 | 社交 |
+| 官网 | https://www.facebook.com |
+| 被包含于 | [Meta](../meta/) |
+| 源文件 | [`data/services/facebook.txt`](../../../data/services/facebook.txt) |
+
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 22 |
+| PROCESS-NAME | 3 |
+| **合计** | **26** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [facebook.yaml](./facebook.yaml) | classical | 26 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/facebook/facebook.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/facebook/facebook.yaml) |
+| [facebook_domain.txt](./facebook_domain.txt) | domain | 23 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/facebook/facebook_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/facebook/facebook_domain.txt) |
+
+## 使用
+
+推荐用 classical 规则集，一个文件包含全部规则：
+
+```yaml
+rule-providers:
+  facebook:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/facebook/facebook.yaml
+    path: ./rules/facebook.yaml
+    interval: 86400
+
+rules:
+  - RULE-SET,facebook,Facebook
+```
+
+追求匹配性能时，可改用分开的 domain 规则集（注意：会少掉进程规则）：
+
+```yaml
+rule-providers:
+  facebook-domain:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/facebook/facebook_domain.txt
+    path: ./rules/facebook_domain.txt
+    interval: 86400
+
+rules:
+  - RULE-SET,facebook-domain,Facebook
+```
+
+> 已使用 Meta 规则时无需再添加本规则。
+
+## 注意事项
+
+- 只收录实际在用的功能性域名，未收录 v2fly 列表中大量仿冒 / 拼写错误 / 停用的品牌保护域名。
+- 不含 IP 规则：Facebook、Instagram、WhatsApp 共用 Meta 的同一批服务器 IP，无法按产品区分，需要 IP 规则请使用 Meta 合集。
+
+## 数据来源
+
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/facebook)（人工筛选）

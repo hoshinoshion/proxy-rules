@@ -1,10 +1,14 @@
 # Netflix
-# 来源参考：
-#   - v2fly/domain-list-community data/netflix
-#   - blackmatrix7/ios_rule_script rule/Surge/Netflix
-#   - ASN 前缀：ipverse/asn-ip（由 scripts/update_asn.py 刷新到 data/asn/）
-#
-# 语法：<类型>,<值>  类型见 README「源文件格式」
+@name: Netflix
+@category: 流媒体
+@desc: Netflix 网页、客户端、API 与 Open Connect 视频 CDN
+@url: https://www.netflix.com
+@note: IP 规则来自 Netflix 自有 ASN，覆盖 Open Connect 缓存节点；部署在运营商机房内的 OCA 节点使用运营商 IP，只能靠域名规则匹配。
+@note: Netflix 部分 API 部署在 AWS，主机名形如 `apiproxy-device-prod-nlb-*.amazonaws.com`，只能用关键词规则匹配，因此 mihomo 的 domain 规则集不含这部分。
+@note: 未收录 `cookielaw.org`、`onetrust.com`、`us-west-2.amazonaws.com` 等多个网站共用的第三方域名，避免误伤。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/netflix)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Netflix)
+@source: ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
 
 # 主站 / API
 suffix,netflix.com
