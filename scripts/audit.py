@@ -35,7 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
 from sources import (PSL, SOURCES, FetchError, RuleSet, doh, doh_cn, edit_distance, fetch,  # noqa: E402
-                     redirect_target, tls_sans)
+                     load_extra, redirect_target, tls_sans)
 
 ROOT = build.ROOT
 CONFIG = ROOT / "data" / "audit" / "upstreams.json"
@@ -97,14 +97,17 @@ def load_services() -> tuple[dict[str, build.Service], dict[str, build.Service]]
 
 def fetch_families(cfg: dict, f: Finding) -> dict[str, RuleSet]:
     fams: dict[str, RuleSet] = {}
-    for key, name in cfg.get("sources", {}).items():
-        src = SOURCES[key]
+    jobs = [(SOURCES[key]["title"], name, SOURCES[key]["family"], lambda k=key, n=name: SOURCES[k]["load"](n))
+            for key, name in cfg.get("sources", {}).items()]
+    # extra：该服务专门的社区列表、官方文档、抓包记录等，任意 URL，见 docs/audit.md
+    jobs += [(x["title"], x["url"], x.get("family", x["title"]), lambda x=x: load_extra(x)) for x in cfg.get("extra", [])]
+    for title, name, family, load in jobs:
         try:
-            rs = src["load"](name)
+            rs = load()
         except (FetchError, Exception) as e:  # 单个来源失败不影响其他来源
-            f.errors.append(f"{src['title']}（{name}）获取失败：{e}")
+            f.errors.append(f"{title}（{name}）获取失败：{e}")
             continue
-        fam = fams.setdefault(src["family"], RuleSet())
+        fam = fams.setdefault(family, RuleSet())
         fam.domain |= rs.domain
         fam.suffix |= rs.suffix
         fam.keyword |= rs.keyword
