@@ -310,6 +310,90 @@ def doh(name: str, rtype: str = "A") -> dict[str, int | list]:
     return out
 
 
+# 国内 DoH 解析器（RFC 8484 二进制格式，两家都支持）。GitHub 的服务器在国外，
+# 只在国内解析的域名（国内广告、分区域解析）用海外解析器会查到 NXDOMAIN，删除前要用它们交叉确认。
+CN_RESOLVERS = (("alidns", "https://dns.alidns.com/dns-query"), ("dnspod", "https://doh.pub/dns-query"))
+RTYPES = {"A": 1, "NS": 2, "CNAME": 5, "AAAA": 28}
+
+
+def _dns_query(name: str, qtype: int) -> bytes:
+    import random
+    import struct
+    q = struct.pack(">HHHHHH", random.randrange(65536), 0x0100, 1, 0, 0, 0)
+    for label in name.rstrip(".").split("."):
+        b = label.encode("idna")
+        q += bytes([len(b)]) + b
+    return q + b"\0" + struct.pack(">HH", qtype, 1)
+
+
+def _dns_name(msg: bytes, i: int) -> tuple[str, int]:
+    """解析报文里的域名（支持压缩指针），返回 (域名, 名字之后的位置)。"""
+    labels, end, hops = [], None, 0
+    while True:
+        n = msg[i]
+        if n == 0:
+            i += 1
+            break
+        if n & 0xC0 == 0xC0:
+            if end is None:
+                end = i + 2
+            i = ((n & 0x3F) << 8) | msg[i + 1]
+            hops += 1
+            if hops > 50:
+                raise ValueError("DNS 压缩指针循环")
+            continue
+        labels.append(msg[i + 1:i + 1 + n].decode("ascii", "replace"))
+        i += 1 + n
+    return ".".join(labels).lower(), (end if end is not None else i)
+
+
+def doh_wire(url: str, name: str, rtype: str = "A", timeout: int = 15) -> tuple[int, list[tuple[int, str]]]:
+    """RFC 8484 DoH 查询，返回 (rcode, [(类型号, 数据)])。数据：A/AAAA 为 IP，CNAME/NS 为域名。"""
+    import base64
+    import ipaddress as ipa
+    import struct
+    q = base64.urlsafe_b64encode(_dns_query(name, RTYPES[rtype])).rstrip(b"=").decode()
+    req = urllib.request.Request(f"{url}?dns={q}", headers={"User-Agent": UA, "accept": "application/dns-message"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        msg = r.read()
+    _, flags, qd, an = struct.unpack(">HHHH", msg[:8])
+    i = 12
+    for _ in range(qd):
+        _, i = _dns_name(msg, i)
+        i += 4
+    out = []
+    for _ in range(an):
+        _, i = _dns_name(msg, i)
+        t, _, _, ln = struct.unpack(">HHIH", msg[i:i + 10])
+        i += 10
+        rd = msg[i:i + ln]
+        if t == 1 and ln == 4:
+            out.append((t, str(ipa.IPv4Address(rd))))
+        elif t == 28 and ln == 16:
+            out.append((t, str(ipa.IPv6Address(rd))))
+        elif t in (2, 5):
+            out.append((t, _dns_name(msg, i)[0]))
+        i += ln
+    return flags & 0xF, out
+
+
+def doh_cn(name: str, rtype: str = "A") -> dict[str, int | list]:
+    """用国内 DoH 解析器查询，返回格式与 doh() 相同。"""
+    out: dict = {"status": {}, "answer": [], "records": []}
+    for resolver, url in CN_RESOLVERS:
+        for attempt in range(2):
+            try:
+                rcode, recs = doh_wire(url, name, rtype)
+                out["status"][resolver] = rcode
+                out["answer"] += [d for _, d in recs]
+                out["records"] += recs
+                break
+            except Exception:
+                out["status"][resolver] = None
+                time.sleep(1 + attempt)
+    return out
+
+
 def tls_sans(host: str, timeout: int = 8) -> list[str]:
     """连接 host:443，读取对方证书里的域名（不校验证书，只用来看证书属于谁）。"""
     import os

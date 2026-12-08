@@ -12,6 +12,10 @@ on:
         description: "只运行审计、在运行摘要里看报告，不推送、不开 PR"
         type: boolean
         default: false
+      certspotter:
+        description: "跳过 crt.sh，只用备用的 Cert Spotter（测试备用来源用）"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -55,7 +59,10 @@ jobs:
         run: python3 scripts/update_asn.py
       - name: 多来源对比、证书透明日志、DNS 存活检查
         id: audit
-        run: python3 scripts/audit.py --apply --report reports/audit.md --full-report "$RUNNER_TEMP/audit-full.md"
+        env:
+          CERTSPOTTER_API_KEY: ${{ secrets.CERTSPOTTER_API_KEY }}  # 可选，没设置也能用（免费额度）
+          CT_FLAG: ${{ inputs.certspotter && '--certspotter' || '' }}
+        run: python3 scripts/audit.py --apply $CT_FLAG --report reports/audit.md --full-report "$RUNNER_TEMP/audit-full.md"
       - name: 重新生成规则
         run: python3 scripts/build.py
       - name: 运行摘要
