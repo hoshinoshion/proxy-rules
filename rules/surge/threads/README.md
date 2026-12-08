@@ -1,0 +1,43 @@
+<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
+
+# Threads
+
+Threads 网页与客户端
+
+| 项目 | 内容 |
+| --- | --- |
+| 分类 | 社交 |
+| 官网 | https://www.threads.com |
+| 被包含于 | [Meta](../meta/) |
+| 源文件 | [`data/services/threads.txt`](../../../data/services/threads.txt) |
+
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN-SUFFIX | 2 |
+| PROCESS-NAME | 1 |
+| **合计** | **3** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [threads.list](./threads.list) | RULE-SET | 3 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/threads/threads.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/threads/threads.list) |
+
+## 使用
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/threads/threads.list,Threads
+```
+
+> 已使用 Meta 规则时无需再添加本规则。
+
+## 注意事项
+
+- Threads 的图片和视频走 Instagram 的 `cdninstagram.com` 与 Facebook 的 `fbcdn.net`，登录也依赖 Instagram 账号；只用本规则时请同时添加 Instagram、Facebook 规则，或使用 Meta 合集。
+
+## 数据来源
+
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/threads)

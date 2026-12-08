@@ -1,6 +1,6 @@
 # NAME: Meta
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# INCLUDES: facebook, instagram, whatsapp
+# INCLUDES: facebook, instagram, whatsapp, threads, meta-ai, quest
 # ASN: AS32934, AS63293, AS54115
 # DOMAIN: 1
 # DOMAIN-SUFFIX: 53
@@ -10,16 +10,6 @@ fbcdn-a.akamaihd.net
 +.atmeta.com
 +.facebookwork.com
 +.workplace.com
-+.threads.com
-+.threads.net
-+.meta.ai
-+.llama.com
-+.metaaiusercontent.com
-+.metaaivm.com
-+.oculus.com
-+.oculuscdn.com
-+.ocul.us
-+.oculusvr.com
 +.facebook.com
 +.facebook.net
 +.fb.com
@@ -36,12 +26,12 @@ fbcdn-a.akamaihd.net
 +.tfbnw.net
 +.facebookmail.com
 +.accountkit.com
-+.messenger.com
-+.fbmessenger.com
-+.m.me
 +.facebookblueprint.net
 +.facebookpay.com
 +.crowdtangle.com
++.messenger.com
++.fbmessenger.com
++.m.me
 +.instagram.com
 +.instagr.am
 +.ig.me
@@ -59,3 +49,13 @@ fbcdn-a.akamaihd.net
 +.whatsapp.biz
 +.wa.me
 +.whatsappbrand.com
++.threads.com
++.threads.net
++.meta.ai
++.llama.com
++.metaaiusercontent.com
++.metaaivm.com
++.oculus.com
++.oculuscdn.com
++.oculusvr.com
++.ocul.us

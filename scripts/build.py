@@ -22,8 +22,8 @@ RAW = "https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules"
 CDN = "https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules"
 
 RULE_TYPES = ("domain", "suffix", "keyword", "ip-cidr", "asn", "process", "include")
-META_KEYS = ("name", "category", "desc", "url", "note", "source")
-CATEGORY_ORDER = ["流媒体", "音乐", "社交"]
+META_KEYS = ("name", "category", "desc", "url", "policy", "note", "source")
+CATEGORY_ORDER = ["广告", "流媒体", "音乐", "社交"]
 
 GENERATED = "<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->"
 
@@ -39,6 +39,7 @@ class Service:
     category: str = "其他"
     desc: str = ""
     url: str = ""
+    policy: str = ""   # 配置示例里的策略，默认用 name 作策略组名
     notes: list[str] = field(default_factory=list)
     sources: list[str] = field(default_factory=list)
     includes: list[str] = field(default_factory=list)
@@ -191,7 +192,7 @@ def md_table(rows: list[list[str]]) -> list[str]:
 def by_category(services: list[Service]) -> list[tuple[str, list[Service]]]:
     cats = sorted({s.category for s in services},
                   key=lambda c: (CATEGORY_ORDER.index(c) if c in CATEGORY_ORDER else len(CATEGORY_ORDER), c))
-    return [(c, sorted((s for s in services if s.category == c), key=lambda s: (not s.includes, s.name.lower()))) for c in cats]
+    return [(c, sorted((s for s in services if s.category == c), key=lambda s: (len(s.includes) < 2, s.name.lower()))) for c in cats]
 
 
 # ---------------------------------------------------------------------------
@@ -238,7 +239,7 @@ class Target:
             rows = [["名称", "说明", "规则数", "文件"]]
             for s in items:
                 name = f"[{s.name}](./{s.id}/)"
-                if s.includes:
+                if len(s.includes) > 1:
                     name += "（合集）"
                 files = " · ".join(f"[{f.filename}](./{s.id}/{f.filename})" for f in built[s.id])
                 rows.append([name, s.desc, str(sum(counts(s).values())), files])
@@ -261,6 +262,8 @@ class Target:
             meta.append(["包含", "、".join(f"[{all_[i].name}](../{i}/)" for i in s.includes)])
         if s.included_by:
             meta.append(["被包含于", "、".join(f"[{all_[i].name}](../{i}/)" for i in s.included_by)])
+        if s.policy:
+            meta.append(["建议策略", f"`{s.policy}`"])
         if s.asn:
             meta.append(["ASN", "、".join(f"AS{a}" for a in s.asn)])
         meta.append(["源文件", f"[`data/services/{s.id}.txt`](../../../data/services/{s.id}.txt)"])
@@ -320,7 +323,7 @@ class Mihomo(Target):
         out = ["推荐用 classical 规则集，一个文件包含全部规则：", "", "```yaml", "rule-providers:",
                f"  {s.id}:", "    type: http", "    behavior: classical", "    format: yaml",
                f"    url: {self.link(s, f)}", f"    path: ./rules/{f.filename}", "    interval: 86400", "",
-               "rules:", f"  - RULE-SET,{s.id},{s.name}", "```"]
+               "rules:", f"  - RULE-SET,{s.id},{s.policy or s.name}", "```"]
         split = [x for x in files if x.kind in ("domain", "ipcidr")]
         if split:
             lost = [n for n, v in (("关键词规则", s.keyword), ("进程规则", s.process)) if v]
@@ -332,7 +335,7 @@ class Mihomo(Target):
                         f"    url: {self.link(s, x)}", f"    path: ./rules/{x.filename}", "    interval: 86400"]
             out += ["", "rules:"]
             for x in split:
-                out.append(f"  - RULE-SET,{s.id}-{x.kind},{s.name}" + (",no-resolve" if x.kind == "ipcidr" else ""))
+                out.append(f"  - RULE-SET,{s.id}-{x.kind},{s.policy or s.name}" + (",no-resolve" if x.kind == "ipcidr" else ""))
             out.append("```")
         return out
 
@@ -348,7 +351,7 @@ class Surge(Target):
         return [RuleFile(f"{s.id}.list", "RULE-SET", len(rules), "\n".join(header(s, counts(s)) + rules) + "\n")]
 
     def usage(self, s: Service, files: list[RuleFile]) -> list[str]:
-        return ["```ini", "[Rule]", f"RULE-SET,{self.link(s, files[0])},{s.name}", "```"]
+        return ["```ini", "[Rule]", f"RULE-SET,{self.link(s, files[0])},{s.policy or s.name}", "```"]
 
 
 TARGETS: list[Target] = [Mihomo(), Surge()]

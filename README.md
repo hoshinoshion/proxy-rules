@@ -7,7 +7,14 @@
 - [**mihomo (Clash Meta)**](rules/mihomo/)：classical / domain / ipcidr 规则集
 - [**Surge**](rules/surge/)：RULE-SET
 
-目前有 Netflix、Spotify、Meta（合集）、Facebook、Instagram、WhatsApp，完整列表按分类列在上面两个总览页里。
+目前有：
+
+- **广告**：精简广告拦截（配合 `REJECT` 使用）
+- **流媒体**：Netflix
+- **音乐**：Spotify
+- **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Quest
+
+完整列表按分类列在上面两个总览页里。
 
 每个规则目录里都有说明文档，列出规则统计、订阅链接（GitHub / jsDelivr）、配置示例和注意事项。
 
@@ -39,6 +46,7 @@ rules/                     # 生成产物（勿手改）
 | `@category` | 分类，总览页按它分组 |
 | `@desc` | 一句话说明 |
 | `@url` | 官网 |
+| `@policy` | 配置示例里使用的策略（如 `REJECT`），默认用 `@name` 作策略组名 |
 | `@note` | 注意事项，可写多行 |
 | `@source` | 数据来源，可写多行 |
 

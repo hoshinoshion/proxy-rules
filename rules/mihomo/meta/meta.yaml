@@ -1,29 +1,19 @@
 # NAME: Meta
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# INCLUDES: facebook, instagram, whatsapp
+# INCLUDES: facebook, instagram, whatsapp, threads, meta-ai, quest
 # ASN: AS32934, AS63293, AS54115
 # DOMAIN: 1
 # DOMAIN-SUFFIX: 53
 # IP-CIDR: 81
 # IP-CIDR6: 45
-# PROCESS-NAME: 10
-# TOTAL: 190
+# PROCESS-NAME: 12
+# TOTAL: 192
 payload:
   - DOMAIN,fbcdn-a.akamaihd.net
   - DOMAIN-SUFFIX,meta.com
   - DOMAIN-SUFFIX,atmeta.com
   - DOMAIN-SUFFIX,facebookwork.com
   - DOMAIN-SUFFIX,workplace.com
-  - DOMAIN-SUFFIX,threads.com
-  - DOMAIN-SUFFIX,threads.net
-  - DOMAIN-SUFFIX,meta.ai
-  - DOMAIN-SUFFIX,llama.com
-  - DOMAIN-SUFFIX,metaaiusercontent.com
-  - DOMAIN-SUFFIX,metaaivm.com
-  - DOMAIN-SUFFIX,oculus.com
-  - DOMAIN-SUFFIX,oculuscdn.com
-  - DOMAIN-SUFFIX,ocul.us
-  - DOMAIN-SUFFIX,oculusvr.com
   - DOMAIN-SUFFIX,facebook.com
   - DOMAIN-SUFFIX,facebook.net
   - DOMAIN-SUFFIX,fb.com
@@ -40,12 +30,12 @@ payload:
   - DOMAIN-SUFFIX,tfbnw.net
   - DOMAIN-SUFFIX,facebookmail.com
   - DOMAIN-SUFFIX,accountkit.com
-  - DOMAIN-SUFFIX,messenger.com
-  - DOMAIN-SUFFIX,fbmessenger.com
-  - DOMAIN-SUFFIX,m.me
   - DOMAIN-SUFFIX,facebookblueprint.net
   - DOMAIN-SUFFIX,facebookpay.com
   - DOMAIN-SUFFIX,crowdtangle.com
+  - DOMAIN-SUFFIX,messenger.com
+  - DOMAIN-SUFFIX,fbmessenger.com
+  - DOMAIN-SUFFIX,m.me
   - DOMAIN-SUFFIX,instagram.com
   - DOMAIN-SUFFIX,instagr.am
   - DOMAIN-SUFFIX,ig.me
@@ -63,6 +53,16 @@ payload:
   - DOMAIN-SUFFIX,whatsapp.biz
   - DOMAIN-SUFFIX,wa.me
   - DOMAIN-SUFFIX,whatsappbrand.com
+  - DOMAIN-SUFFIX,threads.com
+  - DOMAIN-SUFFIX,threads.net
+  - DOMAIN-SUFFIX,meta.ai
+  - DOMAIN-SUFFIX,llama.com
+  - DOMAIN-SUFFIX,metaaiusercontent.com
+  - DOMAIN-SUFFIX,metaaivm.com
+  - DOMAIN-SUFFIX,oculus.com
+  - DOMAIN-SUFFIX,oculuscdn.com
+  - DOMAIN-SUFFIX,oculusvr.com
+  - DOMAIN-SUFFIX,ocul.us
   - IP-CIDR,31.13.24.0/21,no-resolve
   - IP-CIDR,31.13.64.0/18,no-resolve
   - IP-CIDR,45.64.40.0/22,no-resolve
@@ -189,13 +189,15 @@ payload:
   - IP-CIDR6,2c0f:ef78:e::/48,no-resolve
   - IP-CIDR6,2c0f:ef78:10::/47,no-resolve
   - IP-CIDR6,2c0f:ef78:12::/48,no-resolve
-  - PROCESS-NAME,com.instagram.barcelona
   - PROCESS-NAME,com.facebook.katana
   - PROCESS-NAME,com.facebook.lite
   - PROCESS-NAME,com.facebook.orca
+  - PROCESS-NAME,com.facebook.mlite
   - PROCESS-NAME,com.instagram.android
   - PROCESS-NAME,com.instagram.lite
   - PROCESS-NAME,com.whatsapp
   - PROCESS-NAME,com.whatsapp.w4b
   - PROCESS-NAME,WhatsApp.exe
   - PROCESS-NAME,WhatsApp
+  - PROCESS-NAME,com.instagram.barcelona
+  - PROCESS-NAME,com.oculus.twilight

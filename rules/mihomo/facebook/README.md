@@ -2,12 +2,13 @@
 
 # Facebook
 
-Facebook 与 Messenger 的网页、客户端、API 与图片视频 CDN
+Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger）
 
 | 项目 | 内容 |
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.facebook.com |
+| 包含 | [Messenger](../messenger/) |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/facebook.txt`](../../../data/services/facebook.txt) |
 
@@ -17,14 +18,14 @@ Facebook 与 Messenger 的网页、客户端、API 与图片视频 CDN
 | --- | --- |
 | DOMAIN | 1 |
 | DOMAIN-SUFFIX | 22 |
-| PROCESS-NAME | 3 |
-| **合计** | **26** |
+| PROCESS-NAME | 4 |
+| **合计** | **27** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [facebook.yaml](./facebook.yaml) | classical | 26 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/facebook/facebook.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/facebook/facebook.yaml) |
+| [facebook.yaml](./facebook.yaml) | classical | 27 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/facebook/facebook.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/facebook/facebook.yaml) |
 | [facebook_domain.txt](./facebook_domain.txt) | domain | 23 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/facebook/facebook_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/facebook/facebook_domain.txt) |
 
 ## 使用
