@@ -400,6 +400,14 @@ def dns_check(hosts: list[str], psl: PSL) -> tuple[dict[str, str], list[str]]:
     只有海外（Cloudflare、Google）和国内（阿里、DNSPod）都确认不存在，才算 nxdomain。
     """
     cn_alive: list[str] = []
+    errors: list[str] = []
+    # 自检：国内解析器能否访问；被墙域名下随机名字的应答是否被识别为不可信
+    probe = doh_cn("www.taobao.com")
+    canary = doh_cn(f"audit-{random.randrange(16**8):08x}.facebook.com")
+    print(f"国内 DoH 自检：www.taobao.com {probe['status']} {probe['answer'][:2]}；"
+          f"随机 facebook.com 子域 {canary['status']} {canary['answer'][:2]}", file=sys.stderr)
+    if all(v is None for v in probe["status"].values()):
+        errors.append("国内 DoH 解析器（阿里、DNSPod）都无法访问，海外解析不到的域名本次不删除")
 
     def one(h: str) -> tuple[str, str | None]:
         r = doh(h, "A")
@@ -421,10 +429,9 @@ def dns_check(hosts: list[str], psl: PSL) -> tuple[dict[str, str], list[str]]:
 
     with ThreadPoolExecutor(12) as ex:
         res = {h: s for h, s in ex.map(one, hosts) if s}
-    errors = []
     unknown = [h for h, s in res.items() if s == "unknown"]
     if len(unknown) > len(hosts) // 2:
-        return {}, [f"DNS 检查未完成：{len(unknown)}/{len(hosts)} 个域名两个 DoH 解析器都无响应"]
+        return {}, errors + [f"DNS 检查未完成：{len(unknown)}/{len(hosts)} 个域名两个 DoH 解析器都无响应"]
     # NXDOMAIN 复查一次，避免偶发错误导致误删
     nx = [h for h, s in res.items() if s == "nxdomain"]
     if nx:
