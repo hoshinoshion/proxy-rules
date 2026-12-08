@@ -42,6 +42,7 @@ IGNORE = ROOT / "data" / "audit" / "ignore.txt"
 PARKING_NS = ("sedoparking", "parkingcrew", "bodis", "above.com", "dan.com", "afternic", "uniregistrymarket",
               "parklogic", "domaincontrol.com.parked", "hugedomains", "namebrightdns", "dnsowl")
 MAX_LIST = 60
+PARKING_IP_MIN = 10  # 单来源候选中有这么多个解析到同一 IP，就把该 IP 视为品牌保护服务器
 CRTSH_CERTS = 25    # 每个查询最多下载的证书数
 CRTSH_BUDGET = 480  # 每个服务的 crt.sh 总耗时上限（秒），crt.sh 经常很慢，超时就跳过剩下的
 
@@ -207,6 +208,12 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
             todo.append((kind, h, src, lk))
     with ThreadPoolExecutor(12) as ex:
         results = list(ex.map(lambda x: evidence(x[1]), todo))
+    # 大量候选解析到同一个 IP（如 Meta 的 57.144.216.141），说明那是公司统一的品牌保护 / 跳转服务器
+    ip_count: dict[str, int] = defaultdict(int)
+    for state, ev in results:
+        if state == "ok" and ev.startswith("IP "):
+            ip_count[ev.split()[1]] += 1
+    parking = {ip for ip, n in ip_count.items() if n >= PARKING_IP_MIN}
     redirect_todo = []
     for (kind, h, src, lk), (state, ev) in zip(todo, results):
         if state == "dead":
@@ -219,10 +226,13 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
         targets = list(ex.map(lambda x: redirect_target(x[1]), redirect_todo))
     for (kind, h, src, lk, ev), tgt in zip(redirect_todo, targets):
         to_main = tgt and psl.registrable(tgt) != psl.registrable(h) and related.matches(tgt)
-        if to_main and lk:
-            f.lookalike.append(h)  # 含品牌词、首页只跳转到主站：品牌保护域名
+        shared = ev.startswith("IP ") and ev.split()[1] in parking
+        if (to_main or shared) and lk:
+            f.lookalike.append(h)  # 含品牌词、只跳转到主站或落在品牌保护服务器上
         elif to_main:
             f.pending.append((kind, h, src, f"{ev}，但首页只是跳转到 {tgt}，可能是品牌保护域名"))
+        elif shared:
+            f.pending.append((kind, h, src, f"{ev}，但该 IP 上有 {ip_count[ev.split()[1]]} 个同类域名，可能是品牌保护服务器"))
         else:
             f.verified.append((kind, h, src, ev))
 

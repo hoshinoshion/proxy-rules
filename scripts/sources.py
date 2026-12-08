@@ -330,21 +330,27 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def redirect_target(host: str, timeout: int = 8) -> str | None:
-    """访问 https://host/（失败再试 http），返回首页 30x 跳转到的主机名；不跳转返回 None。"""
-    opener = urllib.request.build_opener(_NoRedirect)
-    for scheme in ("https", "http"):
+def redirect_target(host: str, timeout: int = 8, hops: int = 5) -> str | None:
+    """访问 http://host/，手动跟随最多 5 次跳转，返回最终落到的主机名；首页不跳到别的主机时返回 None。
+    只看跳转目标，不校验证书（品牌保护域名的证书常常对不上）。"""
+    import ssl
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    opener = urllib.request.build_opener(_NoRedirect, urllib.request.HTTPSHandler(context=ctx))
+    url, final = f"http://{host}/", None
+    for _ in range(hops):
         try:
-            opener.open(urllib.request.Request(f"{scheme}://{host}/", headers={"User-Agent": UA}), timeout=timeout)
-            return None
+            opener.open(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=timeout)
+            break
         except urllib.error.HTTPError as e:
-            if 300 <= e.code < 400 and e.headers.get("Location"):
-                loc = urllib.parse.urljoin(f"{scheme}://{host}/", e.headers["Location"])
-                return (urllib.parse.urlsplit(loc).hostname or "").lower() or None
-            return None
+            if not (300 <= e.code < 400 and e.headers.get("Location")):
+                break
+            url = urllib.parse.urljoin(url, e.headers["Location"])
+            final = (urllib.parse.urlsplit(url).hostname or "").lower() or None
         except Exception:
-            continue
-    return None
+            break
+    return final if final and final != host else None
 
 
 def edit_distance(a: str, b: str) -> int:
