@@ -136,6 +136,24 @@
         "messenger"
       ]
     },
+    "blue-archive-jp": {
+      "sources": {
+        "v2fly": "bluearchive",
+        "metacubex": "bluearchive"
+      },
+      "brands": [
+        "bluearchive"
+      ]
+    },
+    "blue-archive-global": {
+      "sources": {
+        "v2fly": "bluearchive",
+        "metacubex": "bluearchive"
+      },
+      "brands": [
+        "bluearchive"
+      ]
+    },
     "ads": {
       "mode": "verify",
       "sources": {
