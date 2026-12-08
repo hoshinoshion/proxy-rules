@@ -241,37 +241,46 @@ class PSL:
     URL = f"{RAW}/publicsuffix/list/main/public_suffix_list.dat"
 
     def __init__(self, text: str | None = None):
-        self.rules: set[str] = set()
-        self.wild: set[str] = set()
-        self.exc: set[str] = set()
+        # 分别记录 ICANN 部分（真正的注册局）和私有部分（如 github.io、akamaized.net 这类公司自己的子域）
+        self.rules: dict[bool, set[str]] = {True: set(), False: set()}
+        self.wild: dict[bool, set[str]] = {True: set(), False: set()}
+        self.exc: dict[bool, set[str]] = {True: set(), False: set()}
+        icann = True
         for line in (text if text is not None else fetch(self.URL)).splitlines():
             line = line.strip()
+            if "BEGIN PRIVATE DOMAINS" in line:
+                icann = False
             if not line or line.startswith("//"):
                 continue
             line = line.split()[0].lower()
             if line.startswith("!"):
-                self.exc.add(line[1:])
+                self.exc[icann].add(line[1:])
             elif line.startswith("*."):
-                self.wild.add(line[2:])
+                self.wild[icann].add(line[2:])
             else:
-                self.rules.add(line)
+                self.rules[icann].add(line)
 
-    def suffix_len(self, labels: list[str]) -> int:
+    def suffix_len(self, labels: list[str], icann_only: bool = False) -> int:
+        sections = (True,) if icann_only else (True, False)
+        rules = set().union(*(self.rules[s] for s in sections))
+        wild = set().union(*(self.wild[s] for s in sections))
+        exc = set().union(*(self.exc[s] for s in sections))
         best = 1
         for i in range(len(labels)):
             cand = ".".join(labels[i:])
             n = len(labels) - i
-            if cand in self.exc:
+            if cand in exc:
                 return n - 1
-            if cand in self.rules:
+            if cand in rules:
                 best = max(best, n)
-            if i + 1 < len(labels) and ".".join(labels[i + 1:]) in self.wild:
+            if i + 1 < len(labels) and ".".join(labels[i + 1:]) in wild:
                 best = max(best, n)
         return best
 
-    def registrable(self, host: str) -> str | None:
+    def registrable(self, host: str, icann_only: bool = False) -> str | None:
+        """可注册域名（eTLD+1）。icann_only=True 时忽略私有后缀，得到在注册局登记的那一级。"""
         labels = host.lower().strip(".").split(".")
-        n = self.suffix_len(labels)
+        n = self.suffix_len(labels, icann_only)
         if len(labels) <= n:
             return None
         return ".".join(labels[-(n + 1):])

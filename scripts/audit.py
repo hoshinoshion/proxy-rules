@@ -201,6 +201,7 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
         if time.time() > deadline:
             failed += 1
             continue
+        time.sleep(1.5)  # crt.sh 对频繁请求会限流
         try:
             names = cert_sans(cid)
         except Exception:
@@ -222,6 +223,8 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
     if failed > len(ids) // 2:
         f.errors.append(f"crt.sh 证书下载失败 {failed}/{len(ids)} 张")
     f.crtsh = sorted(((reg, hits[reg], sorted(found[reg])[:3]) for reg in found), key=lambda x: (-x[1], x[0]))
+    for reg, c, ex in f.crtsh:
+        print(f"    候选 {reg}（{c} 张证书）：{', '.join(ex)}", file=sys.stderr)
 
 
 # ---------------------------------------------------------------------------
@@ -432,12 +435,12 @@ def main() -> int:
             for k, h, s in f.add:
                 (f.add_nxdomain.append((h, s)) if dns.get(h, "").startswith("nxdomain") else keep.append((k, h, s)))
             f.add = keep
-            # 只删除两种可靠的情况：完整域名不存在；可注册域名（如 example.com）在注册局查不到。
+            # 只删除两种可靠的情况：完整域名不存在；在注册局登记的域名（如 example.com）查不到。
             # 后缀规则若是 CDN / 大公司的子域（如 ad.xiaomi.com），不少权威 DNS 对「只有下级记录」的名字也回 NXDOMAIN，只报告不删除。
             dead[sid] = [f"{k},{h}" for k in ("domain", "suffix") for h in getattr(own[sid], k)
-                         if dns.get(h) == "nxdomain" and (k == "domain" or psl.registrable(h) == h)]
+                         if dns.get(h) == "nxdomain" and (k == "domain" or psl.registrable(h, icann_only=True) == h)]
             for h in own[sid].suffix:
-                if dns.get(h) == "nxdomain" and psl.registrable(h) != h:
+                if dns.get(h) == "nxdomain" and psl.registrable(h, icann_only=True) != h:
                     dns[h] = "nxdomain-sub"
         print(f"DNS：检查 {len(hosts)} 个域名，异常 {len(dns)} 个", file=sys.stderr)
         for h, s in sorted(dns.items()):
