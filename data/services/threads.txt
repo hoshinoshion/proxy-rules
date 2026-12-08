@@ -1,0 +1,13 @@
+# Threads
+@name: Threads
+@category: 社交
+@desc: Threads 网页与客户端
+@url: https://www.threads.com
+@note: Threads 的图片和视频走 Instagram 的 `cdninstagram.com` 与 Facebook 的 `fbcdn.net`，登录也依赖 Instagram 账号；只用本规则时请同时添加 Instagram、Facebook 规则，或使用 Meta 合集。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/threads)
+
+suffix,threads.com
+suffix,threads.net
+
+# 进程（Android 包名）
+process,com.instagram.barcelona

@@ -1,0 +1,15 @@
+# Messenger
+@name: Messenger
+@category: 社交
+@desc: Messenger 网页版、客户端与短链
+@url: https://www.messenger.com
+@note: Messenger 的消息、图片和通话大量走 `facebook.com`、`fbcdn.net` 等 Facebook 域名，只用本规则通常不够，请同时添加 Facebook 规则（已包含本规则）或使用 Meta 合集。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/messenger)
+
+suffix,messenger.com
+suffix,fbmessenger.com
+suffix,m.me
+
+# 进程（Android 包名）
+process,com.facebook.orca
+process,com.facebook.mlite

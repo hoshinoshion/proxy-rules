@@ -1,0 +1,14 @@
+# Meta AI
+@name: Meta AI
+@category: 社交
+@desc: Meta AI 助手、Llama 官网与 AI 生成内容 CDN
+@url: https://www.meta.ai
+@note: 在 Facebook、Instagram、WhatsApp 应用内使用 Meta AI 时，请求走的是这些应用自己的域名，由对应规则匹配。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/meta-ai)（人工筛选）
+
+suffix,meta.ai
+suffix,llama.com
+suffix,metaaiusercontent.com
+suffix,metaaivm.com
+domain,ai.meta.com
+domain,aidemos.meta.com

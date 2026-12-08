@@ -1,0 +1,28 @@
+# Meta
+@name: Meta
+@category: 社交
+@desc: Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Quest（Oculus）与 Meta 自有 IP 段
+@url: https://about.meta.com
+@note: 本规则包含 Facebook（含 Messenger）、Instagram、WhatsApp、Threads、Meta AI、Quest 规则的全部内容，使用本规则时不需要再单独添加它们。
+@note: 想让不同产品走不同节点时，把对应的细分规则写在 Meta 之前即可，先匹配先生效。
+@note: IP 规则来自 Meta 的三个 ASN（AS32934 主网络、AS63293 边缘节点、AS54115 企业网络），各产品共用这些 IP，因此只在合集中提供。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/meta)（人工筛选）
+@source: ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
+
+include,facebook
+include,instagram
+include,whatsapp
+include,threads
+include,meta-ai
+include,quest
+
+# Meta 品牌 / 账号中心 / Workplace
+suffix,meta.com
+suffix,atmeta.com
+suffix,facebookwork.com
+suffix,workplace.com
+
+# IP
+asn,32934
+asn,63293
+asn,54115

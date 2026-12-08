@@ -1,0 +1,17 @@
+# NAME: WhatsApp
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 5
+# PROCESS-NAME: 4
+# TOTAL: 10
+payload:
+  - DOMAIN,graph.facebook.com
+  - DOMAIN-SUFFIX,whatsapp.com
+  - DOMAIN-SUFFIX,whatsapp.net
+  - DOMAIN-SUFFIX,whatsapp.biz
+  - DOMAIN-SUFFIX,wa.me
+  - DOMAIN-SUFFIX,whatsappbrand.com
+  - PROCESS-NAME,com.whatsapp
+  - PROCESS-NAME,com.whatsapp.w4b
+  - PROCESS-NAME,WhatsApp.exe
+  - PROCESS-NAME,WhatsApp

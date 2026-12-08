@@ -1,0 +1,16 @@
+# NAME: Instagram
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 12
+# TOTAL: 12
++.instagram.com
++.instagr.am
++.ig.me
++.cdninstagram.com
++.igcdn.com
++.igsonar.com
++.igtv.com
++.instagram-brand.com
++.instagram-engineering.com
++.instagram-help.com
++.instagram-press.com
++.instagram-press.net

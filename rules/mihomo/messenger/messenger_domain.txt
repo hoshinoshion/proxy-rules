@@ -1,0 +1,7 @@
+# NAME: Messenger
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 3
+# TOTAL: 3
++.messenger.com
++.fbmessenger.com
++.m.me

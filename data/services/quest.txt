@@ -1,0 +1,17 @@
+# Quest
+@name: Quest
+@category: 社交
+@desc: Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载
+@url: https://www.meta.com/quest/
+@note: Quest 使用 Meta 账号登录，部分账号页面在 `meta.com` 的其他子域上；遇到登录问题请使用 Meta 合集。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/oculus)（人工筛选）
+
+suffix,oculus.com
+suffix,oculuscdn.com
+suffix,oculusvr.com
+suffix,ocul.us
+domain,auth.meta.com
+domain,accountscenter.meta.com
+
+# 进程（Meta Horizon 应用 Android 包名）
+process,com.oculus.twilight

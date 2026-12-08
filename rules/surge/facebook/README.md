@@ -1,0 +1,46 @@
+<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
+
+# Facebook
+
+Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger）
+
+| 项目 | 内容 |
+| --- | --- |
+| 分类 | 社交 |
+| 官网 | https://www.facebook.com |
+| 包含 | [Messenger](../messenger/) |
+| 被包含于 | [Meta](../meta/) |
+| 源文件 | [`data/services/facebook.txt`](../../../data/services/facebook.txt) |
+
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 22 |
+| PROCESS-NAME | 4 |
+| **合计** | **27** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [facebook.list](./facebook.list) | RULE-SET | 27 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/facebook/facebook.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/facebook/facebook.list) |
+
+## 使用
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/facebook/facebook.list,Facebook
+```
+
+> 已使用 Meta 规则时无需再添加本规则。
+
+## 注意事项
+
+- 只收录实际在用的功能性域名，未收录 v2fly 列表中大量仿冒 / 拼写错误 / 停用的品牌保护域名。
+- 不含 IP 规则：Facebook、Instagram、WhatsApp 共用 Meta 的同一批服务器 IP，无法按产品区分，需要 IP 规则请使用 Meta 合集。
+
+## 数据来源
+
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/facebook)（人工筛选）
