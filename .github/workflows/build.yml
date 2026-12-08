@@ -61,7 +61,8 @@ jobs:
         if: always()
         run: |
           if [ -f "$RUNNER_TEMP/audit-full.md" ]; then cat "$RUNNER_TEMP/audit-full.md" >> "$GITHUB_STEP_SUMMARY"; fi
-          echo; git status --short
+          git status --short
+          git diff -- data
       - name: 推送到 auto/weekly-audit 并开 PR（等你审核，不会自动合并）
         if: github.ref_name == 'main' && !inputs.dry_run
         env:

@@ -24,9 +24,16 @@
 data/
   services/<规则>.txt      # 规则源文件（人工维护）
   asn/AS<号>.txt           # ASN 前缀缓存（脚本生成，勿手改）
+  audit/upstreams.json     # 每个规则对应的上游来源、证书透明日志查询
+  audit/ignore.txt         # 审计时不再提议的域名
 scripts/
   update_asn.py            # 从 ipverse/as-ip-blocks 刷新 ASN 前缀
   build.py                 # 源文件 → rules/；--check 用于 CI 校验
+  audit.py                 # 多来源对比、证书透明日志、DNS 存活检查
+  sources.py               # 上游规则下载与解析（audit.py 使用）
+  import_log.py            # 从 Surge / mihomo 请求日志中找出未覆盖的域名
+reports/audit.md           # 最近一次审计报告（自动生成）
+docs/audit.md              # 审计方法、数据来源、抓包补充说明
 rules/                     # 生成产物（勿手改）
   <工具>/README.md         # 该工具的规则总览，按分类列出
   <工具>/<规则>/README.md  # 单个规则的说明
@@ -69,9 +76,16 @@ rules/                     # 生成产物（勿手改）
 - **新增规则**：新建 `data/services/<规则>.txt`，运行 `python3 scripts/update_asn.py && python3 scripts/build.py`，提交源文件和 `rules/`。
 - **做合集**：在合集源文件里写 `include,<规则>`，如 [`meta.txt`](data/services/meta.txt)。
 - **新增工具**：在 `scripts/build.py` 中写一个 `Target` 子类并加入 `TARGETS`。
-- **自动更新**：GitHub Actions 每周一刷新 ASN 前缀并重新生成规则；每次推送 / PR 会运行 `build.py --check`，确保 `rules/` 与源文件一致。
+- **自动审计**：GitHub Actions 每周一刷新 ASN 前缀，并做多来源对比、证书透明日志发现和 DNS 存活检查，有变化就开 PR（分支 `auto/weekly-audit`）等你审核，不会自动合并。详见 [docs/audit.md](docs/audit.md)。
+- **抓包补充**：用 `scripts/import_log.py` 从 Surge / mihomo 的请求日志里找出还没被规则覆盖的域名，见 [docs/audit.md#抓包补充](docs/audit.md#抓包补充)。
+- 每次推送 / PR 会运行 `build.py --check`，确保 `rules/` 与源文件一致。
 
 ## 数据来源
 
-- 域名：[v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)，人工核对后整理
+- 域名：[v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)、[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR)、[SukkaW/Surge](https://github.com/SukkaW/Surge)，多来源交叉对比、人工核对后整理
+- 广告规则核对：[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
+- 新域名发现：[crt.sh](https://crt.sh) 证书透明日志、用户提供的请求日志
+- 域名存活：Cloudflare / Google DNS-over-HTTPS
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
+
+各来源的用法和取舍规则见 [docs/audit.md](docs/audit.md)。

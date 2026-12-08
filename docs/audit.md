@@ -1,0 +1,95 @@
+# 规则审计：数据来源与校验方法
+
+规则的准确性靠三件事保证：**多个来源交叉对比**（减少遗漏和误收）、**证书透明日志**（发现新域名）、**DNS 存活检查**（发现失效或转手的域名）。这些检查由 [`scripts/audit.py`](../scripts/audit.py) 完成，GitHub Actions 每周一自动运行一次，有结果就开 PR 给你审，**从不自动合并**。
+
+## 数据来源
+
+| 来源 | 用途 | 来源组 |
+| --- | --- | --- |
+| [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | 各服务域名 | v2fly 系 |
+| [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | mihomo 官方组织维护的 geosite / geoip，按服务分文件 | v2fly 系 |
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | 各服务的 Surge 规则 | v2fly 系 |
+| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | 各服务的 Clash 规则（更新较少，主要用于佐证） | ACL4SSR |
+| [SukkaW/Surge](https://github.com/SukkaW/Surge) | 流媒体规则（`Source/stream.ts`，含 Netflix、Spotify） | Sukka |
+| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)、[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、v2fly `category-ads-all` | 核对广告规则 | 各自一组 |
+| [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) | ASN 对应的 IP 段（BGP / RIR 数据，每日更新） | — |
+| [crt.sh](https://crt.sh) | 证书透明日志 | — |
+| Cloudflare、Google 的 DNS-over-HTTPS | DNS 存活检查 | — |
+
+**来源组**：MetaCubeX 的 geosite 由 v2fly 编译而来，blackmatrix7 也合并了 v2fly 的数据，三者实际上高度重合，所以交叉对比时算作**同一票**。否则 v2fly 里几百个 Facebook 品牌保护域名（如 `facebok.com`）会因为被抄录了几次而显得「多个来源都认可」。
+
+每个规则对应哪些上游文件，写在 [`data/audit/upstreams.json`](../data/audit/upstreams.json)：
+
+```json
+"netflix": {
+  "sources": {"v2fly": "netflix", "metacubex": "netflix", "blackmatrix7": "Netflix", "acl4ssr": "Netflix", "sukka": "Netflix"},
+  "crtsh": {"org": "Netflix, Inc."},
+  "asn_owner": ["netflix", "nflx", "as-ssi"],
+  "min_votes": 2
+}
+```
+
+| 字段 | 含义 |
+| --- | --- |
+| `sources` | 来源名 → 该来源里的文件名 / 服务名。可用来源见 `scripts/sources.py` 的 `SOURCES` |
+| `crtsh.org` | 证书主体里的组织名，用于在 crt.sh 上按组织搜索 |
+| `crtsh.domains` | 可选，额外按 `%.<域名>` 搜索 |
+| `asn_owner` | ASN 登记信息里应包含的关键词，不含时提示 ASN 可能易主 |
+| `min_votes` | 至少几个来源组收录才自动加入，默认 2 |
+| `mode: "verify"` | 只核对现有条目，不增加（广告规则用） |
+
+## 检查内容与处理方式
+
+| 检查 | 会自动写进 PR | 只列在报告里 |
+| --- | --- | --- |
+| 多来源对比 | 至少 2 个来源组都收录、DNS 能解析、且不在其他规则和忽略清单里的域名 | 只有 1 个来源组收录的域名；上游的关键词规则；上游有、本仓库 ASN 没覆盖的 IP 段；只有本仓库收录的条目 |
+| 证书透明日志 | — | 以该公司名义签发的证书里出现、但还没有规则覆盖的域名 |
+| DNS 存活 | Cloudflare 和 Google 两个解析器复查后都返回 NXDOMAIN（域名已不存在）的条目会被删除 | 域名服务器指向停放服务（可能已过期转手）；NXDOMAIN 数量异常时一律不删 |
+| 广告规则核对 | 从不自动增加 | 已经不在任何上游广告列表里的条目 |
+| ASN 归属 | — | ASN 登记的组织名对不上 |
+
+自动加入的条目会放在源文件末尾的「自动发现 <日期>」小节里，并在行尾注明来源，方便审核。
+
+**PR 里的报告**（[`reports/audit.md`](../reports/audit.md)）只列需要处理的内容；单一来源、关键词、IP 段等参考信息在 Actions 运行的摘要页里（PR 正文有链接）。
+
+## 审核审计 PR
+
+1. 看 PR 正文里的报告和文件改动。
+2. 不该收录的条目：在 PR 里删掉那一行，并在 [`data/audit/ignore.txt`](../data/audit/ignore.txt) 里加一行，格式为 `<规则 ID 或 *>,<域名>  # 原因`，以后就不会再被提议。
+3. 证书透明日志的候选域名：确认属于该服务就手动加进 `data/services/<规则>.txt`，否则加进忽略清单。
+4. 修改源文件后记得运行 `python3 scripts/build.py` 重新生成 `rules/`。
+5. 合并。
+
+PR 上有你的手动提交时，下周的审计不会覆盖它；合并或关闭后才会生成新的审计 PR。
+
+> 第一次使用需要在仓库 **Settings → Actions → General → Workflow permissions** 勾选「Allow GitHub Actions to create and approve pull requests」，否则任务只能推送分支、无法开 PR。
+
+## 本地运行
+
+```bash
+python3 scripts/audit.py                         # 全部检查，报告输出到终端
+python3 scripts/audit.py --only netflix          # 只查一个规则
+python3 scripts/audit.py --no-dns --no-crtsh     # 跳过较慢的联网检查
+python3 scripts/audit.py --apply && python3 scripts/build.py   # 写回源文件并重新生成
+```
+
+也可以在 Actions 页面手动运行 build 工作流，勾选 `dry_run` 只看报告、不开 PR。
+
+## 抓包补充
+
+最准确的来源是 App 实际发出的请求。上游列表和证书都可能漏掉的域名（比如第三方 CDN 上的专用主机名），只能从请求日志里找。
+
+**导出日志：**
+
+- **mihomo**：把 `log-level` 设为 `info`（或在 Clash Verge / FlClash 等客户端的「日志」页面），打开目标 App 正常使用几分钟（登录、播放、搜索、切换页面），然后复制或导出日志。日志里每条连接形如 `[TCP] 192.168.1.5:50123(Netflix) --> api.netflix.com:443 match ...`。
+- **Surge**：Mac 上打开 Dashboard（或 iOS 上的「最近请求」），筛选目标 App 的请求，全选后复制或导出。
+
+**处理日志：**
+
+```bash
+python3 scripts/import_log.py mihomo.log --grep Netflix
+```
+
+脚本从日志中提取所有域名，去掉已被任何规则覆盖的，按可注册域名分组列出剩下的，并统计出现次数。`--grep` 只处理包含指定文字（App 名、进程名、策略组名）的行，`--covered` 同时列出已覆盖的域名和所属规则。
+
+也可以直接把日志文件发到项目对话里，由 Claude 运行脚本、核对后提 PR。日志可能包含你访问过的其他网站和局域网 IP，发送前可以先用 `--grep` 只保留目标 App 的行。

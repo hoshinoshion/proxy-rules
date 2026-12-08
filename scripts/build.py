@@ -247,7 +247,7 @@ class Target:
         lines += ["## 说明", "",
                   "- 所有 IP 规则都带 `no-resolve`，不会为了匹配 IP 而触发 DNS 解析。",
                   "- 标注「合集」的规则包含其他规则的全部内容，二者选其一即可，不必重复添加。",
-                  f"- 规则源文件在 [`data/services/`](../../data/services/)，每周自动刷新 ASN 对应的 IP 段。", ""]
+                  f"- 规则源文件在 [`data/services/`](../../data/services/)，每周自动审计（多来源对比、证书透明日志、DNS 存活检查）并刷新 ASN 对应的 IP 段，变更经人工审核后合并。", ""]
         return "\n".join(lines)
 
     def service_md(self, s: Service, files: list[RuleFile], all_: dict[str, Service]) -> str:

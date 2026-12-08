@@ -162,11 +162,14 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
     hits: dict[str, int] = defaultdict(int)
     for q in queries:
         url = "https://crt.sh/?" + build_query({"q": q, "output": "json", "exclude": "expired"})
+        t0 = time.time()
         try:
-            rows = json.loads(fetch(url, timeout=180, retries=2) or "[]")
+            rows = json.loads(fetch(url, timeout=150, retries=1) or "[]")
         except Exception as e:
             f.errors.append(f"crt.sh 查询 {q!r} 失败：{e}")
+            print(f"  crt.sh {q!r}: 失败（{time.time() - t0:.0f}s）{e}", file=sys.stderr)
             continue
+        print(f"  crt.sh {q!r}: {len(rows)} 条证书记录（{time.time() - t0:.0f}s）", file=sys.stderr)
         for row in rows:
             names = {row.get("common_name") or ""} | set((row.get("name_value") or "").split("\n"))
             regs = set()
@@ -399,6 +402,8 @@ def main() -> int:
             f.add = keep
             dead[sid] = [f"{k},{h}" for k in ("domain", "suffix") for h in getattr(own[sid], k) if dns.get(h) == "nxdomain"]
         print(f"DNS：检查 {len(hosts)} 个域名，异常 {len(dns)} 个", file=sys.stderr)
+        for h, s in sorted(dns.items()):
+            print(f"  {h}: {s}", file=sys.stderr)
 
     asn_issues = check_asn(cfgs, resolved)
     applied = False
