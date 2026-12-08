@@ -28,7 +28,7 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
-| [Spotify](./spotify/) | Spotify 网页、客户端、API 与音频 CDN | 32 | [spotify.yaml](./spotify/spotify.yaml) · [spotify_domain.txt](./spotify/spotify_domain.txt) |
+| [Spotify](./spotify/) | Spotify 网页、客户端、API 与音频 CDN | 31 | [spotify.yaml](./spotify/spotify.yaml) · [spotify_domain.txt](./spotify/spotify_domain.txt) |
 
 ## 社交
 

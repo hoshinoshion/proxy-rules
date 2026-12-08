@@ -22,7 +22,7 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
-| [Spotify](./spotify/) | Spotify 网页、客户端、API 与音频 CDN | 32 | [spotify.list](./spotify/spotify.list) |
+| [Spotify](./spotify/) | Spotify 网页、客户端、API 与音频 CDN | 31 | [spotify.list](./spotify/spotify.list) |
 
 ## 社交
 

@@ -76,10 +76,11 @@
 ## 审核审计 PR
 
 1. 看 PR 正文里的报告和文件改动。
-2. 不该收录的条目：在 PR 里删掉那一行，并在 [`data/audit/ignore.txt`](../data/audit/ignore.txt) 里加一行，格式为 `<规则 ID 或 *>,<域名>  # 原因`，以后就不会再被提议。
-3. 「待你决定」和证书透明日志的候选域名：确认属于该服务就手动加进 `data/services/<规则>.txt`，否则加进忽略清单。
-4. 修改源文件后记得运行 `python3 scripts/build.py` 重新生成 `rules/`。
-5. 合并。
+2. DNS 异常但确认要保留的现有条目：同样写进忽略清单（如 `ads,ad.xiaomi.com`），以后不再提示。
+3. 不该收录的条目：在 PR 里删掉那一行，并在 [`data/audit/ignore.txt`](../data/audit/ignore.txt) 里加一行，格式为 `<规则 ID 或 *>,<域名>  # 原因`，以后就不会再被提议。
+4. 「待你决定」和证书透明日志的候选域名：确认属于该服务就手动加进 `data/services/<规则>.txt`，否则加进忽略清单。
+5. 修改源文件后记得运行 `python3 scripts/build.py` 重新生成 `rules/`。
+6. 合并。
 
 PR 上有你的手动提交时，下周的审计不会覆盖它；合并或关闭后才会生成新的审计 PR。
 
