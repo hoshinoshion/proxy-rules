@@ -48,6 +48,7 @@ PARKING_IP_COUNT: dict[str, int] = defaultdict(int)
 CRTSH_CERTS = 25    # 每个查询最多下载的证书数
 CRTSH_BUDGET = 480  # 每个服务的 crt.sh 总耗时上限（秒），crt.sh 经常很慢，超时就跳过剩下的
 CERTSPOTTER_PAGES = 5  # crt.sh 失败时改用 Cert Spotter，每个域名最多翻几页（免费接口每小时次数有限）
+CERTSPOTTER_LIMITED: list[str] = []
 FORCE_CERTSPOTTER = False  # --certspotter：跳过 crt.sh，只用 Cert Spotter（测试备用来源用）
 
 
@@ -271,6 +272,9 @@ def cert_sans(cert_id: int) -> list[str]:
 def certspotter(domain: str, f: Finding) -> list[list[str]] | None:
     """Cert Spotter（SSLMate）证书透明日志接口，crt.sh 不可用时的备用来源。
     直接返回每张未过期证书的 SAN 域名列表，不用再逐张下载；失败返回 None。"""
+    if CERTSPOTTER_LIMITED:
+        f.errors.append(f"Cert Spotter 本小时查询次数已用完，跳过 {domain}（可设置 CERTSPOTTER_API_KEY 放宽额度）")
+        return None
     certs: list[list[str]] = []
     after = None
     for page in range(CERTSPOTTER_PAGES):
@@ -283,10 +287,13 @@ def certspotter(domain: str, f: Finding) -> list[list[str]] | None:
                                     timeout=60, retries=1,
                                     headers={"Authorization": f"Bearer {key}"} if key else None) or "[]")
         except Exception as e:
+            print(f"  Cert Spotter {domain}: 第 {page + 1} 页失败 {e}", file=sys.stderr)
+            if "429" in str(e):
+                CERTSPOTTER_LIMITED.append(domain)  # 本小时额度用完，后面的域名不再尝试
             if not certs:
                 f.errors.append(f"Cert Spotter 查询 {domain} 也失败：{e}")
                 return None
-            break  # 已拿到部分结果（多半是触发了每小时次数限制），用已有的
+            break  # 已拿到部分结果，用已有的
         if not rows:
             break
         certs += [r.get("dns_names") or [] for r in rows]
