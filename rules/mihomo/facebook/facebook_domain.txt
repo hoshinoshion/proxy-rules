@@ -1,10 +1,8 @@
 # NAME: Facebook
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: messenger
-# DOMAIN: 1
 # DOMAIN-SUFFIX: 22
-# TOTAL: 23
-fbcdn-a.akamaihd.net
+# TOTAL: 22
 +.facebook.com
 +.facebook.net
 +.fb.com

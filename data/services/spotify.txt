@@ -30,7 +30,6 @@ domain,audio4-ak-spotify-com.akamaized.net
 domain,heads-ak-spotify-com.akamaized.net
 domain,heads4-ak-spotify-com.akamaized.net
 domain,spotify.map.fastly.net
-domain,spotify.map.fastlylb.net
 domain,cdn-spotify-experiments.conductrics.com
 
 # 品牌 / 企业站点
