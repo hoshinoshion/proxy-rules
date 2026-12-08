@@ -123,3 +123,5 @@ blue-archive-jp,jp-sdk-api.bluearchive.help  # 社区翻译项目自建的代理
 blue-archive-global,nxm-asia-bagl.nexon.com  # 抓包教程中的示例地区，实测不存在
 blue-archive-global,nxm-global-bagl.nexon.com  # 同上
 blue-archive-global,nxm-na-bagl.nexon.com  # 同上
+facebook,fbcdn-a.akamaihd.net  # 旧的 Akamai 上的 Facebook CDN，2026-12 复查时已解析不到
+*,facebookbrand.net  # 品牌素材站，解析到 Meta 统一跳转 IP（57.144.x.141）
