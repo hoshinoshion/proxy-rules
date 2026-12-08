@@ -47,8 +47,8 @@ PARKING_IP_MIN = 10  # 单来源候选中有这么多个解析到同一 IP，就
 PARKING_IP_COUNT: dict[str, int] = defaultdict(int)
 CRTSH_CERTS = 25    # 每个查询最多下载的证书数
 CRTSH_BUDGET = 480  # 每个服务的 crt.sh 总耗时上限（秒），crt.sh 经常很慢，超时就跳过剩下的
-CERTSPOTTER_PAGES = 5
-FORCE_CERTSPOTTER = False  # --certspotter：跳过 crt.sh，只用 Cert Spotter（测试备用来源用）  # crt.sh 失败时改用 Cert Spotter，每个域名最多翻几页（免费接口每小时次数有限）
+CERTSPOTTER_PAGES = 5  # crt.sh 失败时改用 Cert Spotter，每个域名最多翻几页（免费接口每小时次数有限）
+FORCE_CERTSPOTTER = False  # --certspotter：跳过 crt.sh，只用 Cert Spotter（测试备用来源用）
 
 
 @dataclass
