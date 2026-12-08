@@ -23,7 +23,7 @@
 ```json
 "netflix": {
   "sources": {"v2fly": "netflix", "metacubex": "netflix", "blackmatrix7": "Netflix", "acl4ssr": "Netflix", "sukka": "Netflix"},
-  "crtsh": {"org": "Netflix, Inc."},
+  "crtsh": {"names": ["netflix.com"], "org": "Netflix, Inc."},
   "asn_owner": ["netflix", "nflx", "as-ssi"],
   "min_votes": 2
 }
@@ -32,8 +32,8 @@
 | 字段 | 含义 |
 | --- | --- |
 | `sources` | 来源名 → 该来源里的文件名 / 服务名。可用来源见 `scripts/sources.py` 的 `SOURCES` |
-| `crtsh.org` | 证书主体里的组织名，用于在 crt.sh 上按组织搜索 |
-| `crtsh.domains` | 可选，额外按 `%.<域名>` 搜索 |
+| `crtsh.names` | 在 crt.sh 上搜索包含这些域名的证书 |
+| `crtsh.org` | 可选，再按证书主体里的组织名搜索（大公司证书太多时 crt.sh 会超时，此时只用 `names`） |
 | `asn_owner` | ASN 登记信息里应包含的关键词，不含时提示 ASN 可能易主 |
 | `min_votes` | 至少几个来源组收录才自动加入，默认 2 |
 | `mode: "verify"` | 只核对现有条目，不增加（广告规则用） |
@@ -43,8 +43,8 @@
 | 检查 | 会自动写进 PR | 只列在报告里 |
 | --- | --- | --- |
 | 多来源对比 | 至少 2 个来源组都收录、DNS 能解析、且不在其他规则和忽略清单里的域名 | 只有 1 个来源组收录的域名；上游的关键词规则；上游有、本仓库 ASN 没覆盖的 IP 段；只有本仓库收录的条目 |
-| 证书透明日志 | — | 以该公司名义签发的证书里出现、但还没有规则覆盖的域名 |
-| DNS 存活 | Cloudflare 和 Google 两个解析器复查后都返回 NXDOMAIN（域名已不存在）的条目会被删除 | 域名服务器指向停放服务（可能已过期转手）；NXDOMAIN 数量异常时一律不删 |
+| 证书透明日志 | — | 下载该服务最近签发的证书（每个查询最多 25 张），读出证书里的全部域名（SAN）。同一张证书里出现、但还没有任何规则覆盖的域名就是候选，比如 `*.facebook.com` 的证书里同时写着 `*.fbcdn.net` |
+| DNS 存活 | Cloudflare 和 Google 两个解析器复查后都返回 NXDOMAIN 时删除：`domain` 条目，以及本身就是可注册域名（如 `example.com`）的 `suffix` 条目 | 子域名形式的 `suffix` 条目（如 `ad.xiaomi.com`）解析不到：不少 CDN 的权威 DNS 对「只有下级记录」的名字也回 NXDOMAIN，所以只报告；域名服务器指向停放服务（可能已过期转手）；NXDOMAIN 数量异常时一律不删 |
 | 广告规则核对 | 从不自动增加 | 已经不在任何上游广告列表里的条目 |
 | ASN 归属 | — | ASN 登记的组织名对不上 |
 
