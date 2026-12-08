@@ -5,11 +5,17 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: "0 3 * * 1" # 每周一 03:00 UTC 刷新 ASN 前缀
+    - cron: "0 3 * * 1" # 每周一 03:00 UTC（北京时间 11:00）自动审计
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只运行审计、在运行摘要里看报告，不推送、不开 PR"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   check:
@@ -28,28 +34,79 @@ jobs:
       - name: 校验源文件，确认 rules/ 已是最新
         run: python3 scripts/build.py --check
 
-  refresh:
+  audit:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: auto/weekly-audit
     steps:
       # 仓库使用 SHA-256 对象格式，actions/checkout 会按 sha1 初始化而无法拉取，故手动 clone
       - name: Checkout
         env:
           TOKEN: ${{ github.token }}
-          REF: ${{ github.head_ref || github.ref_name }}
+          REF: ${{ github.ref_name }}
         run: git clone --depth 1 --branch "$REF" "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" .
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 刷新 ASN 前缀并重新生成规则
+      - name: 刷新 ASN 前缀
+        run: python3 scripts/update_asn.py
+      - name: 多来源对比、证书透明日志、DNS 存活检查
+        id: audit
+        run: python3 scripts/audit.py --apply --report reports/audit.md --full-report "$RUNNER_TEMP/audit-full.md"
+      - name: 重新生成规则
+        run: python3 scripts/build.py
+      - name: 运行摘要
+        if: always()
         run: |
-          python3 scripts/update_asn.py
-          python3 scripts/build.py
-      - name: 有变化则提交
+          if [ -f "$RUNNER_TEMP/audit-full.md" ]; then cat "$RUNNER_TEMP/audit-full.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          echo; git status --short
+      - name: 推送到 auto/weekly-audit 并开 PR（等你审核，不会自动合并）
+        if: github.ref_name == 'main' && !inputs.dry_run
+        env:
+          ACTIONABLE: ${{ steps.audit.outputs.actionable }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          if git diff --quiet; then echo "无变化"; exit 0; fi
+          if [ -z "$(git status --porcelain -- data rules)" ] && [ "$ACTIONABLE" != "true" ]; then
+            echo "规则没有变化，也没有需要处理的发现"; exit 0
+          fi
+
+          # 已有未合并的审计 PR 且你在上面提交过修改时，不覆盖你的修改
+          PR=$(gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:$BRANCH" --jq '.[0].number // empty')
+          if [ -n "$PR" ]; then
+            HUMAN=$(gh api "repos/$REPO/pulls/$PR/commits?per_page=100" --jq '[.[] | select(.author.login != "github-actions[bot]")] | length')
+            if [ "$HUMAN" != "0" ]; then
+              echo "::warning::PR #$PR 里有手动提交，本周不覆盖。合并或关闭它之后，下周会生成新的审计 PR。"
+              exit 0
+            fi
+          fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/asn rules
-          git commit -m "chore: 刷新 ASN 前缀 $(date -u +%F)"
-          git push
+          git checkout -B "$BRANCH"
+          git add -A data rules reports
+          git commit -m "chore: 每周规则审计 $(date -u +%F)"
+          git push -f origin "$BRANCH"
+
+          {
+            echo "每周自动审计（$(date -u +%F)）。**请审核后再合并**：多来源一致收录的新域名和已失效的域名已经写进本 PR，证书透明日志的发现只列在报告里。"
+            echo
+            echo "- 不该收录的条目：在本 PR 里删掉那一行，并把它加到 \`data/audit/ignore.txt\`，以后就不会再被提议。"
+            echo "- 本 PR 由 GitHub Actions 创建，不会自动触发 check 任务；规则文件已在审计任务中重新生成。"
+            echo "- 完整报告（含单一来源、关键词、IP 段等参考信息）：[运行摘要]($RUN_URL)"
+            echo
+            sed '1,3d' reports/audit.md | head -c 60000
+          } > "$RUNNER_TEMP/body.md"
+
+          if [ -n "$PR" ]; then
+            gh api -X PATCH "repos/$REPO/pulls/$PR" -F body=@"$RUNNER_TEMP/body.md" --silent
+            echo "已更新 PR #$PR"
+          else
+            gh api -X POST "repos/$REPO/pulls" -f title="每周规则审计 $(date -u +%F)" -f head="$BRANCH" -f base=main \
+              -F body=@"$RUNNER_TEMP/body.md" --jq '.html_url' || {
+              echo "::error::开 PR 失败。请在仓库 Settings → Actions → General → Workflow permissions 勾选「Allow GitHub Actions to create and approve pull requests」。分支 $BRANCH 已推送，可手动开 PR。"
+              exit 1
+            }
+          fi

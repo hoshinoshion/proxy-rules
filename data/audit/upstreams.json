@@ -1,0 +1,41 @@
+{
+  "_说明": "每个服务对应的上游来源与证书透明日志查询。字段含义见 docs/audit.md。",
+  "services": {
+    "netflix": {
+      "sources": {"v2fly": "netflix", "metacubex": "netflix", "blackmatrix7": "Netflix", "acl4ssr": "Netflix", "sukka": "Netflix", "metacubex-ip": "netflix"},
+      "crtsh": {"org": "Netflix, Inc."},
+      "asn_owner": ["netflix", "nflx", "as-ssi"]
+    },
+    "spotify": {
+      "sources": {"v2fly": "spotify", "metacubex": "spotify", "blackmatrix7": "Spotify", "acl4ssr": "Spotify", "sukka": "Spotify"},
+      "crtsh": {"org": "Spotify AB"}
+    },
+    "facebook": {
+      "sources": {"v2fly": "facebook", "metacubex": "facebook", "blackmatrix7": "Facebook", "acl4ssr": "Facebook"}
+    },
+    "messenger": {
+      "sources": {"v2fly": "messenger", "metacubex": "messenger"}
+    },
+    "instagram": {
+      "sources": {"v2fly": "instagram", "metacubex": "instagram", "blackmatrix7": "Instagram", "acl4ssr": "Instagram"}
+    },
+    "whatsapp": {
+      "sources": {"v2fly": "whatsapp", "metacubex": "whatsapp", "blackmatrix7": "Whatsapp", "acl4ssr": "Whatsapp"}
+    },
+    "threads": {
+      "sources": {"v2fly": "threads", "metacubex": "threads", "blackmatrix7": "Threads"}
+    },
+    "quest": {
+      "sources": {"v2fly": "oculus", "metacubex": "oculus"}
+    },
+    "meta": {
+      "sources": {"v2fly": "meta", "metacubex": "meta", "metacubex-ip": "facebook"},
+      "crtsh": {"org": "Meta Platforms, Inc."},
+      "asn_owner": ["facebook", "meta"]
+    },
+    "ads": {
+      "mode": "verify",
+      "sources": {"stevenblack": "hosts", "anti-ad": "anti-ad-domains", "loyalsoldier": "reject", "v2fly-ads": "category-ads-all"}
+    }
+  }
+}
