@@ -23,6 +23,7 @@ suffix,fbcdn.com
 suffix,fbcdn.net
 suffix,fbsbx.com
 suffix,fbsbx.net
+suffix,fbcdn-a.akamaihd.net
 
 # 内部网络 / 邮件 / 账号
 suffix,tfbnw.net

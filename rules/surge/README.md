@@ -10,7 +10,7 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
-| [广告](./ads/) | 精简广告拦截：主流广告联盟、程序化广告交易平台、移动广告 SDK 与国内常见广告平台 | 54 | [ads.list](./ads/ads.list) |
+| [广告](./ads/) | 精简广告拦截：主流广告联盟、程序化广告交易平台、移动广告 SDK 与国内常见广告平台 | 71 | [ads.list](./ads/ads.list) |
 
 ## 流媒体
 
@@ -22,14 +22,14 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
-| [Spotify](./spotify/) | Spotify 网页、客户端、API 与音频 CDN | 31 | [spotify.list](./spotify/spotify.list) |
+| [Spotify](./spotify/) | Spotify 网页、客户端、API 与音频 CDN | 34 | [spotify.list](./spotify/spotify.list) |
 
 ## 社交
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
-| [Meta](./meta/)（合集） | Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Quest（Oculus）与 Meta 自有 IP 段 | 191 | [meta.list](./meta/meta.list) |
-| [Facebook](./facebook/) | Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger） | 26 | [facebook.list](./facebook/facebook.list) |
+| [Meta](./meta/)（合集） | Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Quest（Oculus）与 Meta 自有 IP 段 | 193 | [meta.list](./meta/meta.list) |
+| [Facebook](./facebook/) | Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger） | 27 | [facebook.list](./facebook/facebook.list) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 14 | [instagram.list](./instagram/instagram.list) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 5 | [messenger.list](./messenger/messenger.list) |
 | [Meta AI](./meta-ai/) | Meta AI 助手、Llama 官网与 AI 生成内容 CDN | 6 | [meta-ai.list](./meta-ai/meta-ai.list) |
@@ -41,7 +41,7 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
-| [蔚蓝档案 国际服](./blue-archive-global/) | Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 / 欧服等地区）：官网、游戏服务器、资源 CDN 与 Nexon 登录 / 反作弊 | 19 | [blue-archive-global.list](./blue-archive-global/blue-archive-global.list) |
+| [蔚蓝档案 国际服](./blue-archive-global/) | Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 / 欧服等地区）：官网、游戏服务器、资源 CDN 与 Nexon 登录 / 反作弊 | 21 | [blue-archive-global.list](./blue-archive-global/blue-archive-global.list) |
 | [蔚蓝档案 日服](./blue-archive-jp/) | Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游戏服务器、资源下载、公告与 Yostar 登录 SDK | 4 | [blue-archive-jp.list](./blue-archive-jp/blue-archive-jp.list) |
 
 ## 说明

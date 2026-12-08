@@ -75,6 +75,7 @@ rules/                     # 生成产物（勿手改）
 ## 维护流程
 
 - **新增规则**：新建 `data/services/<规则>.txt`，运行 `python3 scripts/update_asn.py && python3 scripts/build.py`，提交源文件和 `rules/`。
+- **选数据源**：新增或复查规则时，针对该服务**广泛寻找最合适的数据源**，不局限于项目已经用过的来源：服务的官方文档（网络 / 防火墙要求、ISP 说明）、公司域名归属数据、专门维护该服务或游戏的社区列表和工具（抓包记录、资源下载器、私服的转发列表）等。合适的来源加进 [`data/audit/upstreams.json`](data/audit/upstreams.json) 参与每周审计，并在规则源文件的 `@source` 里写明（会出现在规则的 README 中）。做法见 [docs/audit.md#选择数据源](docs/audit.md#选择数据源)。
 - **做合集**：在合集源文件里写 `include,<规则>`，如 [`meta.txt`](data/services/meta.txt)。
 - **新增工具**：在 `scripts/build.py` 中写一个 `Target` 子类并加入 `TARGETS`。
 - **自动审计**：GitHub Actions 每周一刷新 ASN 前缀，并做多来源对比、证书透明日志发现和 DNS 存活检查，有变化就开 PR（分支 `auto/weekly-audit`）等你审核，不会自动合并。详见 [docs/audit.md](docs/audit.md)。
@@ -84,7 +85,9 @@ rules/                     # 生成产物（勿手改）
 ## 数据来源
 
 - 域名：[v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)、[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR)、[SukkaW/Surge](https://github.com/SukkaW/Surge)，多来源交叉对比、人工核对后整理
-- 广告规则核对：[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
+- 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar)（按公司整理的自有域名）
+- 各服务的官方文档、专门的社区列表与工具：写在每个规则的 README「数据来源」里
+- 广告规则核对：[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)、[Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
 - 新域名发现：[crt.sh](https://crt.sh) 证书透明日志、用户提供的请求日志
 - 域名存活：Cloudflare / Google DNS-over-HTTPS
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)

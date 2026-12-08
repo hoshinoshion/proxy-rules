@@ -1,9 +1,9 @@
 # NAME: 蔚蓝档案 国际服
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 15
+# DOMAIN: 17
 # DOMAIN-SUFFIX: 3
 # PROCESS-NAME: 1
-# TOTAL: 19
+# TOTAL: 21
 payload:
   - DOMAIN,nxm-eu-bagl.nexon.com
   - DOMAIN,nxm-ios-bagl.nexon.com
@@ -16,6 +16,8 @@ payload:
   - DOMAIN,m-api.nexon.com
   - DOMAIN,public.api.nexon.com
   - DOMAIN,api-pub.nexon.com
+  - DOMAIN,api-patch.nexon.com
+  - DOMAIN,platform.gamescale.nexon.com
   - DOMAIN,gtable.inface.nexon.com
   - DOMAIN,config.na.nexon.com
   - DOMAIN,sdk-push.mp.nexon.com

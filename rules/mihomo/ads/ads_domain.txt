@@ -1,9 +1,10 @@
 # NAME: 广告
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 8
-# DOMAIN-SUFFIX: 46
-# TOTAL: 54
+# DOMAIN: 9
+# DOMAIN-SUFFIX: 62
+# TOTAL: 71
 adservice.google.com
+an.yandex.ru
 an.facebook.com
 adsmind.gdtimg.com
 pos.baidu.com
@@ -32,8 +33,20 @@ mobads-logs.baidu.com
 +.media.net
 +.teads.tv
 +.smaato.net
++.indexww.com
++.smartadserver.com
++.improvedigital.com
++.contextweb.com
++.lijit.com
++.gumgum.com
++.spotxchange.com
++.bidr.io
++.yandexadexchange.net
 +.taboola.com
 +.outbrain.com
++.zemanta.com
++.revcontent.com
++.mgid.com
 +.moatads.com
 +.scorecardresearch.com
 +.quantserve.com
@@ -48,6 +61,10 @@ mobads-logs.baidu.com
 +.inmobi.com
 +.chartboost.com
 +.supersonicads.com
++.inner-active.mobi
++.rayjump.com
++.tapjoyads.com
++.startappservice.com
 +.gdt.qq.com
 +.e.qq.com
 +.pangolin-sdk-toutiao.com

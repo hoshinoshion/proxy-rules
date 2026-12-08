@@ -16,15 +16,15 @@ Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger）
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 22 |
+| DOMAIN-SUFFIX | 23 |
 | PROCESS-NAME | 4 |
-| **合计** | **26** |
+| **合计** | **27** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [facebook.list](./facebook.list) | RULE-SET | 26 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/facebook/facebook.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/facebook/facebook.list) |
+| [facebook.list](./facebook.list) | RULE-SET | 27 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/facebook/facebook.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/facebook/facebook.list) |
 
 ## 使用
 

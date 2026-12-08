@@ -1,10 +1,11 @@
 # NAME: 广告
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 8
-# DOMAIN-SUFFIX: 46
-# TOTAL: 54
+# DOMAIN: 9
+# DOMAIN-SUFFIX: 62
+# TOTAL: 71
 payload:
   - DOMAIN,adservice.google.com
+  - DOMAIN,an.yandex.ru
   - DOMAIN,an.facebook.com
   - DOMAIN,adsmind.gdtimg.com
   - DOMAIN,pos.baidu.com
@@ -33,8 +34,20 @@ payload:
   - DOMAIN-SUFFIX,media.net
   - DOMAIN-SUFFIX,teads.tv
   - DOMAIN-SUFFIX,smaato.net
+  - DOMAIN-SUFFIX,indexww.com
+  - DOMAIN-SUFFIX,smartadserver.com
+  - DOMAIN-SUFFIX,improvedigital.com
+  - DOMAIN-SUFFIX,contextweb.com
+  - DOMAIN-SUFFIX,lijit.com
+  - DOMAIN-SUFFIX,gumgum.com
+  - DOMAIN-SUFFIX,spotxchange.com
+  - DOMAIN-SUFFIX,bidr.io
+  - DOMAIN-SUFFIX,yandexadexchange.net
   - DOMAIN-SUFFIX,taboola.com
   - DOMAIN-SUFFIX,outbrain.com
+  - DOMAIN-SUFFIX,zemanta.com
+  - DOMAIN-SUFFIX,revcontent.com
+  - DOMAIN-SUFFIX,mgid.com
   - DOMAIN-SUFFIX,moatads.com
   - DOMAIN-SUFFIX,scorecardresearch.com
   - DOMAIN-SUFFIX,quantserve.com
@@ -49,6 +62,10 @@ payload:
   - DOMAIN-SUFFIX,inmobi.com
   - DOMAIN-SUFFIX,chartboost.com
   - DOMAIN-SUFFIX,supersonicads.com
+  - DOMAIN-SUFFIX,inner-active.mobi
+  - DOMAIN-SUFFIX,rayjump.com
+  - DOMAIN-SUFFIX,tapjoyads.com
+  - DOMAIN-SUFFIX,startappservice.com
   - DOMAIN-SUFFIX,gdt.qq.com
   - DOMAIN-SUFFIX,e.qq.com
   - DOMAIN-SUFFIX,pangolin-sdk-toutiao.com

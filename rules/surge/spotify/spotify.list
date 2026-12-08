@@ -1,10 +1,10 @@
 # NAME: Spotify
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 6
-# DOMAIN-SUFFIX: 21
+# DOMAIN-SUFFIX: 24
 # DOMAIN-KEYWORD: 1
 # PROCESS-NAME: 3
-# TOTAL: 31
+# TOTAL: 34
 DOMAIN,audio-ak-spotify-com.akamaized.net
 DOMAIN,audio4-ak-spotify-com.akamaized.net
 DOMAIN,heads-ak-spotify-com.akamaized.net
@@ -32,6 +32,9 @@ DOMAIN-SUFFIX,spotifyforbrands.com
 DOMAIN-SUFFIX,spotifyforvendors.com
 DOMAIN-SUFFIX,spotifyjobs.com
 DOMAIN-SUFFIX,spotifynewsroom.jp
+DOMAIN-SUFFIX,megaphone.fm
+DOMAIN-SUFFIX,megaphone.link
+DOMAIN-SUFFIX,anchor.fm
 DOMAIN-KEYWORD,spotify
 PROCESS-NAME,com.spotify.music
 PROCESS-NAME,Spotify.exe

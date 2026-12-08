@@ -16,17 +16,17 @@ Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、M
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 53 |
+| DOMAIN-SUFFIX | 55 |
 | IP-CIDR | 81 |
 | IP-CIDR6 | 45 |
 | PROCESS-NAME | 12 |
-| **合计** | **191** |
+| **合计** | **193** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [meta.list](./meta.list) | RULE-SET | 191 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/meta/meta.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/meta/meta.list) |
+| [meta.list](./meta.list) | RULE-SET | 193 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/meta/meta.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/meta/meta.list) |
 
 ## 使用
 
@@ -44,4 +44,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 数据来源
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/meta)（人工筛选）
+- 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Facebook%2C%20Inc..json)
+- 官方：Meta 开发者支持建议按 [AS32934 的路由](https://communityforums.atmeta.com/discussions/dev-unity/firewall-rule-sets/818396) 放行 Meta 服务器；IP 段交叉核对 [MetaCubeX geoip](https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geoip/facebook.list)
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
