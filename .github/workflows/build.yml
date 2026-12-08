@@ -1,0 +1,45 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1" # 每周一 03:00 UTC 刷新 ASN 前缀
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 校验源文件，确认 rules/ 已是最新
+        run: python3 scripts/build.py --check
+
+  refresh:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 刷新 ASN 前缀并重新生成规则
+        run: |
+          python3 scripts/update_asn.py
+          python3 scripts/build.py
+      - name: 有变化则提交
+        run: |
+          if git diff --quiet; then echo "无变化"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/asn rules
+          git commit -m "chore: 刷新 ASN 前缀 $(date -u +%F)"
+          git push

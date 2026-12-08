@@ -1,0 +1,40 @@
+# NAME: Spotify
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 7
+# DOMAIN-SUFFIX: 22
+# DOMAIN-KEYWORD: 1
+# PROCESS-NAME: 3
+# TOTAL: 33
+DOMAIN,audio-ak-spotify-com.akamaized.net
+DOMAIN,audio4-ak-spotify-com.akamaized.net
+DOMAIN,heads-ak-spotify-com.akamaized.net
+DOMAIN,heads4-ak-spotify-com.akamaized.net
+DOMAIN,spotify.map.fastly.net
+DOMAIN,spotify.map.fastlylb.net
+DOMAIN,cdn-spotify-experiments.conductrics.com
+DOMAIN-SUFFIX,spotify.com
+DOMAIN-SUFFIX,spotify.link
+DOMAIN-SUFFIX,spotify.app.link
+DOMAIN-SUFFIX,spoti.fi
+DOMAIN-SUFFIX,tospotify.com
+DOMAIN-SUFFIX,spotilocal.com
+DOMAIN-SUFFIX,spotifycodes.com
+DOMAIN-SUFFIX,spotify-everywhere.com
+DOMAIN-SUFFIX,scdn.co
+DOMAIN-SUFFIX,pscdn.co
+DOMAIN-SUFFIX,spotifycdn.com
+DOMAIN-SUFFIX,spotifycdn.net
+DOMAIN-SUFFIX,spotify.com.edgesuite.net
+DOMAIN-SUFFIX,spotify-com.akamaized.net
+DOMAIN-SUFFIX,byspotify.com
+DOMAIN-SUFFIX,lifeatspotify.com
+DOMAIN-SUFFIX,spotify.design
+DOMAIN-SUFFIX,spotifycharts.com
+DOMAIN-SUFFIX,spotifyforbrands.com
+DOMAIN-SUFFIX,spotifyforvendors.com
+DOMAIN-SUFFIX,spotifyjobs.com
+DOMAIN-SUFFIX,spotifynewsroom.jp
+DOMAIN-KEYWORD,spotify
+PROCESS-NAME,com.spotify.music
+PROCESS-NAME,Spotify.exe
+PROCESS-NAME,Spotify

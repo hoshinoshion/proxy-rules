@@ -1,0 +1,56 @@
+# Netflix
+# 来源参考：
+#   - v2fly/domain-list-community data/netflix
+#   - blackmatrix7/ios_rule_script rule/Surge/Netflix
+#   - ASN 前缀：ipverse/asn-ip（由 scripts/update_asn.py 刷新到 data/asn/）
+#
+# 语法：<类型>,<值>  类型见 README「源文件格式」
+
+# 主站 / API
+suffix,netflix.com
+suffix,netflix.net
+suffix,netflix.ca
+suffix,netflix.com.au
+suffix,netflixstudios.com
+suffix,netflixinvestor.com
+suffix,netflixtechblog.com
+suffix,fast.com
+
+# 静态资源 / 图片 / 视频 CDN（Open Connect）
+suffix,nflxext.com
+suffix,nflximg.com
+suffix,nflximg.net
+suffix,nflxsearch.net
+suffix,nflxso.net
+suffix,nflxvideo.net
+suffix,netflix.com.edgesuite.net
+
+# 客户端 DNS / 区域探测
+suffix,netflixdnstest0.com
+suffix,netflixdnstest1.com
+suffix,netflixdnstest2.com
+suffix,netflixdnstest3.com
+suffix,netflixdnstest4.com
+suffix,netflixdnstest5.com
+suffix,netflixdnstest6.com
+suffix,netflixdnstest7.com
+suffix,netflixdnstest8.com
+suffix,netflixdnstest9.com
+suffix,netflixdnstest10.com
+
+# 托管在 AWS 上的 API 入口（NLB 主机名随区域变化，只能用关键词匹配）
+keyword,apiproxy-device-prod-nlb-
+keyword,apiproxy-website-nlb-prod-
+keyword,dualstack.apiproxy-
+keyword,dualstack.ichnaea-web-
+
+# 支付风控
+domain,h-netflix.online-metrix.net
+
+# IP：Netflix 自有 ASN（Open Connect 缓存节点及公司网络）
+asn,2906
+asn,40027
+asn,55095
+
+# 进程
+process,com.netflix.mediaclient

@@ -1,0 +1,51 @@
+# Spotify
+# 来源参考：
+#   - v2fly/domain-list-community data/spotify
+#   - blackmatrix7/ios_rule_script rule/Surge/Spotify
+# 说明：Spotify 的 AS8403 目前不宣告任何前缀（服务托管在 Google Cloud 与第三方 CDN），
+#       因此不提供 IP 规则，完全依赖域名匹配。
+#
+# 语法：<类型>,<值>  类型见 README「源文件格式」
+
+# 主站 / API / 客户端
+suffix,spotify.com
+suffix,spotify.link
+suffix,spotify.app.link
+suffix,spoti.fi
+suffix,tospotify.com
+suffix,spotilocal.com
+suffix,spotifycodes.com
+suffix,spotify-everywhere.com
+
+# 静态资源 / 音频 CDN
+suffix,scdn.co
+suffix,pscdn.co
+suffix,spotifycdn.com
+suffix,spotifycdn.net
+suffix,spotify.com.edgesuite.net
+suffix,spotify-com.akamaized.net
+domain,audio-ak-spotify-com.akamaized.net
+domain,audio4-ak-spotify-com.akamaized.net
+domain,heads-ak-spotify-com.akamaized.net
+domain,heads4-ak-spotify-com.akamaized.net
+domain,spotify.map.fastly.net
+domain,spotify.map.fastlylb.net
+domain,cdn-spotify-experiments.conductrics.com
+
+# 品牌 / 企业站点
+suffix,byspotify.com
+suffix,lifeatspotify.com
+suffix,spotify.design
+suffix,spotifycharts.com
+suffix,spotifyforbrands.com
+suffix,spotifyforvendors.com
+suffix,spotifyjobs.com
+suffix,spotifynewsroom.jp
+
+# 兜底：区域性 CDN 主机名多含 spotify
+keyword,spotify
+
+# 进程（Android 包名 / Windows / macOS）
+process,com.spotify.music
+process,Spotify.exe
+process,Spotify

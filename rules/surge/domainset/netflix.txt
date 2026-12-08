@@ -1,0 +1,33 @@
+# NAME: Netflix
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# ASN: AS2906, AS40027, AS55095
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 26
+# TOTAL: 27
+h-netflix.online-metrix.net
+.netflix.com
+.netflix.net
+.netflix.ca
+.netflix.com.au
+.netflixstudios.com
+.netflixinvestor.com
+.netflixtechblog.com
+.fast.com
+.nflxext.com
+.nflximg.com
+.nflximg.net
+.nflxsearch.net
+.nflxso.net
+.nflxvideo.net
+.netflix.com.edgesuite.net
+.netflixdnstest0.com
+.netflixdnstest1.com
+.netflixdnstest2.com
+.netflixdnstest3.com
+.netflixdnstest4.com
+.netflixdnstest5.com
+.netflixdnstest6.com
+.netflixdnstest7.com
+.netflixdnstest8.com
+.netflixdnstest9.com
+.netflixdnstest10.com
