@@ -2,7 +2,7 @@
 
 # 蔚蓝档案 国际服
 
-Blue Archive 国际服（Nexon 运营，含亚服、台港澳、韩服、北美、欧服）：官网、游戏服务器、资源 CDN 与 Nexon 登录 / 反作弊
+Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 / 欧服等地区）：官网、游戏服务器、资源 CDN 与 Nexon 登录 / 反作弊
 
 | 项目 | 内容 |
 | --- | --- |
@@ -14,17 +14,17 @@ Blue Archive 国际服（Nexon 运营，含亚服、台港澳、韩服、北美�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 18 |
+| DOMAIN | 15 |
 | DOMAIN-SUFFIX | 3 |
 | PROCESS-NAME | 1 |
-| **合计** | **22** |
+| **合计** | **19** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [blue-archive-global.yaml](./blue-archive-global.yaml) | classical | 22 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/blue-archive-global/blue-archive-global.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/blue-archive-global/blue-archive-global.yaml) |
-| [blue-archive-global_domain.txt](./blue-archive-global_domain.txt) | domain | 21 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/blue-archive-global/blue-archive-global_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/blue-archive-global/blue-archive-global_domain.txt) |
+| [blue-archive-global.yaml](./blue-archive-global.yaml) | classical | 19 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/blue-archive-global/blue-archive-global.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/blue-archive-global/blue-archive-global.yaml) |
+| [blue-archive-global_domain.txt](./blue-archive-global_domain.txt) | domain | 18 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/blue-archive-global/blue-archive-global_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/blue-archive-global/blue-archive-global_domain.txt) |
 
 ## 使用
 

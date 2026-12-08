@@ -41,7 +41,7 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
-| [蔚蓝档案 国际服](./blue-archive-global/) | Blue Archive 国际服（Nexon 运营，含亚服、台港澳、韩服、北美、欧服）：官网、游戏服务器、资源 CDN 与 Nexon 登录 / 反作弊 | 22 | [blue-archive-global.list](./blue-archive-global/blue-archive-global.list) |
+| [蔚蓝档案 国际服](./blue-archive-global/) | Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 / 欧服等地区）：官网、游戏服务器、资源 CDN 与 Nexon 登录 / 反作弊 | 19 | [blue-archive-global.list](./blue-archive-global/blue-archive-global.list) |
 | [蔚蓝档案 日服](./blue-archive-jp/) | Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游戏服务器、资源下载、公告与 Yostar 登录 SDK | 4 | [blue-archive-jp.list](./blue-archive-jp/blue-archive-jp.list) |
 
 ## 说明

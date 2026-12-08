@@ -1,14 +1,11 @@
 # NAME: 蔚蓝档案 国际服
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 18
+# DOMAIN: 15
 # DOMAIN-SUFFIX: 3
-# TOTAL: 21
-nxm-asia-bagl.nexon.com
+# TOTAL: 18
 nxm-eu-bagl.nexon.com
-nxm-global-bagl.nexon.com
 nxm-ios-bagl.nexon.com
 nxm-kr-bagl.nexon.com
-nxm-na-bagl.nexon.com
 nxm-or-bagl.nexon.com
 nxm-th-bagl.nexon.com
 nxm-tw-bagl.nexon.com
