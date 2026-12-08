@@ -404,7 +404,7 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
     full=False 时只含需要处理的内容，且不含每周都会波动的数字，供提交到仓库、决定是否开 PR；
     full=True 时附带参考信息（单一来源、关键词、IP 段、抓取错误等），用于 Actions 运行摘要。
     """
-    verb = "已写入本 PR" if applied else "建议"
+    add_v, del_v = ("已加入", "已删除") if applied else ("建议加入", "建议删除")
     sections: list[str] = []
     actionable = False
 
@@ -419,24 +419,25 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
         f = findings[sid]
         body: list[str] = []
         if f.add:
-            body += [f"**{verb}加入**（多个独立来源一致收录，括号内为来源）：", ""]
+            body += [f"**{add_v}**（多个独立来源一致收录，括号内为来源）：", ""]
             body += [f"- `{k},{h}`（{'、'.join(s)}）" for k, h, s in f.add] + [""]
         if f.verified:
-            body += [f"**{verb}加入**（只有一个来源收录，但已自动验证属于该服务）：", ""]
+            body += [f"**{add_v}**（只有一个来源收录，但已自动验证属于该服务）：", ""]
             body += [f"- `{k},{h}`（{'、'.join(s)}；{ev}）" for k, h, s, ev in f.verified] + [""]
         if f.pending:
             body += ["**待你决定**（只有一个来源收录，域名有效，但无法自动确认归属）："
                      "确认属于该服务就加进 `data/services/`，否则加进 `data/audit/ignore.txt`", ""]
             body += cap([f"- `{k},{h}`（{'、'.join(s)}；{note}）" for k, h, s, note in f.pending]) + [""]
         if dead.get(sid):
-            body += [f"**{verb}删除**（两个 DNS 解析器复查均返回 NXDOMAIN，域名已不存在）：", ""]
+            body += [f"**{del_v}**（两个 DNS 解析器复查均返回 NXDOMAIN，域名已不存在）：", ""]
             body += [f"- `{x}`" for x in dead[sid]] + [""]
         if f.add_nxdomain:
             body += ["多来源收录但域名已不存在，未加入：" + "、".join(f"`{h}`" for h, _ in f.add_nxdomain), ""]
         why = {"nxdomain?": "NXDOMAIN（本次 NXDOMAIN 数量异常，未删除）",
                "nxdomain-sub": "本身解析不到（NXDOMAIN），但它是子域名后缀，下级域名可能仍在使用，未删除"}
         flagged = [f"- `{h}`：" + ("NS 指向域名停放服务 " + s.split(":", 1)[1] if s.startswith("parked") else why[s])
-                   for h, s in sorted(dns.items()) if (s.startswith("parked") or s in why) and h in own_hosts.get(sid, ())]
+                   for h, s in sorted(dns.items()) if (s.startswith("parked") or s in why) and h in own_hosts.get(sid, ())
+                   and h not in KEEP.get(sid, set()) | KEEP.get("*", set())]  # 已人工确认保留的不再提示
         if flagged:
             body += ["**DNS 异常，请人工确认**：", "", *flagged, ""]
         if f.crtsh:
@@ -471,9 +472,9 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
     n_dead = sum(len(v) for v in dead.values())
     out = ["# 规则审计报告", "", "<!-- 本文件由 scripts/audit.py 自动生成。方法说明见 docs/audit.md -->", "",
            "## 概要", "",
-           f"- {verb}加入：**{n_add}** 条（多来源一致，或单一来源但已验证归属）",
+           f"- {add_v}：**{n_add}** 条（多来源一致，或单一来源但已验证归属）",
            f"- 单一来源、待你决定：**{sum(len(f.pending) for f in findings.values())}** 条",
-           f"- 域名已不存在、{verb}删除：**{n_dead}** 条",
+           f"- {del_v}：**{n_dead}** 条（域名已不存在）",
            f"- 证书透明日志候选域名：{sum(len(f.crtsh) for f in findings.values())} 个（只报告）",
            f"- 广告规则中上游已不再收录的条目：{sum(len(f.unlisted) for f in findings.values())} 条（只报告）", ""]
     if not actionable:
@@ -482,6 +483,7 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
 
 
 own_hosts: dict[str, set[str]] = {}
+KEEP: dict[str, set[str]] = {}  # ignore.txt 中同时也是现有条目的域名：人工确认保留，不再报 DNS 异常
 
 
 def check_asn(cfgs: dict, resolved: dict[str, build.Service]) -> list[str]:
@@ -518,6 +520,7 @@ def main() -> int:
     targets = sorted((s for s in own if (not args.only or s in args.only)), key=lambda s: (len(resolved[s].includes), s))
     claimed: set[str] = set()
     ignore = load_ignore()
+    KEEP.update(ignore)
     rulesets = {s: ruleset_of(v) for s, v in resolved.items()}
     psl = PSL()
     findings: dict[str, Finding] = {}

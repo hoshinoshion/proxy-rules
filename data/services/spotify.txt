@@ -24,7 +24,6 @@ suffix,pscdn.co
 suffix,spotifycdn.com
 suffix,spotifycdn.net
 suffix,spotify.com.edgesuite.net
-suffix,spotify-com.akamaized.net
 domain,audio-ak-spotify-com.akamaized.net
 domain,audio4-ak-spotify-com.akamaized.net
 domain,heads-ak-spotify-com.akamaized.net
