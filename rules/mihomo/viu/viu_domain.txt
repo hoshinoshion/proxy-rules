@@ -1,10 +1,11 @@
 # NAME: Viu
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 3
+# DOMAIN: 4
 # DOMAIN-SUFFIX: 2
-# TOTAL: 5
+# TOTAL: 6
 d1k2us671qcoau.cloudfront.net
 d2anahhhmp1ffz.cloudfront.net
 dfp6rglgjqszk.cloudfront.net
+vuclipi-a.akamaihd.net
 +.viu.com
 +.viuapi.io

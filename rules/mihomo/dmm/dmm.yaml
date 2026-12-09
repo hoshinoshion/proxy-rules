@@ -1,11 +1,11 @@
 # NAME: DMM
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 1
-# DOMAIN-SUFFIX: 4
-# TOTAL: 5
+# DOMAIN-SUFFIX: 6
+# TOTAL: 6
 payload:
-  - DOMAIN,api-p.videomarket.jp
   - DOMAIN-SUFFIX,dmm.com
   - DOMAIN-SUFFIX,dmm.co.jp
   - DOMAIN-SUFFIX,dmmapis.com
   - DOMAIN-SUFFIX,dmm-extension.com
+  - DOMAIN-SUFFIX,navismithapis-cdn.com
+  - DOMAIN-SUFFIX,fanza.jp

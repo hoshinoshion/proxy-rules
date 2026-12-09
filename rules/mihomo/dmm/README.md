@@ -14,16 +14,15 @@ DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 1 |
-| DOMAIN-SUFFIX | 4 |
-| **合计** | **5** |
+| DOMAIN-SUFFIX | 6 |
+| **合计** | **6** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [dmm.yaml](./dmm.yaml) | classical | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/dmm/dmm.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/dmm/dmm.yaml) |
-| [dmm_domain.txt](./dmm_domain.txt) | domain | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/dmm/dmm_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/dmm/dmm_domain.txt) |
+| [dmm.yaml](./dmm.yaml) | classical | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/dmm/dmm.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/dmm/dmm.yaml) |
+| [dmm_domain.txt](./dmm_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/dmm/dmm_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/dmm/dmm_domain.txt) |
 
 ## 使用
 
@@ -66,7 +65,7 @@ rules:
 
 - **DMM 的大部分服务只允许日本 IP，请把本规则指向日本节点。**
 - **没有拆分 `dmm.com` 和 `dmm.co.jp`**：`dmm.com` 是一般向（DMM TV、游戏、电子书），`dmm.co.jp` 是成人向的 FANZA。两者共用同一个 DMM 账号、登录（`accounts.dmm.com` / `accounts.dmm.co.jp`）和点数，都只允许日本 IP，拆开后只要一边没指向日本节点，登录和购买就会出错。
-- `api-p.videomarket.jp` 是 DMM 集团的 VideoMarket 为 DMM TV 提供的接口；VideoMarket 自己的网站不在本规则里。
+- 其他规则仓库里的 `api-p.videomarket.jp`（VideoMarket 曾为 DMM TV 提供的接口）2026-12 已经不存在，没有收录。
 - 不收 blackmatrix7 里混入的游戏开发商官网（`alicesoft.com`、`akabeesoft*.com` 等）和动态域名服务 `ddo.jp`。个别游戏的服务器只用 IP 或自己的域名（如舰队 Collection），不在本规则里。
 
 ## 数据来源

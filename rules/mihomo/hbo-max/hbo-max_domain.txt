@@ -1,8 +1,9 @@
 # NAME: HBO Max
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 2
+# DOMAIN: 3
 # DOMAIN-SUFFIX: 7
-# TOTAL: 9
+# TOTAL: 10
+hbo.map.fastly.net
 hbomax-images.warnermediacdn.com
 wmff.warnermediacdn.com
 +.hbomax.com

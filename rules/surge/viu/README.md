@@ -14,16 +14,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 3 |
+| DOMAIN | 4 |
 | DOMAIN-SUFFIX | 2 |
 | PROCESS-NAME | 1 |
-| **合计** | **6** |
+| **合计** | **7** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [viu.list](./viu.list) | RULE-SET | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/viu/viu.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/viu/viu.list) |
+| [viu.list](./viu.list) | RULE-SET | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/viu/viu.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/viu/viu.list) |
 
 ## 使用
 

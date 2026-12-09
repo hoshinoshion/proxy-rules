@@ -18,6 +18,8 @@ suffix,viuapi.io
 domain,d1k2us671qcoau.cloudfront.net
 domain,d2anahhhmp1ffz.cloudfront.net
 domain,dfp6rglgjqszk.cloudfront.net
+# Vuclip（Viu 原公司名）在 Akamai 上的 CDN
+domain,vuclipi-a.akamaihd.net
 
 # 进程（Android 包名）
 process,com.vuclip.viu

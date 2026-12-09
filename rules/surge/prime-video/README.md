@@ -14,17 +14,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 14 |
+| DOMAIN | 15 |
 | DOMAIN-SUFFIX | 5 |
 | DOMAIN-KEYWORD | 1 |
 | PROCESS-NAME | 1 |
-| **合计** | **21** |
+| **合计** | **22** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [prime-video.list](./prime-video.list) | RULE-SET | 21 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/prime-video/prime-video.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/prime-video/prime-video.list) |
+| [prime-video.list](./prime-video.list) | RULE-SET | 22 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/prime-video/prime-video.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/prime-video/prime-video.list) |
 
 ## 使用
 
@@ -40,6 +40,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - **请把本规则指向你的 Prime Video 账号所属地区的节点**：Prime Video 按 IP 判断地区和片库，在账号所属地区以外可能无法播放或片库不同；中国大陆不提供服务。
 - **不收 `amazon.com` 等亚马逊购物主域名**，只收 Prime Video 专用的接口主机（`atv-ps*.amazon.*`、`atv-ext*.amazon.com`）。在 `amazon.com` / `amazon.co.jp` 等购物网站里的「Prime Video」页面观看时，网页本身走的是购物网站的域名，不在本规则里，请改用 `primevideo.com` 或 App。
+- 不收 `primevideo.tv`、`prime-video.com`、`amazonvideo.cc` 等品牌保护域名（只跳转到主站）。
 - 不收 `media-amazon.com`、`ssl-images-amazon.com`（亚马逊购物网站、IMDb 共用的图片 CDN，不限地区）和 `llnwd.net`（Limelight 的共用 CDN）；也不收中国的 `amazonprimevideo.cn`。
 - 含关键词 `avoddashs`，匹配名字形如 `*avoddashs*.akamaihd.net` 等的第三方 CDN 视频主机；使用 mihomo domain 规则集时这部分会缺失。
 

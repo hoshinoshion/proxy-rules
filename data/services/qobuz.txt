@@ -4,6 +4,7 @@
 @desc: 高解析度音乐流媒体与下载商店 Qobuz：网页版、App 接口与静态资源
 @url: https://www.qobuz.com
 @note: **请把本规则指向 Qobuz 提供服务的国家的节点**，最好是你账号注册的国家：Qobuz 按国家开通（2026-12 共 27 个：美国、加拿大、墨西哥、巴西、阿根廷、智利、哥伦比亚、日本、澳大利亚、新西兰和欧洲多数国家），不在列表里的地区（包括中国大陆、香港、台湾）无法使用。
+@note: 其他规则仓库里的 `static-qobuz.com` 2026-12 已经不存在（海外和国内 DNS 都是 NXDOMAIN），没有收录。
 @note: 音频文件的地址由 `www.qobuz.com` 的接口按次签发，地区限制在接口上判断。
 @note: 不收 `qobuz.fr`、`qobuz.de` 等各国品牌保护域名和 `cobuz.fr` 之类的拼写变体（只跳转到主站）。
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Qobuz)（不收品牌保护域名和拼写变体）、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Qobuz.list)（交叉核对）
@@ -13,8 +14,8 @@
 
 # 主站 / 网页播放器 / 接口
 suffix,qobuz.com
-# 静态资源（专辑封面、网页脚本）
-suffix,static-qobuz.com
+# 视频节目频道 Qobuz TV（证书与 qobuz.com 共用）
+suffix,qobuz.tv
 
 # 进程（Android 包名）
 process,com.qobuz.music

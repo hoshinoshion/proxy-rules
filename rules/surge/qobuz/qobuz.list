@@ -4,5 +4,5 @@
 # PROCESS-NAME: 1
 # TOTAL: 3
 DOMAIN-SUFFIX,qobuz.com
-DOMAIN-SUFFIX,static-qobuz.com
+DOMAIN-SUFFIX,qobuz.tv
 PROCESS-NAME,com.qobuz.music

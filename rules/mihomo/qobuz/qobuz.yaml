@@ -5,5 +5,5 @@
 # TOTAL: 3
 payload:
   - DOMAIN-SUFFIX,qobuz.com
-  - DOMAIN-SUFFIX,static-qobuz.com
+  - DOMAIN-SUFFIX,qobuz.tv
   - PROCESS-NAME,com.qobuz.music

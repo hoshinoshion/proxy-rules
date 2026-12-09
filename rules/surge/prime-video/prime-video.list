@@ -1,10 +1,10 @@
 # NAME: Prime Video
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 14
+# DOMAIN: 15
 # DOMAIN-SUFFIX: 5
 # DOMAIN-KEYWORD: 1
 # PROCESS-NAME: 1
-# TOTAL: 21
+# TOTAL: 22
 DOMAIN,avodmp4s3ww-a.akamaihd.net
 DOMAIN,d1v5ir2lpwr8os.cloudfront.net
 DOMAIN,d22qjgkvxw22r6.cloudfront.net
@@ -14,6 +14,7 @@ DOMAIN,dmqdd6hw24ucf.cloudfront.net
 DOMAIN,atv-ps.amazon.com
 DOMAIN,atv-ps-eu.amazon.com
 DOMAIN,atv-ps-eu.amazon.co.uk
+DOMAIN,atv-ps-eu.amazon.de
 DOMAIN,atv-ps-fe.amazon.com
 DOMAIN,atv-ps-fe.amazon.co.jp
 DOMAIN,atv-ext.amazon.com
