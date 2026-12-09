@@ -23,7 +23,9 @@ import json
 import os
 import random
 import re
+import shutil
 import ssl
+import subprocess
 import sys
 import tempfile
 import threading
@@ -551,6 +553,58 @@ def certspotter(domain: str, f: Finding) -> list[list[str]] | None:
     return certs
 
 
+# crt.sh 公开的 PostgreSQL 接口（crt.sh:5432，guest 账号，只读）。一条查询就能拿到最新证书的全部 SAN，
+# 不用像网页接口那样先查证书编号、再逐张下载（逐张下载每张要 5～10 秒，还经常超时、限流）。
+CRTSH_SQL_DOMAIN = """
+WITH ids AS (
+  SELECT DISTINCT cai.certificate_id AS id
+  FROM certificate_and_identities cai
+  WHERE plainto_tsquery('certwatch', :'v') @@ identities(cai.certificate)
+    AND (lower(cai.name_value) = :'v' OR lower(cai.name_value) LIKE ('%.' || :'v'))
+    AND x509_notAfter(cai.certificate) > now() AT TIME ZONE 'UTC'
+  ORDER BY 1 DESC LIMIT :n
+)
+SELECT c.id, san FROM ids JOIN certificate c ON c.id = ids.id, LATERAL x509_altNames(c.certificate, 2, TRUE) san;
+"""
+CRTSH_SQL_ORG = CRTSH_SQL_DOMAIN.replace(
+    "AND (lower(cai.name_value) = :'v' OR lower(cai.name_value) LIKE ('%.' || :'v'))",
+    "AND cai.name_type = '2.5.4.10' AND lower(cai.name_value) = :'v'")
+CRTSH_SQL_TIMEOUT = 240
+CRTSH_SQL_OK = [shutil.which("psql") is not None]  # 连不上一次后，后面的查询直接走网页接口
+
+
+def crtsh_sql(q: dict) -> dict[int, list[str]] | None:
+    """用 crt.sh 的 PostgreSQL 接口查最新 CRTSH_CERTS 张未过期证书，返回 {证书编号: SAN 域名}；失败返回 None。
+    选证书的规则和网页接口一致：按域名查（该域名及其子域名的证书）或按证书主体的组织名查，取编号最大（最新）的几张。"""
+    if not CRTSH_SQL_OK[0]:
+        return None
+    value, sql = (q["q"].lower(), CRTSH_SQL_DOMAIN) if "q" in q else (q["O"].lower(), CRTSH_SQL_ORG)
+    cmd = ["psql", "-h", "crt.sh", "-p", "5432", "-U", "guest", "-d", "certwatch", "-X", "-q", "-A", "-t",
+           "-F", "\t", "-v", "ON_ERROR_STOP=1", "-v", f"v={value}", "-v", f"n={CRTSH_CERTS}"]
+    env = {**os.environ, "PGCONNECT_TIMEOUT": "20"}
+    last = ""
+    for attempt in range(2):  # crt.sh 的数据库是只读副本，偶尔报「conflict with recovery」，重试一次
+        try:
+            r = subprocess.run(cmd, input=sql, capture_output=True, text=True, timeout=CRTSH_SQL_TIMEOUT, env=env)
+        except subprocess.TimeoutExpired:
+            last = f"超过 {CRTSH_SQL_TIMEOUT} 秒"
+            continue
+        if r.returncode == 0:
+            out: dict[int, list[str]] = defaultdict(list)
+            for line in r.stdout.splitlines():
+                cid, _, san = line.partition("\t")
+                if cid.isdigit():
+                    out[int(cid)].append(san.strip())
+            return dict(out)
+        last = (r.stderr.strip().splitlines() or ["?"])[-1]
+        if "could not connect" in last or "could not translate" in last or "timeout expired" in last:
+            CRTSH_SQL_OK[0] = False  # 连不上数据库：本次运行不再尝试
+            break
+        time.sleep(5)
+    print(f"  crt.sh 数据库 {q}: 失败 {last}，改用网页接口", file=sys.stderr)
+    return None
+
+
 def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Finding, sid: str = "") -> None:
     """证书透明日志：取该服务主域名 / 公司名下最近签发的证书，读出证书里的全部域名（SAN），
     找出同一张证书里出现、但还没有任何规则覆盖的域名。
@@ -573,6 +627,13 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
             fallback += [q["q"]] if "q" in q else []
             continue
         t0 = time.time()
+        got = crtsh_sql(q)
+        if got is not None:
+            for cid, sans in got.items():
+                CERT_CACHE.put(cid, sans)
+            print(f"  crt.sh 数据库 {q}: 最新 {len(got)} 张证书（{time.time() - t0:.0f}s）", file=sys.stderr)
+            ids.update(got)  # 证书内容已写进缓存，下面不用再下载
+            continue
         url = "https://crt.sh/?" + urllib.parse.urlencode({**q, "output": "json", "exclude": "expired"})
         try:
             rows = json.loads(CRTSH_THROTTLE.fetch(url, timeout=120) or "[]")
