@@ -12,12 +12,12 @@ on:
         description: "只运行审计、在运行摘要里看报告，不推送、不开 PR"
         type: boolean
         default: false
-      certspotter:
-        description: "跳过 crt.sh，只用备用的 Cert Spotter（测试备用来源用）"
+      crtsh_all:
+        description: "本次所有规则都用 crt.sh 补查（平时以 Cert Spotter 为主，crt.sh 每个规则每 4 周补查一次；全部补查要多花 20～30 分钟）"
         type: boolean
         default: false
       no_crtsh:
-        description: "跳过证书透明日志（crt.sh 占了大部分耗时；dry_run 只想看 DNS、多来源对比结果时用，几分钟跑完）"
+        description: "跳过证书透明日志（Cert Spotter 和 crt.sh 都不查；只在 dry_run 时可用）"
         type: boolean
         default: false
       only:
@@ -81,7 +81,7 @@ jobs:
         id: audit
         env:
           CERTSPOTTER_API_KEY: ${{ secrets.CERTSPOTTER_API_KEY }}  # 可选，没设置也能用（免费额度）
-          CT_FLAG: ${{ inputs.no_crtsh && '--no-crtsh' || (inputs.certspotter && '--certspotter' || '') }}
+          CT_FLAG: ${{ inputs.no_crtsh && '--no-crtsh' || (inputs.crtsh_all && '--crtsh-all' || '') }}
           ONLY: ${{ inputs.only }}
         run: |
           python3 scripts/audit.py --apply $CT_FLAG ${ONLY:+--only "$ONLY"} --cache-dir .cache/audit \

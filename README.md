@@ -160,7 +160,8 @@ rules/                     # 生成产物（勿手改）
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar)（按公司整理的自有域名）
 - 各服务的官方资料（如 Telegram 官方 IP 列表、Discord API 文档、特斯拉官方 SDK）、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry)、专门的社区列表与工具：写在每个规则的 README「数据来源」里
 - 广告规则核对：[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)、[Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
-- 新域名发现：[crt.sh](https://crt.sh) 证书透明日志（备用 [Cert Spotter](https://sslmate.com/ct_search_api/)）、用户提供的请求日志
+- 新域名发现：[Cert Spotter](https://sslmate.com/ct_search_api/) 证书透明日志（补充 [crt.sh](https://crt.sh)）、用户提供的请求日志
+- 归属验证：CNAME、ASN 网段、权威 DNS（NS）、站点证书、[RDAP](https://rdap.org) 注册信息
 - 域名存活：Cloudflare / Google DNS-over-HTTPS，海外查不到时用阿里 DNS / 腾讯 DNSPod 的 DoH 交叉确认
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
 

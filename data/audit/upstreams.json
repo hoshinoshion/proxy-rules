@@ -25,6 +25,9 @@
       "brands": [
         "netflix",
         "nflx"
+      ],
+      "owner": [
+        "Netflix"
       ]
     },
     "spotify": {
@@ -44,6 +47,9 @@
       },
       "brands": [
         "spotify"
+      ],
+      "owner": [
+        "Spotify"
       ]
     },
     "facebook": {
@@ -198,6 +204,13 @@
         "whatsapp",
         "oculus",
         "messenger"
+      ],
+      "owner": [
+        "Meta Platforms",
+        "Facebook, Inc",
+        "Facebook Inc",
+        "Instagram, LLC",
+        "WhatsApp"
       ]
     },
     "blue-archive-jp": {
@@ -207,6 +220,9 @@
       },
       "brands": [
         "bluearchive"
+      ],
+      "owner": [
+        "Yostar"
       ],
       "extra": [
         {
@@ -248,6 +264,9 @@
       },
       "brands": [
         "bluearchive"
+      ],
+      "owner": [
+        "Nexon"
       ],
       "extra": [
         {
@@ -315,6 +334,9 @@
       "brands": [
         "telegram",
         "telegra"
+      ],
+      "owner": [
+        "Telegram"
       ]
     },
     "discord": {
@@ -351,6 +373,9 @@
       },
       "brands": [
         "discord"
+      ],
+      "owner": [
+        "Discord"
       ]
     },
     "bahamut": {
@@ -379,6 +404,10 @@
       },
       "brands": [
         "bahamut"
+      ],
+      "owner": [
+        "巴哈姆特",
+        "Bahamut"
       ]
     },
     "tiktok": {
@@ -416,6 +445,9 @@
       "brands": [
         "tiktok",
         "musically"
+      ],
+      "owner": [
+        "TikTok"
       ]
     },
     "douyin": {
@@ -445,6 +477,10 @@
       "brands": [
         "douyin",
         "huoshan"
+      ],
+      "owner": [
+        "Douyin",
+        "抖音"
       ]
     },
     "tesla": {
@@ -471,6 +507,10 @@
       },
       "brands": [
         "tesla"
+      ],
+      "owner": [
+        "Tesla, Inc",
+        "Tesla Motors"
       ]
     },
     "tesla-cn": {
@@ -481,6 +521,9 @@
       },
       "brands": [
         "tesla"
+      ],
+      "owner": [
+        "特斯拉"
       ]
     },
     "ads": {

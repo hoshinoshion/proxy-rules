@@ -15,7 +15,8 @@
 | 各服务的官方资料、专门的社区列表与工具（`extra`） | 如 Telegram 官方 IP 列表、Discord 官方 API 文档、特斯拉官方 SDK、AdGuard 屏蔽服务列表、动画疯下载器、蔚蓝档案的资源下载器和私服抓包转发列表，见各规则的 `extra` | 按 `family` 分组 |
 | [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)、[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)、v2fly `category-ads-all` | 核对广告规则 | 各自一组 |
 | [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) | ASN 对应的 IP 段（BGP / RIR 数据，每日更新） | — |
-| [crt.sh](https://crt.sh)，备用 [Cert Spotter](https://sslmate.com/ct_search_api/) | 证书透明日志（crt.sh 查询失败、超时或证书下载不下来时自动改用 Cert Spotter） | — |
+| [Cert Spotter](https://sslmate.com/ct_search_api/)，补充 [crt.sh](https://crt.sh) | 证书透明日志：以 Cert Spotter 为主（增量拉取全部未过期证书），crt.sh 每个规则每 4 周补查一次，Cert Spotter 查不了时也改用 crt.sh | — |
+| 权威 DNS（NS 记录）、[RDAP](https://rdap.org)（WHOIS 的新标准） | 单一来源域名的归属验证：NS 设在本服务自家 DNS 上，或注册人是本服务的公司 | — |
 | Cloudflare、Google 的 DNS-over-HTTPS；国内的阿里 DNS、腾讯 DNSPod | DNS 存活检查（海外解析不到时用国内解析器交叉确认） | — |
 
 **来源组**：MetaCubeX 的 geosite 由 v2fly 编译而来，blackmatrix7 也合并了 v2fly 的数据，三者实际上高度重合，所以交叉对比时算作**同一票**。否则 v2fly 里几百个 Facebook 品牌保护域名（如 `facebok.com`）会因为被抄录了几次而显得「多个来源都认可」。
@@ -35,8 +36,9 @@
 | --- | --- |
 | `sources` | 来源名 → 该来源里的文件名 / 服务名。可用来源见 `scripts/sources.py` 的 `SOURCES`。通用列表没有该服务时可以省略，只用 `extra`（如 Muse） |
 | `extra` | 该服务专门的其他来源，任意 URL，每项含 `title`、`url`、`page`（给人看的页面）、`format`（`classical` / `mihomo-domain` / `hosts` / `plain-suffix` / `adblock` / `text` / `ip-list`）、`family`（来源组，默认用 `title`；同一批人维护或互相抄录的来源写同一个组）。`text` 格式从文档或代码里提取主机名，必须配 `match` 正则只保留相关的域名；`ip-list` 是每行一个 IP 段的列表。服务官方发布的 IP 列表（如 Telegram 的 `cidr.txt`）加 `"official_ip": true`：其中本规则没覆盖的网段会写进审计 PR 的报告（其他来源的 IP 段只列在运行摘要里） |
-| `crtsh.names` | 在 crt.sh 上搜索包含这些域名的证书；crt.sh 不可用时在 Cert Spotter 上搜索同样的域名 |
-| `crtsh.org` | 可选，再按证书主体里的组织名搜索（只有 crt.sh 支持；大公司证书太多时 crt.sh 会超时，此时只用 `names`） |
+| `crtsh.names` | 证书透明日志：在 Cert Spotter（为主）和 crt.sh（补查）上搜索这些域名及其子域名的证书 |
+| `crtsh.org` | 可选，再按证书主体里的组织名搜索（只有 crt.sh 支持，随 crt.sh 补查一起轮换；大公司证书太多时 crt.sh 会超时，此时只用 `names`） |
+| `owner` | RDAP 注册人里应包含的公司名（如 `Meta Platforms`），用于验证单一来源域名的归属。要写得够具体：TikTok 与抖音、特斯拉国际与中国分开维护，不要写共同的母公司名。子规则与所属合集共用 |
 | `asn_owner` | ASN 登记信息里应包含的关键词，不含时提示 ASN 可能易主 |
 | `min_votes` | 至少几个来源组收录就直接加入（仍需 DNS 能解析），默认 2；不足的走「单一来源验证」 |
 | `brands` | 品牌词，用于识别仿冒 / 品牌保护域名 |
@@ -79,7 +81,11 @@
 3. **验证归属**，满足任意一条即可：
    - CNAME 指向本服务已收录的域名（如 `xxx.com → star.c10r.facebook.com`）；
    - 解析到的 IP 在本服务或所属合集的 ASN 网段内（如 Facebook 的域名解析到 Meta 的 AS32934）；
-   - 该域名 443 端口的证书里写着本服务已收录的其他域名。
+   - 域名的权威 DNS 服务器（NS 记录）是本服务自己的（如 `facebookhome.info` 的 NS 是 `a.ns.facebook.com`）。只有域名所有者能这样设置；用 Cloudflare、AWS 等公共 DNS 的证明不了；
+   - 该域名 443 端口的证书里写着本服务已收录的其他域名；
+   - RDAP 登记的注册人是本服务的公司（`owner`）。多数域名做了隐私保护，查不到就跳过这一条。
+
+   NS 和 RDAP 只能证明域名归这家公司所有，不能证明在用。含品牌词、又只有这两种证据的域名正是品牌保护域名的特征，仍按第 4 步排除。
 4. **排除品牌保护域名**：公司为防仿冒注册的域名也指向自家服务器，但只做跳转。验证通过的再访问一次首页（跟随跳转），最终跳到主站的（如 `facebook-corp.com → www.facebook.com`）视为品牌保护；另外，如果 10 个以上候选域名解析到同一个 IP（如 Meta 的 `57.144.x.141`），也按品牌保护的嫌疑处理。注意这只是旁证：2026-12 实测 Meta 的这个 IP 同时也是主站入口 `star.c10r.facebook.com` 的地址，`api.muse.ai` 这样的功能接口也解析到它，所以单凭 IP 不能断定是跳转服务器。
    **但排除之前先探测子域名**：根域名只跳转，不代表子域名不提供服务（`muse.ai` 首页跳转，`api.muse.ai` 却是 Muse 的接口）。审计会查询常见子域名（`api`、`app`、`www`、`graph`、`gateway`、`auth`、`cdn`、`ws` 等 30 多个）和任一来源里出现过的该域名的子域名，只要有子域名解析到与根域名、泛解析、跳转服务器都不同的地址，就不排除，改列入「待你决定」并写明是哪个子域名。根域名没有地址记录（只有下级域名在用）的候选也同样探测，不再直接当作「解析不到」。
 5. 结果：
@@ -124,15 +130,20 @@
 5. 修改源文件后记得运行 `python3 scripts/build.py` 重新生成 `rules/`。
 6. 合并。
 
-### 证书透明日志的备用来源
+### 证书透明日志：Cert Spotter 为主，crt.sh 补查
 
-crt.sh 经常 502、超时。某个域名在 crt.sh 上查询失败，或者查到的证书有一半以上下载不下来时，改用 Cert Spotter 的接口查同一个域名：它直接返回每张未过期证书的 SAN，不用逐张下载。免费接口每小时次数有限，所以每个域名最多翻 5 页，并且结果按发现时间从旧到新排列，覆盖面不如 crt.sh 的「最新 25 张」，只作补位。想要更宽松的额度，可以在仓库 Secrets 里加 `CERTSPOTTER_API_KEY`（SSLMate 免费注册），不加也能用。
+证书透明日志用来发现上游列表漏掉的**其他域名**：同一张证书里出现、但还没有任何规则覆盖的域名（如 Netflix 证书里的 `netflix.io`）。我们的规则大多是后缀规则，已覆盖域名的子域名不需要再找，所以被动 DNS、子域名枚举工具（HackerTarget、subdomain.center、subfinder 等）帮助不大；2026-12 实测比较后选了下面的做法。
+
+- **Cert Spotter 为主**：接口直接返回每张证书的全部 SAN，不用逐张下载，实测每页 100 张、不到 1 秒。增量拉取：第一次运行拉取该域名（含子域名）全部未过期证书，以后每次只拉上次之后新登记的；已拉到的未过期证书保存在缓存里，报告每次都基于全部未过期证书，结果和每次全量拉取一样。覆盖面比 crt.sh 的「最新 25 张」全得多。证书很多的域名一次没拉完（每个域名每次最多 100 页），下次运行接着拉。未登录也能用；被限流时可以在仓库 Secrets 加 `CERTSPOTTER_API_KEY`（SSLMate 免费注册，每小时 100 次查询）。
+- **crt.sh 补查**：每个规则每 4 周轮到一次（按组织名搜索只有 crt.sh 支持，也在这时做），Cert Spotter 查不了的域名当周也改用 crt.sh。手动运行时勾选 `crtsh_all` 可以让所有规则都补查一次。
+- **跳过 CDN 共用证书**：一张证书里有 10 个以上未收录的可注册域名的，是 CDN 给很多客户共用的证书（如 Cloudinary、Cloudflare 的 SNI 证书），里面的域名与本服务无关，不计入候选，只在运行摘要里注明张数。
+- 证书发现的结果只报告、不自动加入。
 
 ### 运行耗时与缓存
 
-一次完整审计里最慢的是证书透明日志：crt.sh 单个请求常要 5～10 秒，还经常 502、超时。为了不拖慢审计、又不减少检查内容：
+原来一次完整审计里最慢的是 crt.sh（25～34 分钟）：单个请求常要 5～10 秒，还经常 502、超时。现在以 Cert Spotter 为主后，平时的每周审计主要耗时在 DNS 和子域名探测上。其他做法：
 
-- **crt.sh 在后台和其他检查同时进行**：它只读规则文件，不依赖多来源对比、DNS 检查的结果。对 crt.sh 本身仍然逐个请求、每个请求结束后间隔 1.5 秒（实测 3 个并发就频繁 429 限流、超时，证书下载成功率明显下降）；遇到 429 会暂停 20～40 秒后重试，不算失败。
+- **证书透明日志在后台和其他检查同时进行**：它只读规则文件，不依赖多来源对比、DNS 检查的结果。对 crt.sh 本身仍然逐个请求、每个请求结束后间隔 1.5 秒（实测 3 个并发就频繁 429 限流、超时，证书下载成功率明显下降）；遇到 429 会暂停 20～40 秒后重试，不算失败。
 - **证书缓存**：证书签发后内容不会变，所以下载过的证书（编号 → SAN 域名）保存在 `.cache/audit/`，GitHub Actions 用 `actions/cache` 在两次运行之间保留，90 天没用到的自动清理。每周仍然重新查询「最新的证书有哪些」，只是上周已下载过的不再下载；上周下载失败的这周会重试。
 - **子域名探测并发**：单一来源验证和忽略清单复查要对几百个域名各探测 30 多个常见子域名，现在同时探测 4 个域名；同一次运行里同一个名字只查一次 DNS、只访问一次首页。
 - DNS 存活检查、上游列表**每次都重新查，不缓存**，避免用旧结果误删、漏加。
@@ -141,15 +152,15 @@ crt.sh 经常 502、超时。某个域名在 crt.sh 上查询失败，或者查�
 
 ### 规则规模扩大后的方案（计划，分步实施）
 
-现在的耗时大体随条目数和配置了 `crtsh` 的规则数线性增长。按 2026-12 的实测速度（DNS 每秒约 5～8 个域名；crt.sh 每个规则 2～8 分钟），如果以后有上千个规则、总共约 20 万条，全量检查一次 DNS 要 4～7 小时，crt.sh 按 300 个规则算要十几个小时，超过 GitHub Actions 单个任务 6 小时的上限。所以规模扩大前要按下面的顺序改，每一步都不减少检查内容，只是把「每周全查一遍」改成「新条目马上查，旧条目轮流查」：
+现在的耗时大体随条目数和配置了 `crtsh` 的规则数线性增长。按 2026-12 的实测速度（DNS 每秒约 5～8 个域名；证书透明日志改用 Cert Spotter 增量拉取后每个规则只要几秒，crt.sh 补查每个规则 2～8 分钟），如果以后有上千个规则、总共约 20 万条，全量检查一次 DNS 要 4～7 小时，超过 GitHub Actions 单个任务 6 小时的上限。所以规模扩大前要按下面的顺序改，每一步都不减少检查内容，只是把「每周全查一遍」改成「新条目马上查，旧条目轮流查」：
 
 1. **分层**：几千上万条的大型规则（广告、地区直连等）以上游为准，只核对和上游的差异，每周抽样几百条查 DNS 监控上游质量，不逐条深度验证（广告规则现在的 `mode: verify` 就是这种做法）。几十到几百条的服务规则继续逐条深度验证。
 2. **增量审计加轮换复查**：记录每个条目上次检查的时间和结果。新增、改动过的条目当周检查，其余每周查四分之一，每个条目四周至少复查一次。删除要求间隔一周的两次检查都确认不存在，比现在更稳。每周工作量约等于「新条目数 + 总条目数 / 4」。
 3. **按服务分片并行（matrix）**：DNS 检查和 crt.sh 按服务分到多个任务。crt.sh 按 IP 限流，不同任务在不同机器上，每个任务内仍然逐个请求，所以分片能同时提速又不触发限流。仓库是公开的，Actions 不限分钟数，最多同时 20 个任务。多来源对比和单一来源验证要跨规则去重，仍在一个任务里汇总；多来源对比要先改成按后缀建索引（现在是逐个规则比对）。
-4. **证书发现轮换**：每个配了 `crtsh` 的规则每四周查一次，与证书缓存一起用。
+4. **证书发现**：已改为 Cert Spotter 增量拉取，crt.sh 每四周轮流补查（已实施）。规则很多时 Cert Spotter 的免费额度（每小时 100 次查询）可能不够，需要分到多个小时或分片。
 5. **PR 分组**：每周 PR 只列需要决定的条目，按服务分组折叠；条目太多时按分类拆成几个 PR。
 
-按这个方案估算，20 万条、300 个证书规则、8 个分片：DNS 每周约 5 万次检查，每片 5～10 分钟；crt.sh 每周约 75 个规则，每片约 30 分钟；总共约 30～40 分钟，瓶颈仍是 crt.sh。
+按这个方案估算，20 万条、300 个证书规则、8 个分片：DNS 每周约 5 万次检查，每片 5～10 分钟；crt.sh 补查每周约 75 个规则，每片约 30 分钟（只影响证书候选的补充，可以单独放在一个不阻塞的任务里）；主审计约 10～20 分钟。
 
 ### 国内交叉确认
 
@@ -170,11 +181,12 @@ PR 上有你的手动提交时，下周的审计不会覆盖它；合并或关�
 python3 scripts/audit.py                         # 全部检查，报告输出到终端
 python3 scripts/audit.py --only netflix,spotify  # 只查指定规则（逗号分隔，也可重复 --only）
 python3 scripts/audit.py --no-dns --no-crtsh     # 跳过较慢的联网检查
-python3 scripts/audit.py --certspotter           # 跳过 crt.sh，只用备用的 Cert Spotter
+python3 scripts/audit.py --certspotter           # 完全跳过 crt.sh，只用 Cert Spotter
+python3 scripts/audit.py --crtsh-all             # 所有规则都用 crt.sh 补查一次
 python3 scripts/audit.py --apply && python3 scripts/build.py   # 写回源文件并重新生成
 ```
 
-也可以在 Actions 页面手动运行 build 工作流，勾选 `dry_run` 只看报告、不开 PR；勾选 `certspotter` 可以测试备用证书来源；勾选 `no_crtsh` 跳过证书透明日志（几分钟跑完）；`only` 填规则名（逗号分隔，如 `netflix,spotify`）只审计这些规则，忽略清单复查也只查它们的条目，适合新增规则后快速验证（`only`、`no_crtsh` 都必须同时勾选 `dry_run`）。
+也可以在 Actions 页面手动运行 build 工作流，勾选 `dry_run` 只看报告、不开 PR；勾选 `crtsh_all` 让所有规则都用 crt.sh 补查；勾选 `no_crtsh` 跳过证书透明日志（几分钟跑完）；`only` 填规则名（逗号分隔，如 `netflix,spotify`）只审计这些规则，忽略清单复查也只查它们的条目，适合新增规则后快速验证（`only`、`no_crtsh` 都必须同时勾选 `dry_run`）。
 
 ## 抓包补充
 

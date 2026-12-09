@@ -55,9 +55,13 @@ CRTSH_INTERVAL = 1.5  # 上一个 crt.sh 请求结束后至少等几秒再发下
 # 提速靠和其他检查同时进行、以及证书缓存
 CRTSH_PARALLEL = 1
 CERT_CACHE_DAYS = 90  # 证书缓存里多少天没用到的条目清理掉
-CERTSPOTTER_PAGES = 5  # crt.sh 失败时改用 Cert Spotter，每个域名最多翻几页（免费接口每小时次数有限）
+CERTSPOTTER_PAGES = 100  # Cert Spotter 每个域名每次运行最多翻几页（每页 100 张）；没拉完的下次运行接着拉
 CERTSPOTTER_LIMITED: list[str] = []
-FORCE_CERTSPOTTER = False  # --certspotter：跳过 crt.sh，只用 Cert Spotter（测试备用来源用）
+CT_SHARED_MAX = 10  # 一张证书里有超过这么多个未收录的可注册域名，视为 CDN 共用证书，不计入候选
+CRTSH_EVERY = 4     # crt.sh 每个规则每几周补查一次
+CRTSH_ALL = False   # --crtsh-all：本次所有规则都查 crt.sh
+FORCE_CERTSPOTTER = False  # --certspotter：完全跳过 crt.sh
+FORCE_CRTSH_ONLY = False   # --crtsh-only：不用 Cert Spotter，只用 crt.sh（测试用）
 # 判定「品牌保护 / 只做跳转 / 解析不到」之前要探测的常见子域名。功能性服务常常只在子域名上
 # （如 Muse 的接口 api.muse.ai），根域名本身只跳转到主站或没有 A 记录。只看根域名曾把 muse.ai 误判为品牌保护域名。
 PROBE_SUBS = ("www", "api", "app", "apps", "m", "web", "graph", "gateway", "edge", "auth", "login", "account",
@@ -86,6 +90,7 @@ class Finding:
     ours_only: list[str] = field(default_factory=list)
     unlisted: list[str] = field(default_factory=list)                         # 广告：上游都没收录
     crtsh: list[tuple[str, int, list[str]]] = field(default_factory=list)
+    ct_shared: int = 0                                                        # 跳过的 CDN 共用证书张数
     errors: list[str] = field(default_factory=list)
 
 
@@ -310,11 +315,51 @@ def lookalike(host: str, brands: list[str], psl: PSL, own_labels: set[str]) -> s
     return None
 
 
-def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own_labels: set[str]) -> None:
+def ns_owner(reg: str, related: RuleSet) -> str | None:
+    """域名的权威 DNS 服务器是否是本服务自己的（如 facebookhome.info 的 NS 是 a.ns.facebook.com）。
+    只有域名的所有者才能把 NS 设到自家 DNS 上，是很强的归属证据；用公共 DNS 服务（Cloudflare、AWS 等）的证明不了。"""
+    if reg not in _NS_MEMO:
+        _NS_MEMO[reg] = [n.rstrip(".").lower() for n in doh(reg, "NS")["answer"]]
+    return next((n for n in _NS_MEMO[reg] if related.matches(n)), None)
+
+
+def rdap_registrant(reg: str) -> str | None:
+    """RDAP（WHOIS 的新标准）里登记的注册人组织名。多数域名做了隐私保护，查不到时返回 None。"""
+    if reg in _RDAP_MEMO:
+        return _RDAP_MEMO[reg]
+    out = None
+    try:
+        with RDAP_THROTTLE():
+            data = json.loads(fetch(f"https://rdap.org/domain/{reg}", timeout=20, retries=1))
+        stack = list(data.get("entities", []))
+        while stack:
+            e = stack.pop()
+            stack += e.get("entities", [])
+            if "registrant" not in (e.get("roles") or []):
+                continue
+            card = (e.get("vcardArray") or [None, []])[1]
+            vals = [str(x[3]) for x in card if x and x[0] in ("org", "fn") and x[3]]
+            vals = [v for v in vals if not re.search(r"redact|privacy|proxy|withheld|not disclosed|domain admin", v, re.I)]
+            if vals:
+                out = " / ".join(dict.fromkeys(vals))
+                break
+    except Exception:
+        out = None
+    _RDAP_MEMO[reg] = out
+    return out
+
+
+_NS_MEMO: dict[str, list[str]] = {}
+_RDAP_MEMO: dict[str, str | None] = {}
+
+
+def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own_labels: set[str],
+                  owners: list[str] | None = None) -> None:
     """只有一个来源组收录的域名：自动验证是否确实属于该服务。
 
     归属证据（任一即可）：CNAME 指向本服务已收录的域名；解析到的 IP 在本服务（或所属合集）的 ASN 网段内；
-    该域名 443 端口的证书里写着本服务已收录的其他域名。
+    域名的权威 DNS 服务器是本服务自己的（NS）；该域名 443 端口的证书里写着本服务已收录的其他域名；
+    RDAP 登记的注册人是本服务的公司（upstreams.json 的 owner）。
     排除：拼写变体（typo）一律排除；含品牌词的域名无法证明归属、或首页只是跳转到主站的，视为仿冒 / 品牌保护排除。
     其余：验证通过且不是单纯跳转的自动加入；解析得到但无法确认归属、或只做跳转的，列入待审。
     """
@@ -336,12 +381,17 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
                     continue
                 if any(ip.version == n.version and ip in n for n in related.nets):
                     return "ok", f"IP {d} 属于本服务 ASN"
+        reg = psl.registrable(h, icann_only=True) or h
+        if ns := ns_owner(reg, related):
+            return "ok", f"NS {ns}"
         try:
             for san in tls_sans(h):
                 if san != h and not san.endswith("." + h) and related.matches(san):
                     return "ok", f"证书含 {san}"
         except Exception:
             pass
+        if owners and (who := rdap_registrant(reg)) and any(o.lower() in who.lower() for o in owners):
+            return "ok", f"RDAP 注册人 {who}"
         return "unverified", None
 
     todo = []
@@ -377,6 +427,10 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
             f.weak_dead.append(h)
         elif state == "unverified":
             (f.lookalike.append(h) if lk else f.pending.append((kind, h, src, "解析正常，但无法自动确认归属")))
+        elif lk and ev.startswith(("NS ", "RDAP ")):
+            # NS / RDAP 只证明域名归该公司所有，不证明在用。含品牌词、又只有这类证据的，正是品牌保护域名的特征
+            # （公司注册下来防止被抢注），按原来的规则排除；品牌保护判断不受这两种新证据影响
+            f.lookalike.append(h)
         else:
             redirect_todo.append((kind, h, src, lk, ev))
     with ThreadPoolExecutor(12) as ex:
@@ -461,6 +515,7 @@ class Throttle:
 
 
 CRTSH_THROTTLE = Throttle(CRTSH_INTERVAL, CRTSH_PARALLEL)
+RDAP_THROTTLE = Throttle(1.0, 2)  # rdap.org 会转到各注册局的 RDAP 服务器，别查太快
 
 
 class CertCache:
@@ -517,89 +572,160 @@ def cert_sans(cert_id: int) -> list[str]:
     return sans
 
 
+class CTState:
+    """Cert Spotter 增量拉取的状态：每个域名的翻页游标和已拉到的未过期证书（编号 → 过期时间、SAN）。
+    第一次运行从头拉取该域名（含子域名）全部未过期证书，以后每次只拉上次之后新登记的证书；
+    报告仍然基于全部未过期证书，所以每周的结果和每次都全量拉取一样，只是快得多。"""
+
+    def __init__(self, path: Path | None):
+        self.path, self.lock, self.data = path, threading.Lock(), {}
+        if path and path.exists():
+            try:
+                self.data = json.loads(path.read_text(encoding="utf-8"))
+            except ValueError:
+                self.data = {}
+
+    def get(self, domain: str) -> dict:
+        with self.lock:
+            return self.data.setdefault(domain, {"after": None, "complete": False, "certs": {}})
+
+    def save(self) -> None:
+        if not self.path:
+            return
+        now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for st in self.data.values():  # 过期证书不再需要
+            st["certs"] = {k: v for k, v in st["certs"].items() if not v[0] or v[0] > now}
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(self.data, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+        n = sum(len(st["certs"]) for st in self.data.values())
+        print(f"Cert Spotter 缓存：{len(self.data)} 个域名、{n} 张未过期证书，已写入 {self.path}", file=sys.stderr)
+
+
+CT_STATE = CTState(None)
+
+
 def certspotter(domain: str, f: Finding) -> list[list[str]] | None:
-    """Cert Spotter（SSLMate）证书透明日志接口，crt.sh 不可用时的备用来源。
-    直接返回每张未过期证书的 SAN 域名列表，不用再逐张下载；失败返回 None。"""
-    if CERTSPOTTER_LIMITED:
-        f.errors.append(f"Cert Spotter 本小时查询次数已用完，跳过 {domain}（可设置 CERTSPOTTER_API_KEY 放宽额度）")
-        return None
-    certs: list[list[str]] = []
-    after = None
-    for page in range(CERTSPOTTER_PAGES):
+    """Cert Spotter（SSLMate）证书透明日志接口：返回该域名及其子域名全部未过期证书的 SAN 域名列表；完全失败返回 None。
+    每张证书直接带 SAN，不用逐张下载（实测每页 100 张、不到 1 秒）。增量拉取，见 CTState。"""
+    st = CT_STATE.get(domain)
+    key = os.environ.get("CERTSPOTTER_API_KEY")  # 可选：仓库 Secret，免费账号每小时 100 次查询，更不容易被限流
+    t0, pages, new, err = time.time(), 0, 0, None
+    while pages < CERTSPOTTER_PAGES and not CERTSPOTTER_LIMITED:
         q = {"domain": domain, "include_subdomains": "true", "expand": "dns_names"}
-        if after:
-            q["after"] = after
+        if st["after"]:
+            q["after"] = st["after"]
         try:
-            key = os.environ.get("CERTSPOTTER_API_KEY")  # 可选：仓库 Secret，有了次数限制更宽松
             rows = json.loads(fetch("https://api.certspotter.com/v1/issuances?" + urllib.parse.urlencode(q),
-                                    timeout=60, retries=1,
+                                    timeout=60, retries=2,
                                     headers={"Authorization": f"Bearer {key}"} if key else None) or "[]")
         except Exception as e:
-            print(f"  Cert Spotter {domain}: 第 {page + 1} 页失败 {e}", file=sys.stderr)
+            err = e
             if "429" in str(e):
-                CERTSPOTTER_LIMITED.append(domain)  # 本小时额度用完，后面的域名不再尝试
-            if not certs:
-                f.errors.append(f"Cert Spotter 查询 {domain} 也失败：{e}")
-                return None
-            break  # 已拿到部分结果，用已有的
-        if not rows:
+                CERTSPOTTER_LIMITED.append(domain)  # 本小时额度用完，后面的域名不再尝试；已拉到的部分保留，下次接着拉
             break
-        certs += [r.get("dns_names") or [] for r in rows]
-        after = rows[-1].get("id")
-        time.sleep(1)
-    print(f"  Cert Spotter {domain}: {len(certs)} 张证书（{page + 1} 页）", file=sys.stderr)
-    return certs
+        pages += 1
+        with CT_STATE.lock:
+            for r in rows:
+                st["certs"][str(r["id"])] = [r.get("not_after") or "", r.get("dns_names") or []]
+            new += len(rows)
+            if rows:
+                st["after"] = rows[-1]["id"]
+        if len(rows) < 100:  # 最后一页
+            st["complete"] = True
+            break
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    certs = [names for na, names in st["certs"].values() if not na or na > now]
+    print(f"  Cert Spotter {domain}：新增 {new} 张（{pages} 页，{time.time() - t0:.0f}s），未过期共 {len(certs)} 张"
+          + ("" if st["complete"] else "，还没拉完，下次运行继续") + (f"；出错 {err}" if err else ""), file=sys.stderr)
+    if err and not st["complete"]:
+        f.errors.append(f"Cert Spotter 查询 {domain} 未完成：{err}" + ("" if certs else "，改用 crt.sh"))
+    elif not st["complete"]:
+        f.errors.append(f"Cert Spotter {domain} 证书较多，本次拉到 {len(certs)} 张，下次运行继续")
+    if CERTSPOTTER_LIMITED and not certs:
+        f.errors.append(f"Cert Spotter 本小时查询次数已用完，{domain} 改用 crt.sh（可设置 CERTSPOTTER_API_KEY 放宽额度）")
+    return certs if certs or (st["complete"] and not err) else None
+
+
+def crtsh_due(sid: str) -> bool:
+    """crt.sh 只作补充：每个规则每 CRTSH_EVERY 周轮到一次（按规则名错开，避免同一周全部集中）。"""
+    week = dt.date.today().isocalendar()[1]
+    return CRTSH_ALL or (week + sum(map(ord, sid))) % CRTSH_EVERY == 0
 
 
 def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Finding, sid: str = "") -> None:
-    """证书透明日志：取该服务主域名 / 公司名下最近签发的证书，读出证书里的全部域名（SAN），
-    找出同一张证书里出现、但还没有任何规则覆盖的域名。
+    """证书透明日志：取该服务主域名下的证书，读出证书里的全部域名（SAN），
+    找出同一张证书里出现、但还没有任何规则覆盖的域名（只报告，不自动加入）。
 
-    和其他检查同时在后台运行（只读规则文件，不依赖其他检查的结果）；对 crt.sh 的请求由 CRTSH_THROTTLE 控制频率。"""
+    以 Cert Spotter 为主（增量拉取全部未过期证书）；crt.sh 只作补充：每 CRTSH_EVERY 周轮到一次，
+    或 Cert Spotter 查不了的域名，以及按组织名搜索（Cert Spotter 不支持）。
+    和其他检查同时在后台运行（只读规则文件，不依赖其他检查的结果）。"""
     t_start = time.time()
-    deadline = time.time() + CRTSH_BUDGET
-    queries = [{"q": n} for n in cfg.get("names", [])]
-    if org := cfg.get("org"):
-        queries.append({"O": org})
-    ids: set[int] = set()
-    fallback: list[str] = []  # crt.sh 查不了、改用 Cert Spotter 的域名
-    for q in queries:
-        if FORCE_CERTSPOTTER and "q" in q:
-            fallback.append(q["q"])
-            continue
-        if time.time() > deadline:
-            f.errors.append(f"crt.sh 超出时间上限，跳过查询 {q}")
-            fallback += [q["q"]] if "q" in q else []
-            continue
-        t0 = time.time()
-        url = "https://crt.sh/?" + urllib.parse.urlencode({**q, "output": "json", "exclude": "expired"})
-        try:
-            rows = json.loads(CRTSH_THROTTLE.fetch(url, timeout=120) or "[]")
-        except Exception as e:
-            f.errors.append(f"crt.sh 查询 {q} 失败：{e}" + ("，改用 Cert Spotter" if "q" in q else ""))
-            print(f"  crt.sh {q}: 失败（{time.time() - t0:.0f}s）{e}", file=sys.stderr)
-            fallback += [q["q"]] if "q" in q else []  # 按组织名搜索 Cert Spotter 不支持
-            continue
-        new = sorted({r["id"] for r in rows if "id" in r}, reverse=True)[:CRTSH_CERTS]
-        print(f"  crt.sh {q}: {len(rows)} 条记录，取最新 {len(new)} 张证书（{time.time() - t0:.0f}s）", file=sys.stderr)
-        ids.update(new)
-
     found: dict[str, set[str]] = defaultdict(set)
     hits: dict[str, int] = defaultdict(int)
+    shared = [0]
 
     def tally(names: list[str]) -> None:
         """一张证书里的 SAN：没被任何规则覆盖的，按可注册域名计数。"""
-        regs = set()
+        regs: dict[str, set[str]] = defaultdict(set)
         for n in names:
             n = n.strip().lower().removeprefix("*.").strip(".")
             if not n or "." not in n or any(r.matches(n) or r.matches_keyword(n) for r in all_rules):
                 continue
             reg = psl.registrable(n)
             if reg and reg not in ignore and not any(reg.endswith("." + i) for i in ignore):
-                found[reg].add(n)
-                regs.add(reg)
-        for reg in regs:
+                regs[reg].add(n)
+        if len(regs) > CT_SHARED_MAX:
+            shared[0] += 1  # CDN 给很多客户共用的证书（如 Cloudinary、Cloudflare 的 SNI 证书），里面的域名与本服务无关
+            return
+        for reg, ns in regs.items():
+            found[reg] |= ns
             hits[reg] += 1
+
+    names = cfg.get("names", [])
+    fallback = []
+    for d in names:
+        certs = None if FORCE_CRTSH_ONLY else certspotter(d, f)
+        if certs is None:
+            fallback.append(d)
+        else:
+            for c in certs:
+                tally(c)
+    due = crtsh_due(sid) and not FORCE_CERTSPOTTER
+    queries = [] if FORCE_CERTSPOTTER else [{"q": n} for n in (names if due else fallback)]
+    if due and (org := cfg.get("org")):
+        queries.append({"O": org})
+    if queries:
+        crtsh_query(queries, f, sid, tally)
+    elif not due:
+        print(f"  crt.sh {sid}：本周不轮到（每 {CRTSH_EVERY} 周补查一次）", file=sys.stderr)
+    f.ct_shared = shared[0]
+    f.crtsh = sorted(((reg, hits[reg], sorted(found[reg])[:3]) for reg in found), key=lambda x: (-x[1], x[0]))
+    print(f"  证书透明日志 {sid}：候选 {len(f.crtsh)} 个，跳过共享证书 {shared[0]} 张（{time.time() - t_start:.0f}s）",
+          file=sys.stderr)
+    for reg, c, ex in f.crtsh[:MAX_LIST]:
+        print(f"    候选 {reg}（{c} 张证书）：{', '.join(ex)}", file=sys.stderr)
+
+
+def crtsh_query(queries: list[dict], f: Finding, sid: str, tally) -> None:
+    """crt.sh 网页接口：按域名 / 组织名查出最新 CRTSH_CERTS 张证书的编号，再逐张下载（下载过的用缓存）。"""
+    deadline = time.time() + CRTSH_BUDGET
+    t_start = time.time()
+    ids: set[int] = set()
+    for q in queries:
+        if time.time() > deadline:
+            f.errors.append(f"crt.sh 超出时间上限，跳过查询 {q}")
+            continue
+        t0 = time.time()
+        url = "https://crt.sh/?" + urllib.parse.urlencode({**q, "output": "json", "exclude": "expired"})
+        try:
+            rows = json.loads(CRTSH_THROTTLE.fetch(url, timeout=120) or "[]")
+        except Exception as e:
+            f.errors.append(f"crt.sh 查询 {q} 失败：{e}")
+            print(f"  crt.sh {q}: 失败（{time.time() - t0:.0f}s）{e}", file=sys.stderr)
+            continue
+        new = sorted({r["id"] for r in rows if "id" in r}, reverse=True)[:CRTSH_CERTS]
+        print(f"  crt.sh {q}: {len(rows)} 条记录，取最新 {len(new)} 张证书（{time.time() - t0:.0f}s）", file=sys.stderr)
+        ids.update(new)
 
     reasons: dict[str, int] = defaultdict(int)
 
@@ -617,7 +743,7 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
             reasons[m.group(0) if m else type(e).__name__] += 1
             return None
 
-    with ThreadPoolExecutor(CRTSH_PARALLEL) as ex:  # 节流在 cert_sans 里，这里只负责同时等多个慢请求
+    with ThreadPoolExecutor(CRTSH_PARALLEL) as ex:  # 节流在 cert_sans 里
         got = list(ex.map(download, sorted(ids, reverse=True)))
     failed = sum(1 for x in got if x is None)
     for names in got:
@@ -625,18 +751,10 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
             tally(names)
     if ids:
         why = "，失败原因：" + "、".join(f"{k} {v}" for k, v in sorted(reasons.items())) if reasons else ""
-        print(f"  crt.sh {sid}：解析 {len(ids) - failed}/{len(ids)} 张证书，候选 {len(found)} 个"
-              f"（{time.time() - t_start:.0f}s{why}）", file=sys.stderr)
+        print(f"  crt.sh {sid}：解析 {len(ids) - failed}/{len(ids)} 张证书（{time.time() - t_start:.0f}s{why}）",
+              file=sys.stderr)
     if failed > len(ids) // 2:
-        # 查到了证书编号但下载不下来：这些域名也改用 Cert Spotter
-        f.errors.append(f"crt.sh 证书下载失败 {failed}/{len(ids)} 张，改用 Cert Spotter")
-        fallback += [q["q"] for q in queries if "q" in q and q["q"] not in fallback]
-    for domain in fallback:
-        for names in certspotter(domain, f) or []:
-            tally(names)
-    f.crtsh = sorted(((reg, hits[reg], sorted(found[reg])[:3]) for reg in found), key=lambda x: (-x[1], x[0]))
-    for reg, c, ex in f.crtsh:
-        print(f"    候选 {reg}（{c} 张证书）：{', '.join(ex)}", file=sys.stderr)
+        f.errors.append(f"crt.sh 证书下载失败 {failed}/{len(ids)} 张")
 
 
 # ---------------------------------------------------------------------------
@@ -813,6 +931,8 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
             body += ["**证书透明日志发现的候选域名**（只报告，不自动加入；确认属于该服务后手动加入，否则加进 `data/audit/ignore.txt`）：", ""]
             body += cap([f"- `{r}`" + (f"：{c} 张证书，如 {'、'.join(f'`{e}`' for e in ex)}" if full else "")
                          for r, c, ex in f.crtsh]) + [""]
+        if full and f.ct_shared:
+            body += [f"另有 {f.ct_shared} 张 CDN 共用证书（含 {CT_SHARED_MAX} 个以上未收录的域名）已跳过，里面的域名与本服务无关。", ""]
         if f.official_nets:
             body += ["**官方 IP 列表里有、本规则没覆盖的网段**（官方新增了网段，或所属 ASN 还没宣告；确认后以 `ip-cidr,<网段>` 加进源文件）：", ""]
             body += [f"- `{n}`（{t}）" for n, t in f.official_nets] + [""]
@@ -882,15 +1002,18 @@ def main() -> int:
     ap.add_argument("--only", action="append", default=[])
     ap.add_argument("--no-dns", action="store_true")
     ap.add_argument("--no-crtsh", action="store_true")
-    ap.add_argument("--certspotter", action="store_true", help="跳过 crt.sh，直接用备用的 Cert Spotter")
+    ap.add_argument("--certspotter", action="store_true", help="完全跳过 crt.sh，只用 Cert Spotter")
+    ap.add_argument("--crtsh-all", action="store_true", help=f"本次所有规则都用 crt.sh 补查（平时每 {CRTSH_EVERY} 周轮一次）")
+    ap.add_argument("--crtsh-only", action="store_true", help="不用 Cert Spotter，只用 crt.sh（测试用）")
     ap.add_argument("--report", type=Path, help="只含需要处理的发现（提交到仓库用）")
     ap.add_argument("--full-report", type=Path, help="完整报告，含参考信息")
     ap.add_argument("--cache-dir", type=Path, default=ROOT / ".cache" / "audit",
                     help="crt.sh 证书缓存目录（证书内容不会变，下载过的不再下载）")
     args = ap.parse_args()
-    global FORCE_CERTSPOTTER, CERT_CACHE
-    FORCE_CERTSPOTTER = args.certspotter
+    global FORCE_CERTSPOTTER, CERT_CACHE, CT_STATE, CRTSH_ALL, FORCE_CRTSH_ONLY
+    FORCE_CERTSPOTTER, CRTSH_ALL, FORCE_CRTSH_ONLY = args.certspotter, args.crtsh_all, args.crtsh_only
     CERT_CACHE = CertCache(args.cache_dir / "crtsh-certs.json")
+    CT_STATE = CTState(args.cache_dir / "certspotter.json")
     t_start = time.time()
     timings: list[tuple[str, float]] = []
 
@@ -985,7 +1108,8 @@ def main() -> int:
                 related.keyword |= rulesets[s].keyword
                 related.nets += rulesets[s].nets
             labels = {(psl.registrable(h, icann_only=True) or h).split(".")[0] for h in related.hosts()}
-            verify_single(f, related, cfgs.get(sid, {}).get("brands", []), psl, labels)
+            owners = sorted({o for s in group for o in cfgs.get(s, {}).get("owner", [])})
+            verify_single(f, related, cfgs.get(sid, {}).get("brands", []), psl, labels, owners)
             print(f"{sid}: 单来源 {len(f.weak)} → 已验证 {len(f.verified)}、待审 {len(f.pending)}、"
                   f"仿冒/品牌保护 {len(f.lookalike)}、解析不到 {len(f.weak_dead)}", file=sys.stderr)
             for k, h, s, ev in f.verified:
@@ -1010,6 +1134,7 @@ def main() -> int:
     if ct_jobs:
         lap("等待证书透明日志（后台进行，与上面的检查同时开始）", t)
         CERT_CACHE.save()
+        CT_STATE.save()
     asn_issues = check_asn(cfgs, resolved)
     missing = sorted(s for s in own if s not in cfgs)
     asn_issues += [f"规则 {s} 没有写进 data/audit/upstreams.json，本次没有审计它" for s in missing]
