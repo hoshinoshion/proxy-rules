@@ -1,0 +1,9 @@
+# NAME: 虎牙
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 5
+# TOTAL: 5
++.huya.com
++.huya.com.cn
++.huya.info
++.huyagame.cn
++.msstatic.com

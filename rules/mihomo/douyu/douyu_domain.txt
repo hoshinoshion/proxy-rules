@@ -1,0 +1,14 @@
+# NAME: 斗鱼
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 10
+# TOTAL: 10
++.douyu.com
++.douyu.cn
++.douyu.tv
++.douyutv.com
++.douyuba.cn
++.douyucdn.cn
++.douyucdn2.cn
++.douyupcdn.cn
++.douyuscdn.com
++.edgesrv.com
