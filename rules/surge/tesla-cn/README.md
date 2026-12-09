@@ -1,0 +1,45 @@
+<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
+
+# 特斯拉 中国
+
+特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区
+
+| 项目 | 内容 |
+| --- | --- |
+| 分类 | 其他 |
+| 官网 | https://www.tesla.cn |
+| 源文件 | [`data/services/tesla-cn.txt`](../../../data/services/tesla-cn.txt) |
+
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN-SUFFIX | 5 |
+| **合计** | **5** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [tesla-cn.list](./tesla-cn.list) | RULE-SET | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tesla-cn/tesla-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/tesla-cn/tesla-cn.list) |
+
+## 使用
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tesla-cn/tesla-cn.list,特斯拉 中国
+```
+
+- 示例里的 `特斯拉 中国` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+
+## 注意事项
+
+- 中国大陆账号的 App、登录（`auth.tesla.cn`）和车辆接口（`*.vn.cloud.tesla.cn`）都在这里，**一般设为直连**。国际站见「特斯拉」规则，两个规则没有重叠的域名。
+- 中国区 Tesla App 和国际版是同一个 App，按登录的账号区域连接不同的服务器，所以没有单独的进程规则。
+
+## 数据来源
+
+- 官方：[teslamotors/vehicle-command](https://github.com/teslamotors/vehicle-command)（SDK 信任 `tesla.cn`，中国区 Fleet API 为 `fleet-api.prd.cn.vn.cloud.tesla.cn`）
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/tesla)（带 `@cn` 的部分）
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Tesla)

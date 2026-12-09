@@ -1,0 +1,9 @@
+# NAME: 特斯拉 中国
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 5
+# TOTAL: 5
++.tesla.cn
++.tesla.com.cn
++.teslamotors.cn
++.teslamotors.com.cn
++.tesla-cdn.thron.cn

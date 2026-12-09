@@ -12,7 +12,7 @@
 | [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | 各服务的 Clash 规则（更新较少，主要用于佐证） | ACL4SSR |
 | [SukkaW/Surge](https://github.com/SukkaW/Surge) | 流媒体规则（`Source/stream.ts`，含 Netflix、Spotify） | Sukka |
 | [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar) | 按公司整理的自有域名（`entities/<公司>.json` 的 `properties`），用来发现公司名下、代理规则列表没收录的域名 | DuckDuckGo |
-| 各服务专门的社区列表、工具（`extra`） | 如蔚蓝档案的资源下载器、私服抓包转发列表、专门的分流规则，见各规则的 `extra` | 按 `family` 分组 |
+| 各服务的官方资料、专门的社区列表与工具（`extra`） | 如 Telegram 官方 IP 列表、Discord 官方 API 文档、特斯拉官方 SDK、AdGuard 屏蔽服务列表、动画疯下载器、蔚蓝档案的资源下载器和私服抓包转发列表，见各规则的 `extra` | 按 `family` 分组 |
 | [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)、[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)、v2fly `category-ads-all` | 核对广告规则 | 各自一组 |
 | [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) | ASN 对应的 IP 段（BGP / RIR 数据，每日更新） | — |
 | [crt.sh](https://crt.sh)，备用 [Cert Spotter](https://sslmate.com/ct_search_api/) | 证书透明日志（crt.sh 查询失败、超时或证书下载不下来时自动改用 Cert Spotter） | — |
@@ -34,7 +34,7 @@
 | 字段 | 含义 |
 | --- | --- |
 | `sources` | 来源名 → 该来源里的文件名 / 服务名。可用来源见 `scripts/sources.py` 的 `SOURCES`。通用列表没有该服务时可以省略，只用 `extra`（如 Muse） |
-| `extra` | 该服务专门的其他来源，任意 URL，每项含 `title`、`url`、`page`（给人看的页面）、`format`（`classical` / `mihomo-domain` / `hosts` / `plain-suffix` / `adblock` / `text`）、`family`（来源组，默认用 `title`；同一批人维护或互相抄录的来源写同一个组）。`text` 格式从文档或代码里提取主机名，必须配 `match` 正则只保留相关的域名 |
+| `extra` | 该服务专门的其他来源，任意 URL，每项含 `title`、`url`、`page`（给人看的页面）、`format`（`classical` / `mihomo-domain` / `hosts` / `plain-suffix` / `adblock` / `text` / `ip-list`）、`family`（来源组，默认用 `title`；同一批人维护或互相抄录的来源写同一个组）。`text` 格式从文档或代码里提取主机名，必须配 `match` 正则只保留相关的域名；`ip-list` 是每行一个 IP 段的列表。服务官方发布的 IP 列表（如 Telegram 的 `cidr.txt`）加 `"official_ip": true`：其中本规则没覆盖的网段会写进审计 PR 的报告（其他来源的 IP 段只列在运行摘要里） |
 | `crtsh.names` | 在 crt.sh 上搜索包含这些域名的证书；crt.sh 不可用时在 Cert Spotter 上搜索同样的域名 |
 | `crtsh.org` | 可选，再按证书主体里的组织名搜索（只有 crt.sh 支持；大公司证书太多时 crt.sh 会超时，此时只用 `names`） |
 | `asn_owner` | ASN 登记信息里应包含的关键词，不含时提示 ASN 可能易主 |
@@ -101,6 +101,7 @@
 - **每周复查**：对忽略清单里的每个可注册域名（现有条目写进清单表示「保留」，不复查）重新探测子域名，有在用的子域名就列进报告的「忽略清单复查」，并开 PR 提醒。
 - **来源列出的子域名不再静默跳过**：任一来源明确列出某个被忽略域名的子域名（如 SDK 里写着 `api.muse.ai`），会列进该规则的报告。
 - **人工确认后消音**：确认这些子域名与服务无关，就在忽略清单该行的注释里写上 `子域名已复查：www、api`（列出已确认的子域名前缀），以后只有出现新的在用子域名才会再提示。
+- **其他产品 / 共用域名不复查**：排除的不是品牌保护域名，而是其他公司、同公司的其他产品或多方共用的域名（如 TikTok 规则排除的 `capcut.com`、巴哈姆特规则排除的 `hinet.net`），它们的子域名本来就在用，注释里写「不复查」即可跳过每周复查。
 
 ## 新增规则检查清单
 

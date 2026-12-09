@@ -1,0 +1,84 @@
+# TikTok
+@name: TikTok
+@category: 社交
+@desc: TikTok 国际版：网页、App 接口、视频 / 图片 CDN、直播、TikTok Shop，以及 TikTok 用到的字节跳动海外基础设施
+@url: https://www.tiktok.com
+@note: TikTok 不对中国大陆 IP 提供服务，请指向海外节点（想看哪个地区的内容就用哪个地区的节点）。
+@note: **与抖音严格分开**：TikTok 和抖音都是字节跳动的，但国内外用的是两套基础设施。本规则只收 TikTok 专用域名和字节跳动的**海外**基础设施（`ibytedtos.com`、`ibyteimg.com`、`ipstatp.com`、`isnssdk.com`、`byteoversea.com` 等，名字多以 `i` 开头或带 `oversea` / `i18n`）；国内基础设施（`snssdk.com`、`pstatp.com`、`byteimg.com`、`bytedance.com`、`zijieapi.com` 等）一律不收，它们在「抖音」规则里。两个规则没有重叠的域名。
+@note: 字节跳动其他海外 App（CapCut、Lemon8 等）也会用到上面这些海外基础设施，会跟着走 TikTok 的节点；CapCut 自己的域名（`capcut.com`）和 Trae、Lark 等不收。
+@note: 含关键词 `-tiktokcdn-com`，匹配 Akamai 等第三方 CDN 上名字形如 `p16-tiktokcdn-com.*` 的主机；使用 mihomo domain 规则集时这部分会缺失。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/tiktok)（不收广告、AppsFlyer 归因条目）
+@source: [SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/TikTok.list)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/TikTok)（人工筛选：其中的 `snssdk.com` 是国内接口、`capcut.com`、`trae.ai`、`marscode.com` 是其他产品，未收）
+@source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（只取海外部分：它的 tiktok 条目混入了抖音和国内基础设施）
+@source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/ByteDance%20Ltd..json)（ByteDance 实体，只取 TikTok 和海外基础设施部分）
+
+# 主站 / App 接口
+suffix,tiktok.com
+suffix,tiktokv.com
+suffix,tiktokv.us
+suffix,tiktokv.eu
+suffix,tiktokw.us
+suffix,tiktokw.eu
+suffix,tiktokw.com
+suffix,tiktok.us
+suffix,tiktokd.net
+suffix,tiktokd.org
+suffix,tik-tokapi.com
+suffix,tiktok-row.net
+suffix,tiktokvapp.com
+suffix,ttoverseaus.net
+
+# 视频 / 图片 / 静态资源 CDN
+suffix,tiktokcdn.com
+suffix,tiktokcdn-us.com
+suffix,tiktokcdn-eu.com
+suffix,tiktokeu-cdn.com
+suffix,tiktokrow-cdn.com
+suffix,ttcdn-us.com
+suffix,tiktokstaticb.com
+suffix,ttwstatic.com
+suffix,ttlivecdn.com
+suffix,tiktokcdn.com.akamaized.net
+suffix,tiktokcdn.com.edgesuite.net
+suffix,tiktokcdn-us.com.edgesuite.net
+suffix,tiktokv.com.edgekey.net
+suffix,tiktokv.com.edgesuite.net
+domain,p16-tiktokcdn-com.akamaized.net
+# CDN 的 CNAME 目标主机（部分工具按 CNAME 链匹配时用得到）
+domain,tiktokcdn-eu.com.ttdns3.com
+domain,ttlivecdn.com.c.bytefcdn-oversea.com
+keyword,-tiktokcdn-com
+
+# TikTok Shop / 小程序 / TikTok Music
+suffix,tiktokshop.com
+suffix,tiktokglobalshopv.com
+suffix,tiktok-minis.com
+suffix,tiktokminis.us
+suffix,tiktokmusic.app
+
+# Musical.ly（TikTok 前身，App 内部仍在用）
+suffix,musical.ly
+suffix,muscdn.com
+suffix,muscdn.net
+suffix,muscdn.org
+suffix,musicallycdn.com
+suffix,zhiliaoapp.com
+
+# 字节跳动海外基础设施（国内对应的 snssdk / pstatp / byteimg 等在「抖音」规则）
+suffix,byteoversea.com
+suffix,byteoversea.net
+suffix,ibytedtos.com
+suffix,ibyteimg.com
+suffix,ipstatp.com
+suffix,isnssdk.com
+suffix,sgpstatp.com
+suffix,sgsnssdk.com
+suffix,byteintlapi.com
+suffix,bytegecko-i18n.com
+suffix,bytedapm.com
+domain,lf16-effectcdn.byteeffecttos-g.com
+
+# 进程（Android 包名：TikTok、部分亚洲地区版本）
+process,com.zhiliaoapp.musically
+process,com.ss.android.ugc.trill

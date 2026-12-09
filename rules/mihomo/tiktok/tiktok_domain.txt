@@ -1,0 +1,59 @@
+# NAME: TikTok
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 4
+# DOMAIN-SUFFIX: 50
+# TOTAL: 54
+p16-tiktokcdn-com.akamaized.net
+tiktokcdn-eu.com.ttdns3.com
+ttlivecdn.com.c.bytefcdn-oversea.com
+lf16-effectcdn.byteeffecttos-g.com
++.tiktok.com
++.tiktokv.com
++.tiktokv.us
++.tiktokv.eu
++.tiktokw.us
++.tiktokw.eu
++.tiktokw.com
++.tiktok.us
++.tiktokd.net
++.tiktokd.org
++.tik-tokapi.com
++.tiktok-row.net
++.tiktokvapp.com
++.ttoverseaus.net
++.tiktokcdn.com
++.tiktokcdn-us.com
++.tiktokcdn-eu.com
++.tiktokeu-cdn.com
++.tiktokrow-cdn.com
++.ttcdn-us.com
++.tiktokstaticb.com
++.ttwstatic.com
++.ttlivecdn.com
++.tiktokcdn.com.akamaized.net
++.tiktokcdn.com.edgesuite.net
++.tiktokcdn-us.com.edgesuite.net
++.tiktokv.com.edgekey.net
++.tiktokv.com.edgesuite.net
++.tiktokshop.com
++.tiktokglobalshopv.com
++.tiktok-minis.com
++.tiktokminis.us
++.tiktokmusic.app
++.musical.ly
++.muscdn.com
++.muscdn.net
++.muscdn.org
++.musicallycdn.com
++.zhiliaoapp.com
++.byteoversea.com
++.byteoversea.net
++.ibytedtos.com
++.ibyteimg.com
++.ipstatp.com
++.isnssdk.com
++.sgpstatp.com
++.sgsnssdk.com
++.byteintlapi.com
++.bytegecko-i18n.com
++.bytedapm.com

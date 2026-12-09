@@ -276,6 +276,213 @@
         }
       ]
     },
+    "telegram": {
+      "sources": {
+        "v2fly": "telegram",
+        "metacubex": "telegram",
+        "blackmatrix7": "Telegram",
+        "acl4ssr": "Telegram",
+        "metacubex-ip": "telegram",
+        "ddg": "Telegram Messenger LLP"
+      },
+      "extra": [
+        {
+          "title": "Telegram 官方 IP 列表",
+          "page": "https://core.telegram.org/resources/cidr.txt",
+          "url": "https://core.telegram.org/resources/cidr.txt",
+          "format": "ip-list",
+          "family": "telegram-official",
+          "official_ip": true
+        },
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "adguard-services",
+          "match": "(^|\\.)(telegram\\.[a-z]+|t\\.me|tx\\.me|telegra\\.ph|graph\\.org|telesco\\.pe|tdesktop\\.com|tg\\.dev|usercontent\\.dev|comments\\.app|contest\\.com|quiz\\.directory|telega\\.one|(cdn-)?telegram-?cdn\\.org|cdn-telegram\\.org|fragment\\.com)$"
+        }
+      ],
+      "crtsh": {
+        "names": [
+          "telegram.org",
+          "t.me"
+        ]
+      },
+      "asn_owner": [
+        "telegram"
+      ],
+      "brands": [
+        "telegram",
+        "telegra"
+      ]
+    },
+    "discord": {
+      "sources": {
+        "v2fly": "discord",
+        "metacubex": "discord",
+        "blackmatrix7": "Discord",
+        "acl4ssr": "Discord",
+        "ddg": "Discord, Inc."
+      },
+      "extra": [
+        {
+          "title": "discord/discord-api-docs",
+          "page": "https://github.com/discord/discord-api-docs/blob/main/developers/reference.mdx",
+          "url": "https://raw.githubusercontent.com/discord/discord-api-docs/HEAD/developers/reference.mdx",
+          "format": "text",
+          "family": "discord-official",
+          "match": "(^|\\.)discord(app)?\\.(com|net|gg|media)$"
+        },
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "adguard-services",
+          "match": "discord|airhorn|bigbeans|watchanimeattheoffice|hammerandchisel"
+        }
+      ],
+      "crtsh": {
+        "names": [
+          "discord.com",
+          "discordapp.com"
+        ]
+      },
+      "brands": [
+        "discord"
+      ]
+    },
+    "bahamut": {
+      "sources": {
+        "v2fly": "bahamut",
+        "metacubex": "bahamut",
+        "blackmatrix7": "Bahamut",
+        "acl4ssr": "Bahamut",
+        "sukka": "Bahamut"
+      },
+      "extra": [
+        {
+          "title": "miyouzi/aniGamerPlus",
+          "page": "https://github.com/miyouzi/aniGamerPlus/blob/master/Anime.py",
+          "url": "https://raw.githubusercontent.com/miyouzi/aniGamerPlus/HEAD/Anime.py",
+          "format": "text",
+          "family": "bahamut-community",
+          "match": "(^|\\.)(gamer\\.com\\.tw|bahamut\\.com\\.tw)$|bahamut|gamer[0-9]*-cds"
+        }
+      ],
+      "crtsh": {
+        "names": [
+          "gamer.com.tw",
+          "bahamut.com.tw"
+        ]
+      },
+      "brands": [
+        "bahamut"
+      ]
+    },
+    "tiktok": {
+      "sources": {
+        "v2fly": "tiktok",
+        "metacubex": "tiktok",
+        "blackmatrix7": "TikTok",
+        "acl4ssr": "TikTok",
+        "sukka": "TikTok"
+      },
+      "extra": [
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "adguard-services",
+          "match": "tiktok|musical\\.ly|muscdn|ttlivecdn|ibyteimg|ibytedtos|ipstatp|isnssdk|byteoversea|bytedapm|ttwstatic"
+        },
+        {
+          "title": "DuckDuckGo Tracker Radar（ByteDance Ltd.）",
+          "page": "https://github.com/duckduckgo/tracker-radar/blob/main/entities/ByteDance%20Ltd..json",
+          "url": "https://raw.githubusercontent.com/duckduckgo/tracker-radar/main/entities/ByteDance%20Ltd..json",
+          "format": "text",
+          "family": "ddg",
+          "match": "tiktok|musical|muscdn|zhiliaoapp|^i(byte|pstatp|snssdk)|^sg(snssdk|pstatp)|oversea|i18n"
+        }
+      ],
+      "crtsh": {
+        "names": [
+          "tiktok.com",
+          "tiktokv.com"
+        ]
+      },
+      "brands": [
+        "tiktok",
+        "musically"
+      ]
+    },
+    "douyin": {
+      "sources": {
+        "v2fly": "douyin",
+        "metacubex": "douyin",
+        "blackmatrix7": "DouYin"
+      },
+      "extra": [
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "adguard-services",
+          "match": "douyin|huoshan|amemv|^(snssdk|pstatp|byteimg|bytecdn|zijieapi|bytegoofy|bytescm)\\.(com|cn)$"
+        },
+        {
+          "title": "DuckDuckGo Tracker Radar（ByteDance Ltd.）",
+          "page": "https://github.com/duckduckgo/tracker-radar/blob/main/entities/ByteDance%20Ltd..json",
+          "url": "https://raw.githubusercontent.com/duckduckgo/tracker-radar/main/entities/ByteDance%20Ltd..json",
+          "format": "text",
+          "family": "ddg",
+          "match": "douyin|amemv|huoshan|dymusic|dyshort|dyvideo"
+        }
+      ],
+      "brands": [
+        "douyin",
+        "huoshan"
+      ]
+    },
+    "tesla": {
+      "sources": {
+        "v2fly": "tesla",
+        "metacubex": "tesla",
+        "blackmatrix7": "Tesla",
+        "ddg": "Tesla Motors"
+      },
+      "extra": [
+        {
+          "title": "teslamotors/vehicle-command",
+          "page": "https://github.com/teslamotors/vehicle-command/blob/main/pkg/account/account.go",
+          "url": "https://raw.githubusercontent.com/teslamotors/vehicle-command/HEAD/pkg/account/account.go",
+          "format": "text",
+          "family": "tesla-official",
+          "match": "(^|\\.)(tesla\\.com|teslamotors\\.com|tesla\\.cn)$"
+        }
+      ],
+      "crtsh": {
+        "names": [
+          "tesla.com"
+        ]
+      },
+      "brands": [
+        "tesla"
+      ]
+    },
+    "tesla-cn": {
+      "sources": {
+        "v2fly": "tesla",
+        "metacubex": "tesla",
+        "blackmatrix7": "Tesla"
+      },
+      "brands": [
+        "tesla"
+      ]
+    },
     "ads": {
       "mode": "verify",
       "sources": {

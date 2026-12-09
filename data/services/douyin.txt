@@ -1,0 +1,110 @@
+# 抖音
+@name: 抖音
+@category: 社交
+@desc: 抖音（中国大陆版）：网页、App 接口、视频 / 图片 / 直播 CDN、抖音电商与支付，含抖音火山版、汽水音乐，以及抖音用到的字节跳动国内基础设施
+@url: https://www.douyin.com
+@note: 抖音是国内服务，**一般设为直连**；身在海外、想让抖音走回国节点时指向回国节点即可。
+@note: **与 TikTok 严格分开**：本规则只收抖音专用域名和字节跳动的**国内**基础设施（`snssdk.com`、`pstatp.com`、`byteimg.com`、`zjcdn.com`、`zijieapi.com` 等），TikTok 用的海外基础设施（`ibytedtos.com`、`ibyteimg.com`、`ipstatp.com`、`isnssdk.com`、`byteoversea.com` 等）一律不收。两个规则没有重叠的域名。
+@note: 国内基础设施也被今日头条、西瓜视频等字节跳动国内 App 使用，它们会跟着本规则走（同样是国内服务，直连没有影响）。`bytedance.com` 国内外都在用（公司官网、招聘、海外产品），两个规则都不收。
+@note: `idouyin*`、`ihuoshan*` 虽然以 `i` 开头，但仍是国内的抖音 / 火山专用域名，和 TikTok 的 `ibyte*` 系列无关。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/douyin)（国内基础设施部分取自 [bytedance](https://github.com/v2fly/domain-list-community/blob/master/data/bytedance) 列表中抖音用到的）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/DouYin)（人工筛选：其中的 `toutiao.com`、`ixigua.com` 是今日头条、西瓜视频，未收）
+@source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（它的 tiktok 条目里的抖音和国内基础设施部分）
+@source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/ByteDance%20Ltd..json)（ByteDance 实体，只取抖音部分）
+
+# 抖音主站 / App 接口 / 开放平台
+suffix,amemv.cn
+suffix,amemv.com
+suffix,amemv.net
+suffix,awemeughun.com
+suffix,awemeuglang.com
+suffix,awemeugsoul.com
+suffix,awemeugwave.com
+suffix,boxdouyin.com
+suffix,douyin.com
+suffix,douyinact.com
+suffix,douyinact.net
+suffix,douyincdn.com
+suffix,douyinfe.com
+suffix,douyinliving.com
+suffix,douyinmusicpromotion.com
+suffix,douyinpic.com
+suffix,douyinstatic.com
+suffix,douyinvod.com
+suffix,idouyinliving.com
+suffix,idouyinpic.com
+suffix,idouyinstatic.com
+suffix,idouyinvod.com
+suffix,iesdouyin.com
+suffix,iesdouyin.net
+suffix,douyinec.com
+suffix,douyinpay.com
+suffix,open-douyin.com
+
+# 抖音火山版（原火山小视频）
+suffix,aihst8.com
+suffix,huoshan.com
+suffix,huoshancdn.com
+suffix,huoshangroup.com
+suffix,huoshanimg.com
+suffix,huoshanlive.com
+suffix,huoshanparty.com
+suffix,huoshanstatic.com
+suffix,huoshante8.com
+suffix,huoshanvideo.cn
+suffix,huoshanvideo.net
+suffix,huoshanvod.com
+suffix,huoshanxiaoshipin.cn
+suffix,huoshanxiaoshipin.net
+suffix,huoshanzhibo.cn
+suffix,huoshanzhibo.com
+suffix,huoshanzhibo.net
+suffix,ieshuodong.cn
+suffix,ieshuodong.net
+suffix,ihst8.com
+suffix,ihuoshanimg.com
+suffix,ihuoshanlive.com
+suffix,ihuoshanstatic.com
+suffix,ihuoshanvod.com
+suffix,woaihuoshan.com
+suffix,wohst8.com
+
+# 汽水音乐（抖音旗下音乐 App）
+suffix,qishui.cn
+suffix,qishui.com
+suffix,qishui.com.cn
+suffix,qishuimusic.cn
+suffix,qishuimusic.com.cn
+
+# 抖音电商 / 支付 / 活动 / 视频缓存节点等
+suffix,activity-wbsj.com
+suffix,betastar.cn
+suffix,cookicut.com
+suffix,duoshan.com
+suffix,hypercachenode.com
+suffix,kolbuyer.cn
+suffix,nextvid.net
+suffix,ppkankan01.com
+suffix,supercachenet.com
+suffix,supercachenode.com
+suffix,ultracachenode.com
+suffix,ulpay.com
+suffix,lifexue.com
+
+# 字节跳动国内基础设施（抖音的接口、图片、视频、静态资源、热更新；海外对应的 isnssdk / ipstatp / ibyteimg 等在「TikTok」规则）
+suffix,snssdk.com
+suffix,pstatp.com
+suffix,byteimg.com
+suffix,bytecdn.cn
+suffix,zjcdn.com
+suffix,zijieapi.com
+suffix,bytetos.com
+suffix,bytednsdoc.com
+suffix,bytegoofy.com
+suffix,bytescm.com
+suffix,bytegecko.com
+
+# 进程（Android 包名：抖音、抖音极速版、抖音火山版）
+process,com.ss.android.ugc.aweme
+process,com.ss.android.ugc.aweme.lite
+process,com.ss.android.ugc.live

@@ -1,0 +1,5 @@
+# AS211157 TELEGRAM-AS - Telegram Messenger Inc
+# 由 scripts/update_asn.py 自动生成，请勿手动编辑
+91.105.192.0/23
+185.76.151.0/24
+2a0a:f280:203::/48

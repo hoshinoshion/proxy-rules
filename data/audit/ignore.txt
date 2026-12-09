@@ -138,3 +138,35 @@ facebook,meta.com  # 已在 Meta 合集里（Meta 账号、Quest 等共用），
 *,facebook-program.com  # 同上（跳转到 viewpoints.fb.com）；子域名已复查：graph
 *,workplace.com  # Workplace from Meta 已于 2026 年 6 月关闭，首页跳转到 meta.com；子域名已复查：api、gateway、graph
 *,sportstream.com  # 不属于 Meta（子域名在 AWS 上）；子域名已复查：api
+
+# 2026-12 新增 Telegram、Discord、巴哈姆特、TikTok、抖音、特斯拉时排除的上游条目。
+# 注释里写「不复查」的是其他公司 / 其他产品 / 多方共用的域名，子域名在用是正常的，每周复查忽略清单时跳过。
+telegram,ton.org  # TON 区块链，由独立的 TON 基金会运营，不是 Telegram 的服务；不复查
+telegram,toncenter.com  # TON 区块链的第三方 API；不复查
+telegram,api.imem.app  # 第三方客户端 iMe 的接口；不复查
+telegram,api.swiftgram.app  # 第三方客户端 Swiftgram 的接口；不复查
+telegram,nicegram  # 关键词：第三方客户端 Nicegram，关键词容易误伤
+telegram,telegram  # 关键词：会误伤大量带 telegram 字样的第三方网站
+bahamut,hinet.net  # 中华电信 HiNet 的网域，只收动画疯专用的 gamer-cds 主机；不复查
+bahamut,digicert.com  # 证书颁发机构，多方共用；不复查
+bahamut,gvt1.com  # Google 的下载 CDN，多方共用；不复查
+tiktok,capcut.com  # CapCut 是字节跳动的另一个产品，不是 TikTok；不复查
+tiktok,capcutapi.com  # 同上；不复查
+tiktok,capcutapi.us  # 同上；不复查
+tiktok,capcutstatic.com  # 同上；不复查
+tiktok,marscode.com  # 字节跳动 MarsCode（编程工具）；不复查
+tiktok,trae.ai  # 字节跳动 Trae（AI 编程工具）；不复查
+tiktok,trae-api-sg.mchost.guru  # Trae 的接口；不复查
+tiktok,lf16-pkgcdn.pitaya-clientai.com  # 字节跳动端侧 AI SDK 的下载地址，多个 App 共用
+tiktok,ttwebview.com  # 字节跳动 WebView 内核，国内外 App 共用（v2fly 归在国内 bytedance 列表）；不复查
+tiktok,i18n-pglstatp.com  # 穿山甲海外版（Pangle）广告 SDK 资源，不是 TikTok 功能；不复查
+tiktok,roovza-launches.appsflyersdk.com  # AppsFlyer 归因统计（TikTok 的 AppsFlyer 账号），不是 TikTok 功能，本项目不收统计归因
+tiktok,roovza.inapps.appsflyersdk.com  # AppsFlyer 归因统计（TikTok 的 AppsFlyer 账号），不是 TikTok 功能，本项目不收统计归因
+tiktok,roovza.launches.appsflyersdk.com  # AppsFlyer 归因统计（TikTok 的 AppsFlyer 账号），不是 TikTok 功能，本项目不收统计归因
+tiktok,roovza.skadsdk.appsflyersdk.com  # AppsFlyer 归因统计（TikTok 的 AppsFlyer 账号），不是 TikTok 功能，本项目不收统计归因
+tiktok,tiktok  # 关键词：会误伤带 tiktok 字样的第三方网站（下载器、数据分析站）
+tiktok,tiktokcdn  # 关键词：已用更精确的 -tiktokcdn-com 和具体域名代替
+tiktok,musical.ly  # 关键词：已用 suffix,musical.ly 代替
+douyin,toutiao.com  # 今日头条，字节跳动的另一个产品；不复查
+douyin,ixigua.com  # 西瓜视频，另一个产品；不复查
+douyin,ixiguavideo.com  # 同上；不复查

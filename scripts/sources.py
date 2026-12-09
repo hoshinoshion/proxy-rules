@@ -179,6 +179,7 @@ FORMATS = {
     "plain-suffix": parse_plain_suffix,
     "adblock": parse_adblock,
     "text": parse_text,
+    "ip-list": parse_ip_list,  # 每行一个 IP 段（如 Telegram 官方的 cidr.txt）
 }
 
 

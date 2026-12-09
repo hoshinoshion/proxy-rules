@@ -1,0 +1,5 @@
+# NAME: Discord
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# IP-CIDR: 1
+# TOTAL: 1
+66.22.192.0/18

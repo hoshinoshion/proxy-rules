@@ -1,0 +1,32 @@
+# 特斯拉
+@name: 特斯拉
+@category: 其他
+@desc: 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务
+@url: https://www.tesla.com
+@note: **只含国际站**。中国大陆的特斯拉账号、App 接口和官网都在 `tesla.cn` 上，见「特斯拉 中国」规则，两个规则没有重叠的域名。
+@note: 建议：中国大陆账号 → 「特斯拉 中国」直连；海外账号（如在港澳台、海外买的车，或用海外账号登录 App）→ 本规则走代理。车辆本身联网不经过手机或电脑上的代理工具，不受影响。
+@note: `tesla.services`、`teslaenergy.services` 是车辆、充电桩和 Powerwall 连接的云端服务（如官方文档里 Wall Connector 要放行的 `*.sn.tesla.services`）。
+@source: 官方：[teslamotors/vehicle-command](https://github.com/teslamotors/vehicle-command)（Fleet API 主机名，SDK 只信任 `tesla.com`、`tesla.cn`、`teslamotors.com` 三个域名）、[Wall Connector 网络要求](https://energylibrary.tesla.com/docs/Public/Charging/WallConnector/SiteConfiguration/en-us/GUID-3892DE87-9CBE-43AF-9538-B93F0F246821.html)
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/tesla)（不带 `@cn` 的部分）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Tesla)
+@source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Tesla%20Motors.json)
+
+# 官网 / 账号（auth.tesla.com）/ Fleet API（fleet-api.prd.*.vn.cloud.tesla.com）
+suffix,tesla.com
+suffix,teslamotors.com
+# 短链接
+suffix,ts.la
+
+# 车辆、充电桩、能源产品的云服务
+suffix,tesla.services
+suffix,teslaenergy.services
+suffix,teslazta.net
+
+# 太阳能（SolarCity，已并入 Tesla Energy）
+suffix,solarcity.com
+
+# 图片 / 视频素材 CDN（THRON 上的特斯拉专用主机）
+suffix,tesla-cdn.thron.com
+
+# 进程（Android 包名）
+process,com.teslamotors.tesla

@@ -1,0 +1,76 @@
+# Telegram
+@name: Telegram
+@category: 社交
+@desc: Telegram 客户端、网页版、Telegraph、Fragment 等官方服务，以及 Telegram 官方公布的 IP 段
+@url: https://telegram.org
+@note: **一定要用带 IP 的规则**（mihomo 的 classical 规则集，或 domain + ipcidr 两个都用）：Telegram 客户端大多直接连数据中心 IP，不经过域名，只用域名规则会导致消息收发失败。
+@note: IP 规则 = Telegram 官方 [cidr.txt](https://core.telegram.org/resources/cidr.txt) 里的全部网段 + Telegram 的 5 个 ASN（AS62041、AS62014、AS59930、AS44907、AS211157）。ASN 前缀每周自动刷新；官方列表每周审计对比，出现新网段会在审计 PR 里提示。
+@note: 不含 TON 区块链（`ton.org`、`toncenter.com`）和第三方钱包：它们由独立的 TON 基金会和第三方运营，不是 Telegram 公司的服务。第三方客户端（Nekogram、Nagram 等）的进程名已收录，但它们自己的更新 / 统计接口不收。
+@source: 官方：[Telegram 公布的 IP 段 cidr.txt](https://core.telegram.org/resources/cidr.txt)
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/telegram)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Telegram)
+@source: [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Telegram.list)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对）
+@source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Telegram%20Messenger%20LLP.json)
+@source: ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
+
+# 主站 / 网页版 / 链接
+suffix,telegram.org
+suffix,telegram.me
+suffix,telegram.dog
+suffix,t.me
+suffix,tx.me
+suffix,telesco.pe
+suffix,telegram.space
+suffix,tg.dev
+
+# 客户端下载 / 静态资源 / 用户内容 CDN
+suffix,tdesktop.com
+suffix,cdn-telegram.org
+suffix,telegram-cdn.org
+suffix,usercontent.dev
+
+# Telegraph 发布平台
+suffix,telegra.ph
+suffix,graph.org
+
+# 其他官方服务：Fragment（用户名 / 号码拍卖）、评论插件、竞赛、测验目录
+suffix,fragment.com
+suffix,comments.app
+suffix,contest.com
+suffix,quiz.directory
+suffix,telega.one
+
+# IP：官方 cidr.txt（core.telegram.org/resources/cidr.txt）
+ip-cidr,91.108.4.0/22
+ip-cidr,91.108.8.0/22
+ip-cidr,91.108.12.0/22
+ip-cidr,91.108.16.0/22
+ip-cidr,91.108.20.0/22
+ip-cidr,91.108.56.0/22
+ip-cidr,91.105.192.0/23
+ip-cidr,149.154.160.0/20
+ip-cidr,185.76.151.0/24
+ip-cidr,2001:67c:4e8::/48
+ip-cidr,2001:b28:f23c::/48
+ip-cidr,2001:b28:f23d::/48
+ip-cidr,2001:b28:f23f::/48
+ip-cidr,2a0a:f280::/32
+
+# IP：Telegram Messenger Inc 的 ASN（每周自动刷新，覆盖官方列表还没写进去的新网段）
+asn,62041
+asn,62014
+asn,59930
+asn,44907
+asn,211157
+
+# 进程：官方客户端（Android、Telegram X、桌面版）
+process,org.telegram.messenger
+process,org.telegram.messenger.web
+process,org.thunderdog.challegram
+process,Telegram
+process,Telegram.exe
+process,telegram-desktop
+# 进程：常见第三方客户端（直接连 Telegram 服务器）
+process,nekox.messenger
+process,tw.nekomimi.nekogram
+process,xyz.nextalone.nagram
