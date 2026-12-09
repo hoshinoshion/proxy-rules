@@ -14,8 +14,8 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 4 |
-| DOMAIN-SUFFIX | 4 |
+| DOMAIN | 3 |
+| DOMAIN-SUFFIX | 5 |
 | PROCESS-NAME | 1 |
 | **合计** | **9** |
 
@@ -67,7 +67,7 @@ rules:
 
 - BStation 主要面向东南亚等海外地区（泰国、印尼、越南、马来西亚、菲律宾等），番剧等内容按 IP 判断地区，**请把本规则指向你要看的地区的节点**。中国大陆无法正常使用。
 - BStation 和中国大陆的哔哩哔哩（`bilibili.com`）是两个服务，账号、内容、接口都不同，大陆主站见「哔哩哔哩」规则（`bilibili`）。2026 年面向全球推出的「bilibili - All Your Fav Videos」App（`com.bilibili.app.in`）是主站的国际版，不是 BStation，也归「哔哩哔哩」规则。
-- `apm-misaka.biliapi.net` 是 BStation 的接口，但 `biliapi.net` 整个域名在「哔哩哔哩」规则里，**请把本规则放在「哔哩哔哩」规则之前**。BStation 部分视频也会从 `bilivideo.com` 下的主机（如 `upos-sz-mirroralibstar1.bilivideo.com`）加载，这些主机没有地区限制，跟着「哔哩哔哩」规则走即可。
+- `bili.com` 是 BStation 网页版引用的接口域名（`api.bili.com` 指向哔哩哔哩自己的 CDN `bilicdn1.com`）。BStation 部分视频也会从 `bilivideo.com` 下的主机（如 `upos-sz-mirroralibstar1.bilivideo.com`）加载，这些主机没有地区限制，跟着「哔哩哔哩」规则走即可。
 
 ## 数据来源
 

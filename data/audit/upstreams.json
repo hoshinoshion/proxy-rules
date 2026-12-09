@@ -1210,13 +1210,6 @@
           "format": "text",
           "family": "streamlink",
           "match": "huya"
-        },
-        {
-          "title": "官方网页版（www.huya.com）",
-          "page": "https://www.huya.com/",
-          "url": "https://www.huya.com/",
-          "format": "web",
-          "family": "official-web"
         }
       ],
       "brands": [

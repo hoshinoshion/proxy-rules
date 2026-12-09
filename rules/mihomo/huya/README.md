@@ -70,7 +70,6 @@ rules:
 
 ## 数据来源
 
-- 官方网页版：[www.huya.com/](https://www.huya.com/)（每周审计读取网页及其脚本里引用的域名）
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/JOYY%20Inc..json)（JOYY Inc. 实体，只取虎牙部分）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/huya)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/HuYa)
 - 社区工具：[yt-dlp 的虎牙提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/huya.py)、[streamlink](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/huya.py)、[wbt5/real-url](https://github.com/wbt5/real-url/blob/master/huya.py)（直播接口与直播源地址）
