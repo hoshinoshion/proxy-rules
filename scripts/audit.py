@@ -26,10 +26,12 @@ import re
 import ssl
 import sys
 import tempfile
+import threading
 import time
 import urllib.parse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -48,6 +50,11 @@ PARKING_IP_MIN = 10  # 单来源候选中有这么多个解析到同一 IP，就
 PARKING_IP_COUNT: dict[str, int] = defaultdict(int)
 CRTSH_CERTS = 25    # 每个查询最多下载的证书数
 CRTSH_BUDGET = 480  # 每个服务的 crt.sh 总耗时上限（秒），crt.sh 经常很慢，超时就跳过剩下的
+CRTSH_INTERVAL = 1.5  # 上一个 crt.sh 请求结束后至少等几秒再发下一个（所有线程共用）
+# crt.sh 同时进行的请求数。实测 3 个并发就频繁 429 限流、超时，证书下载成功率明显下降，所以保持逐个请求；
+# 提速靠和其他检查同时进行、以及证书缓存
+CRTSH_PARALLEL = 1
+CERT_CACHE_DAYS = 90  # 证书缓存里多少天没用到的条目清理掉
 CERTSPOTTER_PAGES = 5  # crt.sh 失败时改用 Cert Spotter，每个域名最多翻几页（免费接口每小时次数有限）
 CERTSPOTTER_LIMITED: list[str] = []
 FORCE_CERTSPOTTER = False  # --certspotter：跳过 crt.sh，只用 Cert Spotter（测试备用来源用）
@@ -56,6 +63,7 @@ FORCE_CERTSPOTTER = False  # --certspotter：跳过 crt.sh，只用 Cert Spotter
 PROBE_SUBS = ("www", "api", "app", "apps", "m", "web", "graph", "gateway", "edge", "auth", "login", "account",
               "accounts", "connect", "static", "cdn", "assets", "media", "upload", "download", "ws", "chat",
               "push", "video", "img", "s", "dev", "developers", "help", "business", "admin", "beta")
+PROBE_PARALLEL = 4  # 同时探测几个域名的子域名（每个域名内部再并发 8 个查询）
 TEMPLATE_MIN = 6  # 常见子域名里这么多个都「在用」，视为按模板批量配置
 UPSTREAM_HOSTS: set[str] = set()  # 所有来源里出现过的主机名，探测子域名时一并检查
 REVIEWED_RE = re.compile(r"子域名已复查[:：]\s*([a-z0-9.\-、,，\s]+)", re.I)
@@ -132,11 +140,16 @@ def live_subdomains(host: str, known: set[str] | None = None, psl: PSL | None = 
     queries = [host, canary, *names]
     with ThreadPoolExecutor(8) as ex:
         res = dict(zip(queries, ex.map(resolve1, queries)))
+        # 两个 DoH 解析器都没响应的名字（并发高时偶尔发生）隔一会儿再查一次，避免把在用的子域名当成不存在
+        failed = [q for q in queries if res[q][0] is None]
+        if failed:
+            time.sleep(3)
+            res.update(zip(failed, ex.map(resolve1, failed)))
     _, base_ip, base_cn = res[host]
     _, wild_ip, wild_cn = res[canary]
     parking = {ip for ip, n in PARKING_IP_COUNT.items() if n >= PARKING_IP_MIN}
     boring_ip, boring_cn = base_ip | wild_ip | parking, base_cn | wild_cn
-    out = []
+    cand = []
     for n in names:
         _, ips, cn = res[n]
         new_ip, new_cn = ips - boring_ip, cn - boring_cn
@@ -145,8 +158,14 @@ def live_subdomains(host: str, known: set[str] | None = None, psl: PSL | None = 
         if not cn and all(ipaddress.ip_address(i).is_reserved or ipaddress.ip_address(i).is_private
                           or i.startswith("192.0.2.") for i in ips):
             continue
+        cand.append(n)
+    with ThreadPoolExecutor(8) as ex:
+        tgts = dict(zip(cand, ex.map(redirect_target, cand)))
+    out = []
+    for n in cand:
+        _, ips, cn = res[n]
         label = n[: -len(host) - 1]
-        tgt = redirect_target(n)
+        tgt = tgts[n]
         if n not in listed:
             if any(c == host or (c.split(".")[0] == label.split(".")[0] and not c.endswith("." + host)) for c in cn):
                 continue  # 指向根域名或主站同名主机的镜像
@@ -170,11 +189,11 @@ def recheck_ignore(entries: list[IgnoreEntry], psl: PSL, rules: list[RuleSet]) -
             and e.value not in own_hosts.get(e.svc, set())            # 现有条目写进忽略清单表示「保留」，不是排除
             and "不复查" not in e.reason                               # 明确是其他产品 / 多方共用的域名，子域名在用是正常的
             and not any(r.matches(e.value) for r in rules)]           # 已被其他规则收录（如 meta.com 在 Meta 合集里）
-    seen: dict[str, list[str]] = {}
+    values = sorted({e.value for e in todo})
+    with ThreadPoolExecutor(PROBE_PARALLEL) as ex:  # 每个域名约 35 次 DNS 查询，逐个查要好几分钟
+        seen = dict(zip(values, ex.map(lambda v: live_subdomains(v, UPSTREAM_HOSTS), values)))
     out = []
     for e in todo:
-        if e.value not in seen:
-            seen[e.value] = live_subdomains(e.value, UPSTREAM_HOSTS)
         live = [x for x in seen[e.value] if x.split("（")[0][: -len(e.value) - 1] not in e.reviewed]
         if live:
             out.append((e, live))
@@ -341,10 +360,15 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
         if state == "ok" and ev.startswith("IP "):
             ip_count[ev.split()[1]] += 1
     parking = {ip for ip, n in ip_count.items() if n >= PARKING_IP_MIN}
+    with ThreadPoolExecutor(PROBE_PARALLEL) as ex:
+        nodata_live = dict(zip(
+            [x[1] for x, (st, _) in zip(todo, results) if st == "nodata"],
+            ex.map(lambda h: live_subdomains(h, UPSTREAM_HOSTS),
+                   [x[1] for x, (st, _) in zip(todo, results) if st == "nodata"])))
     redirect_todo = []
     for (kind, h, src, lk), (state, ev) in zip(todo, results):
         if state == "nodata":
-            live = live_subdomains(h, UPSTREAM_HOSTS)
+            live = nodata_live[h]
             if live:
                 f.pending.append((kind, h, src, f"根域名没有地址记录，但子域名在用：{'、'.join(live[:3])}"))
             else:
@@ -357,11 +381,17 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
             redirect_todo.append((kind, h, src, lk, ev))
     with ThreadPoolExecutor(12) as ex:
         targets = list(ex.map(lambda x: redirect_target(x[1]), redirect_todo))
+    flags = []
     for (kind, h, src, lk, ev), tgt in zip(redirect_todo, targets):
         to_main = tgt and psl.registrable(tgt) != psl.registrable(h) and related.matches(tgt)
         shared = ev.startswith("IP ") and ev.split()[1] in parking
-        # 首页跳转 / 落在跳转服务器上只说明根域名不提供服务，子域名可能是功能接口（如 api.muse.ai），排除前先探测
-        live = live_subdomains(h, UPSTREAM_HOSTS) if (to_main or shared) else []
+        flags.append((to_main, shared))
+    # 首页跳转 / 落在跳转服务器上只说明根域名不提供服务，子域名可能是功能接口（如 api.muse.ai），排除前先探测。
+    # Facebook 这类规则一次有几百个候选，逐个探测要近十分钟，所以并发探测
+    with ThreadPoolExecutor(PROBE_PARALLEL) as ex:
+        lives = list(ex.map(lambda x: live_subdomains(x[0][1], UPSTREAM_HOSTS) if (x[1][0] or x[1][1]) else [],
+                            zip(redirect_todo, flags)))
+    for (kind, h, src, lk, ev), tgt, (to_main, shared), live in zip(redirect_todo, targets, flags, lives):
         if live:
             why = f"首页跳转到 {tgt}" if to_main else "根域名落在品牌保护跳转服务器上"
             f.pending.append((kind, h, src, f"{ev}，{why}，但子域名在用：{'、'.join(live[:3])}，可能是功能域名"))
@@ -390,16 +420,101 @@ def verify_ads(cfg: dict, own: build.Service, f: Finding) -> None:
                 f.unlisted.append(f"{kind},{h}")
 
 
+class Throttle:
+    """crt.sh 请求的节流：最多 concurrency 个同时进行，上一个请求结束后至少间隔 interval 秒才发下一个。"""
+
+    def __init__(self, interval: float, concurrency: int):
+        self.interval, self.lock, self.next = interval, threading.Lock(), 0.0
+        self.sem = threading.BoundedSemaphore(concurrency)
+
+    @contextmanager
+    def __call__(self):
+        with self.sem:
+            with self.lock:
+                now = time.monotonic()
+                wait, self.next = self.next - now, max(now, self.next) + self.interval
+            if wait > 0:
+                time.sleep(wait)
+            try:
+                yield
+            finally:
+                with self.lock:
+                    self.next = max(self.next, time.monotonic() + self.interval)
+
+    def pause(self, seconds: float) -> None:
+        """被限流（HTTP 429）后，所有线程都暂停一会儿再发请求。"""
+        with self.lock:
+            self.next = max(self.next, time.monotonic() + seconds)
+
+    def fetch(self, url: str, timeout: int) -> str:
+        """经节流的请求；遇到 429 限流时暂停后重试（不算失败），其他错误直接抛出。"""
+        for attempt in range(3):
+            try:
+                with self():
+                    return fetch(url, timeout=timeout, retries=0)
+            except FetchError as e:
+                if "429" not in str(e) or attempt == 2:
+                    raise
+                print(f"  crt.sh 限流（429），暂停 {20 * (attempt + 1)} 秒后重试", file=sys.stderr)
+                self.pause(20 * (attempt + 1))
+        raise AssertionError("unreachable")
+
+
+CRTSH_THROTTLE = Throttle(CRTSH_INTERVAL, CRTSH_PARALLEL)
+
+
+class CertCache:
+    """crt.sh 证书编号 → SAN 域名。证书签发后内容不会变，下载过的就不用每周重新下载
+    （每次最新 25 张证书里大部分上周已经下载过）。只缓存下载成功的证书；查询（有哪些证书）每次都重新做。
+    GitHub Actions 里用 actions/cache 在两次运行之间保存，本地运行保存在 .cache/ 下。"""
+
+    def __init__(self, path: Path | None):
+        self.path, self.lock, self.data, self.hits = path, threading.Lock(), {}, 0
+        if path and path.exists():
+            try:
+                self.data = json.loads(path.read_text(encoding="utf-8"))
+            except ValueError:
+                self.data = {}
+        self.today = dt.date.today().isoformat()
+
+    def get(self, cid: int) -> list[str] | None:
+        with self.lock:
+            e = self.data.get(str(cid))
+            if e is None:
+                return None
+            e["used"] = self.today
+            self.hits += 1
+            return e["sans"]
+
+    def put(self, cid: int, sans: list[str]) -> None:
+        with self.lock:
+            self.data[str(cid)] = {"sans": sans, "used": self.today}
+
+    def save(self) -> None:
+        if not self.path:
+            return
+        cutoff = (dt.date.today() - dt.timedelta(days=CERT_CACHE_DAYS)).isoformat()
+        keep = {k: v for k, v in self.data.items() if v.get("used", "") >= cutoff}
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(keep, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+        print(f"证书缓存：{len(keep)} 张（本次命中 {self.hits} 张），已写入 {self.path}", file=sys.stderr)
+
+
+CERT_CACHE = CertCache(None)
+
+
 def cert_sans(cert_id: int) -> list[str]:
-    """从 crt.sh 下载证书，用标准库解析出 SAN 里的全部域名。"""
-    pem = fetch(f"https://crt.sh/?d={cert_id}", timeout=30, retries=0)
+    """从 crt.sh 下载证书，用标准库解析出 SAN 里的全部域名，并写进缓存。"""
+    pem = CRTSH_THROTTLE.fetch(f"https://crt.sh/?d={cert_id}", timeout=30)
     with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as fh:
         fh.write(pem)
     try:
         info = ssl._ssl._test_decode_cert(fh.name)  # 标准库内部函数，可解析 PEM 证书
     finally:
         os.unlink(fh.name)
-    return [v for k, v in info.get("subjectAltName", ()) if k == "DNS"]
+    sans = [v for k, v in info.get("subjectAltName", ()) if k == "DNS"]
+    CERT_CACHE.put(cert_id, sans)
+    return sans
 
 
 def certspotter(domain: str, f: Finding) -> list[list[str]] | None:
@@ -436,9 +551,12 @@ def certspotter(domain: str, f: Finding) -> list[list[str]] | None:
     return certs
 
 
-def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Finding) -> None:
+def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Finding, sid: str = "") -> None:
     """证书透明日志：取该服务主域名 / 公司名下最近签发的证书，读出证书里的全部域名（SAN），
-    找出同一张证书里出现、但还没有任何规则覆盖的域名。"""
+    找出同一张证书里出现、但还没有任何规则覆盖的域名。
+
+    和其他检查同时在后台运行（只读规则文件，不依赖其他检查的结果）；对 crt.sh 的请求由 CRTSH_THROTTLE 控制频率。"""
+    t_start = time.time()
     deadline = time.time() + CRTSH_BUDGET
     queries = [{"q": n} for n in cfg.get("names", [])]
     if org := cfg.get("org"):
@@ -456,7 +574,7 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
         t0 = time.time()
         url = "https://crt.sh/?" + urllib.parse.urlencode({**q, "output": "json", "exclude": "expired"})
         try:
-            rows = json.loads(fetch(url, timeout=120, retries=0) or "[]")
+            rows = json.loads(CRTSH_THROTTLE.fetch(url, timeout=120) or "[]")
         except Exception as e:
             f.errors.append(f"crt.sh 查询 {q} 失败：{e}" + ("，改用 Cert Spotter" if "q" in q else ""))
             print(f"  crt.sh {q}: 失败（{time.time() - t0:.0f}s）{e}", file=sys.stderr)
@@ -483,18 +601,32 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
         for reg in regs:
             hits[reg] += 1
 
-    failed = 0
-    for cid in sorted(ids, reverse=True):
+    reasons: dict[str, int] = defaultdict(int)
+
+    def download(cid: int) -> list[str] | None:
+        cached = CERT_CACHE.get(cid)  # 以前下载过的证书（内容不会变）
+        if cached is not None:
+            return cached
         if time.time() > deadline:
-            failed += 1
-            continue
-        time.sleep(1.5)  # crt.sh 对频繁请求会限流
+            reasons["超出时间上限"] += 1
+            return None
         try:
-            tally(cert_sans(cid))
-        except Exception:
-            failed += 1
+            return cert_sans(cid)
+        except Exception as e:
+            m = re.search(r"HTTP Error \d+|timed out|reset|refused", str(e))
+            reasons[m.group(0) if m else type(e).__name__] += 1
+            return None
+
+    with ThreadPoolExecutor(CRTSH_PARALLEL) as ex:  # 节流在 cert_sans 里，这里只负责同时等多个慢请求
+        got = list(ex.map(download, sorted(ids, reverse=True)))
+    failed = sum(1 for x in got if x is None)
+    for names in got:
+        if names is not None:
+            tally(names)
     if ids:
-        print(f"  crt.sh：解析 {len(ids) - failed}/{len(ids)} 张证书，候选 {len(found)} 个", file=sys.stderr)
+        why = "，失败原因：" + "、".join(f"{k} {v}" for k, v in sorted(reasons.items())) if reasons else ""
+        print(f"  crt.sh {sid}：解析 {len(ids) - failed}/{len(ids)} 张证书，候选 {len(found)} 个"
+              f"（{time.time() - t_start:.0f}s{why}）", file=sys.stderr)
     if failed > len(ids) // 2:
         # 查到了证书编号但下载不下来：这些域名也改用 Cert Spotter
         f.errors.append(f"crt.sh 证书下载失败 {failed}/{len(ids)} 张，改用 Cert Spotter")
@@ -753,9 +885,20 @@ def main() -> int:
     ap.add_argument("--certspotter", action="store_true", help="跳过 crt.sh，直接用备用的 Cert Spotter")
     ap.add_argument("--report", type=Path, help="只含需要处理的发现（提交到仓库用）")
     ap.add_argument("--full-report", type=Path, help="完整报告，含参考信息")
+    ap.add_argument("--cache-dir", type=Path, default=ROOT / ".cache" / "audit",
+                    help="crt.sh 证书缓存目录（证书内容不会变，下载过的不再下载）")
     args = ap.parse_args()
-    global FORCE_CERTSPOTTER
+    global FORCE_CERTSPOTTER, CERT_CACHE
     FORCE_CERTSPOTTER = args.certspotter
+    CERT_CACHE = CertCache(args.cache_dir / "crtsh-certs.json")
+    t_start = time.time()
+    timings: list[tuple[str, float]] = []
+
+    def lap(name: str, since: float) -> float:
+        now = time.time()
+        timings.append((name, now - since))
+        print(f"[耗时] {name}：{now - since:.0f}s", file=sys.stderr)
+        return now
 
     cfgs = json.loads(CONFIG.read_text(encoding="utf-8"))["services"]
     own, resolved = load_services()
@@ -764,20 +907,34 @@ def main() -> int:
         print(f"{CONFIG.relative_to(ROOT)} 中的规则不存在：{', '.join(unknown)}", file=sys.stderr)
         return 1
     # 子规则先于合集处理：同一个域名只在最具体的规则里提议一次
-    targets = sorted((s for s in own if (not args.only or s in args.only)), key=lambda s: (len(resolved[s].includes), s))
+    only = {x.strip() for o in args.only for x in re.split(r"[,\s]+", o) if x.strip()}
+    if only - set(own):
+        print(f"--only 指定的规则不存在：{', '.join(sorted(only - set(own)))}", file=sys.stderr)
+        return 1
+    targets = sorted((s for s in own if (not only or s in only)), key=lambda s: (len(resolved[s].includes), s))
     claimed: set[str] = set()
     ignore = load_ignore()
     ignore_entries = load_ignore_entries()
     KEEP.update(ignore)
     rulesets = {s: ruleset_of(v) for s, v in resolved.items()}
     psl = PSL()
-    findings: dict[str, Finding] = {}
+    findings: dict[str, Finding] = {sid: Finding() for sid in targets}
+    ign_of = {sid: ignore.get(sid, set()) | ignore.get("*", set()) for sid in targets}
+
+    # 证书透明日志最慢（crt.sh 经常要等几十秒），而且只读规则文件、不依赖其他检查的结果，
+    # 所以放在后台和其他检查同时进行；请求频率由 CRTSH_THROTTLE 控制
+    ct_rules = [r for s, r in rulesets.items() if s != "ads"]
+    ct_pool = ThreadPoolExecutor(CRTSH_PARALLEL)
+    ct_jobs = {sid: ct_pool.submit(crtsh, cfgs[sid]["crtsh"], psl, ct_rules, ign_of[sid], findings[sid], sid)
+               for sid in targets if cfgs.get(sid, {}).get("crtsh") and cfgs[sid].get("mode") != "verify"
+               and not args.no_crtsh}
+    t = time.time()
 
     for sid in targets:
-        f = findings[sid] = Finding()
+        f = findings[sid]
         own_hosts[sid] = set(own[sid].domain) | set(own[sid].suffix)
         cfg = cfgs.get(sid, {})
-        ign = ignore.get(sid, set()) | ignore.get("*", set())
+        ign = ign_of[sid]
         reviewed: dict[str, set[str]] = defaultdict(set)
         for e in ignore_entries:
             if e.svc in (sid, "*"):
@@ -789,9 +946,8 @@ def main() -> int:
             related = {sid, *resolved[sid].includes, *resolved[sid].included_by}
             others = [r for s, r in rulesets.items() if s not in related and s != "ads"]
             compare(sid, cfg, own[sid], rulesets[sid], others, ign, claimed, f, reviewed)
-        if cfg.get("crtsh") and not args.no_crtsh:
-            crtsh(cfg["crtsh"], psl, [r for s, r in rulesets.items() if s != "ads"], ign, f)
-        print(f"{sid}: +{len(f.add)} 单来源 {len(f.weak)} crt.sh {len(f.crtsh)} 错误 {len(f.errors)}", file=sys.stderr)
+        print(f"{sid}: +{len(f.add)} 单来源 {len(f.weak)} 错误 {len(f.errors)}", file=sys.stderr)
+    t = lap("多来源对比", t)
 
     dns: dict[str, str] = {}
     dns_errors: list[str] = []
@@ -799,6 +955,7 @@ def main() -> int:
     if not args.no_dns:
         hosts = sorted(set().union(*own_hosts.values(), *({h for _, h, _ in f.add} for f in findings.values())))
         dns, dns_errors = dns_check(hosts, psl)
+        t = lap("DNS 存活检查", t)
         for sid, f in findings.items():
             keep = []
             for k, h, s in f.add:
@@ -835,8 +992,24 @@ def main() -> int:
                 print(f"  + {k},{h}：{ev}", file=sys.stderr)
             for k, h, s, note in f.pending:
                 print(f"  ? {k},{h}：{note}", file=sys.stderr)
+        t = lap("单一来源归属验证", t)
 
-    rechecked = recheck_ignore(ignore_entries, psl, [r for s, r in rulesets.items() if s != "ads"]) if not args.no_dns else []
+    # 只审计部分规则（--only）时，只复查这些规则的忽略条目
+    recheck_entries = [e for e in ignore_entries if not only or e.svc in only]
+    rechecked = recheck_ignore(recheck_entries, psl, [r for s, r in rulesets.items() if s != "ads"]) if not args.no_dns else []
+    if not args.no_dns:
+        t = lap("忽略清单复查", t)
+    for sid, job in ct_jobs.items():
+        f = findings[sid]
+        try:
+            job.result()
+        except Exception as e:  # 后台线程里的意外错误不让整个审计失败，写进报告
+            f.errors.append(f"证书透明日志检查出错：{type(e).__name__}: {e}")
+        print(f"{sid}: crt.sh 候选 {len(f.crtsh)}", file=sys.stderr)
+    ct_pool.shutdown()
+    if ct_jobs:
+        lap("等待证书透明日志（后台进行，与上面的检查同时开始）", t)
+        CERT_CACHE.save()
     asn_issues = check_asn(cfgs, resolved)
     missing = sorted(s for s in own if s not in cfgs)
     asn_issues += [f"规则 {s} 没有写进 data/audit/upstreams.json，本次没有审计它" for s in missing]
@@ -851,6 +1024,11 @@ def main() -> int:
     names = {s: own[s].name for s in own}
     text, actionable = report(findings, names, dead, dns, dns_errors, asn_issues, args.apply, full=False, rechecked=rechecked)
     full_text, _ = report(findings, names, dead, dns, dns_errors, asn_issues, args.apply, full=True, rechecked=rechecked)
+    total = time.time() - t_start
+    full_text += ("\n<details>\n<summary>运行耗时（" + f"共 {total / 60:.1f} 分钟" + "）</summary>\n\n"
+                  + "".join(f"- {n}：{v:.0f} 秒\n" for n, v in timings)
+                  + f"- 证书缓存命中 {CERT_CACHE.hits} 张\n"
+                  + ("- 只审计了：" + "、".join(sorted(only)) + "\n" if only else "") + "\n</details>\n")
     for path, content in ((args.report, text), (args.full_report, full_text)):
         if path:
             path.parent.mkdir(parents=True, exist_ok=True)

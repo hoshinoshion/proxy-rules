@@ -366,9 +366,16 @@ def doh(name: str, rtype: str = "A") -> dict[str, int | list]:
     return out
 
 
+_resolve1_memo: dict[str, tuple[int | None, set[str], set[str]]] = {}
+_redirect_memo: dict[str, str | None] = {}
+
+
 def resolve1(name: str) -> tuple[int | None, set[str], set[str]]:
     """只用一个 DoH 解析器（Cloudflare，失败改用 Google）查 A 记录，供大量子域名探测使用。
-    返回 (Status, IP 集合, CNAME 集合)；两个都失败时 Status 为 None。"""
+    返回 (Status, IP 集合, CNAME 集合)；两个都失败时 Status 为 None。
+    同一次运行里同一个名字只查一次（子规则、合集和忽略清单复查会探测到相同的子域名）；查询失败的不记，下次重查。"""
+    if name in _resolve1_memo:
+        return _resolve1_memo[name]
     q = urllib.parse.urlencode({"name": name, "type": "A"})
     for url in (f"https://cloudflare-dns.com/dns-query?{q}", f"https://dns.google/resolve?{q}"):
         try:
@@ -379,7 +386,8 @@ def resolve1(name: str) -> tuple[int | None, set[str], set[str]]:
         ans = data.get("Answer", []) or []
         ips = {a.get("data", "") for a in ans if a.get("type") in (1, 28)}
         cnames = {a.get("data", "").rstrip(".").lower() for a in ans if a.get("type") == 5}
-        return data.get("Status"), ips, cnames
+        out = _resolve1_memo[name] = (data.get("Status"), ips, cnames)
+        return out
     return None, set(), set()
 
 
@@ -489,7 +497,9 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def redirect_target(host: str, timeout: int = 8, hops: int = 5) -> str | None:
     """访问 http://host/，手动跟随最多 5 次跳转，返回最终落到的主机名；首页不跳到别的主机时返回 None。
-    只看跳转目标，不校验证书（品牌保护域名的证书常常对不上）。"""
+    只看跳转目标，不校验证书（品牌保护域名的证书常常对不上）。同一次运行里同一个主机只访问一次。"""
+    if host in _redirect_memo:
+        return _redirect_memo[host]
     import ssl
     ctx = ssl.create_default_context()
     ctx.check_hostname = False
@@ -507,7 +517,8 @@ def redirect_target(host: str, timeout: int = 8, hops: int = 5) -> str | None:
             final = (urllib.parse.urlsplit(url).hostname or "").lower() or None
         except Exception:
             break
-    return final if final and final != host else None
+    out = _redirect_memo[host] = final if final and final != host else None
+    return out
 
 
 def edit_distance(a: str, b: str) -> int:
