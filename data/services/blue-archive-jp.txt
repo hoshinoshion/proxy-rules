@@ -6,7 +6,8 @@
 @note: 只收日服专用域名。登录用的 `jp-sdk-api.yostarplat.com` 是 Yostar 日服账号平台的公共接口，Yostar 旗下其他日服游戏也会用到；没有收 `yostarplat.com`、`yostar.co.jp` 整个域名，避免把其他 Yostar 游戏也带进来。
 @note: 国服（`bluearchive-cn.com`）不在本规则内；国际服见「蔚蓝档案 国际服」规则，两者域名不重叠，可以分别走不同节点。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/bluearchive)
-@source: 社区私服与资源工具抓包记录（[BanterSR/ci](https://github.com/BanterSR/ci/blob/main/BaPs/README.md)、[respectZ/blue-archive-viewer](https://github.com/respectZ/blue-archive-viewer)、[BA-SDKURL](https://github.com/BlueArchive-Translation/BA-SDKURL)）
+@source: 社区私服与资源工具抓包记录（[BanterSR/ci](https://github.com/BanterSR/ci/blob/main/BaPs/README.md)、[respectZ/blue-archive-viewer](https://github.com/respectZ/blue-archive-viewer)、[BA-SDKURL](https://github.com/BlueArchive-Translation/BA-SDKURL)、[arisu-archive/assets-dumper](https://github.com/arisu-archive/assets-dumper)）
+@source: 专门的分流规则：[jldxnb/openclash-rules](https://github.com/jldxnb/openclash-rules/blob/main/rules/BlueArchive.list)
 
 # 官网 / 登录 SDK 网关（ba-jp-sdk.bluearchive.jp）
 suffix,bluearchive.jp

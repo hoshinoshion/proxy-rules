@@ -97,3 +97,31 @@ ads,ad.xiaomi.com  # 本身无解析记录，但小米广告 SDK 使用其下级
 # 蔚蓝档案：v2fly 的 bluearchive 列表同时包含国服，国服不在日服 / 国际服规则内
 blue-archive-jp,bluearchive-cn.com  # 国服（悠星国服），不属于日服
 blue-archive-global,bluearchive-cn.com  # 国服，不属于国际服
+
+# DuckDuckGo Tracker Radar 里 Meta / Spotify 名下、但不属于这些服务本身流量的域名（2026-12 复查数据源时加入）
+meta,graphql.org  # GraphQL 基金会官网，已移交 Linux 基金会
+meta,onavo.com  # Onavo（已停运的 VPN / 统计应用）
+meta,onavo.net  # 同上
+meta,onavo.org  # 同上
+meta,onavoinsights.com  # 同上
+meta,atdmt.com  # Atlas 广告服务器，2016 年已停用
+meta,atlassbx.com  # 同上
+meta,atlassolutions.com  # 同上
+meta,vircado.com  # 收购的旧公司域名
+spotify,chartable.com  # Chartable 播客统计，已于 2024 年关闭
+spotify,chrt.fm  # 同上
+spotify,chrtnotchtbl.com  # 同上
+spotify,chtbl.com  # 同上
+spotify,confidence.dev  # Spotify 对外销售的实验平台 SaaS，不是 Spotify 应用流量
+spotify,findawayvoices.com  # 有声书作者发行平台官网
+spotify,megaphone-staging.fm  # Megaphone 测试环境
+spotify,megaphone.cloud  # Megaphone 内部域名
+
+# 蔚蓝档案：社区来源里的非本服专用域名
+blue-archive-jp,yo-star.com  # Yostar 公司官网，旗下多款游戏共用
+blue-archive-jp,jp-sdk-api.bluearchive.help  # 社区翻译项目自建的代理，不是官方服务器
+blue-archive-global,nxm-asia-bagl.nexon.com  # 抓包教程中的示例地区，实测不存在
+blue-archive-global,nxm-global-bagl.nexon.com  # 同上
+blue-archive-global,nxm-na-bagl.nexon.com  # 同上
+facebook,fbcdn-a.akamaihd.net  # 旧的 Akamai 上的 Facebook CDN，2026-12 复查时已解析不到
+*,facebookbrand.net  # 品牌素材站，解析到 Meta 统一跳转 IP（57.144.x.141）

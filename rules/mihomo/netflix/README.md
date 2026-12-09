@@ -83,4 +83,7 @@ rules:
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/netflix)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Netflix)
+- [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Netflix.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（交叉核对）
+- 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Netflix%2C%20Inc..json)
+- 官方：[Netflix 给 ISP 的说明](https://help.netflix.com/en/node/715999389577828)（Open Connect 缓存节点与 AS2906）
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)

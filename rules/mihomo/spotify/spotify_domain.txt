@@ -1,8 +1,8 @@
 # NAME: Spotify
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 6
-# DOMAIN-SUFFIX: 21
-# TOTAL: 27
+# DOMAIN-SUFFIX: 24
+# TOTAL: 30
 audio-ak-spotify-com.akamaized.net
 audio4-ak-spotify-com.akamaized.net
 heads-ak-spotify-com.akamaized.net
@@ -30,3 +30,6 @@ cdn-spotify-experiments.conductrics.com
 +.spotifyforvendors.com
 +.spotifyjobs.com
 +.spotifynewsroom.jp
++.megaphone.fm
++.megaphone.link
++.anchor.fm

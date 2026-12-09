@@ -15,17 +15,17 @@ Spotify 网页、客户端、API 与音频 CDN
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 6 |
-| DOMAIN-SUFFIX | 21 |
+| DOMAIN-SUFFIX | 24 |
 | DOMAIN-KEYWORD | 1 |
 | PROCESS-NAME | 3 |
-| **合计** | **31** |
+| **合计** | **34** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [spotify.yaml](./spotify.yaml) | classical | 31 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/spotify/spotify.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/spotify/spotify.yaml) |
-| [spotify_domain.txt](./spotify_domain.txt) | domain | 27 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/spotify/spotify_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/spotify/spotify_domain.txt) |
+| [spotify.yaml](./spotify.yaml) | classical | 34 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/spotify/spotify.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/spotify/spotify.yaml) |
+| [spotify_domain.txt](./spotify_domain.txt) | domain | 30 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/spotify/spotify_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/spotify/spotify_domain.txt) |
 
 ## 使用
 
@@ -64,9 +64,12 @@ rules:
 ## 注意事项
 
 - Spotify 的 AS8403 目前不宣告任何 IP 段，服务托管在 Google Cloud 与第三方 CDN 上，因此只提供域名规则。
+- 包含 Spotify 旗下的播客托管平台 Megaphone（`megaphone.fm`）和 Anchor（`anchor.fm`）：在 Spotify 里收听托管在它们上的节目时，音频从这两个域名下载。其他播客应用收听同样的节目也会命中本规则。
 - 含 `spotify` 关键词兜底，用于匹配各地区 CDN 上名字带 spotify 的主机；使用 mihomo domain 规则集时这部分会缺失。
 
 ## 数据来源
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/spotify)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Spotify)
+- [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Spotify.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（交叉核对）
+- 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Spotify%20AB.json)

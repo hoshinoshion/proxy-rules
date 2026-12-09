@@ -11,7 +11,9 @@
 | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | 各服务的 Surge 规则 | v2fly 系 |
 | [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | 各服务的 Clash 规则（更新较少，主要用于佐证） | ACL4SSR |
 | [SukkaW/Surge](https://github.com/SukkaW/Surge) | 流媒体规则（`Source/stream.ts`，含 Netflix、Spotify） | Sukka |
-| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)、[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、v2fly `category-ads-all` | 核对广告规则 | 各自一组 |
+| [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar) | 按公司整理的自有域名（`entities/<公司>.json` 的 `properties`），用来发现公司名下、代理规则列表没收录的域名 | DuckDuckGo |
+| 各服务专门的社区列表、工具（`extra`） | 如蔚蓝档案的资源下载器、私服抓包转发列表、专门的分流规则，见各规则的 `extra` | 按 `family` 分组 |
+| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)、[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)、v2fly `category-ads-all` | 核对广告规则 | 各自一组 |
 | [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) | ASN 对应的 IP 段（BGP / RIR 数据，每日更新） | — |
 | [crt.sh](https://crt.sh)，备用 [Cert Spotter](https://sslmate.com/ct_search_api/) | 证书透明日志（crt.sh 查询失败、超时或证书下载不下来时自动改用 Cert Spotter） | — |
 | Cloudflare、Google 的 DNS-over-HTTPS；国内的阿里 DNS、腾讯 DNSPod | DNS 存活检查（海外解析不到时用国内解析器交叉确认） | — |
@@ -32,12 +34,30 @@
 | 字段 | 含义 |
 | --- | --- |
 | `sources` | 来源名 → 该来源里的文件名 / 服务名。可用来源见 `scripts/sources.py` 的 `SOURCES` |
+| `extra` | 该服务专门的其他来源，任意 URL，每项含 `title`、`url`、`page`（给人看的页面）、`format`（`classical` / `mihomo-domain` / `hosts` / `plain-suffix` / `adblock` / `text`）、`family`（来源组，默认用 `title`；同一批人维护或互相抄录的来源写同一个组）。`text` 格式从文档或代码里提取主机名，必须配 `match` 正则只保留相关的域名 |
 | `crtsh.names` | 在 crt.sh 上搜索包含这些域名的证书；crt.sh 不可用时在 Cert Spotter 上搜索同样的域名 |
 | `crtsh.org` | 可选，再按证书主体里的组织名搜索（只有 crt.sh 支持；大公司证书太多时 crt.sh 会超时，此时只用 `names`） |
 | `asn_owner` | ASN 登记信息里应包含的关键词，不含时提示 ASN 可能易主 |
 | `min_votes` | 至少几个来源组收录就直接加入（仍需 DNS 能解析），默认 2；不足的走「单一来源验证」 |
 | `brands` | 品牌词，用于识别仿冒 / 品牌保护域名 |
 | `mode: "verify"` | 只核对现有条目，不增加（广告规则用） |
+
+## 选择数据源
+
+新增规则或复查已有规则时，要针对**这个服务**广泛寻找最合适的数据源，而不是只从上表里已经用过的来源中找。按可信度大致排序：
+
+1. **官方文档**：网络 / 防火墙放行要求、给 ISP 的说明、开发者文档里写明的域名或 ASN（如 Netflix 的 Open Connect 说明、Meta 开发者支持建议按 AS32934 放行）。
+2. **公司域名归属数据**：DuckDuckGo Tracker Radar 的公司实体，列出公司名下的可注册域名。只说明「属于这家公司」，不代表是该服务的流量，收录前仍要按下面的规则排除停用品牌、开源项目官网等。
+3. **专门维护该服务或游戏的社区项目**：专门的分流规则、资源下载器、私服或抓包工具里的服务器地址（游戏类往往比通用规则仓库更全、更新更快）。
+4. **通用规则仓库**：v2fly、blackmatrix7、ACL4SSR、SukkaW 等。
+5. **抓包**：用户提供的请求日志（见下方「抓包补充」）。
+
+找到的来源：
+
+- 能稳定下载（GitHub raw 文件等）、内容只和该服务相关或可用正则筛出的，加进 `upstreams.json`（`sources` 或 `extra`），每周审计会自动对比；
+- 只能人工查看的（官方帮助页、论坛帖子）在规则源文件的 `@source` 里注明，作为人工核对依据；
+- 不合适的来源（混入大量第三方共用 IP、个人配置里夹带无关域名等）不加入，并在 PR 里说明原因；
+- 所有用到的来源都写进规则源文件的 `@source`，构建时会出现在规则的 README 里。
 
 ## 检查内容与处理方式
 

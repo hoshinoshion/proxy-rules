@@ -88,7 +88,9 @@ class RuleSet:
 
 
 CLASSICAL = {"domain": "domain", "domain-suffix": "suffix", "domain-keyword": "keyword",
-             "ip-cidr": "ip-cidr", "ip-cidr6": "ip-cidr6"}
+             "ip-cidr": "ip-cidr", "ip-cidr6": "ip-cidr6",
+             # Quantumult X 写法
+             "host": "domain", "host-suffix": "suffix", "host-keyword": "keyword"}
 
 
 def parse_classical(text: str) -> RuleSet:
@@ -148,6 +150,52 @@ def parse_plain_suffix(text: str) -> RuleSet:
         line = line.split("#", 1)[0].strip()
         if line and " " not in line:
             rs.add("suffix", line)
+    return rs
+
+
+def parse_adblock(text: str) -> RuleSet:
+    """Adblock / AdGuard DNS 语法：`||example.com^` 按后缀处理；带修饰符、例外（@@）和通配的行跳过。"""
+    rs = RuleSet()
+    for line in text.splitlines():
+        m = re.fullmatch(r"\|\|([a-z0-9.-]+)\^", line.strip().lower())
+        if m:
+            rs.add("suffix", m.group(1))
+    return rs
+
+
+def parse_text(text: str, match: str | None = None) -> RuleSet:
+    """从任意文本（文档、抓包记录、代码）里提取主机名，按完整域名处理；match 为正则，只保留匹配的主机名。"""
+    rs = RuleSet()
+    for h in extract_hosts(text):
+        if not match or re.search(match, h):
+            rs.add("domain", h)
+    return rs
+
+
+FORMATS = {
+    "classical": parse_classical,
+    "mihomo-domain": parse_mihomo_domain,
+    "hosts": parse_hosts,
+    "plain-suffix": parse_plain_suffix,
+    "adblock": parse_adblock,
+    "text": parse_text,
+}
+
+
+def load_extra(item: dict) -> RuleSet:
+    """upstreams.json 里 `extra` 的单个来源：任意 URL + 格式，用于某个服务专门的社区列表、抓包记录等。"""
+    text = fetch(item["url"])
+    if item.get("format", "classical") == "text":
+        return parse_text(text, item.get("match"))
+    return FORMATS[item.get("format", "classical")](text)
+
+
+def load_ddg_entity(name: str) -> RuleSet:
+    """DuckDuckGo Tracker Radar 的公司实体文件：properties 是该公司拥有的可注册域名，按后缀处理。"""
+    data = json.loads(fetch(f"{RAW}/duckduckgo/tracker-radar/main/entities/{urllib.parse.quote(name)}.json"))
+    rs = RuleSet()
+    for h in data.get("properties", []):
+        rs.add("suffix", h)
     return rs
 
 
@@ -219,6 +267,10 @@ SOURCES = {
     "sukka": dict(family="sukka", title="SukkaW/Surge",
                   url="https://github.com/SukkaW/Surge/blob/master/Source/stream.ts",
                   load=load_sukka_stream),
+    # 公司域名归属数据：DuckDuckGo 按公司整理的自有域名（不是代理规则，独立于其他来源）
+    "ddg": dict(family="ddg", title="DuckDuckGo Tracker Radar",
+                url="https://github.com/duckduckgo/tracker-radar/blob/main/entities/{name}.json",
+                load=load_ddg_entity),
     # 以下为广告规则的核对来源（整份列表，不按服务区分）
     "stevenblack": dict(family="stevenblack", title="StevenBlack/hosts", url="https://github.com/StevenBlack/hosts",
                         load=lambda n: parse_hosts(fetch(f"{RAW}/StevenBlack/hosts/master/hosts"))),
@@ -227,6 +279,9 @@ SOURCES = {
     "loyalsoldier": dict(family="loyalsoldier", title="Loyalsoldier/clash-rules",
                          url="https://github.com/Loyalsoldier/clash-rules/blob/release/{name}.txt",
                          load=lambda n: parse_mihomo_domain(fetch(f"{RAW}/Loyalsoldier/clash-rules/release/{n}.txt"))),
+    "adguard-dns": dict(family="adguard", title="AdGuard DNS filter",
+                        url="https://github.com/AdguardTeam/AdGuardSDNSFilter",
+                        load=lambda n: parse_adblock(fetch(f"{RAW}/AdguardTeam/AdGuardSDNSFilter/gh-pages/Filters/filter.txt"))),
     "v2fly-ads": dict(family="v2fly", title="v2fly/domain-list-community",
                       url="https://github.com/v2fly/domain-list-community/blob/master/data/{name}",
                       load=lambda n: load_v2fly(n, skip_attrs=())),
