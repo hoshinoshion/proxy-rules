@@ -1,0 +1,9 @@
+# NAME: Qobuz
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 2
+# PROCESS-NAME: 1
+# TOTAL: 3
+payload:
+  - DOMAIN-SUFFIX,qobuz.com
+  - DOMAIN-SUFFIX,qobuz.tv
+  - PROCESS-NAME,com.qobuz.music

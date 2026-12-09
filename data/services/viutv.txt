@@ -1,0 +1,20 @@
+# ViuTV
+@name: ViuTV
+@category: 流媒体
+@desc: 香港电视台 ViuTV（香港电视娱乐 HKTVE，电讯盈科旗下）网页与 App 的直播、点播
+@url: https://viu.tv
+@note: **ViuTV 的网上直播和点播只允许香港 IP，请把本规则指向香港节点。**
+@note: ViuTV 和东南亚等地的流媒体 **Viu**（`viu.com`）都属于电讯盈科集团，但不是同一个服务，账号、接口都不同，Viu 见「Viu」规则（`viu`）。不少规则仓库把两者合在一起，这里分开，方便 Viu 指向其他地区的节点。
+@note: 直播流还会用到名字形如 `ewcdnNN.nowe.com` 的主机（v2fly 用正则匹配），`nowe.com` 是电讯盈科 Now E 的网域，有许多与 ViuTV 无关的内容，所以不收整个域名；目前没有可靠来源列出具体主机，每周审计会继续找，也欢迎发请求日志补充。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/viu)（只取 ViuTV 部分）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/ViuTV)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/ViuTV.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（只取 ViuTV 部分，不收 AWS 区域域名）
+@source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（ViuTV 地区检测用的直播接口 `api.viu.now.com`）
+@source: 官方网页版：[viu.tv/](https://viu.tv/)（每周审计读取网页及其脚本里引用的域名）
+
+# 主站 / 网页版 / App 接口
+suffix,viu.tv
+# 直播、点播接口（电讯盈科 Now 平台）
+suffix,viu.now.com
+
+# 进程（Android 包名）
+process,com.hktve.viutv

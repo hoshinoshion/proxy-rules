@@ -1,0 +1,10 @@
+# NAME: DMM
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 6
+# TOTAL: 6
++.dmm.com
++.dmm.co.jp
++.dmmapis.com
++.dmm-extension.com
++.navismithapis-cdn.com
++.fanza.jp

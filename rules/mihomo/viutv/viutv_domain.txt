@@ -1,0 +1,6 @@
+# NAME: ViuTV
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 2
+# TOTAL: 2
++.viu.tv
++.viu.now.com

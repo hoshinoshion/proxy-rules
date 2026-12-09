@@ -1,0 +1,14 @@
+# NAME: Disney+
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 5
+# PROCESS-NAME: 1
+# TOTAL: 7
+payload:
+  - DOMAIN,cdn.registerdisney.go.com
+  - DOMAIN-SUFFIX,disneyplus.com
+  - DOMAIN-SUFFIX,disney-plus.net
+  - DOMAIN-SUFFIX,bamgrid.com
+  - DOMAIN-SUFFIX,dssott.com
+  - DOMAIN-SUFFIX,disneystreaming.com
+  - PROCESS-NAME,com.disney.disneyplus

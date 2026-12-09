@@ -1,0 +1,32 @@
+# NAME: HBO Max
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 11
+# DOMAIN-SUFFIX: 16
+# TOTAL: 27
+hbo.map.fastly.net
+hbomax-images.warnermediacdn.com
+wmff.warnermediacdn.com
+bcbolthboa-a.akamaihd.net
+hboasia1-i.akamaihd.net
+hboasia2-i.akamaihd.net
+hboasia3-i.akamaihd.net
+hboasia4-i.akamaihd.net
+hboasia5-i.akamaihd.net
+hboasialive.akamaized.net
+hbogoprod-vod.akamaized.net
++.hbomax.com
++.max.com
++.hbo.com
++.hbogo.com
++.hbonow.com
++.discomax.com
++.hbomaxcdn.com
++.hbogoasia.com
++.hbogoasia.hk
++.hbogoasia.id
++.hbogoasia.my
++.hbogoasia.ph
++.hbogoasia.sg
++.hbogoasia.tw
++.hbogo.co.th
++.hboasia.com

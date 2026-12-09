@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。
 
-共 21 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 30 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -16,13 +16,22 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
+| [Disney+](./disney-plus/) | Disney+ 网页、App 接口与视频 CDN（Disney Streaming / BAMTech 基础设施） | 7 | [disney-plus.list](./disney-plus/disney-plus.list) |
+| [DMM](./dmm/) | DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，以及 FANZA（`dmm.co.jp`）；共用 DMM 账号 | 6 | [dmm.list](./dmm/dmm.list) |
+| [HBO Max](./hbo-max/) | HBO Max（2023～2025 年间叫 Max）网页、App 接口与视频 CDN，含 HBO 官网 | 28 | [hbo-max.list](./hbo-max/hbo-max.list) |
+| [Hulu（日本）](./hulu-jp/) | 日本 Hulu（日本电视台旗下 HJ Holdings 运营）网页、App 接口与视频平台 | 6 | [hulu-jp.list](./hulu-jp/hulu-jp.list) |
+| [Hulu（美国）](./hulu/) | 美国 Hulu（迪士尼旗下）网页、App 接口、图片与视频 CDN，含 Hulu + Live TV | 11 | [hulu.list](./hulu/hulu.list) |
 | [Netflix](./netflix/) | Netflix 网页、客户端、API 与 Open Connect 视频 CDN | 55 | [netflix.list](./netflix/netflix.list) |
+| [Prime Video](./prime-video/) | 亚马逊 Prime Video 网页版（primevideo.com）、App 接口与视频 CDN | 22 | [prime-video.list](./prime-video/prime-video.list) |
+| [Viu](./viu/) | 电讯盈科旗下的亚洲流媒体 Viu（`viu.com`，原 Vuclip）网页、App 接口与视频 CDN | 7 | [viu.list](./viu/viu.list) |
+| [ViuTV](./viutv/) | 香港电视台 ViuTV（香港电视娱乐 HKTVE，电讯盈科旗下）网页与 App 的直播、点播 | 3 | [viutv.list](./viutv/viutv.list) |
 | [巴哈姆特](./bahamut/) | 巴哈姆特电玩资讯站（论坛、哈拉区、GNN 新闻）与动画疯：网页、App 接口与视频 CDN | 8 | [bahamut.list](./bahamut/bahamut.list) |
 
 ## 音乐
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
+| [Qobuz](./qobuz/) | 高解析度音乐流媒体与下载商店 Qobuz：网页版、App 接口与静态资源 | 3 | [qobuz.list](./qobuz/qobuz.list) |
 | [Spotify](./spotify/) | Spotify 网页、客户端、API 与音频 CDN | 34 | [spotify.list](./spotify/spotify.list) |
 
 ## 社交

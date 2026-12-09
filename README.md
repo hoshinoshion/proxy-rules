@@ -10,8 +10,8 @@
 目前有：
 
 - **广告**：精简广告拦截（配合 `REJECT` 使用）
-- **流媒体**：Netflix、巴哈姆特（动画疯）
-- **音乐**：Spotify
+- **流媒体**：Netflix、Disney+、Hulu（美国）、Hulu（日本）、HBO Max、Prime Video、DMM、ViuTV、Viu、巴哈姆特（动画疯）
+- **音乐**：Spotify、Qobuz
 - **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Muse、Quest、Telegram、Discord、TikTok、抖音
 - **游戏**：蔚蓝档案 日服、蔚蓝档案 国际服
 - **其他**：特斯拉（国际）、特斯拉 中国

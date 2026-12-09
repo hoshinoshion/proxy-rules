@@ -604,6 +604,426 @@
         "v2fly-ads": "category-ads-all",
         "adguard-dns": "filter"
       }
+    },
+    "disney-plus": {
+      "sources": {
+        "acl4ssr": "DisneyPlus",
+        "sukka": "Disney+"
+      },
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（disney）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/disney",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/disney",
+          "format": "text",
+          "match": "(^|\\.)(disneyplus\\.com|disney-plus\\.net|bamgrid\\.com|dssott\\.com|disneystreaming\\.com|dssedge\\.com|registerdisney\\.go\\.com)$",
+          "family": "v2fly"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（Disney）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Disney",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Disney/Disney.list",
+          "format": "text",
+          "match": "(^|\\.)(disneyplus\\.com|disney-plus\\.net|bamgrid\\.com|dssott\\.com|disneystreaming\\.com|dssedge\\.com|registerdisney\\.go\\.com)$",
+          "family": "v2fly"
+        },
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "match": "disneyplus|disney-plus|bamgrid|dssott",
+          "family": "v2fly"
+        },
+        {
+          "title": "DuckDuckGo Tracker Radar（The Walt Disney Company）",
+          "page": "https://github.com/duckduckgo/tracker-radar/blob/main/entities/The%20Walt%20Disney%20Company.json",
+          "url": "https://raw.githubusercontent.com/duckduckgo/tracker-radar/main/entities/The%20Walt%20Disney%20Company.json",
+          "format": "text",
+          "match": "disneyplus|disney-plus|bamgrid|dssott|dssedge|disneystreaming",
+          "family": "ddg"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "disneyplus|bamgrid|dssott",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.disneyplus.com）",
+          "page": "https://www.disneyplus.com/",
+          "url": "https://www.disneyplus.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "disneyplus",
+        "disney-plus"
+      ],
+      "owner": [
+        "Disney"
+      ]
+    },
+    "hulu": {
+      "sources": {
+        "v2fly": "hulu",
+        "metacubex": "hulu",
+        "blackmatrix7": "HuluUSA",
+        "acl4ssr": "Hulu",
+        "sukka": "Hulu",
+        "adguard-services": "hulu"
+      },
+      "extra": [
+        {
+          "title": "DuckDuckGo Tracker Radar（The Walt Disney Company）",
+          "page": "https://github.com/duckduckgo/tracker-radar/blob/main/entities/The%20Walt%20Disney%20Company.json",
+          "url": "https://raw.githubusercontent.com/duckduckgo/tracker-radar/main/entities/The%20Walt%20Disney%20Company.json",
+          "format": "text",
+          "match": "hulu",
+          "family": "ddg"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "(^|\\.)hulu\\.com$",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.hulu.com）",
+          "page": "https://www.hulu.com/welcome",
+          "url": "https://www.hulu.com/welcome",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "hulu"
+      ],
+      "owner": [
+        "Hulu",
+        "Disney"
+      ]
+    },
+    "hulu-jp": {
+      "sources": {
+        "blackmatrix7": "HuluJP",
+        "sukka": "Hulu Japan"
+      },
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（hulu）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/hulu",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/hulu",
+          "format": "text",
+          "match": "(^|\\.)hulu\\.jp$",
+          "family": "v2fly"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "(^|\\.)hulu\\.jp$",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.hulu.jp）",
+          "page": "https://www.hulu.jp/",
+          "url": "https://www.hulu.jp/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "hulu",
+        "happyon",
+        "hjholdings"
+      ],
+      "owner": [
+        "HJ Holdings",
+        "HJホールディングス",
+        "Nippon Television"
+      ]
+    },
+    "hbo-max": {
+      "sources": {
+        "v2fly": "hbo",
+        "metacubex": "hbo",
+        "blackmatrix7": "HBOUSA",
+        "acl4ssr": "HBO",
+        "sukka": "HBO Go / HBO Now / HBO Max / Max",
+        "adguard-services": "hbomax"
+      },
+      "extra": [
+        {
+          "title": "blackmatrix7/ios_rule_script（HBO）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/HBO",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/HBO/HBO.list",
+          "format": "text",
+          "match": "hbo|max|warnermedia",
+          "family": "v2fly"
+        },
+        {
+          "title": "DuckDuckGo Tracker Radar（Warner Bros. Discovery, Inc.）",
+          "page": "https://github.com/duckduckgo/tracker-radar/blob/main/entities/Warner%20Bros.%20Discovery%2C%20Inc..json",
+          "url": "https://raw.githubusercontent.com/duckduckgo/tracker-radar/main/entities/Warner%20Bros.%20Discovery%2C%20Inc..json",
+          "format": "text",
+          "match": "hbo|(^|\\.)max\\.com$|discomax|warnermediacdn",
+          "family": "ddg"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "hbo|(^|\\.)max\\.com$",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.hbomax.com）",
+          "page": "https://www.hbomax.com/",
+          "url": "https://www.hbomax.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "hbo",
+        "hbomax"
+      ],
+      "owner": [
+        "Warner",
+        "Home Box Office",
+        "Discovery"
+      ]
+    },
+    "prime-video": {
+      "sources": {
+        "v2fly": "primevideo",
+        "metacubex": "primevideo",
+        "blackmatrix7": "PrimeVideo",
+        "sukka": "Amazon Prime Video"
+      },
+      "extra": [
+        {
+          "title": "blackmatrix7/ios_rule_script（AmazonPrimeVideo）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/AmazonPrimeVideo",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/AmazonPrimeVideo/AmazonPrimeVideo.list",
+          "format": "text",
+          "match": "prime|video|aiv|pv-cdn|avod|atv-",
+          "family": "v2fly"
+        },
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "match": "primevideo|prime-video|amazonvideo|aiv-|atv-|(^|\\.)av-(na|eu|fe)\\.amazon|video\\.a2z\\.com",
+          "family": "v2fly"
+        },
+        {
+          "title": "DuckDuckGo Tracker Radar（Amazon Technologies, Inc.）",
+          "page": "https://github.com/duckduckgo/tracker-radar/blob/main/entities/Amazon%20Technologies%2C%20Inc..json",
+          "url": "https://raw.githubusercontent.com/duckduckgo/tracker-radar/main/entities/Amazon%20Technologies%2C%20Inc..json",
+          "format": "text",
+          "match": "primevideo|amazonvideo|aiv-|pv-cdn",
+          "family": "ddg"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "primevideo",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.primevideo.com）",
+          "page": "https://www.primevideo.com/",
+          "url": "https://www.primevideo.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "primevideo",
+        "prime-video",
+        "amazonvideo"
+      ],
+      "owner": [
+        "Amazon"
+      ]
+    },
+    "dmm": {
+      "sources": {
+        "v2fly": "dmm",
+        "metacubex": "dmm",
+        "blackmatrix7": "DMM",
+        "sukka": "DMM"
+      },
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（dmm-porn）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/dmm-porn",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/dmm-porn",
+          "format": "text",
+          "match": "dmm|fanza",
+          "family": "v2fly"
+        },
+        {
+          "title": "fa0311/DMMGamePlayerFastLauncher",
+          "page": "https://github.com/fa0311/DMMGamePlayerFastLauncher/blob/master/DMMGamePlayerFastLauncher/lib/dgp_session.py",
+          "url": "https://raw.githubusercontent.com/fa0311/DMMGamePlayerFastLauncher/HEAD/DMMGamePlayerFastLauncher/lib/dgp_session.py",
+          "format": "text",
+          "match": "dmm",
+          "family": "dmm-community"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "dmm",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.dmm.com）",
+          "page": "https://www.dmm.com/",
+          "url": "https://www.dmm.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://tv.dmm.com/vod/"
+          ]
+        }
+      ],
+      "brands": [
+        "dmm",
+        "fanza"
+      ],
+      "owner": [
+        "DMM",
+        "合同会社DMM"
+      ]
+    },
+    "viutv": {
+      "sources": {
+        "v2fly": "viu",
+        "metacubex": "viu",
+        "blackmatrix7": "ViuTV",
+        "acl4ssr": "ViuTV",
+        "sukka": "ViuTV"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "(^|\\.)viu\\.(tv|now\\.com)$",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（viu.tv）",
+          "page": "https://viu.tv/",
+          "url": "https://viu.tv/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "viutv"
+      ],
+      "owner": [
+        "HK Television Entertainment",
+        "PCCW"
+      ]
+    },
+    "viu": {
+      "sources": {
+        "v2fly": "viu",
+        "metacubex": "viu",
+        "blackmatrix7": "ViuTV",
+        "acl4ssr": "ViuTV",
+        "sukka": "ViuTV"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（Viu 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/viu.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/HEAD/yt_dlp/extractor/viu.py",
+          "format": "text",
+          "match": "viu|vuclip|cloudfront\\.net$",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "(^|\\.)viu\\.com$",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.viu.com）",
+          "page": "https://www.viu.com/",
+          "url": "https://www.viu.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "viu",
+        "vuclip"
+      ],
+      "owner": [
+        "Vuclip",
+        "PCCW",
+        "Viu"
+      ]
+    },
+    "qobuz": {
+      "sources": {
+        "blackmatrix7": "Qobuz",
+        "acl4ssr": "Qobuz"
+      },
+      "extra": [
+        {
+          "title": "nathom/streamrip",
+          "page": "https://github.com/nathom/streamrip/blob/dev/streamrip/client/qobuz.py",
+          "url": "https://raw.githubusercontent.com/nathom/streamrip/HEAD/streamrip/client/qobuz.py",
+          "format": "text",
+          "match": "(^|\\.)(qobuz\\.com|static-qobuz\\.com)$",
+          "family": "qobuz-community"
+        },
+        {
+          "title": "vitiko98/qobuz-dl",
+          "page": "https://github.com/vitiko98/qobuz-dl/blob/master/qobuz_dl/qopy.py",
+          "url": "https://raw.githubusercontent.com/vitiko98/qobuz-dl/HEAD/qobuz_dl/qopy.py",
+          "format": "text",
+          "match": "(^|\\.)(qobuz\\.com|static-qobuz\\.com)$",
+          "family": "qobuz-community"
+        },
+        {
+          "title": "官方网页版（play.qobuz.com）",
+          "page": "https://play.qobuz.com/",
+          "url": "https://play.qobuz.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "qobuz"
+      ],
+      "owner": [
+        "Qobuz",
+        "Xandrie"
+      ]
     }
   }
 }

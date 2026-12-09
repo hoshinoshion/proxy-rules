@@ -1,0 +1,15 @@
+# NAME: Hulu（美国）
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 3
+# DOMAIN-SUFFIX: 7
+# TOTAL: 10
+assetshuluimcom-a.akamaihd.net
+live-mediashield-ava-hulustream-com.akamaized.net
+hulu.playback.edge.bamgrid.com
++.hulu.com
++.hulu.tv
++.hulu.us
++.huluqa.com
++.huluim.com
++.hulustream.com
++.huluad.com
