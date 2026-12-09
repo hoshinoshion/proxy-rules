@@ -16,14 +16,14 @@ Instagram 网页、客户端、API 与图片视频 CDN
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN-SUFFIX | 12 |
-| PROCESS-NAME | 2 |
-| **合计** | **14** |
+| PROCESS-NAME | 3 |
+| **合计** | **15** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [instagram.yaml](./instagram.yaml) | classical | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/instagram/instagram.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/instagram/instagram.yaml) |
+| [instagram.yaml](./instagram.yaml) | classical | 15 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/instagram/instagram.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/instagram/instagram.yaml) |
 | [instagram_domain.txt](./instagram_domain.txt) | domain | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/instagram/instagram_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/instagram/instagram_domain.txt) |
 
 ## 使用
@@ -73,3 +73,4 @@ rules:
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/instagram)（人工筛选）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Instagram)
+- Edits 包名 com.instagram.basel：[APKMirror「Edits, an Instagram app」](https://www.apkmirror.com/apk/instagram/edits-an-instagram-app/)

@@ -2,11 +2,11 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: facebook, instagram, whatsapp, threads, meta-ai, quest
 # ASN: AS32934, AS63293, AS54115
-# DOMAIN-SUFFIX: 54
+# DOMAIN-SUFFIX: 57
 # IP-CIDR: 81
 # IP-CIDR6: 45
-# PROCESS-NAME: 12
-# TOTAL: 192
+# PROCESS-NAME: 17
+# TOTAL: 200
 DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,atmeta.com
 DOMAIN-SUFFIX,facebookwork.com
@@ -57,6 +57,9 @@ DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,metaaiusercontent.com
 DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,llamameta.net
+DOMAIN-SUFFIX,vibes.ai
+DOMAIN-SUFFIX,muse.ai
 DOMAIN-SUFFIX,oculus.com
 DOMAIN-SUFFIX,oculuscdn.com
 DOMAIN-SUFFIX,oculusvr.com
@@ -189,13 +192,18 @@ IP-CIDR6,2c0f:ef78:10::/47,no-resolve
 IP-CIDR6,2c0f:ef78:12::/48,no-resolve
 PROCESS-NAME,com.facebook.katana
 PROCESS-NAME,com.facebook.lite
+PROCESS-NAME,com.facebook.pages.app
+PROCESS-NAME,com.facebook.adsmanager
 PROCESS-NAME,com.facebook.orca
 PROCESS-NAME,com.facebook.mlite
 PROCESS-NAME,com.instagram.android
 PROCESS-NAME,com.instagram.lite
+PROCESS-NAME,com.instagram.basel
 PROCESS-NAME,com.whatsapp
 PROCESS-NAME,com.whatsapp.w4b
 PROCESS-NAME,WhatsApp.exe
 PROCESS-NAME,WhatsApp
 PROCESS-NAME,com.instagram.barcelona
+PROCESS-NAME,com.facebook.stella
+PROCESS-NAME,com.facebook.aura
 PROCESS-NAME,com.oculus.twilight

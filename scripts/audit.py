@@ -636,7 +636,7 @@ def main() -> int:
         if cfg.get("mode") == "verify":
             verify_ads(cfg, own[sid], f)
             continue
-        if cfg.get("sources"):
+        if cfg.get("sources") or cfg.get("extra"):
             related = {sid, *resolved[sid].includes, *resolved[sid].included_by}
             others = [r for s, r in rulesets.items() if s not in related and s != "ads"]
             compare(sid, cfg, own[sid], rulesets[sid], others, ign, claimed, f)

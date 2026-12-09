@@ -17,14 +17,14 @@ Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger）
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN-SUFFIX | 22 |
-| PROCESS-NAME | 4 |
-| **合计** | **26** |
+| PROCESS-NAME | 6 |
+| **合计** | **28** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [facebook.yaml](./facebook.yaml) | classical | 26 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/facebook/facebook.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/facebook/facebook.yaml) |
+| [facebook.yaml](./facebook.yaml) | classical | 28 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/facebook/facebook.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/facebook/facebook.yaml) |
 | [facebook_domain.txt](./facebook_domain.txt) | domain | 22 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/facebook/facebook_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/facebook/facebook_domain.txt) |
 
 ## 使用

@@ -88,8 +88,6 @@ netflix,us-west-2.amazonaws.com  # AWS 区域域名，范围过大
 *,bintray.com  # JFrog 已停用的软件仓库，不属于 WhatsApp
 
 # 2026-12-08 审核首轮待审项
-*,vibes.ai  # 无法确认属于 Meta；Meta 的 Vibes 功能在 meta.ai 内，已由 Meta AI 规则覆盖
-*,muse.ai  # 解析到 Meta 的统一跳转服务器（57.144.x.141），属于品牌保护域名，不是功能域名
 
 # 人工确认保留的现有条目：DNS 检查报异常但仍在使用，不再提示
 ads,ad.xiaomi.com  # 本身无解析记录，但小米广告 SDK 使用其下级域名（如 api.ad.xiaomi.com）
@@ -125,3 +123,6 @@ blue-archive-global,nxm-global-bagl.nexon.com  # 同上
 blue-archive-global,nxm-na-bagl.nexon.com  # 同上
 facebook,fbcdn-a.akamaihd.net  # 旧的 Akamai 上的 Facebook CDN，2026-12 复查时已解析不到
 *,facebookbrand.net  # 品牌素材站，解析到 Meta 统一跳转 IP（57.144.x.141）
+# Meta AI：AI 专门列表里同时收录的 Meta 账号 / 开发者站点，已由 Meta 合集覆盖，不放进 Meta AI 规则（2026-12 添加 Muse 时加入）
+meta-ai,atmeta.com  # Meta 内部 / 账号相关，见 Meta 合集
+meta-ai,developer.meta.com  # Meta 开发者站点，AI 部分已跳转到 dev.meta.ai（meta.ai 已覆盖）

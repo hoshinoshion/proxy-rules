@@ -12,7 +12,7 @@
 - **广告**：精简广告拦截（配合 `REJECT` 使用）
 - **流媒体**：Netflix
 - **音乐**：Spotify
-- **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Quest
+- **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Muse、Quest
 - **游戏**：蔚蓝档案 日服、蔚蓝档案 国际服
 
 完整列表按分类列在上面两个总览页里。
