@@ -97,12 +97,12 @@ FINAL,PROXY
 data/
   services/<规则>.txt      # 规则源文件（人工维护）
   asn/AS<号>.txt           # ASN 前缀缓存（脚本生成，勿手改）
-  audit/upstreams.json     # 每个规则对应的上游来源、证书透明日志查询
+  audit/upstreams.json     # 每个规则对应的上游来源（含专门来源、官方网页版）与归属验证信息
   audit/ignore.txt         # 审计时不再提议的域名
 scripts/
   update_asn.py            # 从 ipverse/as-ip-blocks 刷新 ASN 前缀
   build.py                 # 源文件 → rules/；--check 用于 CI 校验
-  audit.py                 # 多来源对比、证书透明日志、DNS 存活检查
+  audit.py                 # 多来源对比、归属验证、DNS 存活检查
   sources.py               # 上游规则下载与解析（audit.py 使用）
   import_log.py            # 从 Surge / mihomo 请求日志中找出未覆盖的域名
 reports/audit.md           # 最近一次审计报告（自动生成）
@@ -150,7 +150,7 @@ rules/                     # 生成产物（勿手改）
 - **选数据源**：新增或复查规则时，针对该服务**广泛寻找最合适的数据源**，不局限于项目已经用过的来源：服务的官方文档（网络 / 防火墙要求、ISP 说明）、公司域名归属数据、专门维护该服务或游戏的社区列表和工具（抓包记录、资源下载器、私服的转发列表）等。合适的来源加进 [`data/audit/upstreams.json`](data/audit/upstreams.json) 参与每周审计，并在规则源文件的 `@source` 里写明（会出现在规则的 README 中）。做法见 [docs/audit.md#选择数据源](docs/audit.md#选择数据源)。
 - **做合集**：在合集源文件里写 `include,<规则>`，如 [`meta.txt`](data/services/meta.txt)。
 - **新增工具**：在 `scripts/build.py` 中写一个 `Target` 子类并加入 `TARGETS`。
-- **自动审计**：GitHub Actions 每周一 11:00（北京时间）刷新 ASN 前缀，并做多来源对比、证书透明日志发现和 DNS 存活检查，有变化就开 PR（分支 `auto/weekly-audit`）等你审核，不会自动合并。详见 [docs/audit.md](docs/audit.md)。
+- **自动审计**：GitHub Actions 每周一 11:00（北京时间）刷新 ASN 前缀，并做多来源对比（含各服务专门来源和官方网页版引用的域名）、单一来源归属验证和 DNS 存活检查，有变化就开 PR（分支 `auto/weekly-audit`）等你审核，不会自动合并。详见 [docs/audit.md](docs/audit.md)。
 - **抓包补充**：用 `scripts/import_log.py` 从 Surge / mihomo 的请求日志里找出还没被规则覆盖的域名，见 [docs/audit.md#抓包补充](docs/audit.md#抓包补充)。
 - 每次推送 / PR 会运行 `build.py --check`，确保 `rules/` 与源文件一致。
 
@@ -160,7 +160,7 @@ rules/                     # 生成产物（勿手改）
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar)（按公司整理的自有域名）
 - 各服务的官方资料（如 Telegram 官方 IP 列表、Discord API 文档、特斯拉官方 SDK）、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry)、专门的社区列表与工具：写在每个规则的 README「数据来源」里
 - 广告规则核对：[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)、[Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
-- 新域名发现：[Cert Spotter](https://sslmate.com/ct_search_api/) 证书透明日志（补充 [crt.sh](https://crt.sh)）、用户提供的请求日志
+- 新域名发现：各服务专门来源、官方网页版引用的域名、用户提供的请求日志（证书透明日志已停用，原因见 [docs/audit.md](docs/audit.md#为什么不用证书透明日志)）
 - 归属验证：CNAME、ASN 网段、权威 DNS（NS）、站点证书、[RDAP](https://rdap.org) 注册信息
 - 域名存活：Cloudflare / Google DNS-over-HTTPS，海外查不到时用阿里 DNS / 腾讯 DNSPod 的 DoH 交叉确认
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)

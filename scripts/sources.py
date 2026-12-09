@@ -53,6 +53,7 @@ class RuleSet:
     suffix: set[str] = field(default_factory=set)
     keyword: set[str] = field(default_factory=set)
     nets: list = field(default_factory=list)
+    note: str = ""  # 给报告看的说明（如网页来源下载了几个脚本）
 
     def add(self, kind: str, value: str) -> None:
         value = value.strip().strip(".").lower()
@@ -183,8 +184,81 @@ FORMATS = {
 }
 
 
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+              "Chrome/131.0.0.0 Safari/537.36")
+SCRIPT_RE = re.compile(r"""<script[^>]+src\s*=\s*["']([^"']+)["']|<link[^>]+href\s*=\s*["']([^"']+\.js(?:\?[^"']*)?)["']""", re.I)
+WEB_MAX_SCRIPTS = 25          # 每个页面最多下载几个脚本
+WEB_MAX_BYTES = 20_000_000    # 单个脚本最多读多少字节（Discord 的网页版脚本有十几 MB）
+WEB_SKIP_SUFFIX = (".js", ".css", ".json", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".woff", ".woff2",
+                   ".ttf", ".map", ".mp4", ".webm", ".ico", ".html", ".php", ".txt", ".xml", ".wasm")
+
+
+# 只取写在字符串、URL 里的主机名（前面是引号、斜杠或 @，可带一个前导点，如 ".discord.media"）。
+# 压缩后的脚本里到处是 e.default、t.style 这种「看起来像域名」的代码，不在字符串里的一律不要
+WEB_HOST_RE = re.compile(r"(?:[\"'`/@]|\\u002[fF])\.?((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63})(?![\w-])", re.I)
+_PSL: list = []
+
+
+def _web_psl():
+    if not _PSL:
+        _PSL.append(PSL())
+    return _PSL[0]
+
+
+def _get_bytes(url: str, timeout: int = 60, limit: int = WEB_MAX_BYTES) -> tuple[str, str]:
+    """用浏览器 UA 下载，返回 (最终 URL, 文本)。"""
+    req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9",
+                                               "Accept": "text/html,application/xhtml+xml,*/*"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.geturl(), r.read(limit).decode("utf-8", "replace")
+
+
+def load_web(item: dict) -> RuleSet:
+    """官方网页版：下载页面，再下载页面引用的脚本（同站点或服务自己的 CDN 上的），提取其中出现的全部主机名。
+    网页客户端会把要调用的接口、CDN、上传、实时通信等域名写在脚本里，能找到列表没收录的功能域名。
+    这里不做筛选：结果里大量是第三方域名（统计、支付、嵌入的视频等），由审计的单一来源验证逐个确认归属，
+    确认不了的不列进「待你决定」（见 docs/audit.md）。可选 item["scripts"] 正则：只下载 URL 匹配的脚本。"""
+    want = re.compile(item["scripts"]) if item.get("scripts") else None
+    texts: list[str] = []
+    pages = [item["url"], *item.get("more", [])]
+    script_urls: list[str] = []
+    errors = []
+    for page in pages:
+        try:
+            final, html = _get_bytes(page, limit=5_000_000)
+        except Exception as e:
+            errors.append(f"{page}: {e}")
+            continue
+        texts.append(html)
+        for a, b in SCRIPT_RE.findall(html):
+            u = urllib.parse.urljoin(final, (a or b).replace("&amp;", "&"))
+            if u.startswith("http") and u not in script_urls and (not want or want.search(u)):
+                script_urls.append(u)
+    if not texts:
+        raise FetchError("；".join(errors))
+    got = 0
+    for u in script_urls[:WEB_MAX_SCRIPTS]:
+        try:
+            texts.append(_get_bytes(u)[1])
+            got += 1
+        except Exception:
+            continue
+    rs = RuleSet()
+    psl = _web_psl()
+    for t in texts:
+        for h in WEB_HOST_RE.findall(t):
+            h = h.lower().strip(".")
+            if h.endswith(WEB_SKIP_SUFFIX) or not psl.registrable(h, icann_only=True):
+                continue
+            rs.add("domain", h)
+    rs.note = f"页面 {len(texts) - got} 个、脚本 {got}/{len(script_urls)} 个"
+    return rs
+
+
 def load_extra(item: dict) -> RuleSet:
     """upstreams.json 里 `extra` 的单个来源：任意 URL + 格式，用于某个服务专门的社区列表、抓包记录等。"""
+    if item.get("format") == "web":
+        return load_web(item)
     text = fetch(item["url"])
     if item.get("format", "classical") == "text":
         return parse_text(text, item.get("match"))
@@ -232,6 +306,20 @@ def load_v2fly(name: str, base: str = f"{RAW}/v2fly/domain-list-community/master
     return rs
 
 
+def load_adguard_service(name: str) -> RuleSet:
+    """AdGuard HostlistsRegistry 的屏蔽服务列表（services.json）：按服务 id 取出 `||域名^` 规则，按后缀处理。"""
+    data = json.loads(fetch(f"{RAW}/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json"))
+    svc = next((s for s in data.get("blocked_services", []) if s.get("id") == name), None)
+    if svc is None:
+        raise FetchError(f"AdGuard services.json 中找不到 {name!r}")
+    rs = RuleSet()
+    for r in svc.get("rules", []):
+        m = re.fullmatch(r"\|\|([a-z0-9.\-]+)\^(\$.*)?", r.strip().lower())
+        if m:
+            rs.add("suffix", m.group(1))
+    return rs
+
+
 def load_sukka_stream(name: str) -> RuleSet:
     """SukkaW/Surge 的 Source/stream.ts：按服务名取出 rules 和 ip。"""
     text = fetch(f"{RAW}/SukkaW/Surge/master/Source/stream.ts")
@@ -272,6 +360,10 @@ SOURCES = {
     "ddg": dict(family="ddg", title="DuckDuckGo Tracker Radar",
                 url="https://github.com/duckduckgo/tracker-radar/blob/main/entities/{name}.json",
                 load=load_ddg_entity),
+    # AdGuard 家长控制 / 屏蔽服务列表，按服务整理（与 extra 里按正则筛选 services.json 的用法同属一组）
+    "adguard-services": dict(family="adguard-services", title="AdGuard 屏蔽服务列表",
+                             url="https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+                             load=load_adguard_service),
     # 以下为广告规则的核对来源（整份列表，不按服务区分）
     "stevenblack": dict(family="stevenblack", title="StevenBlack/hosts", url="https://github.com/StevenBlack/hosts",
                         load=lambda n: parse_hosts(fetch(f"{RAW}/StevenBlack/hosts/master/hosts"))),

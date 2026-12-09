@@ -12,14 +12,6 @@ on:
         description: "只运行审计、在运行摘要里看报告，不推送、不开 PR"
         type: boolean
         default: false
-      crtsh_all:
-        description: "本次所有规则都用 crt.sh 补查（平时以 Cert Spotter 为主，crt.sh 每个规则每 4 周补查一次；全部补查要多花 20～30 分钟）"
-        type: boolean
-        default: false
-      no_crtsh:
-        description: "跳过证书透明日志（Cert Spotter 和 crt.sh 都不查；只在 dry_run 时可用）"
-        type: boolean
-        default: false
       only:
         description: "只审计这些规则（逗号分隔，如 netflix,spotify；留空审计全部）。只在 dry_run 时生效，不会开 PR"
         type: string
@@ -63,28 +55,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 只审计部分规则或跳过证书检查时必须勾选 dry_run
-        if: (inputs.only != '' || inputs.no_crtsh) && !inputs.dry_run
+      - name: 只审计部分规则时必须勾选 dry_run
+        if: inputs.only != '' && !inputs.dry_run
         run: |
-          echo "::error::only、no_crtsh 只能和 dry_run 一起用：不完整的审计结果不能用来开每周审计 PR"
+          echo "::error::only 只能和 dry_run 一起用：不完整的审计结果不能用来开每周审计 PR"
           exit 1
-      # crt.sh 证书内容不会变，缓存下载过的证书，每周只下载新签发的（DNS、上游列表等每次都重新查，不缓存）
-      - name: 恢复证书缓存
-        uses: actions/cache@v4
-        with:
-          path: .cache/audit
-          key: audit-cache-${{ github.run_id }}
-          restore-keys: audit-cache-
       - name: 刷新 ASN 前缀
         run: python3 scripts/update_asn.py
-      - name: 多来源对比、证书透明日志、DNS 存活检查
+      - name: 多来源对比、归属验证、DNS 存活检查
         id: audit
         env:
-          CERTSPOTTER_API_KEY: ${{ secrets.CERTSPOTTER_API_KEY }}  # 可选，没设置也能用（免费额度）
-          CT_FLAG: ${{ inputs.no_crtsh && '--no-crtsh' || (inputs.crtsh_all && '--crtsh-all' || '') }}
           ONLY: ${{ inputs.only }}
         run: |
-          python3 scripts/audit.py --apply $CT_FLAG ${ONLY:+--only "$ONLY"} --cache-dir .cache/audit \
+          python3 scripts/audit.py --apply ${ONLY:+--only "$ONLY"} \
             --report reports/audit.md --full-report "$RUNNER_TEMP/audit-full.md"
       - name: 重新生成规则
         run: python3 scripts/build.py
@@ -123,7 +106,7 @@ jobs:
           git push -f origin "$BRANCH"
 
           {
-            echo "每周自动审计（$(date -u +%F)）。**请审核后再合并**：多来源一致收录的新域名和已失效的域名已经写进本 PR，证书透明日志的发现只列在报告里。"
+            echo "每周自动审计（$(date -u +%F)）。**请审核后再合并**：多来源一致收录、或单一来源但已验证归属的新域名，以及已失效的域名已经写进本 PR，其余发现只列在报告里。"
             echo
             echo "- 不该收录的条目：在本 PR 里删掉那一行，并把它加到 \`data/audit/ignore.txt\`，以后就不会再被提议。"
             echo "- 本 PR 由 GitHub Actions 创建，不会自动触发 check 任务；规则文件已在审计任务中重新生成。"

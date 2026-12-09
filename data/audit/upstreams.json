@@ -1,5 +1,5 @@
 {
-  "_说明": "每个服务对应的上游来源与证书透明日志查询。字段含义见 docs/audit.md。",
+  "_说明": "每个服务对应的上游来源与归属验证信息。字段含义见 docs/audit.md。",
   "services": {
     "netflix": {
       "sources": {
@@ -9,13 +9,8 @@
         "acl4ssr": "Netflix",
         "sukka": "Netflix",
         "metacubex-ip": "netflix",
-        "ddg": "Netflix, Inc."
-      },
-      "crtsh": {
-        "names": [
-          "netflix.com",
-          "nflxvideo.net"
-        ]
+        "ddg": "Netflix, Inc.",
+        "adguard-services": "netflix"
       },
       "asn_owner": [
         "netflix",
@@ -28,6 +23,15 @@
       ],
       "owner": [
         "Netflix"
+      ],
+      "extra": [
+        {
+          "title": "官方网页版（www.netflix.com）",
+          "page": "https://www.netflix.com/",
+          "url": "https://www.netflix.com/",
+          "format": "web",
+          "family": "official-web"
+        }
       ]
     },
     "spotify": {
@@ -37,19 +41,23 @@
         "blackmatrix7": "Spotify",
         "acl4ssr": "Spotify",
         "sukka": "Spotify",
-        "ddg": "Spotify AB"
-      },
-      "crtsh": {
-        "names": [
-          "spotify.com"
-        ],
-        "org": "Spotify AB"
+        "ddg": "Spotify AB",
+        "adguard-services": "spotify"
       },
       "brands": [
         "spotify"
       ],
       "owner": [
         "Spotify"
+      ],
+      "extra": [
+        {
+          "title": "官方网页版（open.spotify.com）",
+          "page": "https://open.spotify.com/",
+          "url": "https://open.spotify.com/",
+          "format": "web",
+          "family": "official-web"
+        }
       ]
     },
     "facebook": {
@@ -57,11 +65,21 @@
         "v2fly": "facebook",
         "metacubex": "facebook",
         "blackmatrix7": "Facebook",
-        "acl4ssr": "Facebook"
+        "acl4ssr": "Facebook",
+        "adguard-services": "facebook"
       },
       "brands": [
         "facebook",
         "fb"
+      ],
+      "extra": [
+        {
+          "title": "官方网页版（www.facebook.com）",
+          "page": "https://www.facebook.com/",
+          "url": "https://www.facebook.com/",
+          "format": "web",
+          "family": "official-web"
+        }
       ]
     },
     "messenger": {
@@ -71,6 +89,15 @@
       },
       "brands": [
         "messenger"
+      ],
+      "extra": [
+        {
+          "title": "官方网页版（www.messenger.com）",
+          "page": "https://www.messenger.com/",
+          "url": "https://www.messenger.com/",
+          "format": "web",
+          "family": "official-web"
+        }
       ]
     },
     "instagram": {
@@ -78,12 +105,22 @@
         "v2fly": "instagram",
         "metacubex": "instagram",
         "blackmatrix7": "Instagram",
-        "acl4ssr": "Instagram"
+        "acl4ssr": "Instagram",
+        "adguard-services": "instagram"
       },
       "brands": [
         "instagram",
         "insta",
         "stagram"
+      ],
+      "extra": [
+        {
+          "title": "官方网页版（www.instagram.com）",
+          "page": "https://www.instagram.com/",
+          "url": "https://www.instagram.com/",
+          "format": "web",
+          "family": "official-web"
+        }
       ]
     },
     "whatsapp": {
@@ -91,10 +128,20 @@
         "v2fly": "whatsapp",
         "metacubex": "whatsapp",
         "blackmatrix7": "Whatsapp",
-        "acl4ssr": "Whatsapp"
+        "acl4ssr": "Whatsapp",
+        "adguard-services": "whatsapp"
       },
       "brands": [
         "whatsapp"
+      ],
+      "extra": [
+        {
+          "title": "官方网页版（web.whatsapp.com）",
+          "page": "https://web.whatsapp.com/",
+          "url": "https://web.whatsapp.com/",
+          "format": "web",
+          "family": "official-web"
+        }
       ]
     },
     "threads": {
@@ -105,6 +152,15 @@
       },
       "brands": [
         "threads"
+      ],
+      "extra": [
+        {
+          "title": "官方网页版（www.threads.com）",
+          "page": "https://www.threads.com/",
+          "url": "https://www.threads.com/",
+          "format": "web",
+          "family": "official-web"
+        }
       ]
     },
     "meta-ai": {
@@ -138,6 +194,13 @@
           "format": "text",
           "match": "(^|\\.)(muse\\.ai|meta\\.ai|metaaivm\\.com)$",
           "family": "meta-official"
+        },
+        {
+          "title": "官方网页版（www.meta.ai）",
+          "page": "https://www.meta.ai/",
+          "url": "https://www.meta.ai/",
+          "format": "web",
+          "family": "official-web"
         }
       ]
     },
@@ -175,6 +238,15 @@
       },
       "brands": [
         "oculus"
+      ],
+      "extra": [
+        {
+          "title": "官方网页版（www.meta.com）",
+          "page": "https://www.meta.com/quest/",
+          "url": "https://www.meta.com/quest/",
+          "format": "web",
+          "family": "official-web"
+        }
       ]
     },
     "meta": {
@@ -183,13 +255,6 @@
         "metacubex": "meta",
         "metacubex-ip": "facebook",
         "ddg": "Facebook, Inc."
-      },
-      "crtsh": {
-        "names": [
-          "facebook.com",
-          "instagram.com",
-          "whatsapp.com"
-        ]
       },
       "asn_owner": [
         "facebook",
@@ -254,6 +319,13 @@
           "format": "text",
           "match": "(yostar|bluearchive)[a-z-]*\\.(com|jp)$",
           "family": "ba-community"
+        },
+        {
+          "title": "官方网页版（bluearchive.jp）",
+          "page": "https://bluearchive.jp/",
+          "url": "https://bluearchive.jp/",
+          "format": "web",
+          "family": "official-web"
         }
       ]
     },
@@ -292,6 +364,13 @@
           "format": "text",
           "match": "\\.nexon\\.(com|io)$|\\.nexoncdn\\.co\\.kr$|\\.cloudfront\\.net$",
           "family": "ba-community"
+        },
+        {
+          "title": "官方网页版（bluearchive.nexon.com）",
+          "page": "https://bluearchive.nexon.com/",
+          "url": "https://bluearchive.nexon.com/",
+          "format": "web",
+          "family": "official-web"
         }
       ]
     },
@@ -320,14 +399,18 @@
           "format": "text",
           "family": "adguard-services",
           "match": "(^|\\.)(telegram\\.[a-z]+|t\\.me|tx\\.me|telegra\\.ph|graph\\.org|telesco\\.pe|tdesktop\\.com|tg\\.dev|usercontent\\.dev|comments\\.app|contest\\.com|quiz\\.directory|telega\\.one|(cdn-)?telegram-?cdn\\.org|cdn-telegram\\.org|fragment\\.com)$"
+        },
+        {
+          "title": "官方网页版（web.telegram.org）",
+          "page": "https://web.telegram.org/k/",
+          "url": "https://web.telegram.org/k/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://web.telegram.org/a/"
+          ]
         }
       ],
-      "crtsh": {
-        "names": [
-          "telegram.org",
-          "t.me"
-        ]
-      },
       "asn_owner": [
         "telegram"
       ],
@@ -363,14 +446,15 @@
           "format": "text",
           "family": "adguard-services",
           "match": "discord|airhorn|bigbeans|watchanimeattheoffice|hammerandchisel"
+        },
+        {
+          "title": "官方网页版（discord.com）",
+          "page": "https://discord.com/login",
+          "url": "https://discord.com/login",
+          "format": "web",
+          "family": "official-web"
         }
       ],
-      "crtsh": {
-        "names": [
-          "discord.com",
-          "discordapp.com"
-        ]
-      },
       "brands": [
         "discord"
       ],
@@ -394,14 +478,18 @@
           "format": "text",
           "family": "bahamut-community",
           "match": "(^|\\.)(gamer\\.com\\.tw|bahamut\\.com\\.tw)$|bahamut|gamer[0-9]*-cds"
+        },
+        {
+          "title": "官方网页版（ani.gamer.com.tw）",
+          "page": "https://ani.gamer.com.tw/",
+          "url": "https://ani.gamer.com.tw/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://www.gamer.com.tw/"
+          ]
         }
       ],
-      "crtsh": {
-        "names": [
-          "gamer.com.tw",
-          "bahamut.com.tw"
-        ]
-      },
       "brands": [
         "bahamut"
       ],
@@ -434,14 +522,15 @@
           "format": "text",
           "family": "ddg",
           "match": "tiktok|musical|muscdn|zhiliaoapp|^i(byte|pstatp|snssdk)|^sg(snssdk|pstatp)|oversea|i18n"
+        },
+        {
+          "title": "官方网页版（www.tiktok.com）",
+          "page": "https://www.tiktok.com/explore",
+          "url": "https://www.tiktok.com/explore",
+          "format": "web",
+          "family": "official-web"
         }
       ],
-      "crtsh": {
-        "names": [
-          "tiktok.com",
-          "tiktokv.com"
-        ]
-      },
       "brands": [
         "tiktok",
         "musically"
@@ -472,6 +561,13 @@
           "format": "text",
           "family": "ddg",
           "match": "douyin|amemv|huoshan|dymusic|dyshort|dyvideo"
+        },
+        {
+          "title": "官方网页版（www.douyin.com）",
+          "page": "https://www.douyin.com/",
+          "url": "https://www.douyin.com/",
+          "format": "web",
+          "family": "official-web"
         }
       ],
       "brands": [
@@ -498,13 +594,15 @@
           "format": "text",
           "family": "tesla-official",
           "match": "(^|\\.)(tesla\\.com|teslamotors\\.com|tesla\\.cn)$"
+        },
+        {
+          "title": "官方网页版（www.tesla.com）",
+          "page": "https://www.tesla.com/",
+          "url": "https://www.tesla.com/",
+          "format": "web",
+          "family": "official-web"
         }
       ],
-      "crtsh": {
-        "names": [
-          "tesla.com"
-        ]
-      },
       "brands": [
         "tesla"
       ],
@@ -524,6 +622,15 @@
       ],
       "owner": [
         "特斯拉"
+      ],
+      "extra": [
+        {
+          "title": "官方网页版（www.tesla.cn）",
+          "page": "https://www.tesla.cn/",
+          "url": "https://www.tesla.cn/",
+          "format": "web",
+          "family": "official-web"
+        }
       ]
     },
     "ads": {
