@@ -184,10 +184,9 @@ FORMATS = {
 }
 
 
-BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
-              "Chrome/131.0.0.0 Safari/537.36")
 SCRIPT_RE = re.compile(r"""<script[^>]+src\s*=\s*["']([^"']+)["']|<link[^>]+href\s*=\s*["']([^"']+\.js(?:\?[^"']*)?)["']""", re.I)
-WEB_MAX_SCRIPTS = 25          # 每个页面最多下载几个脚本
+WEB_MAX_SCRIPTS = 40          # 每个来源最多下载几个脚本（同站点的优先）
+WEB_BUDGET = 120              # 每个来源最多花几秒下载脚本
 WEB_MAX_BYTES = 20_000_000    # 单个脚本最多读多少字节（Discord 的网页版脚本有十几 MB）
 WEB_SKIP_SUFFIX = (".js", ".css", ".json", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".woff", ".woff2",
                    ".ttf", ".map", ".mp4", ".webm", ".ico", ".html", ".php", ".txt", ".xml", ".wasm")
@@ -205,12 +204,17 @@ def _web_psl():
     return _PSL[0]
 
 
-def _get_bytes(url: str, timeout: int = 60, limit: int = WEB_MAX_BYTES) -> tuple[str, str]:
-    """用浏览器 UA 下载，返回 (最终 URL, 文本)。"""
-    req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9",
+def _get_bytes(url: str, timeout: int = 30, limit: int = WEB_MAX_BYTES) -> tuple[str, str]:
+    """下载页面或脚本，返回 (最终 URL, 文本)。用本项目自己的 UA，网站拒绝（如人机验证）就算该来源失败，不绕过。"""
+    import http.client
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9",
                                                "Accept": "text/html,application/xhtml+xml,*/*"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.geturl(), r.read(limit).decode("utf-8", "replace")
+        try:
+            data = r.read(limit)
+        except http.client.IncompleteRead as e:  # 服务器提前断开：用已收到的部分
+            data = e.partial
+        return r.geturl(), data.decode("utf-8", "replace")
 
 
 def load_web(item: dict) -> RuleSet:
@@ -237,18 +241,23 @@ def load_web(item: dict) -> RuleSet:
     if not texts:
         raise FetchError("；".join(errors))
     got = 0
+    psl = _web_psl()
+    site = {psl.registrable(urllib.parse.urlsplit(p).hostname or "") for p in pages}
+    script_urls.sort(key=lambda u: psl.registrable(urllib.parse.urlsplit(u).hostname or "") not in site)  # 同站点的先下
+    deadline = time.time() + WEB_BUDGET
     for u in script_urls[:WEB_MAX_SCRIPTS]:
+        if time.time() > deadline:
+            break
         try:
             texts.append(_get_bytes(u)[1])
             got += 1
         except Exception:
             continue
     rs = RuleSet()
-    psl = _web_psl()
     for t in texts:
         for h in WEB_HOST_RE.findall(t):
             h = h.lower().strip(".")
-            if h.endswith(WEB_SKIP_SUFFIX) or not psl.registrable(h, icann_only=True):
+            if h.endswith(WEB_SKIP_SUFFIX) or not psl.known_suffix(h) or not psl.registrable(h, icann_only=True):
                 continue
             rs.add("domain", h)
     rs.note = f"页面 {len(texts) - got} 个、脚本 {got}/{len(script_urls)} 个"
@@ -424,6 +433,11 @@ class PSL:
             if i + 1 < len(labels) and ".".join(labels[i + 1:]) in wild:
                 best = max(best, n)
         return best
+
+    def known_suffix(self, host: str) -> bool:
+        """顶级域是否真实存在（在公共后缀表的 ICANN 部分里）。"""
+        tld = host.lower().rstrip(".").rsplit(".", 1)[-1]
+        return tld in self.rules[True] or tld in self.wild[True]
 
     def registrable(self, host: str, icann_only: bool = False) -> str | None:
         """可注册域名（eTLD+1）。icann_only=True 时忽略私有后缀，得到在注册局登记的那一级。"""
