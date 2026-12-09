@@ -365,6 +365,23 @@ def doh(name: str, rtype: str = "A") -> dict[str, int | list]:
     return out
 
 
+def resolve1(name: str) -> tuple[int | None, set[str], set[str]]:
+    """只用一个 DoH 解析器（Cloudflare，失败改用 Google）查 A 记录，供大量子域名探测使用。
+    返回 (Status, IP 集合, CNAME 集合)；两个都失败时 Status 为 None。"""
+    q = urllib.parse.urlencode({"name": name, "type": "A"})
+    for url in (f"https://cloudflare-dns.com/dns-query?{q}", f"https://dns.google/resolve?{q}"):
+        try:
+            data = json.loads(fetch(url, timeout=10, retries=1, headers={"accept": "application/dns-json"}))
+            _cache.pop(url, None)
+        except Exception:
+            continue
+        ans = data.get("Answer", []) or []
+        ips = {a.get("data", "") for a in ans if a.get("type") in (1, 28)}
+        cnames = {a.get("data", "").rstrip(".").lower() for a in ans if a.get("type") == 5}
+        return data.get("Status"), ips, cnames
+    return None, set(), set()
+
+
 # 国内 DoH 解析器（RFC 8484 二进制格式，两家都支持）。GitHub 的服务器在国外，
 # 只在国内解析的域名（国内广告、分区域解析）用海外解析器会查到 NXDOMAIN，删除前要用它们交叉确认。
 CN_RESOLVERS = (("alidns", "https://dns.alidns.com/dns-query"), ("dnspod", "https://doh.pub/dns-query"))

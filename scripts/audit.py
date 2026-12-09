@@ -22,6 +22,7 @@ import ipaddress
 import json
 import os
 import random
+import re
 import ssl
 import sys
 import tempfile
@@ -35,7 +36,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
 from sources import (PSL, SOURCES, FetchError, RuleSet, doh, doh_cn, edit_distance, fetch,  # noqa: E402
-                     load_extra, redirect_target, tls_sans)
+                     load_extra, redirect_target, resolve1, tls_sans)
 
 ROOT = build.ROOT
 CONFIG = ROOT / "data" / "audit" / "upstreams.json"
@@ -50,6 +51,13 @@ CRTSH_BUDGET = 480  # 每个服务的 crt.sh 总耗时上限（秒），crt.sh �
 CERTSPOTTER_PAGES = 5  # crt.sh 失败时改用 Cert Spotter，每个域名最多翻几页（免费接口每小时次数有限）
 CERTSPOTTER_LIMITED: list[str] = []
 FORCE_CERTSPOTTER = False  # --certspotter：跳过 crt.sh，只用 Cert Spotter（测试备用来源用）
+# 判定「品牌保护 / 只做跳转 / 解析不到」之前要探测的常见子域名。功能性服务常常只在子域名上
+# （如 Muse 的接口 api.muse.ai），根域名本身只跳转到主站或没有 A 记录。只看根域名曾把 muse.ai 误判为品牌保护域名。
+PROBE_SUBS = ("www", "api", "app", "apps", "m", "web", "graph", "gateway", "edge", "auth", "login", "account",
+              "accounts", "connect", "static", "cdn", "assets", "media", "upload", "download", "ws", "chat",
+              "push", "video", "img", "s", "dev", "developers", "help", "business", "admin", "beta")
+UPSTREAM_HOSTS: set[str] = set()  # 所有来源里出现过的主机名，探测子域名时一并检查
+REVIEWED_RE = re.compile(r"子域名已复查[:：]\s*([a-z0-9.\-、,，\s]+)", re.I)
 
 
 @dataclass
@@ -59,6 +67,7 @@ class Finding:
     verified: list[tuple[str, str, list[str], str]] = field(default_factory=list)  # 单来源、已验证归属 (+证据)
     pending: list[tuple[str, str, list[str], str]] = field(default_factory=list)   # 单来源、无法自动确认，待审
     lookalike: list[str] = field(default_factory=list)                        # 仿冒 / 品牌保护，排除
+    ignored_subs: list[tuple[str, str, list[str]]] = field(default_factory=list)  # 来源明确列出、但落在忽略域名下的子域名
     weak_dead: list[str] = field(default_factory=list)                        # 单来源、解析不到
     add_nxdomain: list[tuple[str, list[str]]] = field(default_factory=list)   # 多来源但已解析不到
     elsewhere: int = 0
@@ -78,6 +87,78 @@ def load_ignore() -> dict[str, set[str]]:
             if "," in line:
                 svc, value = (s.strip().lower() for s in line.split(",", 1))
                 out[svc].add(value.strip("."))
+    return out
+
+
+@dataclass
+class IgnoreEntry:
+    svc: str
+    value: str
+    reason: str
+    reviewed: set[str]  # 「子域名已复查：www、api」里列出的、人工确认过的子域名前缀
+
+
+def load_ignore_entries() -> list[IgnoreEntry]:
+    out = []
+    if IGNORE.exists():
+        for line in IGNORE.read_text(encoding="utf-8").splitlines():
+            body, _, comment = line.partition("#")
+            if "," not in body.strip():
+                continue
+            svc, value = (x.strip().lower() for x in body.split(",", 1))
+            m = REVIEWED_RE.search(comment)
+            reviewed = {x.strip().lower() for x in re.split(r"[、,，\s]+", m.group(1)) if x.strip()} if m else set()
+            out.append(IgnoreEntry(svc, value.strip("."), comment.strip(), reviewed))
+    return out
+
+
+def live_subdomains(host: str, known: set[str] | None = None) -> list[str]:
+    """探测 host 下的常见子域名（PROBE_SUBS）和来源里出现过的子域名，返回看起来在用的子域名及说明。
+
+    「在用」：能解析，且解析结果（IP 或 CNAME）与根域名、随机生成的不存在子域名（泛解析）、
+    以及品牌保护跳转服务器都不同。只有 www / m 且首页跳转到别的网站的，不算。
+    结果只用于把域名从「自动排除」改成「待你决定」，不会自动加入规则。
+    """
+    names = sorted({f"{x}.{host}" for x in PROBE_SUBS} | {k for k in (known or ()) if k.endswith("." + host)})
+    canary = f"audit-{random.randrange(16**8):08x}.{host}"
+    queries = [host, canary, *names]
+    with ThreadPoolExecutor(8) as ex:
+        res = dict(zip(queries, ex.map(resolve1, queries)))
+    _, base_ip, base_cn = res[host]
+    _, wild_ip, wild_cn = res[canary]
+    parking = {ip for ip, n in PARKING_IP_COUNT.items() if n >= PARKING_IP_MIN}
+    boring_ip, boring_cn = base_ip | wild_ip | parking, base_cn | wild_cn
+    out = []
+    for n in names:
+        _, ips, cn = res[n]
+        new_ip, new_cn = ips - boring_ip, cn - boring_cn
+        if not (new_ip or new_cn):
+            continue
+        label = n[: -len(host) - 1]
+        tgt = redirect_target(n)
+        if label in ("www", "m") and tgt and not tgt.endswith(host):
+            continue  # www / m 只是跳转到别的网站
+        how = f"CNAME {sorted(new_cn)[0]}" if new_cn else f"IP {sorted(new_ip)[0]}"
+        out.append(f"{n}（{how}" + (f"，首页跳转到 {tgt}" if tgt else "") + "）")
+    return out
+
+
+def recheck_ignore(entries: list[IgnoreEntry], psl: PSL) -> list[tuple[IgnoreEntry, list[str]]]:
+    """复查忽略清单：被当作品牌保护 / 旧品牌 / 无关域名排除的可注册域名，下面有没有在用的子域名。
+    忽略一个域名会连带忽略它的全部子域名，判断错了就会一直漏掉（muse.ai 就是这样漏掉 api.muse.ai 的），
+    所以每周都重新探测；人工确认过的子域名写进该行注释「子域名已复查：www、api」，不再提示。"""
+    todo = [e for e in entries
+            if psl.registrable(e.value, icann_only=True) == e.value  # 只查可注册域名，具体主机名不需要
+            and e.value not in own_hosts.get(e.svc, set())]           # 现有条目写进忽略清单表示「保留」，不是排除
+    seen: dict[str, list[str]] = {}
+    out = []
+    for e in todo:
+        if e.value not in seen:
+            seen[e.value] = live_subdomains(e.value, UPSTREAM_HOSTS)
+        live = [x for x in seen[e.value] if x.split("（")[0][: -len(e.value) - 1] not in e.reviewed]
+        if live:
+            out.append((e, live))
+    print(f"忽略清单复查：{len(todo)} 个域名，{len(out)} 个有在用的子域名", file=sys.stderr)
     return out
 
 
@@ -107,6 +188,7 @@ def fetch_families(cfg: dict, f: Finding) -> dict[str, RuleSet]:
         except (FetchError, Exception) as e:  # 单个来源失败不影响其他来源
             f.errors.append(f"{title}（{name}）获取失败：{e}")
             continue
+        UPSTREAM_HOSTS.update(rs.hosts())
         fam = fams.setdefault(family, RuleSet())
         fam.domain |= rs.domain
         fam.suffix |= rs.suffix
@@ -116,7 +198,8 @@ def fetch_families(cfg: dict, f: Finding) -> dict[str, RuleSet]:
 
 
 def compare(sid: str, cfg: dict, own: build.Service, ours: RuleSet, others: list[RuleSet],
-            ignore: set[str], claimed: set[str], f: Finding) -> None:
+            ignore: set[str], claimed: set[str], f: Finding, reviewed: dict[str, set[str]] | None = None) -> None:
+    reviewed = reviewed or {}
     fams = fetch_families(cfg, f)
     if not fams:
         return
@@ -126,7 +209,14 @@ def compare(sid: str, cfg: dict, own: build.Service, ours: RuleSet, others: list
     for h in hosts:
         if ours.matches(h) or ours.matches_keyword(h) or any(h.endswith("." + a) or h == a for a in added):
             continue
-        if h in ignore or any(h.endswith("." + i) for i in ignore):
+        if h in ignore:
+            continue
+        parent = next((i for i in ignore if h.endswith("." + i)), None)
+        if parent:
+            # 忽略的是上级域名，但来源明确列出了这个子域名：可能上级是跳转 / 品牌保护，而子域名是功能接口
+            # （如 muse.ai 与 api.muse.ai），不能静默跳过。确认无关就把这个子域名写进忽略清单该行的「子域名已复查」
+            if h[: -len(parent) - 1] not in reviewed.get(parent, set()):
+                f.ignored_subs.append((h, parent, sorted(k for k, r in fams.items() if r.matches(h))))
             continue
         if any(o.matches(h) for o in others) or h in claimed:
             f.elsewhere += 1  # 已在其他规则中，或已作为子规则的候选处理过（合集不重复提议）
@@ -187,7 +277,8 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
         if all(v == 3 for v in r["status"].values()) or not any(t in (1, 5, 28) for t, _ in r["records"]):
             r6 = doh(h, "AAAA")
             if not any(t in (1, 5, 28) for t, _ in r6["records"]):
-                return "dead", None
+                # NOERROR 但没有地址：名字存在，可能只有下级域名在用（如 xxx.api 只在子域名上提供服务）
+                return ("nodata" if 0 in r["status"].values() else "dead"), None
             r["records"] += r6["records"]
         for t, d in r["records"]:
             if t == 5 and (related.matches(d) or related.matches_keyword(d)):
@@ -224,7 +315,13 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
     parking = {ip for ip, n in ip_count.items() if n >= PARKING_IP_MIN}
     redirect_todo = []
     for (kind, h, src, lk), (state, ev) in zip(todo, results):
-        if state == "dead":
+        if state == "nodata":
+            live = live_subdomains(h, UPSTREAM_HOSTS)
+            if live:
+                f.pending.append((kind, h, src, f"根域名没有地址记录，但子域名在用：{'、'.join(live[:3])}"))
+            else:
+                f.weak_dead.append(h)
+        elif state == "dead":
             f.weak_dead.append(h)
         elif state == "unverified":
             (f.lookalike.append(h) if lk else f.pending.append((kind, h, src, "解析正常，但无法自动确认归属")))
@@ -235,7 +332,12 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
     for (kind, h, src, lk, ev), tgt in zip(redirect_todo, targets):
         to_main = tgt and psl.registrable(tgt) != psl.registrable(h) and related.matches(tgt)
         shared = ev.startswith("IP ") and ev.split()[1] in parking
-        if (to_main or shared) and lk:
+        # 首页跳转 / 落在跳转服务器上只说明根域名不提供服务，子域名可能是功能接口（如 api.muse.ai），排除前先探测
+        live = live_subdomains(h, UPSTREAM_HOSTS) if (to_main or shared) else []
+        if live:
+            why = f"首页跳转到 {tgt}" if to_main else "根域名落在品牌保护跳转服务器上"
+            f.pending.append((kind, h, src, f"{ev}，{why}，但子域名在用：{'、'.join(live[:3])}，可能是功能域名"))
+        elif (to_main or shared) and lk:
             f.lookalike.append(h)  # 含品牌词、只跳转到主站或落在品牌保护服务器上
         elif to_main:
             f.pending.append((kind, h, src, f"{ev}，但首页只是跳转到 {tgt}，可能是品牌保护域名"))
@@ -497,7 +599,7 @@ def details(title: str, items: list[str]) -> list[str]:
 
 def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, list[str]],
            dns: dict[str, str], dns_errors: list[str], asn_issues: list[str], applied: bool,
-           full: bool) -> tuple[str, bool]:
+           full: bool, rechecked: list | None = None) -> tuple[str, bool]:
     """生成报告，返回 (Markdown, 是否有需要处理的发现)。
 
     full=False 时只含需要处理的内容，且不含每周都会波动的数字，供提交到仓库、决定是否开 PR；
@@ -513,6 +615,13 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
     if notes:
         sections += ["## 需要注意", "", *[f"- {e}" for e in notes], ""]
         actionable = actionable or bool(asn_issues)
+    if rechecked:
+        sections += ["## 忽略清单复查：被排除的域名下有在用的子域名", "",
+                     "这些域名在 `data/audit/ignore.txt` 里被当作品牌保护 / 旧品牌 / 无关域名排除，但下面的子域名能解析到"
+                     "与根域名不同的地址，可能是功能接口（muse.ai 与 api.muse.ai 就是这种情况）。逐个确认："
+                     "属于该服务就把域名从忽略清单删掉并加进规则；确认无关就在该行注释里加「子域名已复查：www、api」，以后不再提示。", ""]
+        sections += cap([f"- `{e.svc},{e.value}`：" + "、".join(live[:5]) for e, live in rechecked]) + [""]
+        actionable = True
 
     for sid in sorted(findings, key=lambda s: names[s].lower()):
         f = findings[sid]
@@ -544,6 +653,10 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
             body += ["**证书透明日志发现的候选域名**（只报告，不自动加入；确认属于该服务后手动加入，否则加进 `data/audit/ignore.txt`）：", ""]
             body += cap([f"- `{r}`" + (f"：{c} 张证书，如 {'、'.join(f'`{e}`' for e in ex)}" if full else "")
                          for r, c, ex in f.crtsh]) + [""]
+        if f.ignored_subs:
+            body += ["**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；"
+                     "无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：", ""]
+            body += cap([f"- `{h}`（忽略的是 `{p}`；来源：{'、'.join(s)}）" for h, p, s in f.ignored_subs]) + [""]
         if f.unlisted:
             body += ["**以下广告条目已不在任何上游广告列表中**，请复核是否仍是广告域名：", ""]
             body += [f"- `{x}`" for x in f.unlisted] + [""]
@@ -623,6 +736,7 @@ def main() -> int:
     targets = sorted((s for s in own if (not args.only or s in args.only)), key=lambda s: (len(resolved[s].includes), s))
     claimed: set[str] = set()
     ignore = load_ignore()
+    ignore_entries = load_ignore_entries()
     KEEP.update(ignore)
     rulesets = {s: ruleset_of(v) for s, v in resolved.items()}
     psl = PSL()
@@ -633,13 +747,17 @@ def main() -> int:
         own_hosts[sid] = set(own[sid].domain) | set(own[sid].suffix)
         cfg = cfgs.get(sid, {})
         ign = ignore.get(sid, set()) | ignore.get("*", set())
+        reviewed: dict[str, set[str]] = defaultdict(set)
+        for e in ignore_entries:
+            if e.svc in (sid, "*"):
+                reviewed[e.value] |= e.reviewed
         if cfg.get("mode") == "verify":
             verify_ads(cfg, own[sid], f)
             continue
         if cfg.get("sources") or cfg.get("extra"):
             related = {sid, *resolved[sid].includes, *resolved[sid].included_by}
             others = [r for s, r in rulesets.items() if s not in related and s != "ads"]
-            compare(sid, cfg, own[sid], rulesets[sid], others, ign, claimed, f)
+            compare(sid, cfg, own[sid], rulesets[sid], others, ign, claimed, f, reviewed)
         if cfg.get("crtsh") and not args.no_crtsh:
             crtsh(cfg["crtsh"], psl, [r for s, r in rulesets.items() if s != "ads"], ign, f)
         print(f"{sid}: +{len(f.add)} 单来源 {len(f.weak)} crt.sh {len(f.crtsh)} 错误 {len(f.errors)}", file=sys.stderr)
@@ -687,7 +805,10 @@ def main() -> int:
             for k, h, s, note in f.pending:
                 print(f"  ? {k},{h}：{note}", file=sys.stderr)
 
+    rechecked = recheck_ignore(ignore_entries, psl) if not args.no_dns else []
     asn_issues = check_asn(cfgs, resolved)
+    missing = sorted(s for s in own if s not in cfgs)
+    asn_issues += [f"规则 {s} 没有写进 data/audit/upstreams.json，本次没有审计它" for s in missing]
     applied = False
     if args.apply:
         date = dt.date.today().isoformat()
@@ -697,8 +818,8 @@ def main() -> int:
                 applied = True
 
     names = {s: own[s].name for s in own}
-    text, actionable = report(findings, names, dead, dns, dns_errors, asn_issues, args.apply, full=False)
-    full_text, _ = report(findings, names, dead, dns, dns_errors, asn_issues, args.apply, full=True)
+    text, actionable = report(findings, names, dead, dns, dns_errors, asn_issues, args.apply, full=False, rechecked=rechecked)
+    full_text, _ = report(findings, names, dead, dns, dns_errors, asn_issues, args.apply, full=True, rechecked=rechecked)
     for path, content in ((args.report, text), (args.full_report, full_text)):
         if path:
             path.parent.mkdir(parents=True, exist_ok=True)

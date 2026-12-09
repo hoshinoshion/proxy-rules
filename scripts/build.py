@@ -380,6 +380,24 @@ class Surge(Target):
 TARGETS: list[Target] = [Mihomo(), Surge()]
 
 
+def audit_coverage(services: dict[str, Service]) -> list[str]:
+    """每个规则都必须进入每周审计（data/audit/upstreams.json），并写明数据来源（@source）。
+    曾经漏配过 meta-ai，导致它从未被审计；这里在 CI 中强制检查，新增规则时漏配会直接报错。"""
+    import json
+    cfg = json.loads((ROOT / "data" / "audit" / "upstreams.json").read_text(encoding="utf-8"))["services"]
+    errors = []
+    for sid, s in services.items():
+        c = cfg.get(sid)
+        if c is None:
+            errors.append(f"{sid}：没有写进 data/audit/upstreams.json，每周审计不会检查它")
+        elif not (c.get("sources") or c.get("extra")):
+            errors.append(f"{sid}：upstreams.json 里没有任何 sources / extra，审计无从对比")
+        if not s.sources:
+            errors.append(f"{sid}：源文件没有 @source，README 里无法写明数据来源")
+    errors += [f"{sid}：upstreams.json 里有，但 data/services/ 里没有这个规则" for sid in cfg if sid not in services]
+    return errors
+
+
 def main() -> int:
     check = "--check" in sys.argv[1:]
     try:
@@ -399,7 +417,13 @@ def main() -> int:
     changed = sorted(p for p, t in wanted.items()
                      if not p.exists() or p.read_text(encoding="utf-8") != t)
 
+    coverage = audit_coverage(services)
+    for e in coverage:
+        print(f"审计覆盖：{e}", file=sys.stderr)
+
     if check:
+        if coverage:
+            return 1
         for p in changed + stale:
             print(f"过期：{p.relative_to(ROOT)}", file=sys.stderr)
         if changed or stale:
