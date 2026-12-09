@@ -10,7 +10,7 @@
 | `<规则>_domain.txt` | `domain` | 仅域名，匹配最快，但不含关键词规则 |
 | `<规则>_ipcidr.txt` | `ipcidr` | 仅 IP 段，规则有 IP 时才提供 |
 
-共 21 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 30 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -22,13 +22,22 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
+| [Disney+](./disney-plus/) | Disney+ 网页、App 接口与视频 CDN（Disney Streaming / BAMTech 基础设施） | 7 | [disney-plus.yaml](./disney-plus/disney-plus.yaml) · [disney-plus_domain.txt](./disney-plus/disney-plus_domain.txt) |
+| [DMM](./dmm/) | DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，以及 FANZA（`dmm.co.jp`）；共用 DMM 账号 | 5 | [dmm.yaml](./dmm/dmm.yaml) · [dmm_domain.txt](./dmm/dmm_domain.txt) |
+| [HBO Max](./hbo-max/) | HBO Max（2023～2025 年间叫 Max）网页、App 接口与视频 CDN，含 HBO 官网 | 10 | [hbo-max.yaml](./hbo-max/hbo-max.yaml) · [hbo-max_domain.txt](./hbo-max/hbo-max_domain.txt) |
+| [Hulu（日本）](./hulu-jp/) | 日本 Hulu（日本电视台旗下 HJ Holdings 运营）网页、App 接口与视频平台 | 6 | [hulu-jp.yaml](./hulu-jp/hulu-jp.yaml) · [hulu-jp_domain.txt](./hulu-jp/hulu-jp_domain.txt) |
+| [Hulu（美国）](./hulu/) | 美国 Hulu（迪士尼旗下）网页、App 接口、图片与视频 CDN，含 Hulu + Live TV | 11 | [hulu.yaml](./hulu/hulu.yaml) · [hulu_domain.txt](./hulu/hulu_domain.txt) |
 | [Netflix](./netflix/) | Netflix 网页、客户端、API 与 Open Connect 视频 CDN | 55 | [netflix.yaml](./netflix/netflix.yaml) · [netflix_domain.txt](./netflix/netflix_domain.txt) · [netflix_ipcidr.txt](./netflix/netflix_ipcidr.txt) |
+| [Prime Video](./prime-video/) | 亚马逊 Prime Video 网页版（primevideo.com）、App 接口与视频 CDN | 21 | [prime-video.yaml](./prime-video/prime-video.yaml) · [prime-video_domain.txt](./prime-video/prime-video_domain.txt) |
+| [Viu](./viu/) | 电讯盈科旗下的亚洲流媒体 Viu（`viu.com`，原 Vuclip）网页、App 接口与视频 CDN | 6 | [viu.yaml](./viu/viu.yaml) · [viu_domain.txt](./viu/viu_domain.txt) |
+| [ViuTV](./viutv/) | 香港电视台 ViuTV（香港电视娱乐 HKTVE，电讯盈科旗下）网页与 App 的直播、点播 | 3 | [viutv.yaml](./viutv/viutv.yaml) · [viutv_domain.txt](./viutv/viutv_domain.txt) |
 | [巴哈姆特](./bahamut/) | 巴哈姆特电玩资讯站（论坛、哈拉区、GNN 新闻）与动画疯：网页、App 接口与视频 CDN | 8 | [bahamut.yaml](./bahamut/bahamut.yaml) · [bahamut_domain.txt](./bahamut/bahamut_domain.txt) |
 
 ## 音乐
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
+| [Qobuz](./qobuz/) | 高解析度音乐流媒体与下载商店 Qobuz：网页版、App 接口与静态资源 | 3 | [qobuz.yaml](./qobuz/qobuz.yaml) · [qobuz_domain.txt](./qobuz/qobuz_domain.txt) |
 | [Spotify](./spotify/) | Spotify 网页、客户端、API 与音频 CDN | 34 | [spotify.yaml](./spotify/spotify.yaml) · [spotify_domain.txt](./spotify/spotify_domain.txt) |
 
 ## 社交

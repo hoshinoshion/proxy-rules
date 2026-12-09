@@ -1,0 +1,14 @@
+# NAME: HBO Max
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 7
+# TOTAL: 9
+hbomax-images.warnermediacdn.com
+wmff.warnermediacdn.com
++.hbomax.com
++.max.com
++.hbo.com
++.hbogo.com
++.hbonow.com
++.discomax.com
++.hbomaxcdn.com

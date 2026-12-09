@@ -1,0 +1,44 @@
+# Prime Video
+@name: Prime Video
+@category: 流媒体
+@desc: 亚马逊 Prime Video 网页版（primevideo.com）、App 接口与视频 CDN
+@url: https://www.primevideo.com
+@note: **请把本规则指向你的 Prime Video 账号所属地区的节点**：Prime Video 按 IP 判断地区和片库，在账号所属地区以外可能无法播放或片库不同；中国大陆不提供服务。
+@note: **不收 `amazon.com` 等亚马逊购物主域名**，只收 Prime Video 专用的接口主机（`atv-ps*.amazon.*`、`atv-ext*.amazon.com`）。在 `amazon.com` / `amazon.co.jp` 等购物网站里的「Prime Video」页面观看时，网页本身走的是购物网站的域名，不在本规则里，请改用 `primevideo.com` 或 App。
+@note: 不收 `media-amazon.com`、`ssl-images-amazon.com`（亚马逊购物网站、IMDb 共用的图片 CDN，不限地区）和 `llnwd.net`（Limelight 的共用 CDN）；也不收中国的 `amazonprimevideo.cn`。
+@note: 含关键词 `avoddashs`，匹配名字形如 `*avoddashs*.akamaihd.net` 等的第三方 CDN 视频主机；使用 mihomo domain 规则集时这部分会缺失。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/primevideo)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PrimeVideo)（`PrimeVideo`、`AmazonPrimeVideo`；不收其中的 `www.amazon.com`、`fls-na.amazon.com`、`llnwd.net`）、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（交叉核对）
+@source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `amazon_streaming`，只取 Prime Video 部分，其中的 `atv-*` 接口主机其他规则仓库大多没有）
+@source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Amazon%20Technologies%2C%20Inc..json)（只取 Prime Video 部分）
+@source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Prime Video 地区检测）
+@source: 官方网页版：[www.primevideo.com/](https://www.primevideo.com/)（每周审计读取网页及其脚本里引用的域名）
+
+# 主站 / 网页版 / 接口
+suffix,primevideo.com
+suffix,amazonvideo.com
+
+# 视频 CDN
+suffix,aiv-cdn.net
+suffix,aiv-delivery.net
+suffix,pv-cdn.net
+domain,avodmp4s3ww-a.akamaihd.net
+domain,d1v5ir2lpwr8os.cloudfront.net
+domain,d22qjgkvxw22r6.cloudfront.net
+domain,d25xi40x97liuc.cloudfront.net
+domain,d27xxe7juh1us6.cloudfront.net
+domain,dmqdd6hw24ucf.cloudfront.net
+keyword,avoddashs
+
+# 各大区的 App 接口（在亚马逊主域名下，只收这些具体主机）
+domain,atv-ps.amazon.com
+domain,atv-ps-eu.amazon.com
+domain,atv-ps-eu.amazon.co.uk
+domain,atv-ps-fe.amazon.com
+domain,atv-ps-fe.amazon.co.jp
+domain,atv-ext.amazon.com
+domain,atv-ext-eu.amazon.com
+domain,atv-ext-fe.amazon.com
+
+# 进程（Android 包名）
+process,com.amazon.avod.thirdpartyclient

@@ -172,3 +172,71 @@ douyin,ixigua.com  # 西瓜视频，另一个产品；不复查
 douyin,ixiguavideo.com  # 同上；不复查
 *,awstrack.me  # Amazon SES 邮件点击追踪，第三方共用；不复查
 *,cec.gov.tw  # 台湾中选会，Instagram 网页里的选举信息链接，不是 Meta 的服务；不复查
+
+# 流媒体（2026-12 新增 Disney+、Hulu、HBO Max、Prime Video、DMM、ViuTV、Viu、Qobuz）：上游混入的第三方共用服务与其他产品
+*,braze.com  # 营销推送服务，多家 App 共用；不复查
+*,conviva.com  # 视频播放质量统计，多家流媒体共用；不复查；子域名已复查：cws、cws-hulu
+*,newrelic.com  # 性能监控，第三方共用；不复查；子域名已复查：js-agent
+*,nr-data.net  # New Relic 数据上报；不复查；子域名已复查：bam
+*,omtrdc.net  # Adobe Analytics；不复查；子域名已复查：disneyplus.com.ssl.sc、hulu.hb、hulu.sc
+*,demdex.net  # Adobe Audience Manager；不复查；子域名已复查：disney
+*,adobedtm.com  # Adobe 标签管理；不复查
+*,optimizely.com  # A/B 测试服务；不复查；子域名已复查：cdn
+*,flashtalking.com  # 广告服务；不复查；子域名已复查：d9
+*,sentry.io  # 错误上报服务，第三方共用；不复查；子域名已复查：disney.my
+*,onetrust.com  # Cookie 同意服务；不复查；子域名已复查：disney-portal.my
+*,bn5x.net  # Impact 联盟营销跳转；不复查；子域名已复查：disneyplus
+*,youboranqs01.com  # NPAW 播放统计；不复查
+*,execute-api.us-east-1.amazonaws.com  # AWS 区域域名，范围过大
+*,execute-api.ap-southeast-1.amazonaws.com  # AWS 区域域名，范围过大
+*,cognito-identity.us-east-1.amazonaws.com  # AWS 区域域名，范围过大
+*,mobileanalytics.us-east-1.amazonaws.com  # AWS 区域域名，范围过大
+*,s3-ap-southeast-1.amazonaws.com  # AWS 区域域名，范围过大
+*,llnwd.net  # Limelight（Edgio）共用 CDN；不复查
+*,llnwi.net  # 同上；不复查；子域名已复查：hbomaxdash.s
+*,players.brightcove.net  # Brightcove 视频平台，多方共用；不复查
+*,boltdns.net  # Brightcove 的 CDN；不复查
+prime-video,www.amazon.com  # 亚马逊购物主站，不收（见 prime-video.txt 的 @note）
+prime-video,fls-na.amazon.com  # 亚马逊全站共用的日志上报，不是 Prime Video 专用
+prime-video,media-amazon.com  # 亚马逊购物、IMDb 共用的图片 CDN，不限地区；不复查
+prime-video,ssl-images-amazon.com  # 同上；不复查；子域名已复查：images-eu、images-fe、images-na
+prime-video,amazonprimevideo.cn  # 中国的 Prime Video 网站，已停止；不复查
+prime-video,amazonprimevideo.com.cn  # 同上；不复查
+prime-video,music.amazon.com  # Amazon Music，另一个产品；不复查
+prime-video,music.amazon.co.uk  # 同上；不复查
+prime-video,music.amazon.in  # 同上；不复查
+disney-plus,disneynow.com  # DisneyNOW 是美国迪士尼频道的另一个 App，不是 Disney+；不复查
+disney-plus,hotstar.com  # 印度 JioHotstar，另一个服务；不复查
+hbo-max,now.com  # 香港电讯盈科 Now TV，不是 HBO Max（blackmatrix7 的 HBO 规则混入）；不复查
+hbo-max,now.com.hk  # 同上；不复查
+hbo-max,nowe.com  # 同上；不复查
+hbo-max,nowe.hk  # 同上；不复查
+hbo-max,now-tv.com  # 同上；不复查
+hbo-max,now-ashare.com  # 同上；不复查
+hbo-max,cinemax.com  # Cinemax 有线电视频道官网，不是 HBO Max；不复查
+hbo-max,onwardsmg.com  # HBO GO 亚洲的代理运营商，服务已由 HBO Max 取代；不复查；子域名已复查：hbolb
+hbo-max,evergent.com  # 订阅计费服务商，多家共用；不复查；子域名已复查：hbounify-prod
+dmm,ddo.jp  # 动态域名服务，多方共用；不复查
+dmm,akabeesoft2.com  # 游戏开发商官网，不是 DMM；不复查
+dmm,akabeesoft3.com  # 同上；不复查
+dmm,akatsukiworks.com  # 同上；不复查
+dmm,alicesoft.com  # 同上；不复查
+dmm,cosmiccute.com  # 同上；不复查
+dmm,hibiki-site.com  # 同上；不复查
+dmm,minori.ph  # 同上；不复查
+dmm,tenco.cc  # 同上；不复查
+dmm,wheel-soft.com  # 同上；不复查
+hbo-max,warnermediacdn.com  # 华纳集团多个网站共用的 CDN，只收 HBO Max 用到的具体主机；不复查
+hbo-max,com.hbo.hbonow  # 上游把 Android 包名误写成域名
+prime-video,com.amazon.avod.thirdpartyclient  # 上游把 Android 包名误写成域名
+prime-video,a2z.com  # 亚马逊设备与内部服务共用的域名，范围过大；不复查
+dmm,bluekai.com  # 广告（v2fly 标为 @ads）；不复查
+dmm,fout.jp  # 广告；不复查
+dmm,gmossp-sp.jp  # 广告；不复查
+dmm,i-mobile.co.jp  # 广告；不复查
+dmm,im-apps.net  # 广告；不复查
+dmm,impact-ad.jp  # 广告；不复查
+dmm,ladsp.com  # 广告；不复查
+dmm,microad.co.jp  # 广告；不复查
+dmm,microad.jp  # 广告；不复查
+dmm,socdm.com  # 广告；不复查

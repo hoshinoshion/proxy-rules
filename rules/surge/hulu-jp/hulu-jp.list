@@ -1,0 +1,11 @@
+# NAME: Hulu（日本）
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 5
+# PROCESS-NAME: 1
+# TOTAL: 6
+DOMAIN-SUFFIX,hulu.jp
+DOMAIN-SUFFIX,happyon.jp
+DOMAIN-SUFFIX,hjholdings.jp
+DOMAIN-SUFFIX,hjholdings.tv
+DOMAIN-SUFFIX,streaks.jp
+PROCESS-NAME,jp.happyon.android

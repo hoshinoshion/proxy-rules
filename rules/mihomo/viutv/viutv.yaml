@@ -1,0 +1,9 @@
+# NAME: ViuTV
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 2
+# PROCESS-NAME: 1
+# TOTAL: 3
+payload:
+  - DOMAIN-SUFFIX,viu.tv
+  - DOMAIN-SUFFIX,viu.now.com
+  - PROCESS-NAME,com.hktve.viutv

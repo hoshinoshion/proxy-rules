@@ -1,0 +1,37 @@
+# Hulu（美国）
+@name: Hulu（美国）
+@category: 流媒体
+@desc: 美国 Hulu（迪士尼旗下）网页、App 接口、图片与视频 CDN，含 Hulu + Live TV
+@url: https://www.hulu.com
+@note: **Hulu 只在美国提供服务，请把本规则指向美国节点。**
+@note: 日本的 Hulu 是日本电视台旗下 HJ Holdings 运营的另一个服务，基础设施完全不同，见「Hulu（日本）」规则（`hulu-jp`）。
+@note: Hulu 正在并入 Disney+：美国的 Disney+ App 里已经可以看 Hulu 的全部内容，播放走 Disney 的基础设施（`bamgrid.com` 等，在「Disney+」规则里）。在 Disney+ App 里看 Hulu，Disney+ 规则也要指向美国节点。
+@note: 本规则含 `hulu.playback.edge.bamgrid.com`，它同时被 Disney+ 规则的 `bamgrid.com` 覆盖；两者指向不同节点时，请把本规则放在 `disney-plus` **前面**。
+@note: 未收录 v2fly 里大量的 Hulu 拼写变体 / 品牌保护域名（如 `hoolu.com`、`hu1u.com`、`huluitaly.com`），以及 `conviva.com`、`omtrdc.net` 等第三方统计服务。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/hulu)（不收拼写变体和日本 Hulu 的 `hulu.jp`）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/HuluUSA)（`HuluUSA`）、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Hulu.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（交叉核对）
+@source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `hulu`）
+@source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/The%20Walt%20Disney%20Company.json)（只取 Hulu 部分）
+@source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Hulu 地区检测用的 `auth.hulu.com`）
+@source: 官方网页版：[www.hulu.com/welcome](https://www.hulu.com/welcome)（每周审计读取网页及其脚本里引用的域名）
+
+# 主站 / 网页版 / App 接口 / 登录
+suffix,hulu.com
+suffix,hulu.tv
+suffix,hulu.us
+suffix,huluqa.com
+
+# 图片与视频 CDN
+suffix,huluim.com
+suffix,hulustream.com
+domain,assetshuluimcom-a.akamaihd.net
+domain,live-mediashield-ava-hulustream-com.akamaized.net
+
+# 广告（Hulu 广告版播放时加载，加载失败可能影响播放）
+suffix,huluad.com
+
+# Hulu 内容在 Disney 基础设施上的播放接口
+domain,hulu.playback.edge.bamgrid.com
+
+# 进程（Android 包名）
+process,com.hulu.plus

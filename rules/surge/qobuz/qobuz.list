@@ -1,0 +1,8 @@
+# NAME: Qobuz
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 2
+# PROCESS-NAME: 1
+# TOTAL: 3
+DOMAIN-SUFFIX,qobuz.com
+DOMAIN-SUFFIX,static-qobuz.com
+PROCESS-NAME,com.qobuz.music
