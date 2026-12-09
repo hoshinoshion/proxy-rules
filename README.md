@@ -19,9 +19,80 @@
 
 每个规则目录里都有说明文档，列出规则统计、订阅链接（GitHub / jsDelivr）、配置示例和注意事项。
 
+## 快速开始
+
+订阅链接的格式是固定的，把 `<规则>` 换成规则 ID（即目录名，如 `netflix`、`meta`、`blue-archive-jp`）：
+
+| 工具 | GitHub | jsDelivr（国内网络更稳定，有缓存延迟） |
+| --- | --- | --- |
+| mihomo | `https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/<规则>/<规则>.yaml` | `https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/<规则>/<规则>.yaml` |
+| Surge | `https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/<规则>/<规则>.list` | `https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/<规则>/<规则>.list` |
+
+**mihomo** 示例（广告拦截 + Netflix + Meta，Instagram 单独走另一个策略组）：
+
+```yaml
+rule-providers:
+  ads:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ads/ads.yaml
+    path: ./rules/ads.yaml
+    interval: 86400
+  netflix:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/netflix/netflix.yaml
+    path: ./rules/netflix.yaml
+    interval: 86400
+  instagram:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/instagram/instagram.yaml
+    path: ./rules/instagram.yaml
+    interval: 86400
+  meta:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/meta/meta.yaml
+    path: ./rules/meta.yaml
+    interval: 86400
+
+rules:
+  - RULE-SET,ads,REJECT          # 广告放最前面
+  - RULE-SET,netflix,Netflix
+  - RULE-SET,instagram,Instagram # 细分规则写在合集之前
+  - RULE-SET,meta,Meta
+  # ……其他规则
+  - MATCH,PROXY
+```
+
+**Surge** 示例：
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/ads/ads.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/netflix/netflix.list,Netflix
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/instagram/instagram.list,Instagram
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/meta/meta.list,Meta
+# ……其他规则
+FINAL,PROXY
+```
+
+要点：
+
+- `Netflix`、`Meta` 等是策略组名，换成你配置里实际的策略组。
+- 规则从上到下匹配，先匹配先生效：**广告规则放最前面**；细分规则（Instagram、WhatsApp 等）想走不同策略时写在合集（Meta）之前，否则只用合集即可。
+- mihomo 还提供只含域名 / 只含 IP 的规则集，匹配更快，用法见各规则目录的说明。
+- 规则的变更都经过审核后才合并到 `main`，客户端按 `interval`（上例为一天）自动拉取。
+
 ## 目录结构
 
 ```
+.github/workflows/build.yml  # CI 校验、每周审计与 ASN 刷新
 data/
   services/<规则>.txt      # 规则源文件（人工维护）
   asn/AS<号>.txt           # ASN 前缀缓存（脚本生成，勿手改）
@@ -78,7 +149,7 @@ rules/                     # 生成产物（勿手改）
 - **选数据源**：新增或复查规则时，针对该服务**广泛寻找最合适的数据源**，不局限于项目已经用过的来源：服务的官方文档（网络 / 防火墙要求、ISP 说明）、公司域名归属数据、专门维护该服务或游戏的社区列表和工具（抓包记录、资源下载器、私服的转发列表）等。合适的来源加进 [`data/audit/upstreams.json`](data/audit/upstreams.json) 参与每周审计，并在规则源文件的 `@source` 里写明（会出现在规则的 README 中）。做法见 [docs/audit.md#选择数据源](docs/audit.md#选择数据源)。
 - **做合集**：在合集源文件里写 `include,<规则>`，如 [`meta.txt`](data/services/meta.txt)。
 - **新增工具**：在 `scripts/build.py` 中写一个 `Target` 子类并加入 `TARGETS`。
-- **自动审计**：GitHub Actions 每周一刷新 ASN 前缀，并做多来源对比、证书透明日志发现和 DNS 存活检查，有变化就开 PR（分支 `auto/weekly-audit`）等你审核，不会自动合并。详见 [docs/audit.md](docs/audit.md)。
+- **自动审计**：GitHub Actions 每周一 11:00（北京时间）刷新 ASN 前缀，并做多来源对比、证书透明日志发现和 DNS 存活检查，有变化就开 PR（分支 `auto/weekly-audit`）等你审核，不会自动合并。详见 [docs/audit.md](docs/audit.md)。
 - **抓包补充**：用 `scripts/import_log.py` 从 Surge / mihomo 的请求日志里找出还没被规则覆盖的域名，见 [docs/audit.md#抓包补充](docs/audit.md#抓包补充)。
 - 每次推送 / PR 会运行 `build.py --check`，确保 `rules/` 与源文件一致。
 
@@ -88,8 +159,8 @@ rules/                     # 生成产物（勿手改）
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar)（按公司整理的自有域名）
 - 各服务的官方文档、专门的社区列表与工具：写在每个规则的 README「数据来源」里
 - 广告规则核对：[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)、[Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
-- 新域名发现：[crt.sh](https://crt.sh) 证书透明日志、用户提供的请求日志
-- 域名存活：Cloudflare / Google DNS-over-HTTPS
+- 新域名发现：[crt.sh](https://crt.sh) 证书透明日志（备用 [Cert Spotter](https://sslmate.com/ct_search_api/)）、用户提供的请求日志
+- 域名存活：Cloudflare / Google DNS-over-HTTPS，海外查不到时用阿里 DNS / 腾讯 DNSPod 的 DoH 交叉确认
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
 
 各来源的用法和取舍规则见 [docs/audit.md](docs/audit.md)。

@@ -61,6 +61,9 @@ rules:
   - RULE-SET,spotify-domain,Spotify
 ```
 
+- 示例里的 `Spotify` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+
 ## 注意事项
 
 - Spotify 的 AS8403 目前不宣告任何 IP 段，服务托管在 Google Cloud 与第三方 CDN 上，因此只提供域名规则。

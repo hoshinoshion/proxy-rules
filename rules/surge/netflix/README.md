@@ -36,6 +36,9 @@ Netflix 网页、客户端、API 与 Open Connect 视频 CDN
 RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/netflix/netflix.list,Netflix
 ```
 
+- 示例里的 `Netflix` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+
 ## 注意事项
 
 - IP 规则来自 Netflix 自有 ASN，覆盖 Open Connect 缓存节点；部署在运营商机房内的 OCA 节点使用运营商 IP，只能靠域名规则匹配。

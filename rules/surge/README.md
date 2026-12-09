@@ -46,6 +46,8 @@
 
 ## 说明
 
+- 规则按从上到下的顺序匹配，先匹配先生效：广告规则放在最前面；细分规则（如 Instagram）要走不同策略时写在合集（如 Meta）之前。
 - 所有 IP 规则都带 `no-resolve`，不会为了匹配 IP 而触发 DNS 解析。
 - 标注「合集」的规则包含其他规则的全部内容，二者选其一即可，不必重复添加。
-- 规则源文件在 [`data/services/`](../../data/services/)，每周自动审计（多来源对比、证书透明日志、DNS 存活检查）并刷新 ASN 对应的 IP 段，变更经人工审核后合并。
+- 每个规则目录的说明里都有 GitHub 和 jsDelivr 两种订阅链接；国内网络访问 `raw.githubusercontent.com` 不稳定时用 jsDelivr。
+- 规则源文件在 [`data/services/`](../../data/services/)，每周一自动审计（多来源对比、证书透明日志、DNS 存活检查）并刷新 ASN 对应的 IP 段，变更经人工审核后合并。

@@ -245,10 +245,24 @@ class Target:
                 rows.append([name, s.desc, str(sum(counts(s).values())), files])
             lines += md_table(rows) + [""]
         lines += ["## 说明", "",
+                  "- 规则按从上到下的顺序匹配，先匹配先生效：广告规则放在最前面；细分规则（如 Instagram）要走不同策略时写在合集（如 Meta）之前。",
                   "- 所有 IP 规则都带 `no-resolve`，不会为了匹配 IP 而触发 DNS 解析。",
                   "- 标注「合集」的规则包含其他规则的全部内容，二者选其一即可，不必重复添加。",
-                  f"- 规则源文件在 [`data/services/`](../../data/services/)，每周自动审计（多来源对比、证书透明日志、DNS 存活检查）并刷新 ASN 对应的 IP 段，变更经人工审核后合并。", ""]
+                  "- 每个规则目录的说明里都有 GitHub 和 jsDelivr 两种订阅链接；国内网络访问 `raw.githubusercontent.com` 不稳定时用 jsDelivr。",
+                  f"- 规则源文件在 [`data/services/`](../../data/services/)，每周一自动审计（多来源对比、证书透明日志、DNS 存活检查）并刷新 ASN 对应的 IP 段，变更经人工审核后合并。", ""]
         return "\n".join(lines)
+
+    @staticmethod
+    def closure(s: Service, all_: dict[str, Service], attr: str) -> list[str]:
+        """沿 includes / included_by 递归展开，按就近顺序去重（如 Meta 也会列出经 Facebook 间接包含的 Messenger）。"""
+        out: list[str] = []
+        todo = list(getattr(s, attr))
+        while todo:
+            i = todo.pop(0)
+            if i not in out:
+                out.append(i)
+                todo += getattr(all_[i], attr)
+        return out
 
     def service_md(self, s: Service, files: list[RuleFile], all_: dict[str, Service]) -> str:
         c = counts(s)
@@ -258,10 +272,12 @@ class Target:
         meta = [["项目", "内容"], ["分类", s.category]]
         if s.url:
             meta.append(["官网", s.url])
-        if s.includes:
-            meta.append(["包含", "、".join(f"[{all_[i].name}](../{i}/)" for i in s.includes)])
-        if s.included_by:
-            meta.append(["被包含于", "、".join(f"[{all_[i].name}](../{i}/)" for i in s.included_by)])
+        includes = self.closure(s, all_, "includes")
+        included_by = self.closure(s, all_, "included_by")
+        if includes:
+            meta.append(["包含", "、".join(f"[{all_[i].name}](../{i}/)" for i in includes)])
+        if included_by:
+            meta.append(["被包含于", "、".join(f"[{all_[i].name}](../{i}/)" for i in included_by)])
         if s.policy:
             meta.append(["建议策略", f"`{s.policy}`"])
         if s.asn:
@@ -281,8 +297,15 @@ class Target:
         lines += md_table(rows) + [""]
 
         lines += ["## 使用", "", *self.usage(s, files), ""]
-        if s.included_by:
-            lines += [f"> 已使用 {'、'.join(all_[i].name for i in s.included_by)} 规则时无需再添加本规则。", ""]
+        tips = []
+        if not s.policy:
+            tips.append(f"示例里的 `{s.name}` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。")
+        tips.append("国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；"
+                    "jsDelivr 有缓存，规则更新后要晚一些才能拿到。")
+        if included_by:
+            names = " 或 ".join(all_[i].name for i in included_by)
+            tips.append(f"已使用 {names} 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 {names} 之前即可。")
+        lines += [f"- {x}" for x in tips] + [""]
         if s.notes:
             lines += ["## 注意事项", "", *[f"- {n}" for n in s.notes], ""]
         if s.sources:
