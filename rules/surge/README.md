@@ -32,7 +32,7 @@
 | [Facebook](./facebook/) | Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger） | 28 | [facebook.list](./facebook/facebook.list) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | [instagram.list](./instagram/instagram.list) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 5 | [messenger.list](./messenger/messenger.list) |
-| [Meta AI](./meta-ai/) | Meta AI 助手（含 Muse 智能体、Vibes AI 视频）、Meta AI 应用与 AI 眼镜、Llama 官网与模型下载、Muse Code / Meta Model API、AI 生成内容 CDN | 11 | [meta-ai.list](./meta-ai/meta-ai.list) |
+| [Meta AI](./meta-ai/) | Meta AI 助手（含 Muse 智能体、Vibes AI 视频）、Meta AI 应用与 AI 眼镜、Llama 官网与模型下载、Muse Code / Meta Model API、AI 生成内容 CDN | 13 | [meta-ai.list](./meta-ai/meta-ai.list) |
 | [Muse](./muse/) | Meta 的个人 AI 智能体 Muse（Meta 超级智能实验室出品，Muse Spark 模型驱动）：muse.ai 网页、Muse 应用、智能体云端沙盒与 Muse 硬件接口 | 4 | [muse.list](./muse/muse.list) |
 | [Quest](./quest/) | Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载 | 7 | [quest.list](./quest/quest.list) |
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | [threads.list](./threads/threads.list) |

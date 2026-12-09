@@ -145,7 +145,7 @@ rules/                     # 生成产物（勿手改）
 
 ## 维护流程
 
-- **新增规则**：新建 `data/services/<规则>.txt`，运行 `python3 scripts/update_asn.py && python3 scripts/build.py`，提交源文件和 `rules/`。
+- **新增规则**：新建 `data/services/<规则>.txt`，运行 `python3 scripts/update_asn.py && python3 scripts/build.py`，提交源文件和 `rules/`。逐项过一遍 [新增规则检查清单](docs/audit.md#新增规则检查清单)（PR 模板里也有）；规则没写进 `upstreams.json` 或没有 `@source` 时 CI 会报错。
 - **选数据源**：新增或复查规则时，针对该服务**广泛寻找最合适的数据源**，不局限于项目已经用过的来源：服务的官方文档（网络 / 防火墙要求、ISP 说明）、公司域名归属数据、专门维护该服务或游戏的社区列表和工具（抓包记录、资源下载器、私服的转发列表）等。合适的来源加进 [`data/audit/upstreams.json`](data/audit/upstreams.json) 参与每周审计，并在规则源文件的 `@source` 里写明（会出现在规则的 README 中）。做法见 [docs/audit.md#选择数据源](docs/audit.md#选择数据源)。
 - **做合集**：在合集源文件里写 `include,<规则>`，如 [`meta.txt`](data/services/meta.txt)。
 - **新增工具**：在 `scripts/build.py` 中写一个 `Target` 子类并加入 `TARGETS`。
