@@ -55,8 +55,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 临时探测
-        run: python3 scripts/_probe_tmp.py metacdn.com facebookblueprint.com fbpigeon.com fbinfra.net cdnfbsbx.com metavr.com metaquest.com expresswifi.com netflixdnstest0.com netflixdnstest1.com llama.developer.meta.com ai.developer.meta.com api.muse.ai muse.ai flxvpn.net confidence.dev megaphone.cloud cookielaw.org 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: 刷新 ASN 前缀
         run: python3 scripts/update_asn.py
       - name: 多来源对比、证书透明日志、DNS 存活检查

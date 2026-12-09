@@ -61,7 +61,7 @@ netflix,us-west-2.amazonaws.com  # AWS 区域域名，范围过大
 *,gameroom.com
 *,groups.com
 *,i.org
-*,internet.org
+*,internet.org  # Free Basics，只在合作运营商网络里零资费访问，经代理访问没有意义；子域名已复查：account、beta、connect、edge、img（2026-12）
 *,klik.me
 *,liverail.com
 *,liverail.tv
