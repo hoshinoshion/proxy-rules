@@ -16,6 +16,10 @@ on:
         description: "跳过 crt.sh，只用备用的 Cert Spotter（测试备用来源用）"
         type: boolean
         default: false
+      no_crtsh:
+        description: "跳过证书透明日志（crt.sh 占了大部分耗时；dry_run 只想看 DNS、多来源对比结果时用，几分钟跑完）"
+        type: boolean
+        default: false
       only:
         description: "只审计这些规则（逗号分隔，如 netflix,spotify；留空审计全部）。只在 dry_run 时生效，不会开 PR"
         type: string
@@ -59,10 +63,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 只审计部分规则时必须勾选 dry_run
-        if: inputs.only != '' && !inputs.dry_run
+      - name: 只审计部分规则或跳过证书检查时必须勾选 dry_run
+        if: (inputs.only != '' || inputs.no_crtsh) && !inputs.dry_run
         run: |
-          echo "::error::只审计部分规则（only）时请同时勾选 dry_run：部分审计的结果不能用来开每周审计 PR"
+          echo "::error::only、no_crtsh 只能和 dry_run 一起用：不完整的审计结果不能用来开每周审计 PR"
           exit 1
       # crt.sh 证书内容不会变，缓存下载过的证书，每周只下载新签发的（DNS、上游列表等每次都重新查，不缓存）
       - name: 恢复证书缓存
@@ -77,7 +81,7 @@ jobs:
         id: audit
         env:
           CERTSPOTTER_API_KEY: ${{ secrets.CERTSPOTTER_API_KEY }}  # 可选，没设置也能用（免费额度）
-          CT_FLAG: ${{ inputs.certspotter && '--certspotter' || '' }}
+          CT_FLAG: ${{ inputs.no_crtsh && '--no-crtsh' || (inputs.certspotter && '--certspotter' || '') }}
           ONLY: ${{ inputs.only }}
         run: |
           python3 scripts/audit.py --apply $CT_FLAG ${ONLY:+--only "$ONLY"} --cache-dir .cache/audit \

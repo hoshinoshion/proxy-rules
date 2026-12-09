@@ -162,7 +162,7 @@ python3 scripts/audit.py --certspotter           # 跳过 crt.sh，只用备用�
 python3 scripts/audit.py --apply && python3 scripts/build.py   # 写回源文件并重新生成
 ```
 
-也可以在 Actions 页面手动运行 build 工作流，勾选 `dry_run` 只看报告、不开 PR；勾选 `certspotter` 可以测试备用证书来源；`only` 填规则名（逗号分隔，如 `netflix,spotify`）只审计这些规则，忽略清单复查也只查它们的条目，适合新增规则后快速验证（必须同时勾选 `dry_run`）。
+也可以在 Actions 页面手动运行 build 工作流，勾选 `dry_run` 只看报告、不开 PR；勾选 `certspotter` 可以测试备用证书来源；勾选 `no_crtsh` 跳过证书透明日志（几分钟跑完）；`only` 填规则名（逗号分隔，如 `netflix,spotify`）只审计这些规则，忽略清单复查也只查它们的条目，适合新增规则后快速验证（`only`、`no_crtsh` 都必须同时勾选 `dry_run`）。
 
 ## 抓包补充
 
