@@ -1,7 +1,7 @@
 # NAME: 抖音
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 82
-# TOTAL: 82
+# DOMAIN-SUFFIX: 81
+# TOTAL: 81
 +.amemv.cn
 +.amemv.com
 +.amemv.net
@@ -65,7 +65,6 @@
 +.cookicut.com
 +.duoshan.com
 +.hypercachenode.com
-+.kolbuyer.cn
 +.nextvid.net
 +.ppkankan01.com
 +.supercachenet.com

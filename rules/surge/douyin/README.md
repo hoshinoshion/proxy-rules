@@ -14,15 +14,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 82 |
+| DOMAIN-SUFFIX | 81 |
 | PROCESS-NAME | 3 |
-| **合计** | **85** |
+| **合计** | **84** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [douyin.list](./douyin.list) | RULE-SET | 85 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/douyin/douyin.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/douyin/douyin.list) |
+| [douyin.list](./douyin.list) | RULE-SET | 84 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/douyin/douyin.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/douyin/douyin.list) |
 
 ## 使用
 

@@ -82,7 +82,6 @@ suffix,betastar.cn
 suffix,cookicut.com
 suffix,duoshan.com
 suffix,hypercachenode.com
-suffix,kolbuyer.cn
 suffix,nextvid.net
 suffix,ppkankan01.com
 suffix,supercachenet.com

@@ -14,8 +14,8 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 3 |
-| DOMAIN-SUFFIX | 3 |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 5 |
 | PROCESS-NAME | 2 |
 | **合计** | **8** |
 
@@ -38,7 +38,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 注意事项
 
 - **动画疯只允许台湾 IP 观看**，请把本规则指向台湾节点。巴哈姆特论坛本身没有地区限制，跟着走台湾节点也不影响。
-- 动画疯的视频分发在中华电信 HiNet CDN（`gamer-cds.cdn.hinet.net`）和 Akamai（`bahamut.akamaized.net`）上，只收这几个巴哈姆特专用主机名，不收 `hinet.net` 整个域名（那是中华电信的网域，有大量与巴哈姆特无关的网站）。
+- 动画疯的视频走 Akamai（`bahamut.akamaized.net`）。其他规则仓库里的 HiNet CDN 主机 `gamer-cds.cdn.hinet.net`、`gamer2-cds.cdn.hinet.net` 已经不存在（2026-12 海外和国内 DNS 都确认 NXDOMAIN），没有收录；也不收 `hinet.net` 整个域名（那是中华电信的网域，有大量与巴哈姆特无关的网站）。
 - `viblast.com` 是动画疯播放器（Viblast Player）的授权验证服务，第三方公司提供，用到它的网站很少，一并收录以免播放器报错。
 
 ## 数据来源

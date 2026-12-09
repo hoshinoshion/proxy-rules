@@ -1,8 +1,8 @@
 # NAME: Discord
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 27
-# TOTAL: 30
+# DOMAIN-SUFFIX: 26
+# TOTAL: 29
 discord-attachments-uploads-prd.storage.googleapis.com
 discordapp.page.link
 hammerandchisel.ssl.zendesk.com
@@ -24,7 +24,6 @@ hammerandchisel.ssl.zendesk.com
 +.discordsays.com
 +.discord-activities.com
 +.discordactivities.com
-+.discordpartygames.com
 +.discord.gift
 +.discord.gifts
 +.discord.store

@@ -15,16 +15,16 @@ Discord 网页、客户端、API、Gateway、CDN、语音服务器与 Activities
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 3 |
-| DOMAIN-SUFFIX | 27 |
+| DOMAIN-SUFFIX | 26 |
 | IP-CIDR | 1 |
 | PROCESS-NAME | 5 |
-| **合计** | **36** |
+| **合计** | **35** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [discord.list](./discord.list) | RULE-SET | 36 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/discord/discord.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/discord/discord.list) |
+| [discord.list](./discord.list) | RULE-SET | 35 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/discord/discord.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/discord/discord.list) |
 
 ## 使用
 

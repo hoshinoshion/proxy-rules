@@ -37,7 +37,6 @@ domain,discordapp.page.link
 suffix,discordsays.com
 suffix,discord-activities.com
 suffix,discordactivities.com
-suffix,discordpartygames.com
 
 # 礼物 / 商店 / 周边
 suffix,discord.gift

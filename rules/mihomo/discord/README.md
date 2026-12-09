@@ -15,17 +15,17 @@ Discord 网页、客户端、API、Gateway、CDN、语音服务器与 Activities
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 3 |
-| DOMAIN-SUFFIX | 27 |
+| DOMAIN-SUFFIX | 26 |
 | IP-CIDR | 1 |
 | PROCESS-NAME | 5 |
-| **合计** | **36** |
+| **合计** | **35** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [discord.yaml](./discord.yaml) | classical | 36 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/discord/discord.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/discord/discord.yaml) |
-| [discord_domain.txt](./discord_domain.txt) | domain | 30 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/discord/discord_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/discord/discord_domain.txt) |
+| [discord.yaml](./discord.yaml) | classical | 35 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/discord/discord.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/discord/discord.yaml) |
+| [discord_domain.txt](./discord_domain.txt) | domain | 29 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/discord/discord_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/discord/discord_domain.txt) |
 | [discord_ipcidr.txt](./discord_ipcidr.txt) | ipcidr | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/discord/discord_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/discord/discord_ipcidr.txt) |
 
 ## 使用

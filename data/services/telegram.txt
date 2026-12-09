@@ -26,7 +26,6 @@ suffix,tg.dev
 # 客户端下载 / 静态资源 / 用户内容 CDN
 suffix,tdesktop.com
 suffix,cdn-telegram.org
-suffix,telegram-cdn.org
 suffix,usercontent.dev
 
 # Telegraph 发布平台
@@ -39,6 +38,8 @@ suffix,comments.app
 suffix,contest.com
 suffix,quiz.directory
 suffix,telega.one
+# Telegram 的公司域名（解析到 Telegram 自有 ASN）
+suffix,stel.com
 
 # IP：官方 cidr.txt（core.telegram.org/resources/cidr.txt）
 ip-cidr,91.108.4.0/22
