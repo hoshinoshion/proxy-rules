@@ -22,6 +22,9 @@ suffix,llamameta.net
 suffix,vibes.ai
 domain,ai.meta.com
 domain,aidemos.meta.com
+# Llama API 开发者平台与 AI 开发者文档（VPSDance/ai-proxy-rules 收录；developer.meta.com 本身在 Meta 合集里）
+domain,llama.developer.meta.com
+domain,ai.developer.meta.com
 
 # Muse 个人 AI 智能体
 include,muse

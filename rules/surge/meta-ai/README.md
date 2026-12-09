@@ -16,16 +16,16 @@ Meta AI 助手（含 Muse 智能体、Vibes AI 视频）、Meta AI 应用与 AI 
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
+| DOMAIN | 4 |
 | DOMAIN-SUFFIX | 7 |
 | PROCESS-NAME | 2 |
-| **合计** | **11** |
+| **合计** | **13** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [meta-ai.list](./meta-ai.list) | RULE-SET | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/meta-ai/meta-ai.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/meta-ai/meta-ai.list) |
+| [meta-ai.list](./meta-ai.list) | RULE-SET | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/meta-ai/meta-ai.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/meta-ai/meta-ai.list) |
 
 ## 使用
 

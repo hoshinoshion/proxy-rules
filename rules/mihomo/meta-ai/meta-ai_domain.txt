@@ -1,11 +1,13 @@
 # NAME: Meta AI
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: muse
-# DOMAIN: 2
+# DOMAIN: 4
 # DOMAIN-SUFFIX: 7
-# TOTAL: 9
+# TOTAL: 11
 ai.meta.com
 aidemos.meta.com
+llama.developer.meta.com
+ai.developer.meta.com
 +.meta.ai
 +.llama.com
 +.metaaiusercontent.com

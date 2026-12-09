@@ -126,3 +126,4 @@ facebook,fbcdn-a.akamaihd.net  # 旧的 Akamai 上的 Facebook CDN，2026-12 复
 # Meta AI：AI 专门列表里同时收录的 Meta 账号 / 开发者站点，已由 Meta 合集覆盖，不放进 Meta AI 规则（2026-12 添加 Muse 时加入）
 meta-ai,atmeta.com  # Meta 内部 / 账号相关，见 Meta 合集
 meta-ai,developer.meta.com  # Meta 开发者站点，AI 部分已跳转到 dev.meta.ai（meta.ai 已覆盖）
+facebook,meta.com  # 已在 Meta 合集里（Meta 账号、Quest 等共用），不放进 Facebook 子规则

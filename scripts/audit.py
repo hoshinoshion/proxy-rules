@@ -112,14 +112,18 @@ def load_ignore_entries() -> list[IgnoreEntry]:
     return out
 
 
-def live_subdomains(host: str, known: set[str] | None = None) -> list[str]:
+def live_subdomains(host: str, known: set[str] | None = None, psl: PSL | None = None) -> list[str]:
     """探测 host 下的常见子域名（PROBE_SUBS）和来源里出现过的子域名，返回看起来在用的子域名及说明。
 
-    「在用」：能解析，且解析结果（IP 或 CNAME）与根域名、随机生成的不存在子域名（泛解析）、
-    以及品牌保护跳转服务器都不同。只有 www / m 且首页跳转到别的网站的，不算。
+    来源里明确列出的子域名（如官方 SDK 里的 api.muse.ai）：能解析就算在用。
+    常见子域名：能解析，解析结果（IP 或 CNAME）与根域名、随机生成的不存在子域名（泛解析）、品牌保护跳转服务器都不同，
+    且不是下面两种「镜像」才算——大公司的品牌保护域名常按模板配好 api / account 等子域名，指回主站：
+      - CNAME 指向主站的同名主机（api.facebook-login.com → api.facebook.com）；
+      - 首页跳转到另一个网站（account.facebook.ca → www.facebook.com）。
     结果只用于把域名从「自动排除」改成「待你决定」，不会自动加入规则。
     """
-    names = sorted({f"{x}.{host}" for x in PROBE_SUBS} | {k for k in (known or ()) if k.endswith("." + host)})
+    listed = {k for k in (known or ()) if k.endswith("." + host)}
+    names = sorted({f"{x}.{host}" for x in PROBE_SUBS} | listed)
     canary = f"audit-{random.randrange(16**8):08x}.{host}"
     queries = [host, canary, *names]
     with ThreadPoolExecutor(8) as ex:
@@ -136,10 +140,13 @@ def live_subdomains(host: str, known: set[str] | None = None) -> list[str]:
             continue
         label = n[: -len(host) - 1]
         tgt = redirect_target(n)
-        if label in ("www", "m") and tgt and not tgt.endswith(host):
-            continue  # www / m 只是跳转到别的网站
-        how = f"CNAME {sorted(new_cn)[0]}" if new_cn else f"IP {sorted(new_ip)[0]}"
-        out.append(f"{n}（{how}" + (f"，首页跳转到 {tgt}" if tgt else "") + "）")
+        if n not in listed:
+            if any(c.split(".")[0] == label.split(".")[0] and not c.endswith("." + host) for c in cn):
+                continue  # 指向主站同名主机的镜像
+            if tgt and tgt != host and not tgt.endswith("." + host):
+                continue  # 首页跳转到别的网站
+        how = f"CNAME {sorted(cn)[0]}" if cn else f"IP {sorted(ips)[0]}"
+        out.append(f"{n}（{how}" + ("，来源中列出" if n in listed else "") + (f"，首页跳转到 {tgt}" if tgt else "") + "）")
     return out
 
 
@@ -158,6 +165,7 @@ def recheck_ignore(entries: list[IgnoreEntry], psl: PSL) -> list[tuple[IgnoreEnt
         live = [x for x in seen[e.value] if x.split("（")[0][: -len(e.value) - 1] not in e.reviewed]
         if live:
             out.append((e, live))
+            print(f"  ! {e.svc},{e.value}：{'、'.join(live[:5])}", file=sys.stderr)
     print(f"忽略清单复查：{len(todo)} 个域名，{len(out)} 个有在用的子域名", file=sys.stderr)
     return out
 
