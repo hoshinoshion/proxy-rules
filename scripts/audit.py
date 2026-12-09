@@ -55,13 +55,17 @@ CRTSH_INTERVAL = 1.5  # 上一个 crt.sh 请求结束后至少等几秒再发下
 # 提速靠和其他检查同时进行、以及证书缓存
 CRTSH_PARALLEL = 1
 CERT_CACHE_DAYS = 90  # 证书缓存里多少天没用到的条目清理掉
-CERTSPOTTER_PAGES = 100  # Cert Spotter 每个域名每次运行最多翻几页（每页 100 张）；没拉完的下次运行接着拉
+CS_EXACT_PAGES = 5    # Cert Spotter「只查域名本身」每次最多翻几页（每页 100 张）
+CS_SUB_PAGES = 10     # Cert Spotter「含子域名」每次最多翻几页；没拉完的下次运行接着拉。未登录的额度约每小时一百多次
+CS_LOOKBACK_DAYS = 14 # 「含子域名」只看最近几天新签发的证书
+CS_IDS_PER_DAY = 20_000_000  # Cert Spotter 签发编号每天大约增加多少（2026-12 实测：9 月到 12 月约每天 2000 万），用来估算两周前的编号
 CERTSPOTTER_LIMITED: list[str] = []
 CT_SHARED_MAX = 10  # 一张证书里有超过这么多个未收录的可注册域名，视为 CDN 共用证书，不计入候选
 CRTSH_EVERY = 4     # crt.sh 每个规则每几周补查一次
 CRTSH_ALL = False   # --crtsh-all：本次所有规则都查 crt.sh
 FORCE_CERTSPOTTER = False  # --certspotter：完全跳过 crt.sh
 FORCE_CRTSH_ONLY = False   # --crtsh-only：不用 Cert Spotter，只用 crt.sh（测试用）
+ONLY_SOME = False          # --only：只审计部分规则
 # 判定「品牌保护 / 只做跳转 / 解析不到」之前要探测的常见子域名。功能性服务常常只在子域名上
 # （如 Muse 的接口 api.muse.ai），根域名本身只跳转到主站或没有 A 记录。只看根域名曾把 muse.ai 误判为品牌保护域名。
 PROBE_SUBS = ("www", "api", "app", "apps", "m", "web", "graph", "gateway", "edge", "auth", "login", "account",
@@ -578,40 +582,55 @@ class CTState:
     报告仍然基于全部未过期证书，所以每周的结果和每次都全量拉取一样，只是快得多。"""
 
     def __init__(self, path: Path | None):
-        self.path, self.lock, self.data = path, threading.Lock(), {}
+        self.path, self.lock, self.data, self.touched = path, threading.Lock(), {}, set()
         if path and path.exists():
             try:
                 self.data = json.loads(path.read_text(encoding="utf-8"))
             except ValueError:
                 self.data = {}
 
-    def get(self, domain: str) -> dict:
+    def get(self, key: str) -> dict:
         with self.lock:
-            return self.data.setdefault(domain, {"after": None, "complete": False, "certs": {}})
+            self.touched.add(key)
+            return self.data.setdefault(key, {"after": None, "complete": False, "certs": {}})
 
     def save(self) -> None:
         if not self.path:
             return
         now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if self.touched and not ONLY_SOME:  # 配置里已删掉的域名不再保留（只审计部分规则时不清理）
+            self.data = {k: v for k, v in self.data.items() if k in self.touched}
         for st in self.data.values():  # 过期证书不再需要
             st["certs"] = {k: v for k, v in st["certs"].items() if not v[0] or v[0] > now}
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(self.data, ensure_ascii=False, sort_keys=True), encoding="utf-8")
         n = sum(len(st["certs"]) for st in self.data.values())
-        print(f"Cert Spotter 缓存：{len(self.data)} 个域名、{n} 张未过期证书，已写入 {self.path}", file=sys.stderr)
+        print(f"Cert Spotter 缓存：{len(self.data)} 个查询、{n} 张未过期证书，已写入 {self.path}", file=sys.stderr)
 
 
 CT_STATE = CTState(None)
 
 
-def certspotter(domain: str, f: Finding) -> list[list[str]] | None:
-    """Cert Spotter（SSLMate）证书透明日志接口：返回该域名及其子域名全部未过期证书的 SAN 域名列表；完全失败返回 None。
-    每张证书直接带 SAN，不用逐张下载（实测每页 100 张、不到 1 秒）。增量拉取，见 CTState。"""
-    st = CT_STATE.get(domain)
-    key = os.environ.get("CERTSPOTTER_API_KEY")  # 可选：仓库 Secret，免费账号每小时 100 次查询，更不容易被限流
-    t0, pages, new, err = time.time(), 0, 0, None
-    while pages < CERTSPOTTER_PAGES and not CERTSPOTTER_LIMITED:
-        q = {"domain": domain, "include_subdomains": "true", "expand": "dns_names"}
+CS_MAX_ID = [0]  # 本次运行见到的最大签发编号（Cert Spotter 的编号全局递增，用来估算「现在」的编号）
+
+
+def _cs_scan(domain: str, sub: bool, f: Finding, max_pages: int) -> tuple[int, int, Exception | None]:
+    """按 CTState 里的游标往后翻页，把新证书写进状态。返回 (新增张数, 页数, 错误)。"""
+    st = CT_STATE.get(f"{domain}|{'sub' if sub else 'exact'}")
+    if sub:
+        # 含子域名的查询证书极多（Netflix 每天约 200 张，Meta 更多），从头拉取免费额度不够。
+        # 只看最近 CS_LOOKBACK_DAYS 天：第一次从那时开始，以后每周接着拉；落后太多就跳到那时
+        # （更早的证书由不含子域名的查询和 crt.sh 补查覆盖）
+        floor = CS_MAX_ID[0] - CS_LOOKBACK_DAYS * CS_IDS_PER_DAY if CS_MAX_ID[0] else 0
+        if floor > 0 and int(st["after"] or 0) < floor:
+            if st["after"]:
+                f.errors.append(f"Cert Spotter {domain}（含子域名）落后超过 {CS_LOOKBACK_DAYS} 天，跳过了中间的证书")
+            st["after"] = str(floor)
+    key = os.environ.get("CERTSPOTTER_API_KEY")  # 可选：仓库 Secret
+    pages = new = 0
+    err = None
+    while pages < max_pages and not CERTSPOTTER_LIMITED:
+        q = {"domain": domain, "include_subdomains": "true" if sub else "false", "expand": "dns_names"}
         if st["after"]:
             q["after"] = st["after"]
         try:
@@ -621,29 +640,50 @@ def certspotter(domain: str, f: Finding) -> list[list[str]] | None:
         except Exception as e:
             err = e
             if "429" in str(e):
-                CERTSPOTTER_LIMITED.append(domain)  # 本小时额度用完，后面的域名不再尝试；已拉到的部分保留，下次接着拉
+                CERTSPOTTER_LIMITED.append(domain)  # 本小时额度用完，后面的查询不再尝试；已拉到的保留，下次接着拉
             break
         pages += 1
         with CT_STATE.lock:
             for r in rows:
                 st["certs"][str(r["id"])] = [r.get("not_after") or "", r.get("dns_names") or []]
+                CS_MAX_ID[0] = max(CS_MAX_ID[0], int(r["id"]))
             new += len(rows)
             if rows:
                 st["after"] = rows[-1]["id"]
-        if len(rows) < 100:  # 最后一页
-            st["complete"] = True
+        st["complete"] = len(rows) < 100
+        if st["complete"]:
             break
+    return new, pages, err
+
+
+def certspotter(domain: str, f: Finding) -> list[list[str]] | None:
+    """Cert Spotter（SSLMate）证书透明日志接口，返回证书的 SAN 域名列表；完全失败返回 None。
+    每张证书直接带 SAN，不用逐张下载（实测每页 100 张、不到 1 秒）。两种查询：
+      - 只查该域名本身（不含子域名）：证书少（Netflix 7 张、Facebook 约 140 张），全部未过期证书都看；
+        同时收录多个品牌域名的主证书多在这里（如 netflix.com 与 netflix.ca、facebook.com 与 messenger.com）；
+      - 含子域名：只看最近 CS_LOOKBACK_DAYS 天新签发的，每周接着拉。
+    都是增量拉取，已拉到的未过期证书保存在缓存里。"""
+    t0 = time.time()
+    n1, p1, e1 = _cs_scan(domain, False, f, CS_EXACT_PAGES)
+    n2, p2, e2 = _cs_scan(domain, True, f, CS_SUB_PAGES)
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    certs = [names for na, names in st["certs"].values() if not na or na > now]
-    print(f"  Cert Spotter {domain}：新增 {new} 张（{pages} 页，{time.time() - t0:.0f}s），未过期共 {len(certs)} 张"
-          + ("" if st["complete"] else "，还没拉完，下次运行继续") + (f"；出错 {err}" if err else ""), file=sys.stderr)
-    if err and not st["complete"]:
-        f.errors.append(f"Cert Spotter 查询 {domain} 未完成：{err}" + ("" if certs else "，改用 crt.sh"))
-    elif not st["complete"]:
-        f.errors.append(f"Cert Spotter {domain} 证书较多，本次拉到 {len(certs)} 张，下次运行继续")
-    if CERTSPOTTER_LIMITED and not certs:
-        f.errors.append(f"Cert Spotter 本小时查询次数已用完，{domain} 改用 crt.sh（可设置 CERTSPOTTER_API_KEY 放宽额度）")
-    return certs if certs or (st["complete"] and not err) else None
+    certs: dict[str, list[str]] = {}
+    for part in ("exact", "sub"):
+        for cid, (na, names) in CT_STATE.get(f"{domain}|{part}")["certs"].items():
+            if not na or na > now:
+                certs[cid] = names
+    sub_st = CT_STATE.get(f"{domain}|sub")
+    print(f"  Cert Spotter {domain}：本身 新增 {n1} 张（{p1} 页），含子域名 新增 {n2} 张（{p2} 页），"
+          f"未过期共 {len(certs)} 张（{time.time() - t0:.0f}s）" + ("" if sub_st["complete"] else "，含子域名的还没拉完，下次继续")
+          + "".join(f"；出错 {e}" for e in (e1, e2) if e), file=sys.stderr)
+    for e in (e1, e2):
+        if e:
+            f.errors.append(f"Cert Spotter 查询 {domain} 出错：{e}")
+    if CERTSPOTTER_LIMITED and (e1 or e2):
+        f.errors.append("Cert Spotter 本小时查询次数已用完（可在仓库 Secrets 加 CERTSPOTTER_API_KEY）")
+    if not certs and (e1 or e2):
+        return None  # 什么都没拉到：改用 crt.sh
+    return list(certs.values())
 
 
 def crtsh_due(sid: str) -> bool:
@@ -1035,6 +1075,8 @@ def main() -> int:
         print(f"--only 指定的规则不存在：{', '.join(sorted(only - set(own)))}", file=sys.stderr)
         return 1
     targets = sorted((s for s in own if (not only or s in only)), key=lambda s: (len(resolved[s].includes), s))
+    global ONLY_SOME
+    ONLY_SOME = bool(only)
     claimed: set[str] = set()
     ignore = load_ignore()
     ignore_entries = load_ignore_entries()
