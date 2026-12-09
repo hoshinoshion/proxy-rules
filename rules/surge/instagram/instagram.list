@@ -1,8 +1,8 @@
 # NAME: Instagram
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN-SUFFIX: 12
-# PROCESS-NAME: 2
-# TOTAL: 14
+# PROCESS-NAME: 3
+# TOTAL: 15
 DOMAIN-SUFFIX,instagram.com
 DOMAIN-SUFFIX,instagr.am
 DOMAIN-SUFFIX,ig.me
@@ -17,3 +17,4 @@ DOMAIN-SUFFIX,instagram-press.com
 DOMAIN-SUFFIX,instagram-press.net
 PROCESS-NAME,com.instagram.android
 PROCESS-NAME,com.instagram.lite
+PROCESS-NAME,com.instagram.basel

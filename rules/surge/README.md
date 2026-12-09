@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。
 
-共 13 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 14 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -28,11 +28,12 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
-| [Meta](./meta/)（合集） | Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Quest（Oculus）与 Meta 自有 IP 段 | 192 | [meta.list](./meta/meta.list) |
-| [Facebook](./facebook/) | Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger） | 26 | [facebook.list](./facebook/facebook.list) |
-| [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 14 | [instagram.list](./instagram/instagram.list) |
+| [Meta](./meta/)（合集） | Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Quest（Oculus）与 Meta 自有 IP 段 | 200 | [meta.list](./meta/meta.list) |
+| [Facebook](./facebook/) | Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger） | 28 | [facebook.list](./facebook/facebook.list) |
+| [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | [instagram.list](./instagram/instagram.list) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 5 | [messenger.list](./messenger/messenger.list) |
-| [Meta AI](./meta-ai/) | Meta AI 助手、Llama 官网与 AI 生成内容 CDN | 6 | [meta-ai.list](./meta-ai/meta-ai.list) |
+| [Meta AI](./meta-ai/) | Meta AI 助手（含 Muse 智能体、Vibes AI 视频）、Meta AI 应用与 AI 眼镜、Llama 官网与模型下载、Muse Code / Meta Model API、AI 生成内容 CDN | 11 | [meta-ai.list](./meta-ai/meta-ai.list) |
+| [Muse](./muse/) | Meta 的个人 AI 智能体 Muse（Meta 超级智能实验室出品，Muse Spark 模型驱动）：muse.ai 网页、Muse 应用、智能体云端沙盒与 Muse 硬件接口 | 4 | [muse.list](./muse/muse.list) |
 | [Quest](./quest/) | Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载 | 7 | [quest.list](./quest/quest.list) |
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | [threads.list](./threads/threads.list) |
 | [WhatsApp](./whatsapp/) | WhatsApp 消息、通话、媒体文件与网页版 | 10 | [whatsapp.list](./whatsapp/whatsapp.list) |

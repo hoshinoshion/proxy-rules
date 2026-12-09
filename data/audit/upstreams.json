@@ -101,6 +101,67 @@
         "threads"
       ]
     },
+    "meta-ai": {
+      "sources": {
+        "v2fly": "meta-ai",
+        "metacubex": "meta-ai"
+      },
+      "brands": [
+        "llama",
+        "metaai"
+      ],
+      "extra": [
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "adguard-services",
+          "match": "(^|\\.)(meta\\.ai|muse\\.ai)$|^ai\\.meta\\.com$"
+        },
+        {
+          "title": "VPSDance/ai-proxy-rules",
+          "page": "https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/meta-ai.list",
+          "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/HEAD/rules/surge/meta-ai.list",
+          "format": "classical"
+        },
+        {
+          "title": "facebookincubator/muse-gadget-sdk",
+          "page": "https://github.com/facebookincubator/muse-gadget-sdk/blob/main/linux/src/musegadget/server_hosts.py",
+          "url": "https://raw.githubusercontent.com/facebookincubator/muse-gadget-sdk/HEAD/linux/src/musegadget/server_hosts.py",
+          "format": "text",
+          "match": "(^|\\.)(muse\\.ai|meta\\.ai|metaaivm\\.com)$",
+          "family": "meta-official"
+        }
+      ]
+    },
+    "muse": {
+      "extra": [
+        {
+          "title": "facebookincubator/muse-gadget-sdk",
+          "page": "https://github.com/facebookincubator/muse-gadget-sdk/blob/main/linux/src/musegadget/server_hosts.py",
+          "url": "https://raw.githubusercontent.com/facebookincubator/muse-gadget-sdk/HEAD/linux/src/musegadget/server_hosts.py",
+          "format": "text",
+          "match": "(^|\\.)(muse\\.ai|meta\\.ai|metaaivm\\.com)$",
+          "family": "meta-official"
+        },
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "adguard-services",
+          "match": "(^|\\.)muse\\.ai$"
+        },
+        {
+          "title": "VPSDance/ai-proxy-rules",
+          "page": "https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/meta-ai.list",
+          "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/HEAD/rules/surge/meta-ai.list",
+          "format": "text",
+          "match": "(^|\\.)(muse\\.ai|metaaivm\\.com)$"
+        }
+      ]
+    },
     "quest": {
       "sources": {
         "v2fly": "oculus",

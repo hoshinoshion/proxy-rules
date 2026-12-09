@@ -40,3 +40,5 @@ suffix,crowdtangle.com
 # 进程（Android 包名）
 process,com.facebook.katana
 process,com.facebook.lite
+process,com.facebook.pages.app  # Meta Business Suite
+process,com.facebook.adsmanager  # Meta Ads Manager

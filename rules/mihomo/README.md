@@ -10,7 +10,7 @@
 | `<规则>_domain.txt` | `domain` | 仅域名，匹配最快，但不含关键词规则 |
 | `<规则>_ipcidr.txt` | `ipcidr` | 仅 IP 段，规则有 IP 时才提供 |
 
-共 13 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 14 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -34,11 +34,12 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
-| [Meta](./meta/)（合集） | Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Quest（Oculus）与 Meta 自有 IP 段 | 192 | [meta.yaml](./meta/meta.yaml) · [meta_domain.txt](./meta/meta_domain.txt) · [meta_ipcidr.txt](./meta/meta_ipcidr.txt) |
-| [Facebook](./facebook/) | Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger） | 26 | [facebook.yaml](./facebook/facebook.yaml) · [facebook_domain.txt](./facebook/facebook_domain.txt) |
-| [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 14 | [instagram.yaml](./instagram/instagram.yaml) · [instagram_domain.txt](./instagram/instagram_domain.txt) |
+| [Meta](./meta/)（合集） | Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Quest（Oculus）与 Meta 自有 IP 段 | 200 | [meta.yaml](./meta/meta.yaml) · [meta_domain.txt](./meta/meta_domain.txt) · [meta_ipcidr.txt](./meta/meta_ipcidr.txt) |
+| [Facebook](./facebook/) | Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger） | 28 | [facebook.yaml](./facebook/facebook.yaml) · [facebook_domain.txt](./facebook/facebook_domain.txt) |
+| [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | [instagram.yaml](./instagram/instagram.yaml) · [instagram_domain.txt](./instagram/instagram_domain.txt) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 5 | [messenger.yaml](./messenger/messenger.yaml) · [messenger_domain.txt](./messenger/messenger_domain.txt) |
-| [Meta AI](./meta-ai/) | Meta AI 助手、Llama 官网与 AI 生成内容 CDN | 6 | [meta-ai.yaml](./meta-ai/meta-ai.yaml) · [meta-ai_domain.txt](./meta-ai/meta-ai_domain.txt) |
+| [Meta AI](./meta-ai/) | Meta AI 助手（含 Muse 智能体、Vibes AI 视频）、Meta AI 应用与 AI 眼镜、Llama 官网与模型下载、Muse Code / Meta Model API、AI 生成内容 CDN | 11 | [meta-ai.yaml](./meta-ai/meta-ai.yaml) · [meta-ai_domain.txt](./meta-ai/meta-ai_domain.txt) |
+| [Muse](./muse/) | Meta 的个人 AI 智能体 Muse（Meta 超级智能实验室出品，Muse Spark 模型驱动）：muse.ai 网页、Muse 应用、智能体云端沙盒与 Muse 硬件接口 | 4 | [muse.yaml](./muse/muse.yaml) · [muse_domain.txt](./muse/muse_domain.txt) |
 | [Quest](./quest/) | Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载 | 7 | [quest.yaml](./quest/quest.yaml) · [quest_domain.txt](./quest/quest_domain.txt) |
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | [threads.yaml](./threads/threads.yaml) · [threads_domain.txt](./threads/threads_domain.txt) |
 | [WhatsApp](./whatsapp/) | WhatsApp 消息、通话、媒体文件与网页版 | 10 | [whatsapp.yaml](./whatsapp/whatsapp.yaml) · [whatsapp_domain.txt](./whatsapp/whatsapp_domain.txt) |

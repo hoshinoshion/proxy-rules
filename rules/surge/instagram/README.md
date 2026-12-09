@@ -16,14 +16,14 @@ Instagram 网页、客户端、API 与图片视频 CDN
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN-SUFFIX | 12 |
-| PROCESS-NAME | 2 |
-| **合计** | **14** |
+| PROCESS-NAME | 3 |
+| **合计** | **15** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [instagram.list](./instagram.list) | RULE-SET | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/instagram/instagram.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/instagram/instagram.list) |
+| [instagram.list](./instagram.list) | RULE-SET | 15 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/instagram/instagram.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/instagram/instagram.list) |
 
 ## 使用
 
@@ -45,3 +45,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/instagram)（人工筛选）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Instagram)
+- Edits 包名 com.instagram.basel：[APKMirror「Edits, an Instagram app」](https://www.apkmirror.com/apk/instagram/edits-an-instagram-app/)

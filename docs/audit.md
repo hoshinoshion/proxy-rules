@@ -33,7 +33,7 @@
 
 | 字段 | 含义 |
 | --- | --- |
-| `sources` | 来源名 → 该来源里的文件名 / 服务名。可用来源见 `scripts/sources.py` 的 `SOURCES` |
+| `sources` | 来源名 → 该来源里的文件名 / 服务名。可用来源见 `scripts/sources.py` 的 `SOURCES`。通用列表没有该服务时可以省略，只用 `extra`（如 Muse） |
 | `extra` | 该服务专门的其他来源，任意 URL，每项含 `title`、`url`、`page`（给人看的页面）、`format`（`classical` / `mihomo-domain` / `hosts` / `plain-suffix` / `adblock` / `text`）、`family`（来源组，默认用 `title`；同一批人维护或互相抄录的来源写同一个组）。`text` 格式从文档或代码里提取主机名，必须配 `match` 正则只保留相关的域名 |
 | `crtsh.names` | 在 crt.sh 上搜索包含这些域名的证书；crt.sh 不可用时在 Cert Spotter 上搜索同样的域名 |
 | `crtsh.org` | 可选，再按证书主体里的组织名搜索（只有 crt.sh 支持；大公司证书太多时 crt.sh 会超时，此时只用 `names`） |

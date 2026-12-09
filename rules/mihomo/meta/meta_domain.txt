@@ -2,8 +2,8 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: facebook, instagram, whatsapp, threads, meta-ai, quest
 # ASN: AS32934, AS63293, AS54115
-# DOMAIN-SUFFIX: 54
-# TOTAL: 54
+# DOMAIN-SUFFIX: 57
+# TOTAL: 57
 +.meta.com
 +.atmeta.com
 +.facebookwork.com
@@ -54,6 +54,9 @@
 +.llama.com
 +.metaaiusercontent.com
 +.metaaivm.com
++.llamameta.net
++.vibes.ai
++.muse.ai
 +.oculus.com
 +.oculuscdn.com
 +.oculusvr.com

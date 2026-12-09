@@ -1,14 +1,30 @@
 # Meta AI
 @name: Meta AI
 @category: 社交
-@desc: Meta AI 助手、Llama 官网与 AI 生成内容 CDN
+@desc: Meta AI 助手（含 Muse 智能体、Vibes AI 视频）、Meta AI 应用与 AI 眼镜、Llama 官网与模型下载、Muse Code / Meta Model API、AI 生成内容 CDN
 @url: https://www.meta.ai
+@note: 本规则包含 Muse 规则；只想让 Muse 走单独节点时，把 Muse 规则写在 Meta AI 之前。
+@note: Meta AI 应用（Android 包名 com.facebook.stella，原 Meta View）也是 Ray-Ban Meta 等 AI 眼镜的配套应用。
 @note: 在 Facebook、Instagram、WhatsApp 应用内使用 Meta AI 时，请求走的是这些应用自己的域名，由对应规则匹配。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/meta-ai)（人工筛选）
+@source: [AdGuard 屏蔽服务列表 meta_ai](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)
+@source: [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/meta-ai.list)（专门维护的 AI 服务分流列表）
+@source: 官方：Llama 模型下载地址 `llamameta.net` 见 [meta-llama/llama-models](https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py)；Muse Code / Meta Model API 在 [dev.meta.ai](https://dev.meta.ai/products/muse-code)
+@source: Vibes 独立网页版 vibes.ai：[TestingCatalog](https://www.testingcatalog.com/early-look-meta-silently-launches-vibes-ai-editor-to-challenge-rivals/)、[aifeed.dev](https://aifeed.dev/p/meta-quietly-launches-vibes-an-ai-video-editor)
 
 suffix,meta.ai
 suffix,llama.com
 suffix,metaaiusercontent.com
 suffix,metaaivm.com
+# Llama 模型下载
+suffix,llamameta.net
+# Vibes（AI 视频创作与信息流）独立网页版
+suffix,vibes.ai
 domain,ai.meta.com
 domain,aidemos.meta.com
+
+# Muse 个人 AI 智能体
+include,muse
+
+# 进程（Meta AI 应用 Android 包名，也是 AI 眼镜配套应用）
+process,com.facebook.stella
