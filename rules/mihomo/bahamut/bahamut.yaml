@@ -1,15 +1,15 @@
 # NAME: 巴哈姆特
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 3
-# DOMAIN-SUFFIX: 3
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 5
 # PROCESS-NAME: 2
 # TOTAL: 8
 payload:
   - DOMAIN,bahamut.akamaized.net
-  - DOMAIN,gamer-cds.cdn.hinet.net
-  - DOMAIN,gamer2-cds.cdn.hinet.net
   - DOMAIN-SUFFIX,gamer.com.tw
   - DOMAIN-SUFFIX,bahamut.com.tw
+  - DOMAIN-SUFFIX,baha.tw
+  - DOMAIN-SUFFIX,oneup.com.tw
   - DOMAIN-SUFFIX,viblast.com
   - PROCESS-NAME,tw.com.gamer.android.animad
   - PROCESS-NAME,tw.com.gamer.android.activecenter

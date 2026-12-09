@@ -30,7 +30,7 @@
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
 | [Meta](./meta/)（合集） | Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Quest（Oculus）与 Meta 自有 IP 段 | 200 | [meta.list](./meta/meta.list) |
-| [Discord](./discord/) | Discord 网页、客户端、API、Gateway、CDN、语音服务器与 Activities | 36 | [discord.list](./discord/discord.list) |
+| [Discord](./discord/) | Discord 网页、客户端、API、Gateway、CDN、语音服务器与 Activities | 35 | [discord.list](./discord/discord.list) |
 | [Facebook](./facebook/) | Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger） | 28 | [facebook.list](./facebook/facebook.list) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | [instagram.list](./instagram/instagram.list) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 5 | [messenger.list](./messenger/messenger.list) |
@@ -41,7 +41,7 @@
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | [threads.list](./threads/threads.list) |
 | [TikTok](./tiktok/) | TikTok 国际版：网页、App 接口、视频 / 图片 CDN、直播、TikTok Shop，以及 TikTok 用到的字节跳动海外基础设施 | 57 | [tiktok.list](./tiktok/tiktok.list) |
 | [WhatsApp](./whatsapp/) | WhatsApp 消息、通话、媒体文件与网页版 | 10 | [whatsapp.list](./whatsapp/whatsapp.list) |
-| [抖音](./douyin/) | 抖音（中国大陆版）：网页、App 接口、视频 / 图片 / 直播 CDN、抖音电商与支付，含抖音火山版、汽水音乐，以及抖音用到的字节跳动国内基础设施 | 85 | [douyin.list](./douyin/douyin.list) |
+| [抖音](./douyin/) | 抖音（中国大陆版）：网页、App 接口、视频 / 图片 / 直播 CDN、抖音电商与支付，含抖音火山版、汽水音乐，以及抖音用到的字节跳动国内基础设施 | 84 | [douyin.list](./douyin/douyin.list) |
 
 ## 游戏
 
@@ -54,7 +54,7 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
-| [特斯拉](./tesla/) | 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务 | 9 | [tesla.list](./tesla/tesla.list) |
+| [特斯拉](./tesla/) | 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务 | 11 | [tesla.list](./tesla/tesla.list) |
 | [特斯拉 中国](./tesla-cn/) | 特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区 | 5 | [tesla-cn.list](./tesla-cn/tesla-cn.list) |
 
 ## 说明

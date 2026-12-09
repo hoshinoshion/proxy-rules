@@ -4,7 +4,7 @@
 @desc: 巴哈姆特电玩资讯站（论坛、哈拉区、GNN 新闻）与动画疯：网页、App 接口与视频 CDN
 @url: https://www.gamer.com.tw
 @note: **动画疯只允许台湾 IP 观看**，请把本规则指向台湾节点。巴哈姆特论坛本身没有地区限制，跟着走台湾节点也不影响。
-@note: 动画疯的视频分发在中华电信 HiNet CDN（`gamer-cds.cdn.hinet.net`）和 Akamai（`bahamut.akamaized.net`）上，只收这几个巴哈姆特专用主机名，不收 `hinet.net` 整个域名（那是中华电信的网域，有大量与巴哈姆特无关的网站）。
+@note: 动画疯的视频走 Akamai（`bahamut.akamaized.net`）。其他规则仓库里的 HiNet CDN 主机 `gamer-cds.cdn.hinet.net`、`gamer2-cds.cdn.hinet.net` 已经不存在（2026-12 海外和国内 DNS 都确认 NXDOMAIN），没有收录；也不收 `hinet.net` 整个域名（那是中华电信的网域，有大量与巴哈姆特无关的网站）。
 @note: `viblast.com` 是动画疯播放器（Viblast Player）的授权验证服务，第三方公司提供，用到它的网站很少，一并收录以免播放器报错。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/bahamut)
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Bahamut)（人工筛选，未收 `hinet.net`、`digicert.com`、`gvt1.com` 等共用域名）
@@ -15,11 +15,12 @@
 suffix,gamer.com.tw
 # 图片与静态资源（i2、p2 等）
 suffix,bahamut.com.tw
+# 和 gamer.com.tw 共用证书的巴哈姆特自有域名（短域名 baha.tw、oneup.com.tw）
+suffix,baha.tw
+suffix,oneup.com.tw
 
 # 动画疯视频 CDN
 domain,bahamut.akamaized.net
-domain,gamer-cds.cdn.hinet.net
-domain,gamer2-cds.cdn.hinet.net
 
 # 动画疯播放器授权
 suffix,viblast.com

@@ -16,6 +16,9 @@ suffix,tesla.com
 suffix,teslamotors.com
 # 短链接
 suffix,ts.la
+# 用户倡议平台 Engage Tesla、子公司 Tesla Automation（与 tesla.com 同批证书）
+suffix,engagetesla.com
+suffix,teslaautomation.de
 
 # 车辆、充电桩、能源产品的云服务
 suffix,tesla.services

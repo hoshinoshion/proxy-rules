@@ -1,10 +1,10 @@
 # NAME: Discord
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 27
+# DOMAIN-SUFFIX: 26
 # IP-CIDR: 1
 # PROCESS-NAME: 5
-# TOTAL: 36
+# TOTAL: 35
 payload:
   - DOMAIN,discord-attachments-uploads-prd.storage.googleapis.com
   - DOMAIN,discordapp.page.link
@@ -27,7 +27,6 @@ payload:
   - DOMAIN-SUFFIX,discordsays.com
   - DOMAIN-SUFFIX,discord-activities.com
   - DOMAIN-SUFFIX,discordactivities.com
-  - DOMAIN-SUFFIX,discordpartygames.com
   - DOMAIN-SUFFIX,discord.gift
   - DOMAIN-SUFFIX,discord.gifts
   - DOMAIN-SUFFIX,discord.store

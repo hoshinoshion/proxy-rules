@@ -1,11 +1,11 @@
 # NAME: 巴哈姆特
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 3
-# DOMAIN-SUFFIX: 3
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 5
 # TOTAL: 6
 bahamut.akamaized.net
-gamer-cds.cdn.hinet.net
-gamer2-cds.cdn.hinet.net
 +.gamer.com.tw
 +.bahamut.com.tw
++.baha.tw
++.oneup.com.tw
 +.viblast.com

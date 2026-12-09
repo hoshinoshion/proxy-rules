@@ -14,16 +14,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 82 |
+| DOMAIN-SUFFIX | 81 |
 | PROCESS-NAME | 3 |
-| **合计** | **85** |
+| **合计** | **84** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [douyin.yaml](./douyin.yaml) | classical | 85 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/douyin/douyin.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/douyin/douyin.yaml) |
-| [douyin_domain.txt](./douyin_domain.txt) | domain | 82 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/douyin/douyin_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/douyin/douyin_domain.txt) |
+| [douyin.yaml](./douyin.yaml) | classical | 84 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/douyin/douyin.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/douyin/douyin.yaml) |
+| [douyin_domain.txt](./douyin_domain.txt) | domain | 81 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/douyin/douyin_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/douyin/douyin_domain.txt) |
 
 ## 使用
 
