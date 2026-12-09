@@ -1,0 +1,13 @@
+# NAME: 哔哩哔哩国际（BStation）
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 4
+# DOMAIN-SUFFIX: 4
+# TOTAL: 8
+apm-misaka.biliapi.net
+p-bstarstatic.akamaized.net
+upos-bstar-mirrorakam.akamaized.net
+upos-bstar1-mirrorakam.akamaized.net
++.bilibili.tv
++.biliintl.com
++.biliintl.co
++.bstarstatic.com

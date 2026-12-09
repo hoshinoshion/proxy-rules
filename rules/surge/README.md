@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。
 
-共 30 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 34 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -25,7 +25,11 @@
 | [Prime Video](./prime-video/) | 亚马逊 Prime Video 网页版（primevideo.com）、App 接口与视频 CDN | 22 | [prime-video.list](./prime-video/prime-video.list) |
 | [Viu](./viu/) | 电讯盈科旗下的亚洲流媒体 Viu（`viu.com`，原 Vuclip）网页、App 接口与视频 CDN | 7 | [viu.list](./viu/viu.list) |
 | [ViuTV](./viutv/) | 香港电视台 ViuTV（香港电视娱乐 HKTVE，电讯盈科旗下）网页与 App 的直播、点播 | 3 | [viutv.list](./viutv/viutv.list) |
+| [哔哩哔哩](./bilibili/) | 哔哩哔哩（bilibili.com，中国大陆主站）：网页、App 接口、视频 / 图片 CDN、直播、番剧、游戏中心、会员购，含 2026 年重新面向全球推出的「bilibili 国际版」App（与主站同一套内容和服务器），以及旗下哔哩哔哩漫画、猫耳FM | 57 | [bilibili.list](./bilibili/bilibili.list) |
+| [哔哩哔哩国际（BStation）](./bilibili-intl/) | 哔哩哔哩的海外版 Bilibili（bilibili.tv，又称 BStation，由 Bilibili 新加坡运营）：网页、App 接口、视频 / 图片 CDN | 9 | [bilibili-intl.list](./bilibili-intl/bilibili-intl.list) |
 | [巴哈姆特](./bahamut/) | 巴哈姆特电玩资讯站（论坛、哈拉区、GNN 新闻）与动画疯：网页、App 接口与视频 CDN | 8 | [bahamut.list](./bahamut/bahamut.list) |
+| [斗鱼](./douyu/) | 斗鱼直播（douyu.com）：网页、App 接口、直播流与视频 CDN、图片和静态资源 | 11 | [douyu.list](./douyu/douyu.list) |
+| [虎牙](./huya/) | 虎牙直播（huya.com）：网页、App 接口、直播流、图片和静态资源 | 6 | [huya.list](./huya/huya.list) |
 
 ## 音乐
 

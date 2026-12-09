@@ -1024,6 +1024,208 @@
         "Qobuz",
         "Xandrie"
       ]
+    },
+    "bilibili": {
+      "sources": {
+        "v2fly": "bilibili",
+        "metacubex": "bilibili",
+        "acl4ssr": "Bilibili",
+        "ddg": "BiliBili Inc.",
+        "adguard-services": "bilibili"
+      },
+      "extra": [
+        {
+          "title": "blackmatrix7/ios_rule_script（BiliBili，去掉第三方 CDN 节点）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/BiliBili",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/BiliBili/BiliBili.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "^(?!(com|tv|cn)\\.)(?!.*(ourdvsss\\.com|ksyungslb\\.com|kunlunhuf\\.com|kunlunpi\\.com|00cdn\\.com|yfcdn\\.net|smtcdns\\.net|biliplus\\.com|mcbbs\\.net|github\\.com)$)"
+        },
+        {
+          "title": "SukkaW/Surge（domestic.ts 的 BILIBILI 部分）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/domestic.ts",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/domestic.ts",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)(bili[a-z0-9]*|bilibili[a-z]*|hdslb|acgvideo|acg|b23)\\.(com|cn|net|tv|co)$"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "family": "region-check",
+          "match": "(^|\\.)bilibili\\.com$"
+        },
+        {
+          "title": "yt-dlp（哔哩哔哩提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/bilibili.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/bilibili.py",
+          "format": "text",
+          "family": "yt-dlp",
+          "match": "(^|\\.)(bilibili\\.com|hdslb\\.com|biliimg\\.com|bilivideo\\.(com|cn))$"
+        },
+        {
+          "title": "官方网页版（www.bilibili.com）",
+          "page": "https://www.bilibili.com/",
+          "url": "https://www.bilibili.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "bilibili",
+        "bilivideo",
+        "hdslb"
+      ],
+      "owner": [
+        "Bilibili",
+        "幻电"
+      ]
+    },
+    "bilibili-intl": {
+      "sources": {
+        "blackmatrix7": "BiliBiliIntl",
+        "sukka": "Bilibili International"
+      },
+      "extra": [
+        {
+          "title": "ACL4SSR（BilibiliHMT 里的 BStation 部分）",
+          "page": "https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/BilibiliHMT.list",
+          "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list",
+          "format": "text",
+          "family": "acl4ssr",
+          "match": "bstar|(^|\\.)bilibili\\.tv$|biliintl"
+        },
+        {
+          "title": "v2fly/domain-list-community（bilibili 里的海外版域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/bilibili",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/bilibili",
+          "format": "text",
+          "family": "v2fly",
+          "match": "bstar|(^|\\.)bilibili\\.tv$|biliintl"
+        },
+        {
+          "title": "yt-dlp（BiliIntl 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/bilibili.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/bilibili.py",
+          "format": "text",
+          "family": "yt-dlp",
+          "match": "bstar|(^|\\.)bilibili\\.tv$|biliintl"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "family": "region-check",
+          "match": "(^|\\.)bilibili\\.tv$"
+        },
+        {
+          "title": "官方网页版（www.bilibili.tv）",
+          "page": "https://www.bilibili.tv/",
+          "url": "https://www.bilibili.tv/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "bilibili",
+        "bstar",
+        "biliintl"
+      ],
+      "owner": [
+        "Bilibili"
+      ]
+    },
+    "douyu": {
+      "sources": {
+        "v2fly": "douyu",
+        "metacubex": "douyu",
+        "blackmatrix7": "Douyu",
+        "ddg": "DouYu International Holdings Ltd."
+      },
+      "extra": [
+        {
+          "title": "wbt5/real-url（斗鱼直播源）",
+          "page": "https://github.com/wbt5/real-url/blob/master/douyu.py",
+          "url": "https://raw.githubusercontent.com/wbt5/real-url/master/douyu.py",
+          "format": "text",
+          "family": "real-url",
+          "match": "douyu"
+        },
+        {
+          "title": "yt-dlp（斗鱼提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/douyutv.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/douyutv.py",
+          "format": "text",
+          "family": "yt-dlp",
+          "match": "douyu"
+        },
+        {
+          "title": "官方网页版（www.douyu.com）",
+          "page": "https://www.douyu.com/",
+          "url": "https://www.douyu.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "douyu"
+      ],
+      "owner": [
+        "Douyu",
+        "斗鱼",
+        "Ouyue"
+      ]
+    },
+    "huya": {
+      "sources": {
+        "v2fly": "huya",
+        "metacubex": "huya",
+        "blackmatrix7": "HuYa"
+      },
+      "extra": [
+        {
+          "title": "DuckDuckGo Tracker Radar（JOYY Inc.，只取虎牙部分）",
+          "page": "https://github.com/duckduckgo/tracker-radar/blob/main/entities/JOYY%20Inc..json",
+          "url": "https://raw.githubusercontent.com/duckduckgo/tracker-radar/main/entities/JOYY%20Inc..json",
+          "format": "text",
+          "family": "ddg",
+          "match": "huya|msstatic"
+        },
+        {
+          "title": "yt-dlp（虎牙提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/huya.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/huya.py",
+          "format": "text",
+          "family": "yt-dlp",
+          "match": "huya"
+        },
+        {
+          "title": "streamlink（虎牙插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/huya.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/huya.py",
+          "format": "text",
+          "family": "streamlink",
+          "match": "huya"
+        },
+        {
+          "title": "官方网页版（www.huya.com）",
+          "page": "https://www.huya.com/",
+          "url": "https://www.huya.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "huya"
+      ],
+      "owner": [
+        "Huya",
+        "虎牙"
+      ]
     }
   }
 }

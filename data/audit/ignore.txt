@@ -271,3 +271,13 @@ viutv,doubleclick.net  # Google 广告；不复查
 dmm,videomarket.jp  # VideoMarket 自己的网站；为 DMM TV 提供的 api-p 主机已 NXDOMAIN；子域名已复查：auth、help
 hbo-max,homeboxoffice.com  # HBO 公司名域名，不是 HBO Max 的流量
 hbo-max,maxgo.com  # Cinemax 的旧 App（MAX GO），不是 HBO Max
+
+# 哔哩哔哩：部分规则仓库收录的第三方共用 CDN / 第三方网站
+bilibili,smtcdns.net  # 腾讯云共用 CDN，不只哔哩哔哩在用；不复查
+bilibili,biliplus.com  # 第三方网站 BiliPlus，不是哔哩哔哩官方；不复查
+bilibili,mcbbs.net  # 我的世界中文论坛，已关站，不是哔哩哔哩的服务
+bilibili,biligame.cn  # SukkaW 注明不属于哔哩哔哩（曾在域名平台挂牌出售）
+bilibili,bilibilipay.cn  # SukkaW 注明不属于哔哩哔哩；支付在 pay.bilibili.com
+bilibili,bilibilipay.com  # 同上
+# 斗鱼：直播流用到的第三方共用 CDN
+douyu,bytefcdnrd.com  # 字节跳动火山引擎的共用 CDN；不复查
