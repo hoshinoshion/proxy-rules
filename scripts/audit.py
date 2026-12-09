@@ -56,6 +56,7 @@ FORCE_CERTSPOTTER = False  # --certspotter：跳过 crt.sh，只用 Cert Spotter
 PROBE_SUBS = ("www", "api", "app", "apps", "m", "web", "graph", "gateway", "edge", "auth", "login", "account",
               "accounts", "connect", "static", "cdn", "assets", "media", "upload", "download", "ws", "chat",
               "push", "video", "img", "s", "dev", "developers", "help", "business", "admin", "beta")
+TEMPLATE_MIN = 6  # 常见子域名里这么多个都「在用」，视为按模板批量配置
 UPSTREAM_HOSTS: set[str] = set()  # 所有来源里出现过的主机名，探测子域名时一并检查
 REVIEWED_RE = re.compile(r"子域名已复查[:：]\s*([a-z0-9.\-、,，\s]+)", re.I)
 
@@ -117,9 +118,11 @@ def live_subdomains(host: str, known: set[str] | None = None, psl: PSL | None = 
 
     来源里明确列出的子域名（如官方 SDK 里的 api.muse.ai）：能解析就算在用。
     常见子域名：能解析，解析结果（IP 或 CNAME）与根域名、随机生成的不存在子域名（泛解析）、品牌保护跳转服务器都不同，
-    且不是下面两种「镜像」才算——大公司的品牌保护域名常按模板配好 api / account 等子域名，指回主站：
-      - CNAME 指向主站的同名主机（api.facebook-login.com → api.facebook.com）；
-      - 首页跳转到另一个网站（account.facebook.ca → www.facebook.com）。
+    且不是「镜像」才算——大公司的品牌保护域名常按模板配好 api / account 等子域名，指回主站：
+      - CNAME 指向主站的同名主机（api.facebook-login.com → api.facebook.com）或根域名本身（www.x.com → x.com）；
+      - 首页跳转（account.facebook.ca → www.facebook.com，www.x.com → x.com）；
+      - 保留地址（如 192.0.2.1）；
+      - 常见子域名里有 TEMPLATE_MIN 个以上都能解析：按模板批量配置（Meta 的品牌保护域名就是这样），不算在用。
     结果只用于把域名从「自动排除」改成「待你决定」，不会自动加入规则。
     """
     listed = {k for k in (known or ()) if k.endswith("." + host)}
@@ -138,25 +141,33 @@ def live_subdomains(host: str, known: set[str] | None = None, psl: PSL | None = 
         new_ip, new_cn = ips - boring_ip, cn - boring_cn
         if not (new_ip or new_cn):
             continue
+        if not cn and all(ipaddress.ip_address(i).is_reserved or ipaddress.ip_address(i).is_private
+                          or i.startswith("192.0.2.") for i in ips):
+            continue
         label = n[: -len(host) - 1]
         tgt = redirect_target(n)
         if n not in listed:
-            if any(c.split(".")[0] == label.split(".")[0] and not c.endswith("." + host) for c in cn):
-                continue  # 指向主站同名主机的镜像
-            if tgt and tgt != host and not tgt.endswith("." + host):
-                continue  # 首页跳转到别的网站
+            if any(c == host or (c.split(".")[0] == label.split(".")[0] and not c.endswith("." + host)) for c in cn):
+                continue  # 指向根域名或主站同名主机的镜像
+            if tgt:
+                continue  # 首页只是跳转
         how = f"CNAME {sorted(cn)[0]}" if cn else f"IP {sorted(ips)[0]}"
-        out.append(f"{n}（{how}" + ("，来源中列出" if n in listed else "") + (f"，首页跳转到 {tgt}" if tgt else "") + "）")
-    return out
+        out.append((n in listed, f"{n}（{how}" + ("，来源中列出" if n in listed else "")
+                    + (f"，首页跳转到 {tgt}" if tgt else "") + "）"))
+    common = [x for is_listed, x in out if not is_listed]
+    if len(common) >= TEMPLATE_MIN:
+        common = []  # 按模板批量配置的子域名
+    return [x for is_listed, x in out if is_listed] + common
 
 
-def recheck_ignore(entries: list[IgnoreEntry], psl: PSL) -> list[tuple[IgnoreEntry, list[str]]]:
+def recheck_ignore(entries: list[IgnoreEntry], psl: PSL, rules: list[RuleSet]) -> list[tuple[IgnoreEntry, list[str]]]:
     """复查忽略清单：被当作品牌保护 / 旧品牌 / 无关域名排除的可注册域名，下面有没有在用的子域名。
     忽略一个域名会连带忽略它的全部子域名，判断错了就会一直漏掉（muse.ai 就是这样漏掉 api.muse.ai 的），
     所以每周都重新探测；人工确认过的子域名写进该行注释「子域名已复查：www、api」，不再提示。"""
     todo = [e for e in entries
             if psl.registrable(e.value, icann_only=True) == e.value  # 只查可注册域名，具体主机名不需要
-            and e.value not in own_hosts.get(e.svc, set())]           # 现有条目写进忽略清单表示「保留」，不是排除
+            and e.value not in own_hosts.get(e.svc, set())            # 现有条目写进忽略清单表示「保留」，不是排除
+            and not any(r.matches(e.value) for r in rules)]           # 已被其他规则收录（如 meta.com 在 Meta 合集里）
     seen: dict[str, list[str]] = {}
     out = []
     for e in todo:
@@ -315,7 +326,8 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
             todo.append((kind, h, src, lk))
     with ThreadPoolExecutor(12) as ex:
         results = list(ex.map(lambda x: evidence(x[1]), todo))
-    # 大量候选解析到同一个 IP（如 Meta 的 57.144.216.141），说明那是公司统一的品牌保护 / 跳转服务器
+    # 大量候选解析到同一个 IP（如 Meta 的 57.144.x.141），按品牌保护的嫌疑处理。只是旁证：这个 IP 也是 Meta 主站入口，
+    # 所以排除前还要用 live_subdomains 探测子域名
     ip_count = PARKING_IP_COUNT  # 跨规则累计：合集里的少量候选也能用子规则里发现的跳转服务器 IP 判断
     for state, ev in results:
         if state == "ok" and ev.startswith("IP "):
@@ -813,7 +825,7 @@ def main() -> int:
             for k, h, s, note in f.pending:
                 print(f"  ? {k},{h}：{note}", file=sys.stderr)
 
-    rechecked = recheck_ignore(ignore_entries, psl) if not args.no_dns else []
+    rechecked = recheck_ignore(ignore_entries, psl, [r for s, r in rulesets.items() if s != "ads"]) if not args.no_dns else []
     asn_issues = check_asn(cfgs, resolved)
     missing = sorted(s for s in own if s not in cfgs)
     asn_issues += [f"规则 {s} 没有写进 data/audit/upstreams.json，本次没有审计它" for s in missing]

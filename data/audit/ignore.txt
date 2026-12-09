@@ -3,14 +3,14 @@
 # 审 PR 时如果某个自动发现的条目不该收录，把它从 PR 中删掉，并在这里加一行，下周就不会再出现。
 
 # Netflix：多个网站共用的第三方服务，见 data/services/netflix.txt 的 @note
-netflix,cookielaw.org  # OneTrust 的 Cookie 同意服务，多家网站共用
-netflix,onetrust.com  # 同上
+netflix,cookielaw.org  # OneTrust 的 Cookie 同意服务，多家网站共用；子域名已复查：www（2026-12）
+netflix,onetrust.com  # 同上；子域名已复查：assets、connect、smetrics、www（2026-12）
 netflix,us-west-2.amazonaws.com  # AWS 区域域名，范围过大
 
 # Meta 开源项目 / 会议官网：属于 Meta，但不是 Facebook 等服务本身的流量（多托管在 GitHub Pages、Vercel 等）
 *,atscaleconference.com
 *,botorch.org
-*,buck.build
+*,buck.build  # 子域名已复查：dev、www（2026-12）
 *,buckbuild.com
 *,componentkit.org
 *,draftjs.org
@@ -36,10 +36,11 @@ netflix,us-west-2.amazonaws.com  # AWS 区域域名，范围过大
 *,terragraph.com
 *,yogalayout.com
 
-# Meta 的品牌保护 / 已停用旧品牌域名：解析到 Meta 的统一跳转服务器，首页只跳转到主站（2026-12 审计实测）
+# Meta 的品牌保护 / 已停用旧品牌域名：首页只跳转到主站（2026-12 审计实测）。
+# 注意 57.144.x.141 也是主站入口 star.c10r.facebook.com 的地址，单凭「解析到这个 IP」不能断定是品牌保护；每周审计会复查这些域名的子域名
 *,advancediddetection.com
 *,atdmt2.com
-*,atlasdmt.com
+*,atlasdmt.com  # 子域名已复查：www（2026-12）
 *,atlasonepoint.com
 *,celebgramme.com
 *,click-url.com
@@ -73,7 +74,7 @@ netflix,us-west-2.amazonaws.com  # AWS 区域域名，范围过大
 *,nextstop.com
 *,online-deals.net
 *,opencreate.org
-*,parse.com
+*,parse.com  # Parse 已于 2017 年关闭；api.parse.com 仍解析到 Meta，但服务已停止。子域名已复查：api（2026-12）
 *,powersunitedvr.com
 *,redkix.com
 *,thefind.com
@@ -93,12 +94,12 @@ netflix,us-west-2.amazonaws.com  # AWS 区域域名，范围过大
 ads,ad.xiaomi.com  # 本身无解析记录，但小米广告 SDK 使用其下级域名（如 api.ad.xiaomi.com）
 
 # 蔚蓝档案：v2fly 的 bluearchive 列表同时包含国服，国服不在日服 / 国际服规则内
-blue-archive-jp,bluearchive-cn.com  # 国服（悠星国服），不属于日服
-blue-archive-global,bluearchive-cn.com  # 国服，不属于国际服
+blue-archive-jp,bluearchive-cn.com  # 国服（悠星国服），不属于日服；子域名已复查：admin、www（2026-12）
+blue-archive-global,bluearchive-cn.com  # 国服，不属于国际服；子域名已复查：admin、www（2026-12）
 
 # DuckDuckGo Tracker Radar 里 Meta / Spotify 名下、但不属于这些服务本身流量的域名（2026-12 复查数据源时加入）
 meta,graphql.org  # GraphQL 基金会官网，已移交 Linux 基金会
-meta,onavo.com  # Onavo（已停运的 VPN / 统计应用）
+meta,onavo.com  # Onavo（已停运的 VPN / 统计应用）；子域名已复查：www（2026-12）
 meta,onavo.net  # 同上
 meta,onavo.org  # 同上
 meta,onavoinsights.com  # 同上
@@ -110,20 +111,30 @@ spotify,chartable.com  # Chartable 播客统计，已于 2024 年关闭
 spotify,chrt.fm  # 同上
 spotify,chrtnotchtbl.com  # 同上
 spotify,chtbl.com  # 同上
-spotify,confidence.dev  # Spotify 对外销售的实验平台 SaaS，不是 Spotify 应用流量
-spotify,findawayvoices.com  # 有声书作者发行平台官网
+spotify,confidence.dev  # Spotify 对外销售的实验平台 SaaS，不是 Spotify 应用流量；子域名已复查：auth（2026-12）
+spotify,findawayvoices.com  # 有声书作者发行平台官网；子域名已复查：cdn、www（2026-12）
 spotify,megaphone-staging.fm  # Megaphone 测试环境
-spotify,megaphone.cloud  # Megaphone 内部域名
+spotify,megaphone.cloud  # Megaphone 内部域名；子域名已复查：developers（2026-12）
 
 # 蔚蓝档案：社区来源里的非本服专用域名
-blue-archive-jp,yo-star.com  # Yostar 公司官网，旗下多款游戏共用
+blue-archive-jp,yo-star.com  # Yostar 公司官网，旗下多款游戏共用；子域名已复查：auth（2026-12）
 blue-archive-jp,jp-sdk-api.bluearchive.help  # 社区翻译项目自建的代理，不是官方服务器
 blue-archive-global,nxm-asia-bagl.nexon.com  # 抓包教程中的示例地区，实测不存在
 blue-archive-global,nxm-global-bagl.nexon.com  # 同上
 blue-archive-global,nxm-na-bagl.nexon.com  # 同上
 facebook,fbcdn-a.akamaihd.net  # 旧的 Akamai 上的 Facebook CDN，2026-12 复查时已解析不到
-*,facebookbrand.net  # 品牌素材站，解析到 Meta 统一跳转 IP（57.144.x.141）
+*,facebookbrand.net  # 品牌素材站，首页只跳转
 # Meta AI：AI 专门列表里同时收录的 Meta 账号 / 开发者站点，已由 Meta 合集覆盖，不放进 Meta AI 规则（2026-12 添加 Muse 时加入）
 meta-ai,atmeta.com  # Meta 内部 / 账号相关，见 Meta 合集
 meta-ai,developer.meta.com  # Meta 开发者站点，AI 部分已跳转到 dev.meta.ai（meta.ai 已覆盖）
 facebook,meta.com  # 已在 Meta 合集里（Meta 账号、Quest 等共用），不放进 Facebook 子规则
+
+# 2026-12-09 复查品牌保护判断时确认：根域名只跳转，子域名虽解析到 Meta，但都是指回主站的镜像或已停止的产品
+*,facebook-hardware.com  # 品牌保护（Meta 硬件在 meta.com）；子域名已复查：api、graph
+*,fbaddins.com  # 旧的 Facebook 插件站，已停用；子域名已复查：www
+*,facebookbrand.com  # 品牌素材站；子域名已复查：www
+*,fbthirdpartypixel.com  # 品牌保护，没有找到任何使用记录；子域名已复查：www
+*,viewpointsfromfacebook.com  # Viewpoints 调研应用，已停运；子域名已复查：api、graph
+*,facebook-program.com  # 同上（跳转到 viewpoints.fb.com）；子域名已复查：graph
+*,workplace.com  # Workplace from Meta 已于 2026 年 6 月关闭，首页跳转到 meta.com；子域名已复查：api、gateway、graph
+*,sportstream.com  # 不属于 Meta（子域名在 AWS 上）；子域名已复查：api
