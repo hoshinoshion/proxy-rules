@@ -16,15 +16,15 @@ Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger）
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 22 |
+| DOMAIN-SUFFIX | 23 |
 | PROCESS-NAME | 6 |
-| **合计** | **28** |
+| **合计** | **29** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [facebook.list](./facebook.list) | RULE-SET | 28 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/facebook/facebook.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/facebook/facebook.list) |
+| [facebook.list](./facebook.list) | RULE-SET | 29 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/facebook/facebook.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/facebook/facebook.list) |
 
 ## 使用
 
@@ -45,3 +45,5 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 数据来源
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/facebook)（人工筛选）
+- [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `facebook`）
+- 官方网页版：[www.facebook.com/](https://www.facebook.com/)（每周审计读取网页及其脚本里引用的域名）

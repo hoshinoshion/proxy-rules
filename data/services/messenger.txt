@@ -5,10 +5,12 @@
 @url: https://www.messenger.com
 @note: Messenger 的消息、图片和通话大量走 `facebook.com`、`fbcdn.net` 等 Facebook 域名，只用本规则通常不够，请同时添加 Facebook 规则（已包含本规则）或使用 Meta 合集。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/messenger)
+@source: 官方网页版：[www.messenger.com/](https://www.messenger.com/)（每周审计读取网页及其脚本里引用的域名）
 
 suffix,messenger.com
 suffix,fbmessenger.com
 suffix,m.me
+suffix,msngr.com  # Messenger 短链接，跳转到 messenger.com（2026-12 IP 在 Meta 自有网络）
 
 # 进程（Android 包名）
 process,com.facebook.orca

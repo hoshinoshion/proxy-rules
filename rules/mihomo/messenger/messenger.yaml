@@ -1,11 +1,12 @@
 # NAME: Messenger
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 3
+# DOMAIN-SUFFIX: 4
 # PROCESS-NAME: 2
-# TOTAL: 5
+# TOTAL: 6
 payload:
   - DOMAIN-SUFFIX,messenger.com
   - DOMAIN-SUFFIX,fbmessenger.com
   - DOMAIN-SUFFIX,m.me
+  - DOMAIN-SUFFIX,msngr.com
   - PROCESS-NAME,com.facebook.orca
   - PROCESS-NAME,com.facebook.mlite

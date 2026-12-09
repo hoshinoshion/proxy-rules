@@ -2,12 +2,23 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: facebook, instagram, whatsapp, threads, meta-ai, quest
 # ASN: AS32934, AS63293, AS54115
-# DOMAIN-SUFFIX: 57
-# TOTAL: 57
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 67
+# TOTAL: 68
+l.wl.co
 +.meta.com
 +.atmeta.com
 +.facebookwork.com
 +.workplace.com
++.metacareers.com
++.facebookrecruiting.com
++.metaenterprise.com
++.facebookenterprise.com
++.metabusinessagent.com
++.commercepartnerhub.com
++.internalfb.com
++.internalmeta.com
++.discoverapp.com
 +.wit.ai
 +.facebook.com
 +.facebook.net
@@ -31,6 +42,7 @@
 +.messenger.com
 +.fbmessenger.com
 +.m.me
++.msngr.com
 +.instagram.com
 +.instagr.am
 +.ig.me

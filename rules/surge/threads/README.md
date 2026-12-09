@@ -43,3 +43,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 数据来源
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/threads)
+- 官方网页版：[www.threads.com/](https://www.threads.com/)（每周审计读取网页及其脚本里引用的域名）

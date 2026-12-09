@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""规则审计：多来源交叉对比、证书透明日志发现、DNS 存活检查。
+"""规则审计：多来源交叉对比（含各服务专门来源、官方网页版引用的域名）、单一来源归属验证、DNS 存活检查。
 
 用法：
   python3 scripts/audit.py                      # 全部检查，只输出报告
   python3 scripts/audit.py --apply              # 同时把结果写回 data/services/（之后需运行 build.py）
   python3 scripts/audit.py --only netflix       # 只检查指定规则（可重复）
-  python3 scripts/audit.py --no-dns --no-crtsh  # 跳过联网较慢的检查
+  python3 scripts/audit.py --no-dns              # 跳过联网较慢的 DNS 检查
   python3 scripts/audit.py --report reports/audit.md
 
 --apply 只做三类改动，其余发现都只写进报告供人工判断：
   1. 加入至少 min_votes 个独立来源（默认 2）都收录、且 DNS 能解析的域名；
-  2. 加入只有一个来源收录、但自动验证（CNAME / IP 归属 / 证书）确认属于该服务的域名；
+  2. 加入只有一个来源收录、但自动验证（CNAME / IP 归属 / NS / 站点证书 / RDAP）确认属于该服务的域名；
   3. 删除海外和国内 DNS 解析器都确认不存在（NXDOMAIN）的条目。
 广告规则只做核对，不会自动增加条目。方法说明见 docs/audit.md。
 """
@@ -23,12 +23,9 @@ import json
 import os
 import random
 import re
-import ssl
 import sys
-import tempfile
 import threading
 import time
-import urllib.parse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
@@ -48,16 +45,6 @@ PARKING_NS = ("sedoparking", "parkingcrew", "bodis", "above.com", "dan.com", "af
 MAX_LIST = 60
 PARKING_IP_MIN = 10  # 单来源候选中有这么多个解析到同一 IP，就把该 IP 视为品牌保护服务器
 PARKING_IP_COUNT: dict[str, int] = defaultdict(int)
-CRTSH_CERTS = 25    # 每个查询最多下载的证书数
-CRTSH_BUDGET = 480  # 每个服务的 crt.sh 总耗时上限（秒），crt.sh 经常很慢，超时就跳过剩下的
-CRTSH_INTERVAL = 1.5  # 上一个 crt.sh 请求结束后至少等几秒再发下一个（所有线程共用）
-# crt.sh 同时进行的请求数。实测 3 个并发就频繁 429 限流、超时，证书下载成功率明显下降，所以保持逐个请求；
-# 提速靠和其他检查同时进行、以及证书缓存
-CRTSH_PARALLEL = 1
-CERT_CACHE_DAYS = 90  # 证书缓存里多少天没用到的条目清理掉
-CERTSPOTTER_PAGES = 5  # crt.sh 失败时改用 Cert Spotter，每个域名最多翻几页（免费接口每小时次数有限）
-CERTSPOTTER_LIMITED: list[str] = []
-FORCE_CERTSPOTTER = False  # --certspotter：跳过 crt.sh，只用 Cert Spotter（测试备用来源用）
 # 判定「品牌保护 / 只做跳转 / 解析不到」之前要探测的常见子域名。功能性服务常常只在子域名上
 # （如 Muse 的接口 api.muse.ai），根域名本身只跳转到主站或没有 A 记录。只看根域名曾把 muse.ai 误判为品牌保护域名。
 PROBE_SUBS = ("www", "api", "app", "apps", "m", "web", "graph", "gateway", "edge", "auth", "login", "account",
@@ -85,8 +72,9 @@ class Finding:
     official_nets: list[tuple[str, str]] = field(default_factory=list)       # 官方 IP 列表里有、本规则没覆盖的网段 (网段, 来源)
     ours_only: list[str] = field(default_factory=list)
     unlisted: list[str] = field(default_factory=list)                         # 广告：上游都没收录
-    crtsh: list[tuple[str, int, list[str]]] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
+    quiet_families: set[str] = field(default_factory=set)                    # 只用来发现候选的来源组（官方网页版）
+    web_unverified: list[str] = field(default_factory=list)                   # 只有这类来源、又确认不了归属的域名
 
 
 def load_ignore() -> dict[str, set[str]]:
@@ -224,12 +212,17 @@ def fetch_families(cfg: dict, f: Finding) -> dict[str, RuleSet]:
     # official_ip: true 表示这是服务官方发布的 IP 列表，其中本规则没覆盖的网段会写进 PR 报告（其他来源的 IP 只列在运行摘要里）
     jobs += [(x["title"], x["url"], x.get("family", x["title"]), lambda x=x: load_extra(x), x.get("official_ip", False))
              for x in cfg.get("extra", [])]
+    # 官方网页版（format: web）提取的主机名里大量是第三方域名：只用来发现候选，确认不了归属的不进「待你决定」
+    f.quiet_families |= {x.get("family", x["title"]) for x in cfg.get("extra", [])
+                         if x.get("format") == "web" or x.get("verify_only")}
     for title, name, family, load, official in jobs:
         try:
             rs = load()
         except (FetchError, Exception) as e:  # 单个来源失败不影响其他来源
             f.errors.append(f"{title}（{name}）获取失败：{e}")
             continue
+        if rs.note:
+            print(f"  {title}：{rs.note}，{len(rs.hosts())} 个主机名", file=sys.stderr)
         UPSTREAM_HOSTS.update(rs.hosts())
         fam = fams.setdefault(family, RuleSet())
         fam.domain |= rs.domain
@@ -242,8 +235,11 @@ def fetch_families(cfg: dict, f: Finding) -> dict[str, RuleSet]:
 
 
 def compare(sid: str, cfg: dict, own: build.Service, ours: RuleSet, others: list[RuleSet],
-            ignore: set[str], claimed: set[str], f: Finding, reviewed: dict[str, set[str]] | None = None) -> None:
+            ignore: set[str], claimed: set[str], f: Finding, psl: PSL, family_rs: list[RuleSet],
+            reviewed: dict[str, set[str]] | None = None) -> None:
     reviewed = reviewed or {}
+    brands = cfg.get("brands", [])
+    labels = {(psl.registrable(h, icann_only=True) or h).split(".")[0] for h in ours.hosts()}
     fams = fetch_families(cfg, f)
     if not fams:
         return
@@ -265,11 +261,16 @@ def compare(sid: str, cfg: dict, own: build.Service, ours: RuleSet, others: list
         if any(o.matches(h) for o in others) or h in claimed:
             f.elsewhere += 1  # 已在其他规则中，或已作为子规则的候选处理过（合集不重复提议）
             continue
-        claimed.add(h)
         support = sorted(k for k, r in fams.items() if r.matches(h))
+        # 只在官方网页版里出现、已在同一合集的其他规则里的（如 Instagram 网页引用的 meta.com 已在 Meta 合集），不再提议
+        if set(support) <= f.quiet_families and any(r.matches(h) for r in family_rs):
+            f.elsewhere += 1
+            continue
+        claimed.add(h)
         as_suffix = sum(1 for k in support if fams[k].match_suffix(h))
         kind = "suffix" if as_suffix * 2 >= len(support) else "domain"
-        if len(support) >= min_votes:
+        # 拼写变体即使多个来源都收录也不直接加入（上游常互相抄录品牌保护域名），交给单一来源验证排除
+        if len(support) >= min_votes and lookalike(h, brands, psl, labels) != "typo":
             f.add.append((kind, h, support))
             if kind == "suffix":
                 added.add(h)
@@ -310,11 +311,51 @@ def lookalike(host: str, brands: list[str], psl: PSL, own_labels: set[str]) -> s
     return None
 
 
-def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own_labels: set[str]) -> None:
+def ns_owner(reg: str, related: RuleSet) -> str | None:
+    """域名的权威 DNS 服务器是否是本服务自己的（如 facebookhome.info 的 NS 是 a.ns.facebook.com）。
+    只有域名的所有者才能把 NS 设到自家 DNS 上，是很强的归属证据；用公共 DNS 服务（Cloudflare、AWS 等）的证明不了。"""
+    if reg not in _NS_MEMO:
+        _NS_MEMO[reg] = [n.rstrip(".").lower() for n in doh(reg, "NS")["answer"]]
+    return next((n for n in _NS_MEMO[reg] if related.matches(n)), None)
+
+
+def rdap_registrant(reg: str) -> str | None:
+    """RDAP（WHOIS 的新标准）里登记的注册人组织名。多数域名做了隐私保护，查不到时返回 None。"""
+    if reg in _RDAP_MEMO:
+        return _RDAP_MEMO[reg]
+    out = None
+    try:
+        with RDAP_THROTTLE():
+            data = json.loads(fetch(f"https://rdap.org/domain/{reg}", timeout=20, retries=1))
+        stack = list(data.get("entities", []))
+        while stack:
+            e = stack.pop()
+            stack += e.get("entities", [])
+            if "registrant" not in (e.get("roles") or []):
+                continue
+            card = (e.get("vcardArray") or [None, []])[1]
+            vals = [str(x[3]) for x in card if x and x[0] in ("org", "fn") and x[3]]
+            vals = [v for v in vals if not re.search(r"redact|privacy|proxy|withheld|not disclosed|domain admin", v, re.I)]
+            if vals:
+                out = " / ".join(dict.fromkeys(vals))
+                break
+    except Exception:
+        out = None
+    _RDAP_MEMO[reg] = out
+    return out
+
+
+_NS_MEMO: dict[str, list[str]] = {}
+_RDAP_MEMO: dict[str, str | None] = {}
+
+
+def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own_labels: set[str],
+                  owners: list[str] | None = None) -> None:
     """只有一个来源组收录的域名：自动验证是否确实属于该服务。
 
     归属证据（任一即可）：CNAME 指向本服务已收录的域名；解析到的 IP 在本服务（或所属合集）的 ASN 网段内；
-    该域名 443 端口的证书里写着本服务已收录的其他域名。
+    域名的权威 DNS 服务器是本服务自己的（NS）；该域名 443 端口的证书里写着本服务已收录的其他域名；
+    RDAP 登记的注册人是本服务的公司（upstreams.json 的 owner）。
     排除：拼写变体（typo）一律排除；含品牌词的域名无法证明归属、或首页只是跳转到主站的，视为仿冒 / 品牌保护排除。
     其余：验证通过且不是单纯跳转的自动加入；解析得到但无法确认归属、或只做跳转的，列入待审。
     """
@@ -336,12 +377,17 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
                     continue
                 if any(ip.version == n.version and ip in n for n in related.nets):
                     return "ok", f"IP {d} 属于本服务 ASN"
+        reg = psl.registrable(h, icann_only=True) or h
+        if ns := ns_owner(reg, related):
+            return "ok", f"NS {ns}"
         try:
             for san in tls_sans(h):
                 if san != h and not san.endswith("." + h) and related.matches(san):
                     return "ok", f"证书含 {san}"
         except Exception:
             pass
+        if owners and (who := rdap_registrant(reg)) and any(o.lower() in who.lower() for o in owners):
+            return "ok", f"RDAP 注册人 {who}"
         return "unverified", None
 
     todo = []
@@ -376,7 +422,16 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
         elif state == "dead":
             f.weak_dead.append(h)
         elif state == "unverified":
-            (f.lookalike.append(h) if lk else f.pending.append((kind, h, src, "解析正常，但无法自动确认归属")))
+            if lk:
+                f.lookalike.append(h)
+            elif set(src) <= f.quiet_families:
+                f.web_unverified.append(h)  # 网页里引用的第三方域名（统计、支付、嵌入内容等），不打扰你
+            else:
+                f.pending.append((kind, h, src, "解析正常，但无法自动确认归属"))
+        elif lk and ev.startswith(("NS ", "RDAP ")):
+            # NS / RDAP 只证明域名归该公司所有，不证明在用。含品牌词、又只有这类证据的，正是品牌保护域名的特征
+            # （公司注册下来防止被抢注），按原来的规则排除；品牌保护判断不受这两种新证据影响
+            f.lookalike.append(h)
         else:
             redirect_todo.append((kind, h, src, lk, ev))
     with ThreadPoolExecutor(12) as ex:
@@ -401,6 +456,10 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
             f.pending.append((kind, h, src, f"{ev}，但首页只是跳转到 {tgt}，可能是品牌保护域名"))
         elif shared:
             f.pending.append((kind, h, src, f"{ev}，但该 IP 上有 {ip_count[ev.split()[1]]} 个同类域名，可能是品牌保护服务器"))
+        elif set(src) <= f.quiet_families:
+            # 只在官方网页版里出现的：归属确认了，但网页会引用同一家公司的其他产品（如 Instagram 页面里的 metacareers.com），
+            # 自动加进当前规则可能放错地方，所以列入待你决定
+            f.pending.append((kind, h, src, f"{ev}；只在官方网页版里出现，请确认是否需要、放进哪个规则"))
         else:
             f.verified.append((kind, h, src, ev))
 
@@ -421,7 +480,7 @@ def verify_ads(cfg: dict, own: build.Service, f: Finding) -> None:
 
 
 class Throttle:
-    """crt.sh 请求的节流：最多 concurrency 个同时进行，上一个请求结束后至少间隔 interval 秒才发下一个。"""
+    """请求节流：最多 concurrency 个同时进行，上一个请求结束后至少间隔 interval 秒才发下一个。"""
 
     def __init__(self, interval: float, concurrency: int):
         self.interval, self.lock, self.next = interval, threading.Lock(), 0.0
@@ -441,202 +500,10 @@ class Throttle:
                 with self.lock:
                     self.next = max(self.next, time.monotonic() + self.interval)
 
-    def pause(self, seconds: float) -> None:
-        """被限流（HTTP 429）后，所有线程都暂停一会儿再发请求。"""
-        with self.lock:
-            self.next = max(self.next, time.monotonic() + seconds)
-
-    def fetch(self, url: str, timeout: int) -> str:
-        """经节流的请求；遇到 429 限流时暂停后重试（不算失败），其他错误直接抛出。"""
-        for attempt in range(3):
-            try:
-                with self():
-                    return fetch(url, timeout=timeout, retries=0)
-            except FetchError as e:
-                if "429" not in str(e) or attempt == 2:
-                    raise
-                print(f"  crt.sh 限流（429），暂停 {20 * (attempt + 1)} 秒后重试", file=sys.stderr)
-                self.pause(20 * (attempt + 1))
-        raise AssertionError("unreachable")
 
 
-CRTSH_THROTTLE = Throttle(CRTSH_INTERVAL, CRTSH_PARALLEL)
 
-
-class CertCache:
-    """crt.sh 证书编号 → SAN 域名。证书签发后内容不会变，下载过的就不用每周重新下载
-    （每次最新 25 张证书里大部分上周已经下载过）。只缓存下载成功的证书；查询（有哪些证书）每次都重新做。
-    GitHub Actions 里用 actions/cache 在两次运行之间保存，本地运行保存在 .cache/ 下。"""
-
-    def __init__(self, path: Path | None):
-        self.path, self.lock, self.data, self.hits = path, threading.Lock(), {}, 0
-        if path and path.exists():
-            try:
-                self.data = json.loads(path.read_text(encoding="utf-8"))
-            except ValueError:
-                self.data = {}
-        self.today = dt.date.today().isoformat()
-
-    def get(self, cid: int) -> list[str] | None:
-        with self.lock:
-            e = self.data.get(str(cid))
-            if e is None:
-                return None
-            e["used"] = self.today
-            self.hits += 1
-            return e["sans"]
-
-    def put(self, cid: int, sans: list[str]) -> None:
-        with self.lock:
-            self.data[str(cid)] = {"sans": sans, "used": self.today}
-
-    def save(self) -> None:
-        if not self.path:
-            return
-        cutoff = (dt.date.today() - dt.timedelta(days=CERT_CACHE_DAYS)).isoformat()
-        keep = {k: v for k, v in self.data.items() if v.get("used", "") >= cutoff}
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(keep, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-        print(f"证书缓存：{len(keep)} 张（本次命中 {self.hits} 张），已写入 {self.path}", file=sys.stderr)
-
-
-CERT_CACHE = CertCache(None)
-
-
-def cert_sans(cert_id: int) -> list[str]:
-    """从 crt.sh 下载证书，用标准库解析出 SAN 里的全部域名，并写进缓存。"""
-    pem = CRTSH_THROTTLE.fetch(f"https://crt.sh/?d={cert_id}", timeout=30)
-    with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as fh:
-        fh.write(pem)
-    try:
-        info = ssl._ssl._test_decode_cert(fh.name)  # 标准库内部函数，可解析 PEM 证书
-    finally:
-        os.unlink(fh.name)
-    sans = [v for k, v in info.get("subjectAltName", ()) if k == "DNS"]
-    CERT_CACHE.put(cert_id, sans)
-    return sans
-
-
-def certspotter(domain: str, f: Finding) -> list[list[str]] | None:
-    """Cert Spotter（SSLMate）证书透明日志接口，crt.sh 不可用时的备用来源。
-    直接返回每张未过期证书的 SAN 域名列表，不用再逐张下载；失败返回 None。"""
-    if CERTSPOTTER_LIMITED:
-        f.errors.append(f"Cert Spotter 本小时查询次数已用完，跳过 {domain}（可设置 CERTSPOTTER_API_KEY 放宽额度）")
-        return None
-    certs: list[list[str]] = []
-    after = None
-    for page in range(CERTSPOTTER_PAGES):
-        q = {"domain": domain, "include_subdomains": "true", "expand": "dns_names"}
-        if after:
-            q["after"] = after
-        try:
-            key = os.environ.get("CERTSPOTTER_API_KEY")  # 可选：仓库 Secret，有了次数限制更宽松
-            rows = json.loads(fetch("https://api.certspotter.com/v1/issuances?" + urllib.parse.urlencode(q),
-                                    timeout=60, retries=1,
-                                    headers={"Authorization": f"Bearer {key}"} if key else None) or "[]")
-        except Exception as e:
-            print(f"  Cert Spotter {domain}: 第 {page + 1} 页失败 {e}", file=sys.stderr)
-            if "429" in str(e):
-                CERTSPOTTER_LIMITED.append(domain)  # 本小时额度用完，后面的域名不再尝试
-            if not certs:
-                f.errors.append(f"Cert Spotter 查询 {domain} 也失败：{e}")
-                return None
-            break  # 已拿到部分结果，用已有的
-        if not rows:
-            break
-        certs += [r.get("dns_names") or [] for r in rows]
-        after = rows[-1].get("id")
-        time.sleep(1)
-    print(f"  Cert Spotter {domain}: {len(certs)} 张证书（{page + 1} 页）", file=sys.stderr)
-    return certs
-
-
-def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Finding, sid: str = "") -> None:
-    """证书透明日志：取该服务主域名 / 公司名下最近签发的证书，读出证书里的全部域名（SAN），
-    找出同一张证书里出现、但还没有任何规则覆盖的域名。
-
-    和其他检查同时在后台运行（只读规则文件，不依赖其他检查的结果）；对 crt.sh 的请求由 CRTSH_THROTTLE 控制频率。"""
-    t_start = time.time()
-    deadline = time.time() + CRTSH_BUDGET
-    queries = [{"q": n} for n in cfg.get("names", [])]
-    if org := cfg.get("org"):
-        queries.append({"O": org})
-    ids: set[int] = set()
-    fallback: list[str] = []  # crt.sh 查不了、改用 Cert Spotter 的域名
-    for q in queries:
-        if FORCE_CERTSPOTTER and "q" in q:
-            fallback.append(q["q"])
-            continue
-        if time.time() > deadline:
-            f.errors.append(f"crt.sh 超出时间上限，跳过查询 {q}")
-            fallback += [q["q"]] if "q" in q else []
-            continue
-        t0 = time.time()
-        url = "https://crt.sh/?" + urllib.parse.urlencode({**q, "output": "json", "exclude": "expired"})
-        try:
-            rows = json.loads(CRTSH_THROTTLE.fetch(url, timeout=120) or "[]")
-        except Exception as e:
-            f.errors.append(f"crt.sh 查询 {q} 失败：{e}" + ("，改用 Cert Spotter" if "q" in q else ""))
-            print(f"  crt.sh {q}: 失败（{time.time() - t0:.0f}s）{e}", file=sys.stderr)
-            fallback += [q["q"]] if "q" in q else []  # 按组织名搜索 Cert Spotter 不支持
-            continue
-        new = sorted({r["id"] for r in rows if "id" in r}, reverse=True)[:CRTSH_CERTS]
-        print(f"  crt.sh {q}: {len(rows)} 条记录，取最新 {len(new)} 张证书（{time.time() - t0:.0f}s）", file=sys.stderr)
-        ids.update(new)
-
-    found: dict[str, set[str]] = defaultdict(set)
-    hits: dict[str, int] = defaultdict(int)
-
-    def tally(names: list[str]) -> None:
-        """一张证书里的 SAN：没被任何规则覆盖的，按可注册域名计数。"""
-        regs = set()
-        for n in names:
-            n = n.strip().lower().removeprefix("*.").strip(".")
-            if not n or "." not in n or any(r.matches(n) or r.matches_keyword(n) for r in all_rules):
-                continue
-            reg = psl.registrable(n)
-            if reg and reg not in ignore and not any(reg.endswith("." + i) for i in ignore):
-                found[reg].add(n)
-                regs.add(reg)
-        for reg in regs:
-            hits[reg] += 1
-
-    reasons: dict[str, int] = defaultdict(int)
-
-    def download(cid: int) -> list[str] | None:
-        cached = CERT_CACHE.get(cid)  # 以前下载过的证书（内容不会变）
-        if cached is not None:
-            return cached
-        if time.time() > deadline:
-            reasons["超出时间上限"] += 1
-            return None
-        try:
-            return cert_sans(cid)
-        except Exception as e:
-            m = re.search(r"HTTP Error \d+|timed out|reset|refused", str(e))
-            reasons[m.group(0) if m else type(e).__name__] += 1
-            return None
-
-    with ThreadPoolExecutor(CRTSH_PARALLEL) as ex:  # 节流在 cert_sans 里，这里只负责同时等多个慢请求
-        got = list(ex.map(download, sorted(ids, reverse=True)))
-    failed = sum(1 for x in got if x is None)
-    for names in got:
-        if names is not None:
-            tally(names)
-    if ids:
-        why = "，失败原因：" + "、".join(f"{k} {v}" for k, v in sorted(reasons.items())) if reasons else ""
-        print(f"  crt.sh {sid}：解析 {len(ids) - failed}/{len(ids)} 张证书，候选 {len(found)} 个"
-              f"（{time.time() - t_start:.0f}s{why}）", file=sys.stderr)
-    if failed > len(ids) // 2:
-        # 查到了证书编号但下载不下来：这些域名也改用 Cert Spotter
-        f.errors.append(f"crt.sh 证书下载失败 {failed}/{len(ids)} 张，改用 Cert Spotter")
-        fallback += [q["q"] for q in queries if "q" in q and q["q"] not in fallback]
-    for domain in fallback:
-        for names in certspotter(domain, f) or []:
-            tally(names)
-    f.crtsh = sorted(((reg, hits[reg], sorted(found[reg])[:3]) for reg in found), key=lambda x: (-x[1], x[0]))
-    for reg, c, ex in f.crtsh:
-        print(f"    候选 {reg}（{c} 张证书）：{', '.join(ex)}", file=sys.stderr)
+RDAP_THROTTLE = Throttle(1.0, 2)  # rdap.org 会转到各注册局的 RDAP 服务器，别查太快
 
 
 # ---------------------------------------------------------------------------
@@ -809,10 +676,6 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
                    and h not in KEEP.get(sid, set()) | KEEP.get("*", set())]  # 已人工确认保留的不再提示
         if flagged:
             body += ["**DNS 异常，请人工确认**：", "", *flagged, ""]
-        if f.crtsh:
-            body += ["**证书透明日志发现的候选域名**（只报告，不自动加入；确认属于该服务后手动加入，否则加进 `data/audit/ignore.txt`）：", ""]
-            body += cap([f"- `{r}`" + (f"：{c} 张证书，如 {'、'.join(f'`{e}`' for e in ex)}" if full else "")
-                         for r, c, ex in f.crtsh]) + [""]
         if f.official_nets:
             body += ["**官方 IP 列表里有、本规则没覆盖的网段**（官方新增了网段，或所属 ASN 还没宣告；确认后以 `ip-cidr,<网段>` 加进源文件）：", ""]
             body += [f"- `{n}`（{t}）" for n, t in f.official_nets] + [""]
@@ -829,6 +692,8 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
             body += details("排除的仿冒 / 品牌保护域名（拼写变体，或含品牌词但无法证明归属 / 首页只跳转到主站）",
                             [f"- `{h}`" for h in sorted(f.lookalike)])
             body += details("单一来源、已解析不到的域名（未加入）", [f"- `{h}`" for h in sorted(f.weak_dead)])
+            body += details("只在官方网页版里出现、无法确认归属的域名（多是第三方服务，不列入待你决定）",
+                            [f"- `{h}`" for h in sorted(f.web_unverified)])
             if not (f.verified or f.pending or f.lookalike or f.weak_dead):  # 跳过 DNS 时未做验证
                 body += details("只有一个来源收录的域名（未验证）",
                                 [f"- `{k},{h}`（{'、'.join(s)}）" for k, h, s in f.weak])
@@ -851,7 +716,6 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
            f"- {add_v}：**{n_add}** 条（多来源一致，或单一来源但已验证归属）",
            f"- 单一来源、待你决定：**{sum(len(f.pending) for f in findings.values())}** 条",
            f"- {del_v}：**{n_dead}** 条（域名已不存在）",
-           f"- 证书透明日志候选域名：{sum(len(f.crtsh) for f in findings.values())} 个（只报告）",
            f"- 广告规则中上游已不再收录的条目：{sum(len(f.unlisted) for f in findings.values())} 条（只报告）", ""]
     if not actionable:
         out += ["没有需要处理的发现。", ""]
@@ -881,16 +745,9 @@ def main() -> int:
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--only", action="append", default=[])
     ap.add_argument("--no-dns", action="store_true")
-    ap.add_argument("--no-crtsh", action="store_true")
-    ap.add_argument("--certspotter", action="store_true", help="跳过 crt.sh，直接用备用的 Cert Spotter")
     ap.add_argument("--report", type=Path, help="只含需要处理的发现（提交到仓库用）")
     ap.add_argument("--full-report", type=Path, help="完整报告，含参考信息")
-    ap.add_argument("--cache-dir", type=Path, default=ROOT / ".cache" / "audit",
-                    help="crt.sh 证书缓存目录（证书内容不会变，下载过的不再下载）")
     args = ap.parse_args()
-    global FORCE_CERTSPOTTER, CERT_CACHE
-    FORCE_CERTSPOTTER = args.certspotter
-    CERT_CACHE = CertCache(args.cache_dir / "crtsh-certs.json")
     t_start = time.time()
     timings: list[tuple[str, float]] = []
 
@@ -921,13 +778,6 @@ def main() -> int:
     findings: dict[str, Finding] = {sid: Finding() for sid in targets}
     ign_of = {sid: ignore.get(sid, set()) | ignore.get("*", set()) for sid in targets}
 
-    # 证书透明日志最慢（crt.sh 经常要等几十秒），而且只读规则文件、不依赖其他检查的结果，
-    # 所以放在后台和其他检查同时进行；请求频率由 CRTSH_THROTTLE 控制
-    ct_rules = [r for s, r in rulesets.items() if s != "ads"]
-    ct_pool = ThreadPoolExecutor(CRTSH_PARALLEL)
-    ct_jobs = {sid: ct_pool.submit(crtsh, cfgs[sid]["crtsh"], psl, ct_rules, ign_of[sid], findings[sid], sid)
-               for sid in targets if cfgs.get(sid, {}).get("crtsh") and cfgs[sid].get("mode") != "verify"
-               and not args.no_crtsh}
     t = time.time()
 
     for sid in targets:
@@ -945,7 +795,8 @@ def main() -> int:
         if cfg.get("sources") or cfg.get("extra"):
             related = {sid, *resolved[sid].includes, *resolved[sid].included_by}
             others = [r for s, r in rulesets.items() if s not in related and s != "ads"]
-            compare(sid, cfg, own[sid], rulesets[sid], others, ign, claimed, f, reviewed)
+            fam_rs = [rulesets[s] for s in related if s != sid]
+            compare(sid, cfg, own[sid], rulesets[sid], others, ign, claimed, f, psl, fam_rs, reviewed)
         print(f"{sid}: +{len(f.add)} 单来源 {len(f.weak)} 错误 {len(f.errors)}", file=sys.stderr)
     t = lap("多来源对比", t)
 
@@ -985,9 +836,11 @@ def main() -> int:
                 related.keyword |= rulesets[s].keyword
                 related.nets += rulesets[s].nets
             labels = {(psl.registrable(h, icann_only=True) or h).split(".")[0] for h in related.hosts()}
-            verify_single(f, related, cfgs.get(sid, {}).get("brands", []), psl, labels)
+            owners = sorted({o for s in group for o in cfgs.get(s, {}).get("owner", [])})
+            verify_single(f, related, cfgs.get(sid, {}).get("brands", []), psl, labels, owners)
             print(f"{sid}: 单来源 {len(f.weak)} → 已验证 {len(f.verified)}、待审 {len(f.pending)}、"
-                  f"仿冒/品牌保护 {len(f.lookalike)}、解析不到 {len(f.weak_dead)}", file=sys.stderr)
+                  f"仿冒/品牌保护 {len(f.lookalike)}、解析不到 {len(f.weak_dead)}、网页版第三方 {len(f.web_unverified)}",
+                  file=sys.stderr)
             for k, h, s, ev in f.verified:
                 print(f"  + {k},{h}：{ev}", file=sys.stderr)
             for k, h, s, note in f.pending:
@@ -999,17 +852,6 @@ def main() -> int:
     rechecked = recheck_ignore(recheck_entries, psl, [r for s, r in rulesets.items() if s != "ads"]) if not args.no_dns else []
     if not args.no_dns:
         t = lap("忽略清单复查", t)
-    for sid, job in ct_jobs.items():
-        f = findings[sid]
-        try:
-            job.result()
-        except Exception as e:  # 后台线程里的意外错误不让整个审计失败，写进报告
-            f.errors.append(f"证书透明日志检查出错：{type(e).__name__}: {e}")
-        print(f"{sid}: crt.sh 候选 {len(f.crtsh)}", file=sys.stderr)
-    ct_pool.shutdown()
-    if ct_jobs:
-        lap("等待证书透明日志（后台进行，与上面的检查同时开始）", t)
-        CERT_CACHE.save()
     asn_issues = check_asn(cfgs, resolved)
     missing = sorted(s for s in own if s not in cfgs)
     asn_issues += [f"规则 {s} 没有写进 data/audit/upstreams.json，本次没有审计它" for s in missing]
@@ -1027,7 +869,6 @@ def main() -> int:
     total = time.time() - t_start
     full_text += ("\n<details>\n<summary>运行耗时（" + f"共 {total / 60:.1f} 分钟" + "）</summary>\n\n"
                   + "".join(f"- {n}：{v:.0f} 秒\n" for n, v in timings)
-                  + f"- 证书缓存命中 {CERT_CACHE.hits} 张\n"
                   + ("- 只审计了：" + "、".join(sorted(only)) + "\n" if only else "") + "\n</details>\n")
     for path, content in ((args.report, text), (args.full_report, full_text)):
         if path:

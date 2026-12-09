@@ -15,16 +15,16 @@ Messenger 网页版、客户端与短链
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 3 |
+| DOMAIN-SUFFIX | 4 |
 | PROCESS-NAME | 2 |
-| **合计** | **5** |
+| **合计** | **6** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [messenger.yaml](./messenger.yaml) | classical | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/messenger/messenger.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/messenger/messenger.yaml) |
-| [messenger_domain.txt](./messenger_domain.txt) | domain | 3 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/messenger/messenger_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/messenger/messenger_domain.txt) |
+| [messenger.yaml](./messenger.yaml) | classical | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/messenger/messenger.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/messenger/messenger.yaml) |
+| [messenger_domain.txt](./messenger_domain.txt) | domain | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/messenger/messenger_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/messenger/messenger_domain.txt) |
 
 ## 使用
 
@@ -71,3 +71,4 @@ rules:
 ## 数据来源
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/messenger)
+- 官方网页版：[www.messenger.com/](https://www.messenger.com/)（每周审计读取网页及其脚本里引用的域名）

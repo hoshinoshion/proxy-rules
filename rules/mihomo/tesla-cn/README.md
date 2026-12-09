@@ -71,3 +71,4 @@ rules:
 - 官方：[teslamotors/vehicle-command](https://github.com/teslamotors/vehicle-command)（SDK 信任 `tesla.cn`，中国区 Fleet API 为 `fleet-api.prd.cn.vn.cloud.tesla.cn`）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/tesla)（带 `@cn` 的部分）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Tesla)
+- 官方网页版：[www.tesla.cn/](https://www.tesla.cn/)（每周审计读取网页及其脚本里引用的域名）
