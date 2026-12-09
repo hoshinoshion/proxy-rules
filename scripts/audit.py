@@ -50,8 +50,10 @@ PARKING_IP_MIN = 10  # 单来源候选中有这么多个解析到同一 IP，就
 PARKING_IP_COUNT: dict[str, int] = defaultdict(int)
 CRTSH_CERTS = 25    # 每个查询最多下载的证书数
 CRTSH_BUDGET = 480  # 每个服务的 crt.sh 总耗时上限（秒），crt.sh 经常很慢，超时就跳过剩下的
-CRTSH_INTERVAL = 1.5  # crt.sh 每个请求之间至少间隔几秒（所有线程共用；官方限制每 IP 每分钟 60 次）
-CRTSH_PARALLEL = 3    # crt.sh 同时进行的请求数。crt.sh 单个请求常要 5～10 秒，逐个等很慢，但并发太多容易 502
+CRTSH_INTERVAL = 1.5  # 上一个 crt.sh 请求结束后至少等几秒再发下一个（所有线程共用）
+# crt.sh 同时进行的请求数。实测 3 个并发就频繁 429 限流、超时，证书下载成功率明显下降，所以保持逐个请求；
+# 提速靠和其他检查同时进行、以及证书缓存
+CRTSH_PARALLEL = 1
 CERT_CACHE_DAYS = 90  # 证书缓存里多少天没用到的条目清理掉
 CERTSPOTTER_PAGES = 5  # crt.sh 失败时改用 Cert Spotter，每个域名最多翻几页（免费接口每小时次数有限）
 CERTSPOTTER_LIMITED: list[str] = []
@@ -138,6 +140,11 @@ def live_subdomains(host: str, known: set[str] | None = None, psl: PSL | None = 
     queries = [host, canary, *names]
     with ThreadPoolExecutor(8) as ex:
         res = dict(zip(queries, ex.map(resolve1, queries)))
+        # 两个 DoH 解析器都没响应的名字（并发高时偶尔发生）隔一会儿再查一次，避免把在用的子域名当成不存在
+        failed = [q for q in queries if res[q][0] is None]
+        if failed:
+            time.sleep(3)
+            res.update(zip(failed, ex.map(resolve1, failed)))
     _, base_ip, base_cn = res[host]
     _, wild_ip, wild_cn = res[canary]
     parking = {ip for ip, n in PARKING_IP_COUNT.items() if n >= PARKING_IP_MIN}
@@ -414,7 +421,7 @@ def verify_ads(cfg: dict, own: build.Service, f: Finding) -> None:
 
 
 class Throttle:
-    """crt.sh 请求的节流：最多 concurrency 个同时进行，相邻两个请求的开始时间至少间隔 interval 秒。"""
+    """crt.sh 请求的节流：最多 concurrency 个同时进行，上一个请求结束后至少间隔 interval 秒才发下一个。"""
 
     def __init__(self, interval: float, concurrency: int):
         self.interval, self.lock, self.next = interval, threading.Lock(), 0.0
@@ -428,7 +435,29 @@ class Throttle:
                 wait, self.next = self.next - now, max(now, self.next) + self.interval
             if wait > 0:
                 time.sleep(wait)
-            yield
+            try:
+                yield
+            finally:
+                with self.lock:
+                    self.next = max(self.next, time.monotonic() + self.interval)
+
+    def pause(self, seconds: float) -> None:
+        """被限流（HTTP 429）后，所有线程都暂停一会儿再发请求。"""
+        with self.lock:
+            self.next = max(self.next, time.monotonic() + seconds)
+
+    def fetch(self, url: str, timeout: int) -> str:
+        """经节流的请求；遇到 429 限流时暂停后重试（不算失败），其他错误直接抛出。"""
+        for attempt in range(3):
+            try:
+                with self():
+                    return fetch(url, timeout=timeout, retries=0)
+            except FetchError as e:
+                if "429" not in str(e) or attempt == 2:
+                    raise
+                print(f"  crt.sh 限流（429），暂停 {20 * (attempt + 1)} 秒后重试", file=sys.stderr)
+                self.pause(20 * (attempt + 1))
+        raise AssertionError("unreachable")
 
 
 CRTSH_THROTTLE = Throttle(CRTSH_INTERVAL, CRTSH_PARALLEL)
@@ -476,8 +505,7 @@ CERT_CACHE = CertCache(None)
 
 def cert_sans(cert_id: int) -> list[str]:
     """从 crt.sh 下载证书，用标准库解析出 SAN 里的全部域名，并写进缓存。"""
-    with CRTSH_THROTTLE():
-        pem = fetch(f"https://crt.sh/?d={cert_id}", timeout=30, retries=0)
+    pem = CRTSH_THROTTLE.fetch(f"https://crt.sh/?d={cert_id}", timeout=30)
     with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as fh:
         fh.write(pem)
     try:
@@ -547,8 +575,7 @@ def crtsh(cfg: dict, psl: PSL, all_rules: list[RuleSet], ignore: set[str], f: Fi
         t0 = time.time()
         url = "https://crt.sh/?" + urllib.parse.urlencode({**q, "output": "json", "exclude": "expired"})
         try:
-            with CRTSH_THROTTLE():
-                rows = json.loads(fetch(url, timeout=120, retries=0) or "[]")
+            rows = json.loads(CRTSH_THROTTLE.fetch(url, timeout=120) or "[]")
         except Exception as e:
             f.errors.append(f"crt.sh 查询 {q} 失败：{e}" + ("，改用 Cert Spotter" if "q" in q else ""))
             print(f"  crt.sh {q}: 失败（{time.time() - t0:.0f}s）{e}", file=sys.stderr)
