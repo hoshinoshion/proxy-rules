@@ -170,5 +170,5 @@ tiktok,musical.ly  # 关键词：已用 suffix,musical.ly 代替
 douyin,toutiao.com  # 今日头条，字节跳动的另一个产品；不复查
 douyin,ixigua.com  # 西瓜视频，另一个产品；不复查
 douyin,ixiguavideo.com  # 同上；不复查
-instagram,awstrack.me  # Amazon SES 邮件点击追踪，第三方共用；不复查
-instagram,cec.gov.tw  # 台湾中选会，Instagram 网页里的选举信息链接，不是 Instagram 的服务；不复查
+*,awstrack.me  # Amazon SES 邮件点击追踪，第三方共用；不复查
+*,cec.gov.tw  # 台湾中选会，Instagram 网页里的选举信息链接，不是 Meta 的服务；不复查

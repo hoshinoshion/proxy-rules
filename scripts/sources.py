@@ -228,11 +228,20 @@ def load_web(item: dict) -> RuleSet:
     script_urls: list[str] = []
     errors = []
     for page in pages:
-        try:
-            final, html = _get_bytes(page, limit=5_000_000)
-        except Exception as e:
-            errors.append(f"{page}: {e}")
+        got_page = None
+        for attempt in range(2):  # 偶尔超时 / 断开就隔几秒再试一次；4xx（网站拒绝）不重试
+            try:
+                got_page = _get_bytes(page, limit=5_000_000)
+                break
+            except Exception as e:
+                errors.append(f"{page}: {e}")
+                if isinstance(e, urllib.error.HTTPError) and e.code < 500:
+                    break
+                if attempt == 0:
+                    time.sleep(5)
+        if got_page is None:
             continue
+        final, html = got_page
         texts.append(html)
         for a, b in SCRIPT_RE.findall(html):
             u = urllib.parse.urljoin(final, (a or b).replace("&amp;", "&"))
