@@ -15,15 +15,15 @@ Messenger 网页版、客户端与短链
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 3 |
+| DOMAIN-SUFFIX | 4 |
 | PROCESS-NAME | 2 |
-| **合计** | **5** |
+| **合计** | **6** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [messenger.list](./messenger.list) | RULE-SET | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/messenger/messenger.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/messenger/messenger.list) |
+| [messenger.list](./messenger.list) | RULE-SET | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/messenger/messenger.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/messenger/messenger.list) |
 
 ## 使用
 
@@ -43,3 +43,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 数据来源
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/messenger)
+- 官方网页版：[www.messenger.com/](https://www.messenger.com/)（每周审计读取网页及其脚本里引用的域名）

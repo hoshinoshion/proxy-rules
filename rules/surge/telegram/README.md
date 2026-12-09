@@ -51,3 +51,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Telegram.list)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对）
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Telegram%20Messenger%20LLP.json)
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
+- 官方网页版：[web.telegram.org/k/](https://web.telegram.org/k/)（每周审计读取网页及其脚本里引用的域名）

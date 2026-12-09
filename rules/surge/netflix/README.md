@@ -53,3 +53,5 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Netflix%2C%20Inc..json)
 - 官方：[Netflix 给 ISP 的说明](https://help.netflix.com/en/node/715999389577828)（Open Connect 缓存节点与 AS2906）
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
+- [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `netflix`）
+- 官方网页版：[www.netflix.com/](https://www.netflix.com/)（每周审计读取网页及其脚本里引用的域名）

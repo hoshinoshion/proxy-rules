@@ -12,7 +12,7 @@
 | [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | 各服务的 Clash 规则（更新较少，主要用于佐证） | ACL4SSR |
 | [SukkaW/Surge](https://github.com/SukkaW/Surge) | 流媒体规则（`Source/stream.ts`，含 Netflix、Spotify） | Sukka |
 | [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar) | 按公司整理的自有域名（`entities/<公司>.json` 的 `properties`），用来发现公司名下、代理规则列表没收录的域名 | DuckDuckGo |
-| [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry)（`services.json`） | 按服务整理的域名（AdGuard Home「屏蔽服务」功能用的数据），用服务 ID 选取 | AdGuard |
+| [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry)（`services.json`） | 按服务整理的域名（AdGuard Home「屏蔽服务」功能用的数据），用服务 ID 选取。2026-12 实测它的 Meta 部分照搬了 v2fly（含几百个品牌保护域名），所以算 v2fly 系 | v2fly 系 |
 | 官方网页版（`extra` 的 `web` 格式） | 打开服务的官方网页，读取网页和它加载的脚本里写着的域名，用来发现新接口、新 CDN 域名 | 官方网页版 |
 | 各服务的官方资料、专门的社区列表与工具（`extra`） | 如 Telegram 官方 IP 列表、Discord 官方 API 文档、特斯拉官方 SDK、AdGuard 屏蔽服务列表、动画疯下载器、蔚蓝档案的资源下载器和私服抓包转发列表，见各规则的 `extra` | 按 `family` 分组 |
 | [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)、[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)、v2fly `category-ads-all` | 核对广告规则 | 各自一组 |
@@ -20,7 +20,7 @@
 | 权威 DNS（NS 记录）、[RDAP](https://rdap.org)（WHOIS 的新标准） | 单一来源域名的归属验证：NS 设在本服务自家 DNS 上，或注册人是本服务的公司 | — |
 | Cloudflare、Google 的 DNS-over-HTTPS；国内的阿里 DNS、腾讯 DNSPod | DNS 存活检查（海外解析不到时用国内解析器交叉确认） | — |
 
-**来源组**：MetaCubeX 的 geosite 由 v2fly 编译而来，blackmatrix7 也合并了 v2fly 的数据，三者实际上高度重合，所以交叉对比时算作**同一票**。否则 v2fly 里几百个 Facebook 品牌保护域名（如 `facebok.com`）会因为被抄录了几次而显得「多个来源都认可」。
+**来源组**：MetaCubeX 的 geosite 由 v2fly 编译而来，blackmatrix7 也合并了 v2fly 的数据，三者实际上高度重合，AdGuard 屏蔽服务列表的 Meta 部分也是照搬 v2fly，所以交叉对比时算作**同一票**。另外，拼写变体（如 `facbook.com`）即使多个来源组都收录也不直接加入，一律交给单一来源验证排除。否则 v2fly 里几百个 Facebook 品牌保护域名（如 `facebok.com`）会因为被抄录了几次而显得「多个来源都认可」。
 
 每个规则对应哪些上游文件，写在 [`data/audit/upstreams.json`](../data/audit/upstreams.json)：
 

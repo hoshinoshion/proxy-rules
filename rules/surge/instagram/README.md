@@ -46,3 +46,5 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/instagram)（人工筛选）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Instagram)
 - Edits 包名 com.instagram.basel：[APKMirror「Edits, an Instagram app」](https://www.apkmirror.com/apk/instagram/edits-an-instagram-app/)
+- [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `instagram`）
+- 官方网页版：[www.instagram.com/](https://www.instagram.com/)（每周审计读取网页及其脚本里引用的域名）

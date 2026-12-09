@@ -235,8 +235,11 @@ def fetch_families(cfg: dict, f: Finding) -> dict[str, RuleSet]:
 
 
 def compare(sid: str, cfg: dict, own: build.Service, ours: RuleSet, others: list[RuleSet],
-            ignore: set[str], claimed: set[str], f: Finding, reviewed: dict[str, set[str]] | None = None) -> None:
+            ignore: set[str], claimed: set[str], f: Finding, psl: PSL, family_rs: list[RuleSet],
+            reviewed: dict[str, set[str]] | None = None) -> None:
     reviewed = reviewed or {}
+    brands = cfg.get("brands", [])
+    labels = {(psl.registrable(h, icann_only=True) or h).split(".")[0] for h in ours.hosts()}
     fams = fetch_families(cfg, f)
     if not fams:
         return
@@ -258,11 +261,16 @@ def compare(sid: str, cfg: dict, own: build.Service, ours: RuleSet, others: list
         if any(o.matches(h) for o in others) or h in claimed:
             f.elsewhere += 1  # 已在其他规则中，或已作为子规则的候选处理过（合集不重复提议）
             continue
-        claimed.add(h)
         support = sorted(k for k, r in fams.items() if r.matches(h))
+        # 只在官方网页版里出现、已在同一合集的其他规则里的（如 Instagram 网页引用的 meta.com 已在 Meta 合集），不再提议
+        if set(support) <= f.quiet_families and any(r.matches(h) for r in family_rs):
+            f.elsewhere += 1
+            continue
+        claimed.add(h)
         as_suffix = sum(1 for k in support if fams[k].match_suffix(h))
         kind = "suffix" if as_suffix * 2 >= len(support) else "domain"
-        if len(support) >= min_votes:
+        # 拼写变体即使多个来源都收录也不直接加入（上游常互相抄录品牌保护域名），交给单一来源验证排除
+        if len(support) >= min_votes and lookalike(h, brands, psl, labels) != "typo":
             f.add.append((kind, h, support))
             if kind == "suffix":
                 added.add(h)
@@ -787,7 +795,8 @@ def main() -> int:
         if cfg.get("sources") or cfg.get("extra"):
             related = {sid, *resolved[sid].includes, *resolved[sid].included_by}
             others = [r for s, r in rulesets.items() if s not in related and s != "ads"]
-            compare(sid, cfg, own[sid], rulesets[sid], others, ign, claimed, f, reviewed)
+            fam_rs = [rulesets[s] for s in related if s != sid]
+            compare(sid, cfg, own[sid], rulesets[sid], others, ign, claimed, f, psl, fam_rs, reviewed)
         print(f"{sid}: +{len(f.add)} 单来源 {len(f.weak)} 错误 {len(f.errors)}", file=sys.stderr)
     t = lap("多来源对比", t)
 

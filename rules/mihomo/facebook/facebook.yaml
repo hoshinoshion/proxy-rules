@@ -1,9 +1,9 @@
 # NAME: Facebook
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: messenger
-# DOMAIN-SUFFIX: 22
+# DOMAIN-SUFFIX: 23
 # PROCESS-NAME: 6
-# TOTAL: 28
+# TOTAL: 29
 payload:
   - DOMAIN-SUFFIX,facebook.com
   - DOMAIN-SUFFIX,facebook.net
@@ -27,6 +27,7 @@ payload:
   - DOMAIN-SUFFIX,messenger.com
   - DOMAIN-SUFFIX,fbmessenger.com
   - DOMAIN-SUFFIX,m.me
+  - DOMAIN-SUFFIX,msngr.com
   - PROCESS-NAME,com.facebook.katana
   - PROCESS-NAME,com.facebook.lite
   - PROCESS-NAME,com.facebook.pages.app

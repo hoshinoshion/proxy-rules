@@ -7,6 +7,8 @@
 @note: 语音、视频通话可能直接连接 Meta 服务器 IP，只用域名规则时通话偶尔会走直连；需要 IP 规则请使用 Meta 合集。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/whatsapp)
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Whatsapp)
+@source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `whatsapp`）
+@source: 官方网页版：[web.whatsapp.com/](https://web.whatsapp.com/)（每周审计读取网页及其脚本里引用的域名）
 
 suffix,whatsapp.com
 suffix,whatsapp.net
@@ -14,6 +16,9 @@ suffix,whatsapp.biz
 suffix,wa.me
 suffix,whatsappbrand.com
 domain,graph.facebook.com
+
+# 外链跳转（WhatsApp 网页版点击外部链接时经过，CNAME 到 mmx-ds.cdn.whatsapp.net）
+domain,l.wl.co
 
 # 进程（Android 包名 / Windows / macOS）
 process,com.whatsapp

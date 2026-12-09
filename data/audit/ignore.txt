@@ -117,7 +117,7 @@ spotify,megaphone-staging.fm  # Megaphone 测试环境
 spotify,megaphone.cloud  # Megaphone 内部域名；子域名已复查：developers（2026-12）
 
 # 蔚蓝档案：社区来源里的非本服专用域名
-blue-archive-jp,yo-star.com  # Yostar 公司官网，旗下多款游戏共用；子域名已复查：auth（2026-12）
+blue-archive-jp,yo-star.com  # Yostar 公司官网，旗下多款游戏共用；子域名已复查：auth、webusstatic（2026-12）
 blue-archive-jp,jp-sdk-api.bluearchive.help  # 社区翻译项目自建的代理，不是官方服务器
 blue-archive-global,nxm-asia-bagl.nexon.com  # 抓包教程中的示例地区，实测不存在
 blue-archive-global,nxm-global-bagl.nexon.com  # 同上
@@ -170,3 +170,5 @@ tiktok,musical.ly  # 关键词：已用 suffix,musical.ly 代替
 douyin,toutiao.com  # 今日头条，字节跳动的另一个产品；不复查
 douyin,ixigua.com  # 西瓜视频，另一个产品；不复查
 douyin,ixiguavideo.com  # 同上；不复查
+instagram,awstrack.me  # Amazon SES 邮件点击追踪，第三方共用；不复查
+instagram,cec.gov.tw  # 台湾中选会，Instagram 网页里的选举信息链接，不是 Instagram 的服务；不复查

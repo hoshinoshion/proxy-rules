@@ -15,17 +15,17 @@ WhatsApp 消息、通话、媒体文件与网页版
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 1 |
+| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 5 |
 | PROCESS-NAME | 4 |
-| **合计** | **10** |
+| **合计** | **11** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [whatsapp.yaml](./whatsapp.yaml) | classical | 10 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/whatsapp/whatsapp.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/whatsapp/whatsapp.yaml) |
-| [whatsapp_domain.txt](./whatsapp_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/whatsapp/whatsapp_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/whatsapp/whatsapp_domain.txt) |
+| [whatsapp.yaml](./whatsapp.yaml) | classical | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/whatsapp/whatsapp.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/whatsapp/whatsapp.yaml) |
+| [whatsapp_domain.txt](./whatsapp_domain.txt) | domain | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/whatsapp/whatsapp_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/whatsapp/whatsapp_domain.txt) |
 
 ## 使用
 
@@ -74,3 +74,5 @@ rules:
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/whatsapp)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Whatsapp)
+- [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `whatsapp`）
+- 官方网页版：[web.whatsapp.com/](https://web.whatsapp.com/)（每周审计读取网页及其脚本里引用的域名）

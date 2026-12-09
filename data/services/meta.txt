@@ -24,6 +24,19 @@ suffix,atmeta.com
 suffix,facebookwork.com
 suffix,workplace.com
 
+# Meta 企业 / 招聘 / 商务与员工工具（2026-12 从官方网页版发现，CNAME 或 IP 均在 Meta 自有网络）
+suffix,metacareers.com
+suffix,facebookrecruiting.com
+suffix,metaenterprise.com
+suffix,facebookenterprise.com
+suffix,metabusinessagent.com
+suffix,commercepartnerhub.com
+suffix,internalfb.com
+suffix,internalmeta.com
+
+# Discover（Meta 的免费上网服务，0.discoverapp.com 指向 Meta 服务器）
+suffix,discoverapp.com
+
 # Meta 开发者服务（Wit.ai 自然语言接口，服务器在 Meta 自有网络）
 suffix,wit.ai
 

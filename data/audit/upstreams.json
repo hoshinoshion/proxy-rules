@@ -178,7 +178,7 @@
           "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
           "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
           "format": "text",
-          "family": "adguard-services",
+          "family": "v2fly",
           "match": "(^|\\.)(meta\\.ai|muse\\.ai)$|^ai\\.meta\\.com$"
         },
         {
@@ -212,7 +212,7 @@
           "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
           "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
           "format": "text",
-          "family": "adguard-services",
+          "family": "v2fly",
           "match": "(^|\\.)muse\\.ai$"
         },
         {
@@ -383,7 +383,7 @@
           "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
           "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
           "format": "text",
-          "family": "adguard-services",
+          "family": "v2fly",
           "match": "(^|\\.)(telegram\\.[a-z]+|t\\.me|tx\\.me|telegra\\.ph|graph\\.org|telesco\\.pe|tdesktop\\.com|tg\\.dev|usercontent\\.dev|comments\\.app|contest\\.com|quiz\\.directory|telega\\.one|(cdn-)?telegram-?cdn\\.org|cdn-telegram\\.org|fragment\\.com)$"
         },
         {
@@ -430,7 +430,7 @@
           "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
           "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
           "format": "text",
-          "family": "adguard-services",
+          "family": "v2fly",
           "match": "discord|airhorn|bigbeans|watchanimeattheoffice|hammerandchisel"
         },
         {
@@ -488,7 +488,7 @@
           "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
           "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
           "format": "text",
-          "family": "adguard-services",
+          "family": "v2fly",
           "match": "tiktok|musical\\.ly|muscdn|ttlivecdn|ibyteimg|ibytedtos|ipstatp|isnssdk|byteoversea|bytedapm|ttwstatic"
         },
         {
@@ -527,7 +527,7 @@
           "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
           "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
           "format": "text",
-          "family": "adguard-services",
+          "family": "v2fly",
           "match": "douyin|huoshan|amemv|^(snssdk|pstatp|byteimg|bytecdn|zijieapi|bytegoofy|bytescm)\\.(com|cn)$"
         },
         {

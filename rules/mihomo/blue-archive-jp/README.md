@@ -73,3 +73,4 @@ rules:
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/bluearchive)
 - 社区私服与资源工具抓包记录（[BanterSR/ci](https://github.com/BanterSR/ci/blob/main/BaPs/README.md)、[respectZ/blue-archive-viewer](https://github.com/respectZ/blue-archive-viewer)、[BA-SDKURL](https://github.com/BlueArchive-Translation/BA-SDKURL)、[arisu-archive/assets-dumper](https://github.com/arisu-archive/assets-dumper)）
 - 专门的分流规则：[jldxnb/openclash-rules](https://github.com/jldxnb/openclash-rules/blob/main/rules/BlueArchive.list)
+- 官方网页版：[bluearchive.jp/](https://bluearchive.jp/)（每周审计读取网页及其脚本里引用的域名）

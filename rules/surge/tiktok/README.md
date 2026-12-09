@@ -50,3 +50,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/TikTok)（人工筛选：其中的 `snssdk.com` 是国内接口、`capcut.com`、`trae.ai`、`marscode.com` 是其他产品，未收）
 - [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（只取海外部分：它的 tiktok 条目混入了抖音和国内基础设施）
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/ByteDance%20Ltd..json)（ByteDance 实体，只取 TikTok 和海外基础设施部分）
+- 官方网页版：[www.tiktok.com/explore](https://www.tiktok.com/explore)（每周审计读取网页及其脚本里引用的域名）

@@ -369,8 +369,9 @@ SOURCES = {
     "ddg": dict(family="ddg", title="DuckDuckGo Tracker Radar",
                 url="https://github.com/duckduckgo/tracker-radar/blob/main/entities/{name}.json",
                 load=load_ddg_entity),
-    # AdGuard 家长控制 / 屏蔽服务列表，按服务整理（与 extra 里按正则筛选 services.json 的用法同属一组）
-    "adguard-services": dict(family="adguard-services", title="AdGuard 屏蔽服务列表",
+    # AdGuard 家长控制 / 屏蔽服务列表，按服务整理。2026-12 实测其 Facebook / Instagram / WhatsApp 部分照搬了 v2fly
+    # （包括几百个品牌保护、拼写变体域名），所以算 v2fly 同一组，只提供候选、不单独投票（extra 里按正则筛选 services.json 的也一样）
+    "adguard-services": dict(family="v2fly", title="AdGuard 屏蔽服务列表",
                              url="https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
                              load=load_adguard_service),
     # 以下为广告规则的核对来源（整份列表，不按服务区分）

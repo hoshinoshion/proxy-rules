@@ -5,6 +5,7 @@
 @url: https://www.meta.com/quest/
 @note: Quest 使用 Meta 账号登录，部分账号页面在 `meta.com` 的其他子域上；遇到登录问题请使用 Meta 合集。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/oculus)（人工筛选）
+@source: 官方网页版：[www.meta.com/quest/](https://www.meta.com/quest/)（每周审计读取网页及其脚本里引用的域名）
 
 suffix,oculus.com
 suffix,oculuscdn.com
