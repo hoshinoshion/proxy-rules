@@ -24,7 +24,7 @@
 | --- | --- | --- | --- |
 | [Disney+](./disney-plus/) | Disney+ 网页、App 接口与视频 CDN（Disney Streaming / BAMTech 基础设施） | 7 | [disney-plus.yaml](./disney-plus/disney-plus.yaml) · [disney-plus_domain.txt](./disney-plus/disney-plus_domain.txt) |
 | [DMM](./dmm/) | DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，以及 FANZA（`dmm.co.jp`）；共用 DMM 账号 | 6 | [dmm.yaml](./dmm/dmm.yaml) · [dmm_domain.txt](./dmm/dmm_domain.txt) |
-| [HBO Max](./hbo-max/) | HBO Max（2023～2025 年间叫 Max）网页、App 接口与视频 CDN，含 HBO 官网 | 11 | [hbo-max.yaml](./hbo-max/hbo-max.yaml) · [hbo-max_domain.txt](./hbo-max/hbo-max_domain.txt) |
+| [HBO Max](./hbo-max/) | HBO Max（2023～2025 年间叫 Max）网页、App 接口与视频 CDN，含 HBO 官网 | 28 | [hbo-max.yaml](./hbo-max/hbo-max.yaml) · [hbo-max_domain.txt](./hbo-max/hbo-max_domain.txt) |
 | [Hulu（日本）](./hulu-jp/) | 日本 Hulu（日本电视台旗下 HJ Holdings 运营）网页、App 接口与视频平台 | 6 | [hulu-jp.yaml](./hulu-jp/hulu-jp.yaml) · [hulu-jp_domain.txt](./hulu-jp/hulu-jp_domain.txt) |
 | [Hulu（美国）](./hulu/) | 美国 Hulu（迪士尼旗下）网页、App 接口、图片与视频 CDN，含 Hulu + Live TV | 11 | [hulu.yaml](./hulu/hulu.yaml) · [hulu_domain.txt](./hulu/hulu_domain.txt) |
 | [Netflix](./netflix/) | Netflix 网页、客户端、API 与 Open Connect 视频 CDN | 55 | [netflix.yaml](./netflix/netflix.yaml) · [netflix_domain.txt](./netflix/netflix_domain.txt) · [netflix_ipcidr.txt](./netflix/netflix_ipcidr.txt) |
