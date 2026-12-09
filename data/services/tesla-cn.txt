@@ -1,0 +1,19 @@
+# 特斯拉 中国
+@name: 特斯拉 中国
+@category: 其他
+@desc: 特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区
+@url: https://www.tesla.cn
+@note: 中国大陆账号的 App、登录（`auth.tesla.cn`）和车辆接口（`*.vn.cloud.tesla.cn`）都在这里，**一般设为直连**。国际站见「特斯拉」规则，两个规则没有重叠的域名。
+@note: 中国区 Tesla App 和国际版是同一个 App，按登录的账号区域连接不同的服务器，所以没有单独的进程规则。
+@source: 官方：[teslamotors/vehicle-command](https://github.com/teslamotors/vehicle-command)（SDK 信任 `tesla.cn`，中国区 Fleet API 为 `fleet-api.prd.cn.vn.cloud.tesla.cn`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/tesla)（带 `@cn` 的部分）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Tesla)
+
+# 官网 / 账号 / App 与车辆接口
+suffix,tesla.cn
+suffix,tesla.com.cn
+suffix,teslamotors.cn
+suffix,teslamotors.com.cn
+
+# 图片 / 视频素材 CDN（THRON 中国区上的特斯拉专用主机）
+suffix,tesla-cdn.thron.cn

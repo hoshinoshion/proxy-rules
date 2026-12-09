@@ -1,0 +1,15 @@
+# NAME: 特斯拉
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 8
+# PROCESS-NAME: 1
+# TOTAL: 9
+payload:
+  - DOMAIN-SUFFIX,tesla.com
+  - DOMAIN-SUFFIX,teslamotors.com
+  - DOMAIN-SUFFIX,ts.la
+  - DOMAIN-SUFFIX,tesla.services
+  - DOMAIN-SUFFIX,teslaenergy.services
+  - DOMAIN-SUFFIX,teslazta.net
+  - DOMAIN-SUFFIX,solarcity.com
+  - DOMAIN-SUFFIX,tesla-cdn.thron.com
+  - PROCESS-NAME,com.teslamotors.tesla

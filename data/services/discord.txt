@@ -1,0 +1,65 @@
+# Discord
+@name: Discord
+@category: 社交
+@desc: Discord 网页、客户端、API、Gateway、CDN、语音服务器与 Activities
+@url: https://discord.com
+@note: 语音 / 视频通话走 UDP，连的是 Discord 自有的 `66.22.192.0/18` 网段（RIPE 登记在 Discord Inc. 名下，由 i3D.net 等托管商代为宣告，所以没有 Discord 自己的 ASN 可用）。**语音要稳定，请用带 IP 的规则**，并确认代理节点支持 UDP。
+@note: Discord 的网页和 API 在 Cloudflare 上、部分语音节点在 Google Cloud 上，这些 IP 是多家网站共用的，没有收录，只能靠域名匹配。
+@note: 收录了 Discord 自己做的小游戏 / 机器人站点（`airhornbot.com`、`watchanimeattheoffice.com` 等）和附件上传用的 Google Cloud Storage 存储桶主机名。
+@source: 官方：[discord/discord-api-docs](https://github.com/discord/discord-api-docs/blob/main/developers/reference.mdx)（API、CDN、Gateway 主机名）；IP 段：[RIPE 登记信息](https://rdap.db.ripe.net/ip/66.22.192.0/18)（US-DISCORD1，Discord Inc.）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/discord)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Discord)
+@source: [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Discord.list)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对）
+@source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Discord%2C%20Inc..json)
+
+# 主站 / API / Gateway / 邀请链接
+suffix,discord.com
+suffix,discord.gg
+suffix,discord.co
+suffix,discord.app
+suffix,discordapp.com
+suffix,discordapp.io
+suffix,dis.gd
+suffix,discord.new
+suffix,discord.dev
+suffix,discord.design
+suffix,discord.tools
+suffix,discordstatus.com
+
+# CDN / 媒体 / 语音
+suffix,discordapp.net
+suffix,discordcdn.com
+suffix,discord.media
+domain,discord-attachments-uploads-prd.storage.googleapis.com
+domain,discordapp.page.link
+
+# Activities（内嵌小游戏、应用）
+suffix,discordsays.com
+suffix,discord-activities.com
+suffix,discordactivities.com
+suffix,discordpartygames.com
+
+# 礼物 / 商店 / 周边
+suffix,discord.gift
+suffix,discord.gifts
+suffix,discord.store
+suffix,discordmerch.com
+
+# Discord 自己做的机器人 / 小站点
+suffix,airhorn.solutions
+suffix,airhornbot.com
+suffix,bigbeans.solutions
+suffix,watchanimeattheoffice.com
+
+# 帮助中心（Zendesk 上的 Discord 专用实例）
+domain,hammerandchisel.ssl.zendesk.com
+
+# IP：Discord Inc. 自有网段（语音服务器）
+ip-cidr,66.22.192.0/18
+
+# 进程
+process,com.discord
+process,Discord
+process,Discord.exe
+process,DiscordPTB.exe
+process,DiscordCanary.exe

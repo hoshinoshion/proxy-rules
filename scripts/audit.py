@@ -74,6 +74,7 @@ class Finding:
     elsewhere: int = 0
     keywords: list[tuple[str, list[str]]] = field(default_factory=list)
     nets: list[tuple[str, list[str]]] = field(default_factory=list)
+    official_nets: list[tuple[str, str]] = field(default_factory=list)       # 官方 IP 列表里有、本规则没覆盖的网段 (网段, 来源)
     ours_only: list[str] = field(default_factory=list)
     unlisted: list[str] = field(default_factory=list)                         # 广告：上游都没收录
     crtsh: list[tuple[str, int, list[str]]] = field(default_factory=list)
@@ -167,6 +168,7 @@ def recheck_ignore(entries: list[IgnoreEntry], psl: PSL, rules: list[RuleSet]) -
     todo = [e for e in entries
             if psl.registrable(e.value, icann_only=True) == e.value  # 只查可注册域名，具体主机名不需要
             and e.value not in own_hosts.get(e.svc, set())            # 现有条目写进忽略清单表示「保留」，不是排除
+            and "不复查" not in e.reason                               # 明确是其他产品 / 多方共用的域名，子域名在用是正常的
             and not any(r.matches(e.value) for r in rules)]           # 已被其他规则收录（如 meta.com 在 Meta 合集里）
     seen: dict[str, list[str]] = {}
     out = []
@@ -197,11 +199,13 @@ def load_services() -> tuple[dict[str, build.Service], dict[str, build.Service]]
 
 def fetch_families(cfg: dict, f: Finding) -> dict[str, RuleSet]:
     fams: dict[str, RuleSet] = {}
-    jobs = [(SOURCES[key]["title"], name, SOURCES[key]["family"], lambda k=key, n=name: SOURCES[k]["load"](n))
+    jobs = [(SOURCES[key]["title"], name, SOURCES[key]["family"], lambda k=key, n=name: SOURCES[k]["load"](n), False)
             for key, name in cfg.get("sources", {}).items()]
     # extra：该服务专门的社区列表、官方文档、抓包记录等，任意 URL，见 docs/audit.md
-    jobs += [(x["title"], x["url"], x.get("family", x["title"]), lambda x=x: load_extra(x)) for x in cfg.get("extra", [])]
-    for title, name, family, load in jobs:
+    # official_ip: true 表示这是服务官方发布的 IP 列表，其中本规则没覆盖的网段会写进 PR 报告（其他来源的 IP 只列在运行摘要里）
+    jobs += [(x["title"], x["url"], x.get("family", x["title"]), lambda x=x: load_extra(x), x.get("official_ip", False))
+             for x in cfg.get("extra", [])]
+    for title, name, family, load, official in jobs:
         try:
             rs = load()
         except (FetchError, Exception) as e:  # 单个来源失败不影响其他来源
@@ -213,6 +217,8 @@ def fetch_families(cfg: dict, f: Finding) -> dict[str, RuleSet]:
         fam.suffix |= rs.suffix
         fam.keyword |= rs.keyword
         fam.nets += rs.nets
+        if official:
+            f.official_nets += [(n, title) for n in rs.nets]
     return fams
 
 
@@ -261,6 +267,8 @@ def compare(sid: str, cfg: dict, own: build.Service, ours: RuleSet, others: list
             if not any(n.version == o.version and n.subnet_of(o) for o in our_nets):
                 seen_nets[str(n)].append(name)
     f.nets = sorted(seen_nets.items()) if our_nets else []  # 本规则不含 IP（如 Facebook 的 IP 在 Meta 合集里）时不比较
+    f.official_nets = sorted({(str(n), t) for n, t in f.official_nets
+                              if not any(n.version == o.version and n.subnet_of(o) for o in our_nets)})
 
     for kind in ("domain", "suffix"):
         for h in getattr(own, kind):
@@ -673,6 +681,9 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
             body += ["**证书透明日志发现的候选域名**（只报告，不自动加入；确认属于该服务后手动加入，否则加进 `data/audit/ignore.txt`）：", ""]
             body += cap([f"- `{r}`" + (f"：{c} 张证书，如 {'、'.join(f'`{e}`' for e in ex)}" if full else "")
                          for r, c, ex in f.crtsh]) + [""]
+        if f.official_nets:
+            body += ["**官方 IP 列表里有、本规则没覆盖的网段**（官方新增了网段，或所属 ASN 还没宣告；确认后以 `ip-cidr,<网段>` 加进源文件）：", ""]
+            body += [f"- `{n}`（{t}）" for n, t in f.official_nets] + [""]
         if f.ignored_subs:
             body += ["**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；"
                      "无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：", ""]

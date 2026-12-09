@@ -1,0 +1,6 @@
+# AS62014 TELEGRAM - Telegram Messenger Inc
+# 由 scripts/update_asn.py 自动生成，请勿手动编辑
+91.108.16.0/22
+91.108.56.0/23
+149.154.168.0/22
+2001:b28:f23f::/48

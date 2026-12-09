@@ -10,10 +10,11 @@
 目前有：
 
 - **广告**：精简广告拦截（配合 `REJECT` 使用）
-- **流媒体**：Netflix
+- **流媒体**：Netflix、巴哈姆特（动画疯）
 - **音乐**：Spotify
-- **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Muse、Quest
+- **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Muse、Quest、Telegram、Discord、TikTok、抖音
 - **游戏**：蔚蓝档案 日服、蔚蓝档案 国际服
+- **其他**：特斯拉（国际）、特斯拉 中国
 
 完整列表按分类列在上面两个总览页里。
 
@@ -157,7 +158,7 @@ rules/                     # 生成产物（勿手改）
 
 - 域名：[v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)、[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR)、[SukkaW/Surge](https://github.com/SukkaW/Surge)，多来源交叉对比、人工核对后整理
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar)（按公司整理的自有域名）
-- 各服务的官方文档、专门的社区列表与工具：写在每个规则的 README「数据来源」里
+- 各服务的官方资料（如 Telegram 官方 IP 列表、Discord API 文档、特斯拉官方 SDK）、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry)、专门的社区列表与工具：写在每个规则的 README「数据来源」里
 - 广告规则核对：[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)、[Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
 - 新域名发现：[crt.sh](https://crt.sh) 证书透明日志（备用 [Cert Spotter](https://sslmate.com/ct_search_api/)）、用户提供的请求日志
 - 域名存活：Cloudflare / Google DNS-over-HTTPS，海外查不到时用阿里 DNS / 腾讯 DNSPod 的 DoH 交叉确认
