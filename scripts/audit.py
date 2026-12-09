@@ -448,6 +448,10 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
             f.pending.append((kind, h, src, f"{ev}，但首页只是跳转到 {tgt}，可能是品牌保护域名"))
         elif shared:
             f.pending.append((kind, h, src, f"{ev}，但该 IP 上有 {ip_count[ev.split()[1]]} 个同类域名，可能是品牌保护服务器"))
+        elif set(src) <= f.quiet_families:
+            # 只在官方网页版里出现的：归属确认了，但网页会引用同一家公司的其他产品（如 Instagram 页面里的 metacareers.com），
+            # 自动加进当前规则可能放错地方，所以列入待你决定
+            f.pending.append((kind, h, src, f"{ev}；只在官方网页版里出现，请确认是否需要、放进哪个规则"))
         else:
             f.verified.append((kind, h, src, ev))
 
