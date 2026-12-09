@@ -59,6 +59,8 @@ rules:
   - RULE-SET,ads-domain,REJECT
 ```
 
+- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+
 ## 注意事项
 
 - 取舍原则：只收录「整个域名只用于投放广告」的广告平台，按域名整体拦截，共七十多条，对匹配性能几乎没有影响。不收录 Google Analytics、Google Tag Manager、Firebase、友盟、AppsFlyer、Adjust 等统计 / 归因服务，拦截它们容易导致网页白屏、App 登录或深度链接失效。

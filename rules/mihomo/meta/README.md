@@ -8,7 +8,7 @@ Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、M
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://about.meta.com |
-| 包含 | [Facebook](../facebook/)、[Instagram](../instagram/)、[WhatsApp](../whatsapp/)、[Threads](../threads/)、[Meta AI](../meta-ai/)、[Quest](../quest/) |
+| 包含 | [Facebook](../facebook/)、[Instagram](../instagram/)、[WhatsApp](../whatsapp/)、[Threads](../threads/)、[Meta AI](../meta-ai/)、[Quest](../quest/)、[Messenger](../messenger/) |
 | ASN | AS32934、AS63293、AS54115 |
 | 源文件 | [`data/services/meta.txt`](../../../data/services/meta.txt) |
 
@@ -71,6 +71,9 @@ rules:
   - RULE-SET,meta-domain,Meta
   - RULE-SET,meta-ipcidr,Meta,no-resolve
 ```
+
+- 示例里的 `Meta` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 

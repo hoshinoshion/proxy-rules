@@ -32,7 +32,9 @@ Instagram 网页、客户端、API 与图片视频 CDN
 RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/instagram/instagram.list,Instagram
 ```
 
-> 已使用 Meta 规则时无需再添加本规则。
+- 示例里的 `Instagram` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+- 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前即可。
 
 ## 注意事项
 

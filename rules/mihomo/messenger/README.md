@@ -8,7 +8,7 @@ Messenger 网页版、客户端与短链
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.messenger.com |
-| 被包含于 | [Facebook](../facebook/) |
+| 被包含于 | [Facebook](../facebook/)、[Meta](../meta/) |
 | 源文件 | [`data/services/messenger.txt`](../../../data/services/messenger.txt) |
 
 ## 规则统计
@@ -60,7 +60,9 @@ rules:
   - RULE-SET,messenger-domain,Messenger
 ```
 
-> 已使用 Facebook 规则时无需再添加本规则。
+- 示例里的 `Messenger` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+- 已使用 Facebook 或 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Facebook 或 Meta 之前即可。
 
 ## 注意事项
 

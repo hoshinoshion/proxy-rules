@@ -32,6 +32,9 @@ Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游
 RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/blue-archive-jp/blue-archive-jp.list,蔚蓝档案 日服
 ```
 
+- 示例里的 `蔚蓝档案 日服` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+
 ## 注意事项
 
 - 只收日服专用域名。登录用的 `jp-sdk-api.yostarplat.com` 是 Yostar 日服账号平台的公共接口，Yostar 旗下其他日服游戏也会用到；没有收 `yostarplat.com`、`yostar.co.jp` 整个域名，避免把其他 Yostar 游戏也带进来。

@@ -60,6 +60,9 @@ rules:
   - RULE-SET,blue-archive-global-domain,蔚蓝档案 国际服
 ```
 
+- 示例里的 `蔚蓝档案 国际服` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+
 ## 注意事项
 
 - 游戏服务器按地区分为 `nxm-<地区>-bagl.nexon.com`，这里逐个列出已知的地区；如果 Nexon 新开地区，会先由每周审计或请求日志补上。
