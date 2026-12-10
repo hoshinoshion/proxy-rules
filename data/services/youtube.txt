@@ -46,6 +46,7 @@ suffix,youtubego.id
 suffix,youtubego.in
 suffix,youtubekids.com
 suffix,youtubemobilesupport.com
+suffix,gamesnacks.com  # YouTube Playables（小游戏）的游戏托管域名，YouTube 网页版直接引用
 
 # 各国家 / 地区域名
 suffix,youtube.co.ae

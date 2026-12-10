@@ -1,0 +1,59 @@
+# NAME: Gemini
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 17
+# DOMAIN-SUFFIX: 37
+# TOTAL: 54
+geminiweb-pa.clients.google.com
+geminiweb-pa.clients6.google.com
+appsgenaiserver-pa.clients.google.com
+appsgenaiserver-pa.clients6.google.com
+appsgenaiserver-pa.googleapis.com
+ai.google.dev
+alkalicore-pa.clients6.google.com
+alkalimakersuite-pa.clients6.google.com
+webchannel-alkalimakersuite-pa.clients6.google.com
+cloudaicompanion.googleapis.com
+cloudcode-pa.googleapis.com
+daily-cloudcode-pa.googleapis.com
+daily-cloudcode-pa.sandbox.googleapis.com
+notebooklm.googleapis.com
+notebooklm-pa.googleapis.com
+antigravity.googleapis.com
+antigravity-pa.googleapis.com
++.gemini.google
++.gemini.google.com
++.bard.google.com
++.gemini.gstatic.com
++.secgemini.google
++.robinfrontend-pa.googleapis.com
++.proactivebackend-pa.googleapis.com
++.geller-pa.googleapis.com
++.generativelanguage.googleapis.com
++.ai.studio
++.aistudio.google.com
++.makersuite.google.com
++.generativeai.google
++.aicode.googleapis.com
++.aida.googleapis.com
++.notebooklm.google
++.notebooklm.google.com
++.notebook.google
++.notebook.google.com
++.labstailwind.pa.googleapis.com
++.antigravity.google
++.antigravity.google.com
++.antigravity-unleash.goog
++.jules.google
++.jules.google.com
++.labs.google
++.labs.google.com
++.flow.google
++.flow.google.com
++.aisandbox-pa.googleapis.com
++.opal.google
++.opal.google.com
++.stitch.withgoogle.com
++.ai.google
++.deepmind.com
++.deepmind.google
++.gemma.ai

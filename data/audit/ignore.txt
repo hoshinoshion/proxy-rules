@@ -327,3 +327,26 @@ youtube,gvt1.com  # Google 下载 CDN（Chrome / Play 更新），各产品共�
 youtube,gvt2.com  # 同上；不复查
 youtube,video.google.com  # Google 视频旧站 / Drive 视频，Google 共用；不复查
 gemini,apis.google.com  # Google 登录、通用 JS 接口，所有产品共用；不复查
+
+# Google：2026-12 首次审计排除
+google,ggpht.cn  # 中国大陆专用；不复查
+google,googleadsserving.cn  # 中国大陆专用；不复查
+google,doubleclick.cn  # 中国大陆专用；不复查
+google,ggoogle.com  # 拼写变体（品牌保护）；不复查
+google,googlee.com  # 拼写变体（品牌保护）；不复查
+google,xn--gogl-1nd42e.com  # 拼写变体（goοglе.com，希腊字母）；不复查
+google,oasisfeng.com  # 第三方（Greenify 作者）个人网站，NS 是 Google Cloud DNS 不代表属于 Google；不复查
+google,redhotlabs.com  # 归属无法确认（只有 Google Domains 的 NS，任何客户都能用）
+google,deja.com  # 旧品牌（Google Groups 前身），只跳转到 Google 账号页
+google,neverware.com  # 旧品牌（CloudReady，已并入 ChromeOS Flex），只跳转
+google,teachparentstech.org  # 旧活动站，只跳转到 about.google
+google,accurateshooter.net  # DuckDuckGo 误归到 Google 的第三方射击论坛
+google,markerly.com  # 旧收购品牌，归属无法确认
+google,invitemedia.com  # 旧广告公司（2010 年被收购），只剩静态资源
+google,anvato.com  # 旧收购品牌（已并入 Google Cloud），归属无法确认
+google,anvato.net  # 同上
+google,getoutline.org  # Jigsaw 的 Outline VPN 官网，归属无法自动确认，也不是 Google 产品的流量
+google,shattered.io  # SHA-1 碰撞研究的展示站，非服务流量
+gemini,www.google.com  # Google 共用（SukkaW 的人机验证 URL 规则里出现）；不复查
+gemini,schema.org  # 网页标记词汇表网站，不是 Gemini；不复查
+youtube,www.google.com  # Google 共用；不复查
