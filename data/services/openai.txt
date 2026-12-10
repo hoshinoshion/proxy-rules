@@ -1,0 +1,66 @@
+# OpenAI
+@name: OpenAI
+@category: AI
+@desc: ChatGPT（网页版、App、桌面版、语音、Atlas 浏览器的 ChatGPT 功能）、Codex、Sora、OpenAI API 与开发者平台、Prism，以及 OpenAI 自有的 IP 段
+@url: https://openai.com
+@note: **请把本规则指向 OpenAI 支持的地区的节点**（中国大陆、香港等地不提供服务）：ChatGPT、Sora 和 OpenAI API 都按访问时的 IP 判断地区，不支持的地区会提示「unsupported_country_region_territory」或直接无法登录。网页、App 接口和静态资源最好走同一个节点，换出口 IP 容易触发 Cloudflare 人机验证。
+@note: 不收第三方共用服务：ChatGPT 页面还会用到 Statsig（`featuregates.org`、`statsigapi.net`、`prodregistryv2.org`，OpenAI 2025 年收购，但仍是很多网站共用的服务）、Intercom（客服）、Stripe（付款）、Sentry / Datadog（错误统计）、Cloudflare 人机验证（`challenges.cloudflare.com`）和 LiveKit 的共用服务器（`host.livekit.cloud`、`turn.livekit.cloud`）。它们在中国大陆一般能直连，不影响使用；遇到登录验证一直转圈、语音连不上时，可以让这些域名也走代理。只有 OpenAI 专用的主机（`openai-api.arkoselabs.com`、`chatgpt.livekit.cloud`、OpenAI 在 Azure / imgix 上的存储和 CDN 主机）收在本规则里。
+@note: IP 规则 = OpenAI 自己的 AS401518（`199.47.142.0/23` 等），只有 OpenAI 自己用，不含云客户。ChatGPT 和 API 的大部分入口在 Cloudflare 上，这些 IP 是多家网站共用的，没有收录，只靠域名匹配。
+@note: 进程规则只收 ChatGPT / Codex 桌面版和命令行（`codex`）、ChatGPT / Sora 安卓版，**不收 ChatGPT Atlas 浏览器**：浏览器的全部网页流量都会被它带走。Atlas 里的 ChatGPT 功能走 `chatgpt.com`，靠域名匹配就够了。
+@note: 不收 `ai.com`：它 2026 年 2 月已被 Crypto.com 创始人买下，现在是另一家公司的 AI 智能体平台，不再跳转到 ChatGPT。
+@source: 官方：OpenAI 帮助中心 [ChatGPT 网络设置建议](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps)（需要放行的域名）
+@source: 官方开源客户端：[openai/codex](https://github.com/openai/codex/blob/main/codex-rs/login/src/server.rs)（Codex 登录用的 `auth.openai.com`）、[openai/openai-python](https://github.com/openai/openai-python)（`api.openai.com`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/openai)（不收其中的第三方统计 / 问卷主机）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/OpenAI)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/OpenAi.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)、[VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/openai.list)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对；不收其中的 Statsig、Intercom、Stripe、Sentry、Auth0 等共用服务和 DigitalOcean 共用 IP）
+@source: ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS401518，登记为 OpenAI OpCo LLC）
+@source: 官方网页版：[chatgpt.com](https://chatgpt.com/)（每周审计读取网页及其脚本里引用的域名）
+
+# ChatGPT（网页版、App 接口、静态资源、用户上传文件）
+suffix,chatgpt.com
+suffix,chat.com
+suffix,oaistatic.com
+suffix,oaiusercontent.com
+suffix,oaistatsig.com
+suffix,chatgpt.site
+suffix,searchgpt.com
+
+# OpenAI 官网、API、开发者平台、登录（auth.openai.com）
+suffix,openai.com
+suffix,openai.org
+suffix,openaimerge.com
+
+# Sora
+suffix,sora.com
+
+# Prism（科研写作工具，前身是 OpenAI 收购的 Crixet）
+suffix,crixet.com
+
+# ChatGPT 语音（LiveKit 上的 OpenAI 专用主机）
+suffix,chatgpt.livekit.cloud
+
+# ChatGPT 实时推送（Azure Web PubSub，主机名带编号）
+keyword,chatgpt-async-webps-prod
+
+# 登录人机验证（Arkose Labs 给 OpenAI 的专用主机）
+domain,openai-api.arkoselabs.com
+
+# OpenAI 在 Azure / imgix 上的存储与 CDN
+domain,openaiapi-site.azureedge.net
+domain,production-openaicom-storage.azureedge.net
+domain,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
+domain,openaicomproductionae4b.blob.core.windows.net
+domain,openaiassets.blob.core.windows.net
+domain,openaicom.imgix.net
+
+# IP：OpenAI 自有 ASN
+asn,401518
+
+# 进程：ChatGPT / Codex 桌面版与命令行、安卓版
+process,ChatGPT
+process,ChatGPT.exe
+process,Codex
+process,Codex.exe
+process,codex
+process,codex.exe
+process,com.openai.chatgpt
+process,com.openai.sora

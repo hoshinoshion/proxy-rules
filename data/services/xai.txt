@@ -1,0 +1,63 @@
+# xAI
+@name: xAI
+@category: AI
+@desc: Grok 网页版与 App（grok.com）、Grok Imagine、Grokipedia、Grok Build（原 Cursor：编辑器 / Agents Window、终端版、Cursor CLI、Cloud Agents 与 Grok Bot 的云端电脑）、xAI API 与开发者控制台（api.x.ai、console.x.ai）、SpaceXAI 账号登录、xAI 官网与文档
+@url: https://x.ai
+@note: **请把本规则指向 Grok 支持的地区的节点**（中国大陆等地不提供服务）：Grok 和 xAI API 按访问时的 IP 判断地区。Grok Build（Cursor）按 `*.cursor.sh` 接口请求的 IP 判断地区，在中国大陆、香港等地调用 OpenAI、Anthropic、Google 的模型会提示「Model not available in your region」。
+@note: **和 X 的边界**：X 网页版和 X App 里的 Grok 走的是 `x.com` 上的接口，在 [X（Twitter）](../x/) 规则里，没法拆开；本规则只管独立的 Grok 网页版、Grok App 和 xAI API。`grok.x.com` 也收在本规则里，因为 X 规则的 `x.com` 后缀同样能匹配它，想让它走本规则时把本规则写在 X 规则**之前**。xAI 与 X 同属 SpaceX 旗下，但是两个不同的服务，所以分成两个规则、互不包含。
+@note: **包含 Cursor（Grok Build）**：2026 年 SpaceX 收购 Cursor 的母公司 Anysphere，Cursor 改名 Grok Build，官方文档搬到 `docs.grok.com`，登录改到 SpaceXAI 的账号系统（`accounts.spacexsi.com`，过渡期也用 `accounts.x.ai`），终端版直接调用 `grok.com` / `x.ai` 上的接口，所以并进本规则。编辑器接口、插件市场、下载仍用原来的 `cursor.sh`、`cursor.com`、`cursorapi.com`、`cursor-cdn.com`、`cursorvm.com` 域名，以及 Cursor 专用的 AWS S3（`anysphere-binaries`、`agent-stores`）和 Azure Blob 主机。不收错误统计和插件图标用的共用服务（Sentry、Vercel Blob）。
+@note: 进程规则收 Grok / Cursor 编辑器和 Cursor CLI（`cursor-agent`）、Grok 安卓版。**用进程规则时编辑器的全部流量都会走本规则**，包括装的扩展、内置浏览器预览等；终端里运行的命令是独立进程，不受影响。
+@note: 没有 IP 规则：grok.com 和 api.x.ai 在 Cloudflare 上，Cursor 的接口在 AWS 和 Cloudflare 上（官方明确不公布 IP、建议按域名放行），IP 都是多家网站共用的。xAI 自己的 AS400297 只有一个 `/24`，看不出 Grok 服务在用，暂不收录。
+@source: 官方开源客户端：[xai-org/xai-sdk-python](https://github.com/xai-org/xai-sdk-python/blob/main/src/xai_sdk/client.py)（`api.x.ai`、`management-api.x.ai`、`console.x.ai`）
+@source: 官方：[xAI 文档](https://docs.x.ai/)（现已跳转到 `docs.grok.com`）、[登录用到的域名](https://docs.grok.com/x-subscription/sign-in-domains)（`auth.grok.com`、`grokusercontent.com`、`accounts.spacexsi.com` 等）、Grok Build [网络配置](https://docs.grok.com/build/agents-window/enterprise/network-configuration)（原 cursor.com/docs/enterprise/network-configuration）、[Cursor 论坛：未写进文档的域名](https://forum.cursor.com/t/cursor-connects-to-multiple-undocumented-domains/162860)
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/xai)（`xai`、`cursor`）
+@source: [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/cursor.list)（Cursor）
+@source: [SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `grok`）、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Twitter)（`grok.com` 收在 Twitter 规则里）（交叉核对）
+@source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Twitter%2C%20Inc..json)（`grok.com`、`x.ai` 归在 Twitter, Inc. 实体下）
+@source: 官方网页版：[grok.com](https://grok.com/)、[cursor.com](https://cursor.com/)（每周审计读取网页及其脚本里引用的域名）
+
+# Grok 网页版、App 接口、静态资源（assets.grok.com）、文档（docs.grok.com）
+suffix,grok.com
+domain,grok.x.com
+
+# Grok 用户生成内容（auth.grokusercontent.com 等）
+suffix,grokusercontent.com
+
+# SpaceXAI 账号系统（Grok Build / Cursor 登录）
+suffix,spacexsi.com
+
+# xAI 官网、API、控制台、账号（accounts.x.ai）
+suffix,x.ai
+
+# Grokipedia
+suffix,grokipedia.com
+
+# 其他 xAI 域名
+suffix,grokbot.com
+
+# Grok Build（Cursor）：编辑器 AI 接口（api2~api5、repo42、gcpp 地区代理）、旧登录（authenticator.cursor.sh）、错误统计（metrics.cursor.sh）
+suffix,cursor.sh
+
+# 官网、下载（downloads.cursor.com）、Grok Build 接口（api*.cursor.com）、文档
+suffix,cursor.com
+
+# 插件市场、静态资源 CDN
+suffix,cursorapi.com
+suffix,cursor-cdn.com
+
+# Cloud Agents / Grok Bot 的云端电脑
+suffix,cursorvm.com
+
+# Cursor 专用的 AWS S3 / Azure Blob 存储
+domain,anysphere-binaries.s3.us-east-1.amazonaws.com
+domain,agent-stores.s3.us-east-1.amazonaws.com
+domain,agent-stores.s3.amazonaws.com
+domain,cursor.blob.core.windows.net
+
+# 进程：Grok 安卓版、Grok Build（Cursor）编辑器与 CLI
+process,ai.x.grok
+process,Cursor
+process,Cursor.exe
+process,cursor-agent
+process,cursor-agent.exe
+

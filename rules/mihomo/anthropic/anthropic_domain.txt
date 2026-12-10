@@ -1,0 +1,26 @@
+# NAME: Anthropic
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# ASN: AS399358
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 18
+# TOTAL: 20
+servd-anthropic-website.b-cdn.net
+claude.googleapis.com
++.claude.ai
++.claude.com
++.clau.de
++.claude.app
++.claude.new
++.claude.dev
++.claudeacademy.com
++.chatbotclaude.com
++.claudestudio.com
++.claudeusercontent.com
++.claudemcpcontent.com
++.claudemcpclient.com
++.claude.site
++.claudepages.dev
++.antspace.dev
++.anthropic.com
++.anthropic.team
++.ant.dev

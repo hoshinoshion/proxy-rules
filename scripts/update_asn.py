@@ -12,6 +12,8 @@ import ipaddress
 import json
 import sys
 import urllib.request
+
+from sources import github_auth
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,7 +38,7 @@ def referenced_asns() -> list[int]:
 
 
 def fetch_json(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": "proxy-rules-updater (+https://github.com/hoshinoshion/proxy-rules)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "proxy-rules-updater (+https://github.com/hoshinoshion/proxy-rules)", **github_auth(url)})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
@@ -107,7 +109,24 @@ def google() -> tuple[str, list]:
     return f"Google 自有服务 IP 段 = goog.json − cloud.json（goog.json syncToken {goog.get('syncToken', '?')}）", nets
 
 
-OFFICIAL_LISTS = {"google": google}
+GITHUB_META_KEYS = ("web", "api", "git", "pages", "packages", "copilot")
+GITHUB_EXCLUDE = [ipaddress.ip_network("13.107.0.0/16")]
+
+
+def github() -> tuple[str, list]:
+    """GitHub 官方 meta 接口公布的服务 IP：只取用户会连接的 web / api / git / pages / packages / copilot。
+    不取 actions（GitHub 托管 Runner 用的 Azure 大段地址，是出站 IP）、hooks / importer / dependabot（GitHub 主动外连用的 IP）。
+    https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-githubs-ip-addresses"""
+    meta = fetch_json("https://api.github.com/meta")
+    nets = [ipaddress.ip_network(p, strict=False) for k in GITHUB_META_KEYS for p in meta.get(k, [])]
+    # 13.107.0.0/16 是微软全球边缘网络的共用任播地址（copilot 里列了 13.107.5.93），多个微软服务共用，不收
+    nets = [n for n in nets if not any(n.version == x.version and n.subnet_of(x) for x in GITHUB_EXCLUDE)]
+    nets = (list(ipaddress.collapse_addresses(n for n in nets if n.version == 4))
+            + list(ipaddress.collapse_addresses(n for n in nets if n.version == 6)))
+    return f"GitHub 官方 meta 接口（api.github.com/meta）的 {' / '.join(GITHUB_META_KEYS)} 网段", nets
+
+
+OFFICIAL_LISTS = {"google": google, "github": github}
 
 
 def write_list(name: str) -> int:

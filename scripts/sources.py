@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import os
 import re
 import time
 import urllib.error
@@ -22,13 +23,19 @@ class FetchError(Exception):
     pass
 
 
+def github_auth(url: str) -> dict:
+    """api.github.com 未登录时每个 IP 每小时只有 60 次，GitHub Actions 的 runner 共用 IP 经常被限流；有 GH_TOKEN / GITHUB_TOKEN 时带上。"""
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    return {"Authorization": f"Bearer {token}"} if token and url.startswith("https://api.github.com/") else {}
+
+
 def fetch(url: str, timeout: int = 60, retries: int = 2, headers: dict | None = None) -> str:
     if url in _cache:
         return _cache[url]
     last: Exception | None = None
     for attempt in range(retries + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+            req = urllib.request.Request(url, headers={"User-Agent": UA, **github_auth(url), **(headers or {})})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 text = r.read().decode("utf-8", "replace")
             _cache[url] = text
@@ -126,7 +133,7 @@ def parse_mihomo_domain(text: str) -> RuleSet:
 def parse_ip_list(text: str) -> RuleSet:
     rs = RuleSet()
     for line in text.splitlines():
-        line = line.split("#", 1)[0].strip().lstrip("- ").strip("'\"")
+        line = line.split("#", 1)[0].strip().lstrip("- ").strip("'\"`")
         if line:
             rs.add("ip-cidr", line)
     return rs
@@ -278,6 +285,13 @@ def load_extra(item: dict) -> RuleSet:
     if item.get("format") == "web":
         return load_web(item)
     text = fetch(item["url"])
+    if section := item.get("section"):
+        # section: [开始标记, 结束标记]，只取两者之间的文本（如官方文档里「入站 IP」一节，不要「出站 IP」）
+        start = text.find(section[0])
+        if start < 0:
+            raise ValueError(f"页面里找不到 {section[0]!r}，页面结构可能变了")
+        end = text.find(section[1], start + len(section[0])) if len(section) > 1 else -1
+        text = text[start:end if end >= 0 else None]
     if item.get("format", "classical") == "text":
         return parse_text(text, item.get("match"))
     return FORMATS[item.get("format", "classical")](text)

@@ -1,0 +1,13 @@
+# NAME: GitHub Copilot
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 7
+# DOMAIN-SUFFIX: 1
+# TOTAL: 8
+copilot-proxy.githubusercontent.com
+origin-tracker.githubusercontent.com
+copilot-telemetry.githubusercontent.com
+copilot-telemetry-service.githubusercontent.com
+copilot-reports.github.com
+copilot-workspace.githubnext.com
+copilotprodattachments.blob.core.windows.net
++.githubcopilot.com

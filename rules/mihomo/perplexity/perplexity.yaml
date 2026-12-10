@@ -1,0 +1,15 @@
+# NAME: Perplexity
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 3
+# PROCESS-NAME: 3
+# TOTAL: 8
+payload:
+  - DOMAIN,pplx-res.cloudinary.com
+  - DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
+  - DOMAIN-SUFFIX,perplexity.ai
+  - DOMAIN-SUFFIX,perplexity.com
+  - DOMAIN-SUFFIX,pplx.ai
+  - PROCESS-NAME,Perplexity
+  - PROCESS-NAME,Perplexity.exe
+  - PROCESS-NAME,ai.perplexity.app.android

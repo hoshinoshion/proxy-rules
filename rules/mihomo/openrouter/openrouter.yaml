@@ -1,0 +1,6 @@
+# NAME: OpenRouter
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 1
+# TOTAL: 1
+payload:
+  - DOMAIN-SUFFIX,openrouter.ai
