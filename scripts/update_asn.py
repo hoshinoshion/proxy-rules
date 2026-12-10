@@ -116,6 +116,8 @@ def github() -> tuple[str, list]:
     https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-githubs-ip-addresses"""
     meta = fetch_json("https://api.github.com/meta")
     nets = [ipaddress.ip_network(p, strict=False) for k in GITHUB_META_KEYS for p in meta.get(k, [])]
+    for k in GITHUB_META_KEYS:
+        print(f"  github meta {k}: {len(meta.get(k, []))} 个网段：{' '.join(meta.get(k, [])[:400])}", file=sys.stderr)
     nets = (list(ipaddress.collapse_addresses(n for n in nets if n.version == 4))
             + list(ipaddress.collapse_addresses(n for n in nets if n.version == 6)))
     return f"GitHub 官方 meta 接口（api.github.com/meta）的 {' / '.join(GITHUB_META_KEYS)} 网段", nets
