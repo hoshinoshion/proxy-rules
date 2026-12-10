@@ -12,6 +12,8 @@ import ipaddress
 import json
 import sys
 import urllib.request
+
+from sources import github_auth
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,7 +38,7 @@ def referenced_asns() -> list[int]:
 
 
 def fetch_json(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": "proxy-rules-updater (+https://github.com/hoshinoshion/proxy-rules)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "proxy-rules-updater (+https://github.com/hoshinoshion/proxy-rules)", **github_auth(url)})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 

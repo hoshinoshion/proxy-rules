@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import os
 import re
 import time
 import urllib.error
@@ -22,13 +23,19 @@ class FetchError(Exception):
     pass
 
 
+def github_auth(url: str) -> dict:
+    """api.github.com 未登录时每个 IP 每小时只有 60 次，GitHub Actions 的 runner 共用 IP 经常被限流；有 GH_TOKEN / GITHUB_TOKEN 时带上。"""
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    return {"Authorization": f"Bearer {token}"} if token and url.startswith("https://api.github.com/") else {}
+
+
 def fetch(url: str, timeout: int = 60, retries: int = 2, headers: dict | None = None) -> str:
     if url in _cache:
         return _cache[url]
     last: Exception | None = None
     for attempt in range(retries + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+            req = urllib.request.Request(url, headers={"User-Agent": UA, **github_auth(url), **(headers or {})})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 text = r.read().decode("utf-8", "replace")
             _cache[url] = text
