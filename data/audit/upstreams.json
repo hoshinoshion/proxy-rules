@@ -1314,7 +1314,7 @@
         "youtu"
       ]
     },
-    "gemini": {
+    "google-ai": {
       "sources": {
         "v2fly": "google-deepmind",
         "metacubex": "google-deepmind",
@@ -1324,12 +1324,20 @@
       },
       "extra": [
         {
+          "title": "v2fly/domain-list-community（kaggle）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/kaggle",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/kaggle",
+          "format": "text",
+          "family": "v2fly",
+          "match": "kaggle"
+        },
+        {
           "title": "SukkaW/Surge（ai.conf 的 Google 部分）",
           "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf",
           "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
           "format": "text",
           "family": "sukka",
-          "match": "google|gemini|deepmind|gstatic|ai\\.studio|gemma"
+          "match": "google|gemini|deepmind|gstatic|ai\\.studio|gemma|colab|kaggle|tensorflow"
         },
         {
           "title": "VPSDance/ai-proxy-rules（google-ai）",
@@ -1377,7 +1385,9 @@
         "gemini",
         "deepmind",
         "notebooklm",
-        "antigravity"
+        "antigravity",
+        "colab",
+        "kaggle"
       ]
     }
   }

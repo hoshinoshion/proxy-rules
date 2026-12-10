@@ -1,13 +1,14 @@
 # NAME: Google
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# INCLUDES: youtube, gemini
+# INCLUDES: youtube, google-ai
 # IP-LIST: data/ip/google.txt
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 868
+# DOMAIN-SUFFIX: 905
+# DOMAIN-KEYWORD: 2
 # IP-CIDR: 300
 # IP-CIDR6: 98
 # PROCESS-NAME: 3
-# TOTAL: 1271
+# TOTAL: 1310
 payload:
   - DOMAIN,avail.googleflights.net
   - DOMAIN,qpx.googleflights.net
@@ -445,7 +446,6 @@ payload:
   - DOMAIN-SUFFIX,androidify.com
   - DOMAIN-SUFFIX,androidtv.com
   - DOMAIN-SUFFIX,angulardart.org
-  - DOMAIN-SUFFIX,api.ai
   - DOMAIN-SUFFIX,apigee.com
   - DOMAIN-SUFFIX,apigee.net
   - DOMAIN-SUFFIX,appbridge.ca
@@ -504,7 +504,6 @@ payload:
   - DOMAIN-SUFFIX,deps.dev
   - DOMAIN-SUFFIX,deps.info
   - DOMAIN-SUFFIX,devsitetest.how
-  - DOMAIN-SUFFIX,dialogflow.com
   - DOMAIN-SUFFIX,digitalassetlinks.org
   - DOMAIN-SUFFIX,episodic.com
   - DOMAIN-SUFFIX,fabric.io
@@ -567,16 +566,11 @@ payload:
   - DOMAIN-SUFFIX,hwgo.com
   - DOMAIN-SUFFIX,iam.soy
   - DOMAIN-SUFFIX,iamremarkable.org
-  - DOMAIN-SUFFIX,idx.dev
   - DOMAIN-SUFFIX,igoogle.com
   - DOMAIN-SUFFIX,impermium.com
   - DOMAIN-SUFFIX,itasoftware.com
   - DOMAIN-SUFFIX,j2objc.org
   - DOMAIN-SUFFIX,jibemobile.com
-  - DOMAIN-SUFFIX,kaggle.com
-  - DOMAIN-SUFFIX,kaggle.io
-  - DOMAIN-SUFFIX,kaggle.net
-  - DOMAIN-SUFFIX,kaggleusercontent.com
   - DOMAIN-SUFFIX,keyhole.com
   - DOMAIN-SUFFIX,keytransparency.com
   - DOMAIN-SUFFIX,keytransparency.foo
@@ -602,7 +596,6 @@ payload:
   - DOMAIN-SUFFIX,opensourceinsights.dev
   - DOMAIN-SUFFIX,openthread.io
   - DOMAIN-SUFFIX,openweave.io
-  - DOMAIN-SUFFIX,openxla.org
   - DOMAIN-SUFFIX,orbitera.com
   - DOMAIN-SUFFIX,pagespeedmobilizer.com
   - DOMAIN-SUFFIX,pageview.mobi
@@ -648,8 +641,6 @@ payload:
   - DOMAIN-SUFFIX,stxmosquitoproject.net
   - DOMAIN-SUFFIX,stxmosquitoproject.org
   - DOMAIN-SUFFIX,synergyse.com
-  - DOMAIN-SUFFIX,tensorflow.org
-  - DOMAIN-SUFFIX,tfhub.dev
   - DOMAIN-SUFFIX,thecleversense.com
   - DOMAIN-SUFFIX,thegooglestore.com
   - DOMAIN-SUFFIX,thinkquarterly.co.uk
@@ -690,6 +681,42 @@ payload:
   - DOMAIN-SUFFIX,xn--p8j9a0d9c9a.xn--q9jyb4c
   - DOMAIN-SUFFIX,xplr.co
   - DOMAIN-SUFFIX,zukunftswerkstatt.de
+  - DOMAIN-SUFFIX,google.cn
+  - DOMAIN-SUFFIX,google.com.cn
+  - DOMAIN-SUFFIX,g.cn
+  - DOMAIN-SUFFIX,googleapis.cn
+  - DOMAIN-SUFFIX,gstatic.cn
+  - DOMAIN-SUFFIX,googleusercontent.cn
+  - DOMAIN-SUFFIX,gkecnapps.cn
+  - DOMAIN-SUFFIX,googlecnapps.cn
+  - DOMAIN-SUFFIX,googlecnapps.com
+  - DOMAIN-SUFFIX,gstaticcnapps.cn
+  - DOMAIN-SUFFIX,googleadsserving.cn
+  - DOMAIN-SUFFIX,doubleclick.cn
+  - DOMAIN-SUFFIX,265.com
+  - DOMAIN-SUFFIX,gonglchuangl.net
+  - DOMAIN-SUFFIX,gongyichuangyi.net
+  - DOMAIN-SUFFIX,qiao-cn.com
+  - DOMAIN-SUFFIX,2mdn-cn.net
+  - DOMAIN-SUFFIX,admob-cn.com
+  - DOMAIN-SUFFIX,app-measurement-cn.com
+  - DOMAIN-SUFFIX,dartsearch-cn.net
+  - DOMAIN-SUFFIX,doubleclick-cn.net
+  - DOMAIN-SUFFIX,google-analytics-cn.com
+  - DOMAIN-SUFFIX,googleadservices-cn.com
+  - DOMAIN-SUFFIX,googleapis-cn.com
+  - DOMAIN-SUFFIX,googleapps-cn.com
+  - DOMAIN-SUFFIX,googleflights-cn.net
+  - DOMAIN-SUFFIX,googleoptimize-cn.com
+  - DOMAIN-SUFFIX,googlesyndication-cn.com
+  - DOMAIN-SUFFIX,googletagmanager-cn.com
+  - DOMAIN-SUFFIX,googletagservices-cn.com
+  - DOMAIN-SUFFIX,googletraveladservices-cn.com
+  - DOMAIN-SUFFIX,googlevads-cn.com
+  - DOMAIN-SUFFIX,gstatic-cn.com
+  - DOMAIN-SUFFIX,gvt1-cn.com
+  - DOMAIN-SUFFIX,gvt2-cn.com
+  - DOMAIN-SUFFIX,recaptcha-cn.net
   - DOMAIN-SUFFIX,0m66lx69dx.com
   - DOMAIN-SUFFIX,1e100cdn.net
   - DOMAIN-SUFFIX,angular.dev
@@ -714,6 +741,7 @@ payload:
   - DOMAIN-SUFFIX,ggpht.com
   - DOMAIN-SUFFIX,googlevideo.com
   - DOMAIN-SUFFIX,ytimg.com
+  - DOMAIN-SUFFIX,ggpht.cn
   - DOMAIN-SUFFIX,youtubeeducation.com
   - DOMAIN-SUFFIX,youtubefanfest.com
   - DOMAIN-SUFFIX,youtubegaming.com
@@ -879,6 +907,18 @@ payload:
   - DOMAIN-SUFFIX,ai.studio
   - DOMAIN-SUFFIX,deepmind.com
   - DOMAIN-SUFFIX,gemma.ai
+  - DOMAIN-SUFFIX,dialogflow.com
+  - DOMAIN-SUFFIX,api.ai
+  - DOMAIN-SUFFIX,idx.dev
+  - DOMAIN-SUFFIX,kaggle.com
+  - DOMAIN-SUFFIX,kaggle.io
+  - DOMAIN-SUFFIX,kaggle.net
+  - DOMAIN-SUFFIX,kaggleusercontent.com
+  - DOMAIN-SUFFIX,tensorflow.org
+  - DOMAIN-SUFFIX,tfhub.dev
+  - DOMAIN-SUFFIX,openxla.org
+  - DOMAIN-KEYWORD,discoveryengine
+  - DOMAIN-KEYWORD,aiplatform.googleapis.com
   - IP-CIDR,8.8.4.0/24,no-resolve
   - IP-CIDR,8.8.8.0/24,no-resolve
   - IP-CIDR,8.35.200.0/21,no-resolve

@@ -1,6 +1,6 @@
 # NAME: Google
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# INCLUDES: youtube, gemini
+# INCLUDES: youtube, google-ai
 # IP-LIST: data/ip/google.txt
 # IP-CIDR: 300
 # IP-CIDR6: 98

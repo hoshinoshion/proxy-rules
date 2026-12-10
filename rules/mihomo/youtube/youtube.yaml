@@ -1,8 +1,8 @@
 # NAME: YouTube
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 1
-# DOMAIN-SUFFIX: 176
-# TOTAL: 177
+# DOMAIN-SUFFIX: 177
+# TOTAL: 178
 payload:
   - DOMAIN,yt3.googleusercontent.com
   - DOMAIN-SUFFIX,withyoutube.com
@@ -14,6 +14,7 @@ payload:
   - DOMAIN-SUFFIX,ggpht.com
   - DOMAIN-SUFFIX,googlevideo.com
   - DOMAIN-SUFFIX,ytimg.com
+  - DOMAIN-SUFFIX,ggpht.cn
   - DOMAIN-SUFFIX,wide-youtube.l.google.com
   - DOMAIN-SUFFIX,youtube-ui.l.google.com
   - DOMAIN-SUFFIX,youtube.googleapis.com

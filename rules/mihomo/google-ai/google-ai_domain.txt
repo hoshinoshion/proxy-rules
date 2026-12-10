@@ -1,8 +1,8 @@
-# NAME: Gemini
+# NAME: Google AI
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 17
-# DOMAIN-SUFFIX: 37
-# TOTAL: 54
+# DOMAIN: 33
+# DOMAIN-SUFFIX: 59
+# TOTAL: 92
 geminiweb-pa.clients.google.com
 geminiweb-pa.clients6.google.com
 appsgenaiserver-pa.clients.google.com
@@ -20,6 +20,22 @@ notebooklm.googleapis.com
 notebooklm-pa.googleapis.com
 antigravity.googleapis.com
 antigravity-pa.googleapis.com
+ml.googleapis.com
+notebooks.googleapis.com
+speech.googleapis.com
+texttospeech.googleapis.com
+vision.googleapis.com
+translate.googleapis.com
+translation.googleapis.com
+language.googleapis.com
+documentai.googleapis.com
+videointelligence.googleapis.com
+automl.googleapis.com
+dialogflow.googleapis.com
+assistant.google.com
+embeddedassistant.googleapis.com
+colaboratory.googleapis.com
+download.tensorflow.google.com
 +.gemini.google
 +.gemini.google.com
 +.bard.google.com
@@ -54,6 +70,28 @@ antigravity-pa.googleapis.com
 +.opal.google.com
 +.stitch.withgoogle.com
 +.ai.google
++.research.google
 +.deepmind.com
 +.deepmind.google
 +.gemma.ai
++.vertexaisearch.cloud.google.com
++.vertexaisearch.cloud.google
++.notebooklm.cloud.google.com
++.notebooklm.cloud.google
++.dialogflow.com
++.api.ai
++.colab.research.google.com
++.colab.google
++.colab.googleusercontent.com
++.studio.firebase.google.com
++.idx.google.com
++.idx.dev
++.vids.google.com
++.kaggle.com
++.kaggle.io
++.kaggle.net
++.kaggleusercontent.com
++.tensorflow.org
++.tfhub.dev
++.openxla.org
++.teachablemachine.withgoogle.com

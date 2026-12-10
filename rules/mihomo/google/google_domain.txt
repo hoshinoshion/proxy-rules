@@ -1,10 +1,10 @@
 # NAME: Google
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# INCLUDES: youtube, gemini
+# INCLUDES: youtube, google-ai
 # IP-LIST: data/ip/google.txt
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 868
-# TOTAL: 870
+# DOMAIN-SUFFIX: 905
+# TOTAL: 907
 avail.googleflights.net
 qpx.googleflights.net
 +.google
@@ -441,7 +441,6 @@ qpx.googleflights.net
 +.androidify.com
 +.androidtv.com
 +.angulardart.org
-+.api.ai
 +.apigee.com
 +.apigee.net
 +.appbridge.ca
@@ -500,7 +499,6 @@ qpx.googleflights.net
 +.deps.dev
 +.deps.info
 +.devsitetest.how
-+.dialogflow.com
 +.digitalassetlinks.org
 +.episodic.com
 +.fabric.io
@@ -563,16 +561,11 @@ qpx.googleflights.net
 +.hwgo.com
 +.iam.soy
 +.iamremarkable.org
-+.idx.dev
 +.igoogle.com
 +.impermium.com
 +.itasoftware.com
 +.j2objc.org
 +.jibemobile.com
-+.kaggle.com
-+.kaggle.io
-+.kaggle.net
-+.kaggleusercontent.com
 +.keyhole.com
 +.keytransparency.com
 +.keytransparency.foo
@@ -598,7 +591,6 @@ qpx.googleflights.net
 +.opensourceinsights.dev
 +.openthread.io
 +.openweave.io
-+.openxla.org
 +.orbitera.com
 +.pagespeedmobilizer.com
 +.pageview.mobi
@@ -644,8 +636,6 @@ qpx.googleflights.net
 +.stxmosquitoproject.net
 +.stxmosquitoproject.org
 +.synergyse.com
-+.tensorflow.org
-+.tfhub.dev
 +.thecleversense.com
 +.thegooglestore.com
 +.thinkquarterly.co.uk
@@ -686,6 +676,42 @@ qpx.googleflights.net
 +.xn--p8j9a0d9c9a.xn--q9jyb4c
 +.xplr.co
 +.zukunftswerkstatt.de
++.google.cn
++.google.com.cn
++.g.cn
++.googleapis.cn
++.gstatic.cn
++.googleusercontent.cn
++.gkecnapps.cn
++.googlecnapps.cn
++.googlecnapps.com
++.gstaticcnapps.cn
++.googleadsserving.cn
++.doubleclick.cn
++.265.com
++.gonglchuangl.net
++.gongyichuangyi.net
++.qiao-cn.com
++.2mdn-cn.net
++.admob-cn.com
++.app-measurement-cn.com
++.dartsearch-cn.net
++.doubleclick-cn.net
++.google-analytics-cn.com
++.googleadservices-cn.com
++.googleapis-cn.com
++.googleapps-cn.com
++.googleflights-cn.net
++.googleoptimize-cn.com
++.googlesyndication-cn.com
++.googletagmanager-cn.com
++.googletagservices-cn.com
++.googletraveladservices-cn.com
++.googlevads-cn.com
++.gstatic-cn.com
++.gvt1-cn.com
++.gvt2-cn.com
++.recaptcha-cn.net
 +.0m66lx69dx.com
 +.1e100cdn.net
 +.angular.dev
@@ -710,6 +736,7 @@ qpx.googleflights.net
 +.ggpht.com
 +.googlevideo.com
 +.ytimg.com
++.ggpht.cn
 +.youtubeeducation.com
 +.youtubefanfest.com
 +.youtubegaming.com
@@ -875,3 +902,13 @@ qpx.googleflights.net
 +.ai.studio
 +.deepmind.com
 +.gemma.ai
++.dialogflow.com
++.api.ai
++.idx.dev
++.kaggle.com
++.kaggle.io
++.kaggle.net
++.kaggleusercontent.com
++.tensorflow.org
++.tfhub.dev
++.openxla.org

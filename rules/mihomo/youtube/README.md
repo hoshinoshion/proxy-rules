@@ -16,15 +16,15 @@ YouTube（含 YouTube Music、YouTube Kids、YouTube TV、YouTube Studio）网�
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 1 |
-| DOMAIN-SUFFIX | 176 |
-| **合计** | **177** |
+| DOMAIN-SUFFIX | 177 |
+| **合计** | **178** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [youtube.yaml](./youtube.yaml) | classical | 177 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/youtube/youtube.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/youtube/youtube.yaml) |
-| [youtube_domain.txt](./youtube_domain.txt) | domain | 177 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/youtube/youtube_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/youtube/youtube_domain.txt) |
+| [youtube.yaml](./youtube.yaml) | classical | 178 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/youtube/youtube.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/youtube/youtube.yaml) |
+| [youtube_domain.txt](./youtube_domain.txt) | domain | 178 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/youtube/youtube_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/youtube/youtube_domain.txt) |
 
 ## 使用
 
@@ -69,7 +69,7 @@ rules:
 - YouTube Premium、YouTube Music 的可用地区和价格按访问 `www.youtube.com` / App 接口时的 IP 判断：把本规则指向你订阅地区的节点。视频流（`googlevideo.com`）也在本规则里，换节点后播放和页面始终走同一出口。
 - **还要同时使用 [Google](../google/) 规则**（或其他让 Google 走代理的规则）：登录（`accounts.google.com`）、`www.google.com`、`gstatic.com`、`googleapis.com` 上的通用接口（如反机器人验证 `jnn-pa.googleapis.com`）、`play.google.com` 日志等由所有 Google 产品共用，只收在 Google 规则里。本规则已被 Google 合集包含，YouTube 想走不同节点时写在 Google 之前。
 - Google Drive、Google Photos 里的视频播放也会用到 `googlevideo.com`，YouTube 指向别的节点时这部分视频流也会走那里。
-- 收录了 YouTube 的各国家 / 地区域名（如 `youtube.co.jp`，访问后跳转到 `www.youtube.com`）；不收中国大陆专用的 `ggpht.cn`。没有 IP 规则：YouTube 与其他 Google 服务共用前端服务器，视频缓存节点多在各地运营商机房里，没有专用 IP 段；Google 的自有 IP 段在 Google 合集里。
+- 收录了 YouTube 的各国家 / 地区域名（如 `youtube.co.jp`，访问后跳转到 `www.youtube.com`）；也收了中国大陆专用的 `ggpht.cn`。没有 IP 规则：YouTube 与其他 Google 服务共用前端服务器，视频缓存节点多在各地运营商机房里，没有专用 IP 段；Google 的自有 IP 段在 Google 合集里。
 
 ## 数据来源
 

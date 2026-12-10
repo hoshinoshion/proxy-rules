@@ -1,22 +1,22 @@
 # Google
 @name: Google
 @category: 其他
-@desc: Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chrome / Android、Meet、Blogger、Google Cloud / Firebase、开发者平台等，含 YouTube、Gemini 与 Google 官方公布的自有 IP 段
+@desc: Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chrome / Android、Meet、Blogger、Google Cloud / Firebase、开发者平台等，含 YouTube、Google AI（Gemini 等）与 Google 官方公布的自有 IP 段
 @url: https://about.google
-@note: 本规则包含 YouTube、Gemini 规则的全部内容，使用本规则时不需要再单独添加它们。想让 YouTube 或 Gemini 走不同节点（如 Gemini 走美国节点），把对应的细分规则写在 Google **之前**，先匹配先生效。
-@note: **YouTube 和 Gemini 离不开 Google 的共用域名**：登录（`accounts.google.com`）、`www.google.com`、静态资源（`gstatic.com`）、`googleapis.com` 上的通用接口、头像图片（`googleusercontent.com`）等都由所有 Google 产品共用，只收在本规则里。细分规则走别的节点时，Google 规则本身也要走代理，否则页面加载不全、无法登录。
+@note: 本规则包含 YouTube、Google AI 规则的全部内容，使用本规则时不需要再单独添加它们。想让 YouTube 或 Google AI 走不同节点（如 Gemini 等 AI 服务走美国节点），把对应的细分规则写在 Google **之前**，先匹配先生效。
+@note: **YouTube 和 Google AI 离不开 Google 的共用域名**：登录（`accounts.google.com`）、`www.google.com`、静态资源（`gstatic.com`）、`googleapis.com` 上的通用接口、头像图片（`googleusercontent.com`）等都由所有 Google 产品共用，只收在本规则里。细分规则走别的节点时，Google 规则本身也要走代理，否则页面加载不全、无法登录。
 @note: IP 规则 = Google 官方 [goog.json](https://www.gstatic.com/ipranges/goog.json)（Google 所有对外 IP）减去 [cloud.json](https://www.gstatic.com/ipranges/cloud.json)（Google Cloud 客户的 IP），这是 [Google 官方给出的算法](https://support.google.com/a/answer/10026322)，只剩 Google 自己的服务，不含托管在 Google Cloud 上的第三方网站。Google Meet 的音视频服务器（如 `74.125.250.0/24`、`142.250.82.0/24`）、Google 公共 DNS（`8.8.8.8`）等直接用 IP 连接的服务靠它匹配。官方列表每周自动刷新。
-@note: 没有用 Google 的 ASN 做 IP 规则：AS15169 / AS396982 / AS43515 等都宣告了大量 Google Cloud 客户的网段（AS43515 里甚至有 Discord 的 `66.22.228.0/23`），AS36040 宣告的多是运营商机房里的 Google 缓存节点。IP 规则只在合集里提供，YouTube、Gemini 共用同一批前端服务器，没有专用 IP 段，只靠域名匹配。
+@note: 没有用 Google 的 ASN 做 IP 规则：AS15169 / AS396982 / AS43515 等都宣告了大量 Google Cloud 客户的网段（AS43515 里甚至有 Discord 的 `66.22.228.0/23`），AS36040 宣告的多是运营商机房里的 Google 缓存节点。IP 规则只在合集里提供，YouTube、Google AI 共用同一批前端服务器，没有专用 IP 段，只靠域名匹配。
 @note: 包含 Google 自家的广告和统计域名（`doubleclick.net`、`googlesyndication.com`、`google-analytics.com`、`googletagmanager.com` 等），不拦截广告时网页上的 Google 统计 / 广告脚本要能加载，否则部分网站会卡住。想拦截广告就把 [广告](../ads/) 规则放在本规则**之前**。
-@note: 不收中国大陆专用域名（`google.cn`、`g.cn`、`googleapis.cn`、`gstatic.cn`、`*-cn.com` 等，v2fly 标为 `@cn`），它们在国内可以直连，交给你自己的直连规则；也不收拼写变体（`gogle.com` 等）和第三方网站。`web.app`、`run.app`、`appspot.com`、`firebaseapp.com`、`cloudfunctions.net` 是 Google Cloud / Firebase 上的网站托管域名，用户网站都在其下，一并走本规则。
-@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/google)（含其 include 的 android、firebase、golang、google-play、google-scholar 等；去掉拼写变体与 `@cn` 中国大陆专用域名）
+@note: 收录了中国大陆专用的 Google 域名（`google.cn`、`g.cn`、`googleapis.cn`、`gstatic.cn`、`*-cn.com` 等，v2fly 标为 `@cn`）。它们在国内一般能直连，想让它们直连就在本规则之前加一条你自己的直连规则（如 mihomo 的 `GEOSITE,google@cn,DIRECT`）。不收拼写变体（`gogle.com` 等）和第三方网站。`web.app`、`run.app`、`appspot.com`、`firebaseapp.com`、`cloudfunctions.net` 是 Google Cloud / Firebase 上的网站托管域名，用户网站都在其下，一并走本规则。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/google)（含其 include 的 android、firebase、golang、google-play、google-scholar 等；去掉拼写变体）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Google)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Google.list)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对）
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Google%20LLC.json)
 @source: 官方：[Google IP 地址范围](https://support.google.com/a/answer/10026322)（[goog.json](https://www.gstatic.com/ipranges/goog.json) − [cloud.json](https://www.gstatic.com/ipranges/cloud.json)，每周自动刷新），交叉核对 [MetaCubeX geoip](https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geoip/google.list)
 @source: 官方：Google Workspace [防火墙与代理设置](https://support.google.com/a/answer/16244319)、[Meet 网络要求](https://support.google.com/a/answer/1279090)（需要放行的主机名与 Meet 媒体服务器 IP）
 
 include,youtube
-include,gemini
+include,google-ai
 
 # Google 自有顶级域（.google、.goog、.youtube 以外的品牌顶级域，如 gemini.google、blog.google 都在 .google 下）
 suffix,google
@@ -461,7 +461,6 @@ suffix,ampproject.org
 suffix,androidify.com
 suffix,androidtv.com
 suffix,angulardart.org
-suffix,api.ai
 suffix,apigee.com
 suffix,apigee.net
 suffix,appbridge.ca
@@ -521,7 +520,6 @@ suffix,debugproject.com
 suffix,deps.dev
 suffix,deps.info
 suffix,devsitetest.how
-suffix,dialogflow.com
 suffix,digitalassetlinks.org
 suffix,episodic.com
 suffix,fabric.io
@@ -584,16 +582,11 @@ suffix,html5rocks.com
 suffix,hwgo.com
 suffix,iam.soy
 suffix,iamremarkable.org
-suffix,idx.dev
 suffix,igoogle.com
 suffix,impermium.com
 suffix,itasoftware.com
 suffix,j2objc.org
 suffix,jibemobile.com
-suffix,kaggle.com
-suffix,kaggle.io
-suffix,kaggle.net
-suffix,kaggleusercontent.com
 suffix,keyhole.com
 suffix,keytransparency.com
 suffix,keytransparency.foo
@@ -619,7 +612,6 @@ suffix,opensourceinsight.dev
 suffix,opensourceinsights.dev
 suffix,openthread.io
 suffix,openweave.io
-suffix,openxla.org
 suffix,orbitera.com
 suffix,pagespeedmobilizer.com
 suffix,pageview.mobi
@@ -666,8 +658,6 @@ suffix,stxmosquitoproject.com
 suffix,stxmosquitoproject.net
 suffix,stxmosquitoproject.org
 suffix,synergyse.com
-suffix,tensorflow.org
-suffix,tfhub.dev
 suffix,thecleversense.com
 suffix,thegooglestore.com
 suffix,thinkquarterly.co.uk
@@ -708,6 +698,44 @@ suffix,xn--flw351e.com
 suffix,xn--p8j9a0d9c9a.xn--q9jyb4c
 suffix,xplr.co
 suffix,zukunftswerkstatt.de
+
+# 中国大陆专用域名（v2fly 标 @cn，国内一般可直连，见 @note）
+suffix,google.cn
+suffix,google.com.cn
+suffix,g.cn
+suffix,googleapis.cn
+suffix,gstatic.cn
+suffix,googleusercontent.cn
+suffix,gkecnapps.cn
+suffix,googlecnapps.cn
+suffix,googlecnapps.com
+suffix,gstaticcnapps.cn
+suffix,googleadsserving.cn
+suffix,doubleclick.cn
+suffix,265.com
+suffix,gonglchuangl.net
+suffix,gongyichuangyi.net
+suffix,qiao-cn.com
+suffix,2mdn-cn.net
+suffix,admob-cn.com
+suffix,app-measurement-cn.com
+suffix,dartsearch-cn.net
+suffix,doubleclick-cn.net
+suffix,google-analytics-cn.com
+suffix,googleadservices-cn.com
+suffix,googleapis-cn.com
+suffix,googleapps-cn.com
+suffix,googleflights-cn.net
+suffix,googleoptimize-cn.com
+suffix,googlesyndication-cn.com
+suffix,googletagmanager-cn.com
+suffix,googletagservices-cn.com
+suffix,googletraveladservices-cn.com
+suffix,googlevads-cn.com
+suffix,gstatic-cn.com
+suffix,gvt1-cn.com
+suffix,gvt2-cn.com
+suffix,recaptcha-cn.net
 
 # 2026-12 审计验证归属后加入（IP 在 Google 自有网段或 NS 在 Google 自家 DNS；verily.com、waymo.com 是 Alphabet 旗下公司，服务也在 Google 网络上）
 suffix,0m66lx69dx.com
