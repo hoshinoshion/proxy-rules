@@ -1,0 +1,14 @@
+# NAME: Apple News
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 7
+# DOMAIN-SUFFIX: 1
+# TOTAL: 8
+payload:
+  - DOMAIN,news-edge.apple.com
+  - DOMAIN,news-assets.apple.com
+  - DOMAIN,news-events.apple.com
+  - DOMAIN,news-client.apple.com
+  - DOMAIN,news-client-search.apple.com
+  - DOMAIN,apple.comscoreresearch.com
+  - DOMAIN,gspe1-ssl.ls.apple.com
+  - DOMAIN-SUFFIX,apple.news

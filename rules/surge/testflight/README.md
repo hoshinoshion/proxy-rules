@@ -1,0 +1,48 @@
+<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
+
+# TestFlight
+
+TestFlight（App 测试版分发）的邀请页、测试版列表与反馈接口
+
+| 项目 | 内容 |
+| --- | --- |
+| 分类 | 其他 |
+| 官网 | https://testflight.apple.com |
+| 被包含于 | [Apple](../apple/) |
+| 源文件 | [`data/services/testflight.txt`](../../../data/services/testflight.txt) |
+
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 1 |
+| **合计** | **2** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [testflight.list](./testflight.list) | RULE-SET | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/testflight/testflight.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/testflight/testflight.list) |
+
+## 使用
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/testflight/testflight.list,TestFlight
+```
+
+- 示例里的 `TestFlight` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+- 已使用 Apple 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Apple 之前即可。
+
+## 注意事项
+
+- **建议走代理**：大陆网络直连 `testflight.apple.com` 经常打不开邀请链接，或在 TestFlight App 里一直转圈、提示「无法加载」。把本规则指向代理节点即可，不限地区。
+- 测试版安装包本身从 Apple 的下载 CDN 下载，在 [Apple 系统更新与下载](../apple-update/) 规则里，直连更快。本规则已被 [Apple](../apple/) 合集包含，要写在 Apple 合集**之前**才会生效。
+- 没有收 `beta.apple.com`：那是 Apple 自己的系统测试版计划（Beta Software Program），不是 TestFlight。没有用关键词 `testflight`（会误匹配第三方网站）。
+
+## 数据来源
+
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/TestFlight)
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/itunes)（`tf-feedback.itunes.apple.com`）

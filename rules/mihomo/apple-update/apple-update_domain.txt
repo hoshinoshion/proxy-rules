@@ -1,0 +1,48 @@
+# NAME: Apple 系统更新与下载
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 44
+# TOTAL: 44
+appldnld.apple.com
+configuration.apple.com
+gdmf.apple.com
+gdmf-ados.apple.com
+gg.apple.com
+gs.apple.com
+gsra.apple.com
+ig.apple.com
+mesu.apple.com
+oscdn.apple.com
+osrecovery.apple.com
+skl.apple.com
+swcdn.apple.com
+swdist.apple.com
+swdownload.apple.com
+swscan.apple.com
+swcatalog.apple.com
+xp.apple.com
+wkms-public.apple.com
+updates.cdn-apple.com
+updates-http.cdn-apple.com
+fcs-keys-pub-prod.cdn-apple.com
+albert.apple.com
+tbsc.apple.com
+static.ips.apple.com
+iosapps.itunes.apple.com
+osxapps.itunes.apple.com
+audiocontentdownload.apple.com
+playground-cdn.apple.com
+playground-assets-cdn.apple.com
+sylvan.apple.com
+lcdn-registration.apple.com
+lcdn-locator.apple.com
+suconfig.apple.com
+serverstatus.apple.com
+xp-cdn.apple.com
+bpapi.apple.com
+cssubmissions.apple.com
+fba.apple.com
+diagassets.apple.com
+download.developer.apple.com
+adcdownload.apple.com
+devimages-cdn.apple.com
+devstreaming-cdn.apple.com

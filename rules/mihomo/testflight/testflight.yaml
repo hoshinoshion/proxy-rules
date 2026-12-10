@@ -1,0 +1,8 @@
+# NAME: TestFlight
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 1
+# TOTAL: 2
+payload:
+  - DOMAIN,tf-feedback.itunes.apple.com
+  - DOMAIN-SUFFIX,testflight.apple.com

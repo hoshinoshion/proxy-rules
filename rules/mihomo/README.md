@@ -10,7 +10,7 @@
 | `<规则>_domain.txt` | `domain` | 仅域名，匹配最快，但不含关键词规则 |
 | `<规则>_ipcidr.txt` | `ipcidr` | 仅 IP 段，规则有 IP 时才提供 |
 
-共 45 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 56 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -22,6 +22,7 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
+| [Apple TV](./apple-tv/) | Apple TV App 与 tv.apple.com 网页版：Apple TV（2025-10 前叫 Apple TV+）原创剧集、F1、MLS Season Pass 等体育直播、频道订阅与影片购买租借的播放接口 | 9 | [apple-tv.yaml](./apple-tv/apple-tv.yaml) · [apple-tv_domain.txt](./apple-tv/apple-tv_domain.txt) |
 | [Disney+](./disney-plus/) | Disney+ 网页、App 接口与视频 CDN（Disney Streaming / BAMTech 基础设施） | 7 | [disney-plus.yaml](./disney-plus/disney-plus.yaml) · [disney-plus_domain.txt](./disney-plus/disney-plus_domain.txt) |
 | [DMM](./dmm/) | DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，以及 FANZA（`dmm.co.jp`）；共用 DMM 账号 | 6 | [dmm.yaml](./dmm/dmm.yaml) · [dmm_domain.txt](./dmm/dmm_domain.txt) |
 | [HBO Max](./hbo-max/) | HBO Max（2023～2025 年间叫 Max）网页、App 接口与视频 CDN，含 HBO 官网 | 28 | [hbo-max.yaml](./hbo-max/hbo-max.yaml) · [hbo-max_domain.txt](./hbo-max/hbo-max_domain.txt) |
@@ -42,6 +43,8 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
+| [Apple Music](./apple-music/) | Apple Music（含 Apple Music Classical、Apple Music 网页版 music.apple.com、MusicKit）的曲库接口、音频与音乐视频流 | 11 | [apple-music.yaml](./apple-music/apple-music.yaml) · [apple-music_domain.txt](./apple-music/apple-music_domain.txt) |
+| [Apple Podcasts](./apple-podcasts/) | Apple 播客 App 与 podcasts.apple.com 网页版的目录、搜索与订阅接口 | 2 | [apple-podcasts.yaml](./apple-podcasts/apple-podcasts.yaml) · [apple-podcasts_domain.txt](./apple-podcasts/apple-podcasts_domain.txt) |
 | [Qobuz](./qobuz/) | 高解析度音乐流媒体与下载商店 Qobuz：网页版、App 接口与静态资源 | 3 | [qobuz.yaml](./qobuz/qobuz.yaml) · [qobuz_domain.txt](./qobuz/qobuz_domain.txt) |
 | [Spotify](./spotify/) | Spotify 网页、客户端、API 与音频 CDN | 34 | [spotify.yaml](./spotify/spotify.yaml) · [spotify_domain.txt](./spotify/spotify_domain.txt) |
 
@@ -69,6 +72,7 @@
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
 | [Anthropic](./anthropic/) | Claude（网页版、桌面版、App、Claude Code、Cowork、Artifacts 与 MCP 应用）、Claude API 与开发者平台、Anthropic 官网，以及 Anthropic 自有的 IP 段 | 29 | [anthropic.yaml](./anthropic/anthropic.yaml) · [anthropic_domain.txt](./anthropic/anthropic_domain.txt) · [anthropic_ipcidr.txt](./anthropic/anthropic_ipcidr.txt) |
+| [Apple Intelligence](./apple-intelligence/) | Apple Intelligence 的私有云计算（Private Cloud Compute）中继入口，以及判断所在地区的定位接口 | 6 | [apple-intelligence.yaml](./apple-intelligence/apple-intelligence.yaml) · [apple-intelligence_domain.txt](./apple-intelligence/apple-intelligence_domain.txt) |
 | [GitHub Copilot](./github-copilot/) | GitHub Copilot 的代码补全、Chat、Copilot CLI、Copilot 编码智能体（云端会话）、代码引用检测与用量报告接口 | 10 | [github-copilot.yaml](./github-copilot/github-copilot.yaml) · [github-copilot_domain.txt](./github-copilot/github-copilot_domain.txt) |
 | [Google AI](./google-ai/) | Google 的全部 AI 服务：Gemini（网页版、App、Workspace 侧边栏）、Gemini API 与 Google AI Studio、Vertex AI、Gemini Enterprise、Gemini Code Assist / Gemini CLI、NotebookLM、Antigravity、Jules、Firebase Studio、Colab、Google Labs（Flow、Whisk 等）、Opal、Stitch、Google Cloud 的 AI 接口（语音、视觉、翻译、自然语言等）、Dialogflow、Kaggle、TensorFlow 与 Google DeepMind / Google Research | 97 | [google-ai.yaml](./google-ai/google-ai.yaml) · [google-ai_domain.txt](./google-ai/google-ai_domain.txt) |
 | [OpenAI](./openai/) | ChatGPT（网页版、App、桌面版、语音、Atlas 浏览器的 ChatGPT 功能）、Codex、Sora、OpenAI API 与开发者平台、Prism，以及 OpenAI 自有的 IP 段 | 33 | [openai.yaml](./openai/openai.yaml) · [openai_domain.txt](./openai/openai_domain.txt) · [openai_ipcidr.txt](./openai/openai_ipcidr.txt) |
@@ -87,8 +91,15 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
+| [Apple](./apple/)（合集） | Apple 全家合集：Apple 账号、官网与在线商店、iCloud、系统更新与 App 下载、推送通知、App Store、Apple Music、Apple TV、Apple Podcasts、Apple News、Apple Intelligence、TestFlight、地图、Siri、天气、证书验证、开发者服务、Shazam、Beats，以及 Apple 官方公布的自有 IP 段 | 62 | [apple.yaml](./apple/apple.yaml) · [apple_domain.txt](./apple/apple_domain.txt) · [apple_ipcidr.txt](./apple/apple_ipcidr.txt) |
 | [Google](./google/)（合集） | Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chrome / Android、Meet、Blogger、Google Cloud / Firebase、开发者平台等，含 YouTube、Google AI（Gemini 等）与 Google 官方公布的自有 IP 段 | 1310 | [google.yaml](./google/google.yaml) · [google_domain.txt](./google/google_domain.txt) · [google_ipcidr.txt](./google/google_ipcidr.txt) |
+| [App Store](./app-store/) | App Store 的商店页面、搜索、购买与 apps.apple.com 网页版（不含 App 下载） | 9 | [app-store.yaml](./app-store/app-store.yaml) · [app-store_domain.txt](./app-store/app-store_domain.txt) |
+| [Apple News](./apple-news/) | Apple News（含 Apple News+、apple.news 分享链接）的内容、搜索与统计接口，以及判断所在地区的定位接口 | 8 | [apple-news.yaml](./apple-news/apple-news.yaml) · [apple-news_domain.txt](./apple-news/apple-news_domain.txt) |
+| [Apple 推送通知](./apple-push/) | Apple 推送通知服务（APNs）：所有 App 的通知、iMessage / FaceTime 来电提醒、设备管理（MDM）指令 | 3 | [apple-push.yaml](./apple-push/apple-push.yaml) · [apple-push_domain.txt](./apple-push/apple-push_domain.txt) |
+| [Apple 系统更新与下载](./apple-update/) | iOS / iPadOS / macOS 等系统更新、恢复与激活，App Store 的 App 下载，内容缓存、测试版、诊断与开发者下载 | 44 | [apple-update.yaml](./apple-update/apple-update.yaml) · [apple-update_domain.txt](./apple-update/apple-update_domain.txt) |
 | [GitHub](./github/) | GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release 下载、GitHub Pages、Gist、Codespaces、Packages（ghcr.io）、Actions 日志与产物、GitHub Desktop、github.dev，含 GitHub Copilot 与 GitHub 官方公布的服务 IP 段 | 224 | [github.yaml](./github/github.yaml) · [github_domain.txt](./github/github_domain.txt) · [github_ipcidr.txt](./github/github_ipcidr.txt) |
+| [iCloud](./icloud/) | iCloud（含国区云上贵州运营的 iCloud）：同步、照片、云盘、备份、邮件、查找、CloudKit、iWork 协作与 iCloud 专用代理（Private Relay） | 15 | [icloud.yaml](./icloud/icloud.yaml) · [icloud_domain.txt](./icloud/icloud_domain.txt) |
+| [TestFlight](./testflight/) | TestFlight（App 测试版分发）的邀请页、测试版列表与反馈接口 | 2 | [testflight.yaml](./testflight/testflight.yaml) · [testflight_domain.txt](./testflight/testflight_domain.txt) |
 | [特斯拉](./tesla/) | 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务 | 11 | [tesla.yaml](./tesla/tesla.yaml) · [tesla_domain.txt](./tesla/tesla_domain.txt) |
 | [特斯拉 中国](./tesla-cn/) | 特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区 | 5 | [tesla-cn.yaml](./tesla-cn/tesla-cn.yaml) · [tesla-cn_domain.txt](./tesla-cn/tesla-cn_domain.txt) |
 

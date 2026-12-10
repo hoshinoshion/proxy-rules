@@ -1851,6 +1851,410 @@
       "brands": [
         "copilot"
       ]
+    },
+    "apple": {
+      "sources": {
+        "v2fly": "apple",
+        "metacubex": "apple",
+        "blackmatrix7": "Apple",
+        "acl4ssr": "Apple",
+        "ddg": "Apple Inc."
+      },
+      "extra": [
+        {
+          "title": "Apple 官方：在企业网络中使用 Apple 产品",
+          "page": "https://support.apple.com/en-us/101555",
+          "url": "https://support.apple.com/en-us/101555",
+          "format": "text",
+          "family": "apple-official",
+          "match": "(^|\\.)(apple|apple\\.com|apple\\.com\\.cn|apple\\.cn|icloud\\.com(\\.cn)?|icloud-content\\.com|cdn-apple\\.com|mzstatic\\.com|aaplimg\\.com|apple-cloudkit\\.com|apple-livephotoskit\\.com|apzones\\.com|apple-mapkit\\.com|apple-dns\\.net|axm-usercontent-apple\\.com|itunes\\.com)$"
+        },
+        {
+          "title": "SukkaW/Surge（apple_services.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/apple_services.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/apple_services.conf",
+          "format": "classical",
+          "family": "sukka"
+        },
+        {
+          "title": "SukkaW/Surge（apple_cn.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/apple_cn.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/apple_cn.conf",
+          "format": "classical",
+          "family": "sukka"
+        },
+        {
+          "title": "felixonmars/dnsmasq-china-list（apple.china.conf）",
+          "page": "https://github.com/felixonmars/dnsmasq-china-list/blob/master/apple.china.conf",
+          "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/apple.china.conf",
+          "format": "text",
+          "family": "felixonmars",
+          "match": "(^|\\.)(apple\\.com|mzstatic\\.com|cdn-apple\\.com|aaplimg\\.com|apple-mapkit\\.com)$|apple[a-z0-9.-]*\\.(akadns|edgekey)\\.net$"
+        },
+        {
+          "title": "官方网页版（www.apple.com）",
+          "page": "https://www.apple.com/",
+          "url": "https://www.apple.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Apple Inc"
+      ],
+      "brands": [
+        "apple",
+        "icloud",
+        "itunes",
+        "iphone",
+        "ipad",
+        "ipod",
+        "imac",
+        "macbook",
+        "appstore",
+        "applestore"
+      ],
+      "asn_owner": [
+        "apple"
+      ]
+    },
+    "apple-intelligence": {
+      "sources": {
+        "v2fly": "apple-intelligence",
+        "metacubex": "apple-intelligence"
+      },
+      "extra": [
+        {
+          "title": "SukkaW/Surge（apple_intelligence.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/apple_intelligence.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/apple_intelligence.conf",
+          "format": "classical",
+          "family": "sukka"
+        },
+        {
+          "title": "Apple 官方：在企业网络中使用 Apple 产品",
+          "page": "https://support.apple.com/en-us/101555",
+          "url": "https://support.apple.com/en-us/101555",
+          "format": "text",
+          "family": "apple-official",
+          "match": "^apple-relay\\.|^cp4\\.cloudflare\\.com$"
+        }
+      ],
+      "owner": [
+        "Apple Inc"
+      ],
+      "brands": [
+        "apple",
+        "icloud",
+        "itunes",
+        "iphone",
+        "ipad",
+        "ipod",
+        "imac",
+        "macbook",
+        "appstore",
+        "applestore"
+      ]
+    },
+    "apple-news": {
+      "sources": {
+        "blackmatrix7": "AppleNews",
+        "acl4ssr": "AppleNews"
+      },
+      "extra": [
+        {
+          "title": "blackmatrix7/ios_rule_script（AppleMedia 的 News 部分）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/AppleMedia",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/AppleMedia/AppleMedia.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)apple\\.news$|^news[a-z-]*\\.apple\\.com$|comscoreresearch"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck（Apple 地区检测）",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "family": "region-check",
+          "match": "\\.ls\\.apple\\.com$"
+        }
+      ],
+      "owner": [
+        "Apple Inc"
+      ],
+      "brands": [
+        "apple",
+        "icloud",
+        "itunes",
+        "iphone",
+        "ipad",
+        "ipod",
+        "imac",
+        "macbook",
+        "appstore",
+        "applestore"
+      ]
+    },
+    "apple-tv": {
+      "sources": {
+        "v2fly": "apple-tvplus",
+        "metacubex": "apple-tvplus",
+        "blackmatrix7": "AppleTV",
+        "acl4ssr": "AppleTV"
+      },
+      "extra": [
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)tv\\.(g\\.)?apple\\.com$|^(hls|play-edge|np-edge|uts-api)[a-z-]*\\.itunes\\.apple\\.com$"
+        },
+        {
+          "title": "官方网页版（tv.apple.com）",
+          "page": "https://tv.apple.com/",
+          "url": "https://tv.apple.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Apple Inc"
+      ],
+      "brands": [
+        "apple",
+        "icloud",
+        "itunes",
+        "iphone",
+        "ipad",
+        "ipod",
+        "imac",
+        "macbook",
+        "appstore",
+        "applestore"
+      ]
+    },
+    "testflight": {
+      "sources": {
+        "blackmatrix7": "TestFlight"
+      },
+      "owner": [
+        "Apple Inc"
+      ],
+      "brands": [
+        "apple",
+        "icloud",
+        "itunes",
+        "iphone",
+        "ipad",
+        "ipod",
+        "imac",
+        "macbook",
+        "appstore",
+        "applestore"
+      ]
+    },
+    "apple-music": {
+      "sources": {
+        "v2fly": "apple-music",
+        "metacubex": "apple-music",
+        "blackmatrix7": "AppleMusic"
+      },
+      "extra": [
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(music\\.apple\\.com|applemusic\\.(com|apple))$"
+        },
+        {
+          "title": "官方网页版（music.apple.com）",
+          "page": "https://music.apple.com/",
+          "url": "https://music.apple.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Apple Inc"
+      ],
+      "brands": [
+        "apple",
+        "icloud",
+        "itunes",
+        "iphone",
+        "ipad",
+        "ipod",
+        "imac",
+        "macbook",
+        "appstore",
+        "applestore"
+      ]
+    },
+    "apple-podcasts": {
+      "sources": {
+        "v2fly": "apple-podcasts",
+        "metacubex": "apple-podcasts"
+      },
+      "extra": [
+        {
+          "title": "官方网页版（podcasts.apple.com）",
+          "page": "https://podcasts.apple.com/",
+          "url": "https://podcasts.apple.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Apple Inc"
+      ],
+      "brands": [
+        "apple",
+        "icloud",
+        "itunes",
+        "iphone",
+        "ipad",
+        "ipod",
+        "imac",
+        "macbook",
+        "appstore",
+        "applestore"
+      ]
+    },
+    "app-store": {
+      "sources": {
+        "blackmatrix7": "AppStore"
+      },
+      "extra": [
+        {
+          "title": "Apple 官方：在企业网络中使用 Apple 产品",
+          "page": "https://support.apple.com/en-us/101555",
+          "url": "https://support.apple.com/en-us/101555",
+          "format": "text",
+          "family": "apple-official",
+          "match": "(^|\\.)apps(-marketplace)?\\.apple\\.com$|^itunes\\.apple\\.com$"
+        },
+        {
+          "title": "官方网页版（apps.apple.com）",
+          "page": "https://apps.apple.com/",
+          "url": "https://apps.apple.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Apple Inc"
+      ],
+      "brands": [
+        "apple",
+        "icloud",
+        "itunes",
+        "iphone",
+        "ipad",
+        "ipod",
+        "imac",
+        "macbook",
+        "appstore",
+        "applestore"
+      ]
+    },
+    "icloud": {
+      "sources": {
+        "v2fly": "icloud",
+        "metacubex": "icloud",
+        "blackmatrix7": "iCloud"
+      },
+      "extra": [
+        {
+          "title": "Apple 官方：在企业网络中使用 Apple 产品",
+          "page": "https://support.apple.com/en-us/101555",
+          "url": "https://support.apple.com/en-us/101555",
+          "format": "text",
+          "family": "apple-official",
+          "match": "(^|\\.)(icloud\\.com(\\.cn)?|icloud-content\\.com|icloud\\.apple\\.com|apple-cloudkit\\.com|apple-livephotoskit\\.com|apzones\\.com|iwork\\.apple\\.com|gc\\.apple\\.com)$|^apple-native-relay\\.apple\\.com$"
+        },
+        {
+          "title": "官方网页版（www.icloud.com）",
+          "page": "https://www.icloud.com/",
+          "url": "https://www.icloud.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Apple Inc"
+      ],
+      "brands": [
+        "apple",
+        "icloud",
+        "itunes",
+        "iphone",
+        "ipad",
+        "ipod",
+        "imac",
+        "macbook",
+        "appstore",
+        "applestore"
+      ]
+    },
+    "apple-update": {
+      "sources": {
+        "v2fly": "apple-update",
+        "metacubex": "apple-update"
+      },
+      "owner": [
+        "Apple Inc"
+      ],
+      "brands": [
+        "apple",
+        "icloud",
+        "itunes",
+        "iphone",
+        "ipad",
+        "ipod",
+        "imac",
+        "macbook",
+        "appstore",
+        "applestore"
+      ]
+    },
+    "apple-push": {
+      "extra": [
+        {
+          "title": "SukkaW/Surge（apple_services.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/apple_services.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/apple_services.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "push"
+        },
+        {
+          "title": "v2fly/domain-list-community（apple 的推送部分）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/apple",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/apple",
+          "format": "text",
+          "family": "v2fly",
+          "match": "push"
+        }
+      ],
+      "owner": [
+        "Apple Inc"
+      ],
+      "brands": [
+        "apple",
+        "icloud",
+        "itunes",
+        "iphone",
+        "ipad",
+        "ipod",
+        "imac",
+        "macbook",
+        "appstore",
+        "applestore"
+      ]
     }
   }
 }

@@ -1,0 +1,20 @@
+# NAME: iCloud
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 14
+# TOTAL: 15
+apple-native-relay.apple.com
++.icloud.com
++.icloud.com.cn
++.icloud.apple.com
++.icloud-content.com
++.icloud-sandbox.com
++.me.com
++.mac.com
++.apple-cloudkit.com
++.apple-livephotoskit.com
++.apzones.com
++.iwork.apple.com
++.gc.apple.com
++.icloud.com.akadns.net
++.icloud.com.edgekey.net

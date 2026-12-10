@@ -1,0 +1,17 @@
+# NAME: Apple
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# INCLUDES: apple-intelligence, apple-news, apple-tv, testflight, apple-music, apple-podcasts, app-store, icloud, apple-update, apple-push
+# ASN: AS714
+# IP-CIDR: 5
+# IP-CIDR6: 5
+# TOTAL: 10
+17.0.0.0/8
+57.102.0.0/15
+65.199.22.0/23
+139.178.128.0/18
+144.178.0.0/18
+2403:300::/32
+2620:0:1b00::/48
+2620:149::/32
+2a01:b740::/32
+2a01:b747::/32

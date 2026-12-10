@@ -1,0 +1,8 @@
+# NAME: Apple 推送通知
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 2
+# TOTAL: 3
+init-p01md.apple.com
++.push.apple.com
++.push-apple.com.akadns.net

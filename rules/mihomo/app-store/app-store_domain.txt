@@ -1,0 +1,13 @@
+# NAME: App Store
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 4
+# DOMAIN-SUFFIX: 4
+# TOTAL: 8
+itunes.apple.com
+search.itunes.apple.com
+se-edge.itunes.apple.com
+se2.itunes.apple.com
++.apps.apple.com
++.apps-marketplace.apple.com
++.appsto.re
++.appstore.com

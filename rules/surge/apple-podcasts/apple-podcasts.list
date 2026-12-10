@@ -1,0 +1,7 @@
+# NAME: Apple Podcasts
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 1
+# TOTAL: 2
+DOMAIN,podcasts.itunes.apple.com
+DOMAIN-SUFFIX,podcasts.apple.com

@@ -1,0 +1,10 @@
+# NAME: Apple Intelligence
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 6
+# TOTAL: 6
+DOMAIN,apple-relay.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,apple-relay.mask.apple-dns.net
+DOMAIN,cp4.cloudflare.com
+DOMAIN,gspe1-ssl.ls.apple.com
