@@ -27,6 +27,9 @@ suffix,apzones.com
 suffix,iwork.apple.com
 suffix,gc.apple.com
 
+# iCloud 网页版的媒体服务（照片、视频预览）
+domain,mediaservices.cdn-apple.com
+
 # iCloud 专用代理
 domain,apple-native-relay.apple.com
 

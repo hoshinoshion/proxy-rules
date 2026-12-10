@@ -3,8 +3,8 @@
 # INCLUDES: apple-intelligence, apple-news, apple-tv, testflight, apple-music, apple-podcasts, app-store, icloud, apple-update, apple-push
 # ASN: AS714
 # DOMAIN: 9
-# DOMAIN-SUFFIX: 42
-# TOTAL: 51
+# DOMAIN-SUFFIX: 46
+# TOTAL: 55
 www.apple.com.edgekey.net.globalredir.akadns.net
 images.apple.com.edgekey.net.globalredir.akadns.net
 store.apple.com.edgekey.net.globalredir.akadns.net
@@ -35,6 +35,9 @@ apple.comscoreresearch.com
 +.ls-apple.com.akadns.net
 +.itunes-apple.com.akadns.net
 +.apple-support.akadns.net
++.applesurveys.com
++.tryrating.com
++.apple-studies.com
 +.shazam.com
 +.shazamid.com
 +.beatsbydre.com
@@ -56,3 +59,4 @@ apple.comscoreresearch.com
 +.icloud.com.akadns.net
 +.icloud.com.edgekey.net
 +.push-apple.com.akadns.net
++.courier-push-apple.com.akadns.net

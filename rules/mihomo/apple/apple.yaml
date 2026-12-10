@@ -3,11 +3,11 @@
 # INCLUDES: apple-intelligence, apple-news, apple-tv, testflight, apple-music, apple-podcasts, app-store, icloud, apple-update, apple-push
 # ASN: AS714
 # DOMAIN: 9
-# DOMAIN-SUFFIX: 42
+# DOMAIN-SUFFIX: 46
 # DOMAIN-KEYWORD: 1
 # IP-CIDR: 5
 # IP-CIDR6: 5
-# TOTAL: 62
+# TOTAL: 66
 payload:
   - DOMAIN,www.apple.com.edgekey.net.globalredir.akadns.net
   - DOMAIN,images.apple.com.edgekey.net.globalredir.akadns.net
@@ -39,6 +39,9 @@ payload:
   - DOMAIN-SUFFIX,ls-apple.com.akadns.net
   - DOMAIN-SUFFIX,itunes-apple.com.akadns.net
   - DOMAIN-SUFFIX,apple-support.akadns.net
+  - DOMAIN-SUFFIX,applesurveys.com
+  - DOMAIN-SUFFIX,tryrating.com
+  - DOMAIN-SUFFIX,apple-studies.com
   - DOMAIN-SUFFIX,shazam.com
   - DOMAIN-SUFFIX,shazamid.com
   - DOMAIN-SUFFIX,beatsbydre.com
@@ -60,6 +63,7 @@ payload:
   - DOMAIN-SUFFIX,icloud.com.akadns.net
   - DOMAIN-SUFFIX,icloud.com.edgekey.net
   - DOMAIN-SUFFIX,push-apple.com.akadns.net
+  - DOMAIN-SUFFIX,courier-push-apple.com.akadns.net
   - DOMAIN-KEYWORD,buy.itunes.apple.com
   - IP-CIDR,17.0.0.0/8,no-resolve
   - IP-CIDR,57.102.0.0/15,no-resolve

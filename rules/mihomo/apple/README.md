@@ -18,18 +18,18 @@ Apple 全家合集：Apple 账号、官网与在线商店、iCloud、系统更�
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 9 |
-| DOMAIN-SUFFIX | 42 |
+| DOMAIN-SUFFIX | 46 |
 | DOMAIN-KEYWORD | 1 |
 | IP-CIDR | 5 |
 | IP-CIDR6 | 5 |
-| **合计** | **62** |
+| **合计** | **66** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [apple.yaml](./apple.yaml) | classical | 62 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/apple/apple.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/apple/apple.yaml) |
-| [apple_domain.txt](./apple_domain.txt) | domain | 51 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/apple/apple_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/apple/apple_domain.txt) |
+| [apple.yaml](./apple.yaml) | classical | 66 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/apple/apple.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/apple/apple.yaml) |
+| [apple_domain.txt](./apple_domain.txt) | domain | 55 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/apple/apple_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/apple/apple_domain.txt) |
 | [apple_ipcidr.txt](./apple_ipcidr.txt) | ipcidr | 10 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/apple/apple_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/apple/apple_ipcidr.txt) |
 
 ## 使用
@@ -87,7 +87,7 @@ rules:
 ## 数据来源
 
 - 官方：Apple [在企业网络中使用 Apple 产品](https://support.apple.com/en-us/101555)（原 HT210060，列出各服务需要放行的主机名与 Apple 的 IP 段）
-- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/apple)（含其 include 的 apple-dev、apple-pki、apple-update、icloud、itunes 等；去掉品牌保护域名）
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/apple)（含其 include 的 apple-dev、apple-pki、apple-update、icloud、itunes 等；去掉品牌保护域名。每周审计只取其中的功能性域名，见 `upstreams.json`）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Apple)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Apple.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/apple_services.conf)（含 [apple_cn.conf](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/apple_cn.conf) 的中国大陆专用主机，交叉核对）
 - 国内 CDN：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master/apple.china.conf)（在国内有节点、应直连的 Apple 主机）
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS714，登记为 Apple Inc.）

@@ -1854,13 +1854,19 @@
     },
     "apple": {
       "sources": {
-        "v2fly": "apple",
-        "metacubex": "apple",
         "blackmatrix7": "Apple",
         "acl4ssr": "Apple",
         "ddg": "Apple Inc."
       },
       "extra": [
+        {
+          "title": "v2fly/domain-list-community（apple，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/apple",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/apple",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(apple|apple\\.com|apple\\.com\\.cn|apple\\.cn|apple\\.co|mzstatic\\.com|cdn-apple\\.com|aaplimg\\.com|apple-[a-z]+\\.(com|net|cn)|itunes\\.com|shazam\\.com|swift\\.org|webkit\\.org)$|apple[a-z0-9.-]*\\.(akadns|edgekey)\\.net$"
+        },
         {
           "title": "Apple 官方：在企业网络中使用 Apple 产品",
           "page": "https://support.apple.com/en-us/101555",

@@ -12,3 +12,4 @@
 suffix,push.apple.com
 domain,init-p01md.apple.com
 suffix,push-apple.com.akadns.net
+suffix,courier-push-apple.com.akadns.net
