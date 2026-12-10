@@ -62,7 +62,7 @@ rules:
 
 - 示例里的 `Apple Podcasts` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 - 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
-- 已使用 Apple 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Apple 之前即可。
+- Apple 规则建议设为 `DIRECT`，本规则要走别的策略时，必须写在 Apple 之前，否则会被它先匹配。
 
 ## 注意事项
 
