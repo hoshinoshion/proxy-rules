@@ -355,4 +355,4 @@ github,github-atom-io-herokuapp-com.freetls.fastly.net  # Atom 已停止，旧�
 
 x,twimg.co  # 域名已停放（ns1.parkingcrew.net），不再属于 X
 github,turbo.hotwired.dev  # Hotwire Turbo 开源项目文档（托管在 GitHub Pages），github.com 网页引用；不复查
-cursor,public.blob.vercel-storage.com  # Vercel Blob 共用存储（插件图标），多家网站共用；不复查
+xai,public.blob.vercel-storage.com  # Vercel Blob 共用存储（插件图标），多家网站共用；不复查

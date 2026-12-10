@@ -1,12 +1,21 @@
 # NAME: xAI
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 1
-# DOMAIN-SUFFIX: 6
-# TOTAL: 7
+# DOMAIN: 5
+# DOMAIN-SUFFIX: 11
+# TOTAL: 16
 grok.x.com
+anysphere-binaries.s3.us-east-1.amazonaws.com
+agent-stores.s3.us-east-1.amazonaws.com
+agent-stores.s3.amazonaws.com
+cursor.blob.core.windows.net
 +.grok.com
 +.grokusercontent.com
 +.spacexsi.com
 +.x.ai
 +.grokipedia.com
 +.grokbot.com
++.cursor.sh
++.cursor.com
++.cursorapi.com
++.cursor-cdn.com
++.cursorvm.com
