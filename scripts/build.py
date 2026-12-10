@@ -226,6 +226,11 @@ class RuleFile:
     text: str
 
 
+def is_collection(s: "Service") -> bool:
+    """合集：包含多个规则，或 @desc 自称合集（如只包含 GitHub Copilot 的 GitHub 合集）。"""
+    return len(s.includes) > 1 or (bool(s.includes) and "合集" in s.desc)
+
+
 class Target:
     id = ""
     name = ""
@@ -258,15 +263,17 @@ class Target:
             rows = [["名称", "说明", "规则数", "文件"]]
             for s in items:
                 name = f"[{s.name}](./{s.id}/)"
-                if len(s.includes) > 1:
+                if is_collection(s):
                     name += "（合集）"
                 files = " · ".join(f"[{f.filename}](./{s.id}/{f.filename})" for f in built[s.id])
                 rows.append([name, s.desc, str(sum(counts(s).values())), files])
             lines += md_table(rows) + [""]
         lines += ["## 说明", "",
-                  "- 规则按从上到下的顺序匹配，先匹配先生效：广告规则放在最前面；细分规则（如 Instagram）要走不同策略时写在合集（如 Meta）之前。",
+                  "- 规则按从上到下的顺序匹配，先匹配先生效：广告规则放在最前面；细分规则（如 Instagram、YouTube、GitHub Copilot）要走不同策略时写在合集（如 Meta、Google、GitHub）之前。",
                   "- 所有 IP 规则都带 `no-resolve`，不会为了匹配 IP 而触发 DNS 解析。",
-                  "- 标注「合集」的规则包含其他规则的全部内容，二者选其一即可，不必重复添加。",
+                  "- 标注「合集」的规则包含其细分规则的全部内容：所有产品走同一策略时只写合集即可；想让某个产品走不同策略，就把它的细分规则写在合集之前。",
+                  "- [Apple](./apple/) 合集建议设为 `DIRECT` 放在后面，需要代理的 Apple 细分规则（Apple Intelligence、Apple News、Apple TV、TestFlight 等）写在它之前，详见 Apple 规则的说明。",
+                  "- [xAI](./xai/) 规则要写在 [X（Twitter）](./x/) 之前，否则 `grok.x.com` 会先被 X 规则匹配。",
                   "- 每个规则目录的说明里都有 GitHub 和 jsDelivr 两种订阅链接；国内网络访问 `raw.githubusercontent.com` 不稳定时用 jsDelivr。",
                   f"- 规则源文件在 [`data/services/`](../../data/services/)，每周一自动审计（多来源对比、归属验证、DNS 存活检查）并刷新 ASN 对应的 IP 段和服务官方公布的 IP 列表，变更经人工审核后合并。", ""]
         return "\n".join(lines)
@@ -325,7 +332,13 @@ class Target:
                     "jsDelivr 有缓存，规则更新后要晚一些才能拿到。")
         if included_by:
             names = " 或 ".join(all_[i].name for i in included_by)
-            tips.append(f"已使用 {names} 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 {names} 之前即可。")
+            fixed = [all_[i] for i in included_by if all_[i].policy and all_[i].policy != s.policy]
+            if fixed:
+                # 合集有固定策略（如 Apple 合集 DIRECT），本规则要走别的策略就必须写在它前面
+                tips.append("、".join(f"{p.name} 规则建议设为 `{p.policy}`" for p in fixed)
+                            + f"，本规则要走别的策略时，必须写在 {names} 之前，否则会被它先匹配。")
+            else:
+                tips.append(f"已使用 {names} 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 {names} 之前即可。")
         lines += [f"- {x}" for x in tips] + [""]
         if s.notes:
             lines += ["## 注意事项", "", *[f"- {n}" for n in s.notes], ""]

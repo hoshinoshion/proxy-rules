@@ -91,7 +91,7 @@
 | [Apple News](./apple-news/) | Apple News（含 Apple News+、apple.news 分享链接）的内容、搜索与统计接口，以及判断所在地区的定位接口 | 8 | [apple-news.list](./apple-news/apple-news.list) |
 | [Apple 推送通知](./apple-push/) | Apple 推送通知服务（APNs）：所有 App 的通知、iMessage / FaceTime 来电提醒、设备管理（MDM）指令 | 4 | [apple-push.list](./apple-push/apple-push.list) |
 | [Apple 系统更新与下载](./apple-update/) | iOS / iPadOS / macOS 等系统更新、恢复与激活，App Store 的 App 下载，内容缓存、测试版、诊断与开发者下载 | 44 | [apple-update.list](./apple-update/apple-update.list) |
-| [GitHub](./github/) | GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release 下载、GitHub Pages、Gist、Codespaces、Packages（ghcr.io）、Actions 日志与产物、GitHub Desktop、github.dev，含 GitHub Copilot 与 GitHub 官方公布的服务 IP 段 | 224 | [github.list](./github/github.list) |
+| [GitHub](./github/)（合集） | GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release 下载、GitHub Pages、Gist、Codespaces、Packages（ghcr.io）、Actions 日志与产物、GitHub Desktop、github.dev，含 GitHub Copilot 与 GitHub 官方公布的服务 IP 段 | 224 | [github.list](./github/github.list) |
 | [iCloud](./icloud/) | iCloud（含国区云上贵州运营的 iCloud）：同步、照片、云盘、备份、邮件、查找、CloudKit、iWork 协作与 iCloud 专用代理（Private Relay） | 16 | [icloud.list](./icloud/icloud.list) |
 | [TestFlight](./testflight/) | TestFlight（App 测试版分发）的邀请页、测试版列表与反馈接口 | 2 | [testflight.list](./testflight/testflight.list) |
 | [特斯拉](./tesla/) | 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务 | 11 | [tesla.list](./tesla/tesla.list) |
@@ -99,8 +99,10 @@
 
 ## 说明
 
-- 规则按从上到下的顺序匹配，先匹配先生效：广告规则放在最前面；细分规则（如 Instagram）要走不同策略时写在合集（如 Meta）之前。
+- 规则按从上到下的顺序匹配，先匹配先生效：广告规则放在最前面；细分规则（如 Instagram、YouTube、GitHub Copilot）要走不同策略时写在合集（如 Meta、Google、GitHub）之前。
 - 所有 IP 规则都带 `no-resolve`，不会为了匹配 IP 而触发 DNS 解析。
-- 标注「合集」的规则包含其他规则的全部内容，二者选其一即可，不必重复添加。
+- 标注「合集」的规则包含其细分规则的全部内容：所有产品走同一策略时只写合集即可；想让某个产品走不同策略，就把它的细分规则写在合集之前。
+- [Apple](./apple/) 合集建议设为 `DIRECT` 放在后面，需要代理的 Apple 细分规则（Apple Intelligence、Apple News、Apple TV、TestFlight 等）写在它之前，详见 Apple 规则的说明。
+- [xAI](./xai/) 规则要写在 [X（Twitter）](./x/) 之前，否则 `grok.x.com` 会先被 X 规则匹配。
 - 每个规则目录的说明里都有 GitHub 和 jsDelivr 两种订阅链接；国内网络访问 `raw.githubusercontent.com` 不稳定时用 jsDelivr。
 - 规则源文件在 [`data/services/`](../../data/services/)，每周一自动审计（多来源对比、归属验证、DNS 存活检查）并刷新 ASN 对应的 IP 段和服务官方公布的 IP 列表，变更经人工审核后合并。

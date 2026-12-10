@@ -14,7 +14,7 @@
 | [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar) | 按公司整理的自有域名（`entities/<公司>.json` 的 `properties`），用来发现公司名下、代理规则列表没收录的域名 | DuckDuckGo |
 | [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry)（`services.json`） | 按服务整理的域名（AdGuard Home「屏蔽服务」功能用的数据），用服务 ID 选取。2026-12 实测它的 Meta 部分照搬了 v2fly（含几百个品牌保护域名），所以算 v2fly 系 | v2fly 系 |
 | 官方网页版（`extra` 的 `web` 格式） | 打开服务的官方网页，读取网页和它加载的脚本里写着的域名，用来发现新接口、新 CDN 域名 | 官方网页版 |
-| 各服务的官方资料、专门的社区列表与工具（`extra`） | 如 Telegram 官方 IP 列表、Discord 官方 API 文档、特斯拉官方 SDK、AdGuard 屏蔽服务列表、动画疯下载器、蔚蓝档案的资源下载器和私服抓包转发列表、YouTube 开源客户端（yt-dlp、NewPipe）、Gemini CLI 与 Gemini API SDK、AI 分流规则 [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules)、流媒体解锁检测脚本 [RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)、yt-dlp 的提取器、Qobuz 下载器、DMM GAME PLAYER 开源启动器、Apple 官方[企业网络文档](https://support.apple.com/en-us/101555)（各服务需要放行的主机名）、[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) 的 `apple.china.conf`（在国内有 CDN 节点的 Apple 主机），见各规则的 `extra` | 按 `family` 分组 |
+| 各服务的官方资料、专门的社区列表与工具（`extra`） | 如 Telegram 官方 IP 列表、Discord 官方 API 文档、特斯拉官方 SDK、AdGuard 屏蔽服务列表、动画疯下载器、蔚蓝档案的资源下载器和私服抓包转发列表、YouTube 开源客户端（yt-dlp、NewPipe）、直播源工具（wbt5/real-url、streamlink）、Gemini CLI 与 Gemini API SDK、各 AI 服务的官方 SDK 与文档（OpenAI Codex、Anthropic 官方入站 IP 与 Claude Code 网络配置、xAI SDK 与 Grok Build 网络配置、Perplexity、OpenRouter）、X 官方 SDK（xdk）、GitHub 官方 [meta 接口](https://api.github.com/meta)（未登录时 Actions 的共用 IP 常被限流，审计会自动带上 `GH_TOKEN` / `GITHUB_TOKEN`）与 [GitHub520](https://github.com/521xueweihan/GitHub520)、AI 分流规则 [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules)、流媒体解锁检测脚本 [RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)、yt-dlp 的提取器、Qobuz 下载器、DMM GAME PLAYER 开源启动器、Apple 官方[企业网络文档](https://support.apple.com/en-us/101555)（各服务需要放行的主机名）、[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) 的 `apple.china.conf`（在国内有 CDN 节点的 Apple 主机），见各规则的 `extra` | 按 `family` 分组 |
 | [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)、[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)、v2fly `category-ads-all` | 核对广告规则 | 各自一组 |
 | [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) | ASN 对应的 IP 段（BGP / RIR 数据，每日更新） | — |
 | 服务官方公布的 IP 列表（源文件的 `ip-list`） | 如 Google 的 [goog.json](https://www.gstatic.com/ipranges/goog.json) 减去 [cloud.json](https://www.gstatic.com/ipranges/cloud.json)（[官方算法](https://support.google.com/a/answer/10026322)）。由 `scripts/update_asn.py` 每周和 ASN 一起刷新进 `data/ip/`，变化出现在审计 PR 的文件改动里。适合 ASN 里混有云客户网段、不能直接用 ASN 的公司 | — |
@@ -141,7 +141,7 @@
 
 - 读取网页本身和它加载的脚本（同站脚本优先，最多 40 个，每个页面总共最多 2 分钟），只从字符串、URL 里提取主机名，并且顶级域必须真实存在（排除 `e.default` 这类代码里的属性名）。可选 `more`（再读几个页面）、`scripts`（正则，只读匹配的脚本）。
 - 网页里有大量第三方服务（统计、支付、字体、客服），所以这类来源是「安静」的：无法确认归属的只列在运行摘要的详细报告里；归属确认了的也不自动加入，列入「待你决定」，由人决定是否需要、放进哪个规则（比如 Meta 网页里的 `metacareers.com` 属于 Meta，但不是 Facebook 的流量）。
-- 用项目自己的 User-Agent 访问，不伪装浏览器；有机器人验证（Cloudflare 等质询页、403）的网页不配置，**不绕过**。2026-12 实测可以读取的：Netflix、Spotify、Facebook、Messenger、Instagram、WhatsApp、Threads、Quest、Telegram、Discord、TikTok、特斯拉中国、蔚蓝档案日服、Disney+、Hulu（美国 / 日本）、HBO Max、Prime Video、DMM、ViuTV、Viu（只有首页，没有脚本）、Qobuz；读取不了、没有配置的：Meta AI、抖音、特斯拉国际、巴哈姆特、蔚蓝档案国际服。
+- 用项目自己的 User-Agent 访问，不伪装浏览器；有机器人验证（Cloudflare 等质询页、403）的网页不配置，**不绕过**。2026-12 实测可以读取、已配置的：Netflix、Spotify、Facebook、Messenger、Instagram、WhatsApp、Threads、Quest、Telegram、Discord、TikTok、特斯拉中国、蔚蓝档案日服、Disney+、Hulu（美国 / 日本）、HBO Max、Prime Video、DMM、ViuTV、Viu（只有首页，没有脚本）、Qobuz、哔哩哔哩、BStation、斗鱼、Google、YouTube、Google AI、OpenAI、Anthropic、X、xAI、Perplexity、OpenRouter、GitHub、Apple、Apple TV、Apple Music、Apple Podcasts、App Store、iCloud；读取不了、没有配置的：Meta AI、抖音、特斯拉国际、巴哈姆特、蔚蓝档案国际服、虎牙（网页读到 0 个脚本）。没有独立网页、靠所属合集或专门来源覆盖的子规则（Muse、GitHub Copilot、Apple Intelligence、Apple News、TestFlight、Apple 系统更新、Apple 推送）也不配置。
 - 网页版只能发现网页用到的域名，App 专用的接口仍要靠专门来源和请求日志（见下方「抓包补充」）。
 
 ### 为什么不用证书透明日志
@@ -196,6 +196,8 @@ python3 scripts/audit.py --only netflix,spotify  # 只查指定规则（逗号�
 python3 scripts/audit.py --no-dns                # 跳过 DNS 检查
 python3 scripts/audit.py --apply && python3 scripts/build.py   # 写回源文件并重新生成
 ```
+
+本地运行时设置 `GH_TOKEN`（如 `GH_TOKEN=$(gh auth token)`）可以避免 `api.github.com` 被限流；CI 里已自动设置。
 
 也可以在 Actions 页面手动运行 build 工作流，勾选 `dry_run` 只看报告、不开 PR；`only` 填规则名（逗号分隔，如 `netflix,spotify`）只审计这些规则，忽略清单复查也只查它们的条目，适合新增规则后快速验证（`only` 必须同时勾选 `dry_run`）。
 

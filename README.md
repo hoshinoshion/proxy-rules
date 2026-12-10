@@ -10,11 +10,12 @@
 目前有：
 
 - **广告**：精简广告拦截（配合 `REJECT` 使用）
-- **流媒体**：Netflix、Disney+、Hulu（美国）、Hulu（日本）、HBO Max、Prime Video、DMM、ViuTV、Viu、巴哈姆特（动画疯）
-- **音乐**：Spotify、Qobuz
-- **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Muse、Quest、Telegram、Discord、TikTok、抖音
+- **流媒体**：Netflix、Disney+、Hulu（美国）、Hulu（日本）、HBO Max、Prime Video、Apple TV、YouTube、DMM、ViuTV、Viu、巴哈姆特（动画疯）、哔哩哔哩、哔哩哔哩国际（BStation）、斗鱼、虎牙
+- **音乐**：Spotify、Apple Music、Apple Podcasts、Qobuz
+- **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Muse、Quest、Telegram、Discord、X（Twitter）、TikTok、抖音
+- **AI**：OpenAI、Anthropic、Google AI、xAI（含 Grok Build，原 Cursor）、Perplexity、OpenRouter、GitHub Copilot、Apple Intelligence
 - **游戏**：蔚蓝档案 日服、蔚蓝档案 国际服
-- **其他**：特斯拉（国际）、特斯拉 中国
+- **其他**：Google（合集，含 YouTube、Google AI）、GitHub（合集，含 GitHub Copilot）、Apple（合集）、iCloud、App Store、Apple News、TestFlight、Apple 系统更新与下载、Apple 推送通知、特斯拉（国际）、特斯拉 中国
 
 完整列表按分类列在上面两个总览页里。
 
@@ -86,9 +87,36 @@ FINAL,PROXY
 要点：
 
 - `Netflix`、`Meta` 等是策略组名，换成你配置里实际的策略组。
-- 规则从上到下匹配，先匹配先生效：**广告规则放最前面**；细分规则（Instagram、WhatsApp 等）想走不同策略时写在合集（Meta）之前，否则只用合集即可。
+- 规则从上到下匹配，先匹配先生效：**广告规则放最前面**；细分规则（Instagram、WhatsApp 等）想走不同策略时写在合集（Meta）之前，否则只用合集即可。各合集的写法见下方「合集与细分规则」。
 - mihomo 还提供只含域名 / 只含 IP 的规则集，匹配更快，用法见各规则目录的说明。
 - 规则的变更都经过审核后才合并到 `main`，客户端按 `interval`（上例为一天）自动拉取。
+
+## 合集与细分规则
+
+合集包含其细分规则的全部内容（IP 段通常只在合集里），**所有产品走同一策略时只写合集**；想让某个产品走不同策略，就把它的细分规则写在合集**之前**。
+
+| 合集 | 细分规则 | 常见写法 |
+| --- | --- | --- |
+| [Meta](rules/mihomo/meta/) | Facebook（含 Messenger）、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Muse、Quest | 只写 Meta；某个产品要单独走节点时把它写在 Meta 前面 |
+| [Google](rules/mihomo/google/) | YouTube、Google AI | AI 服务常要指定地区：`Google AI` → `YouTube` → `Google`。YouTube、Google AI 离不开 Google 的共用域名（登录、`gstatic.com` 等），所以 Google 合集本身也要走代理 |
+| [GitHub](rules/mihomo/github/) | GitHub Copilot | `GitHub Copilot` → `GitHub`；Copilot 也要用 GitHub 的登录和 `api.github.com`，GitHub 本身同样要能连通 |
+| [Apple](rules/mihomo/apple/) | Apple Intelligence、Apple News、Apple TV、TestFlight、Apple Music、Apple Podcasts、App Store、iCloud、系统更新与下载、推送通知 | **反过来用**：需要代理的子规则写在前面，Apple 合集放在最后设为 `DIRECT`（Apple 在国内有 CDN，国区 iCloud 必须直连）。见下例 |
+
+Apple 的推荐写法（mihomo，Surge 同理；策略组按你的 Apple 账号地区选节点）：
+
+```yaml
+rules:
+  - RULE-SET,apple-intelligence,Apple Intelligence  # 外区设备 / 账号用，节点和账号同地区
+  - RULE-SET,apple-news,Apple News                  # 只开放美英加澳
+  - RULE-SET,apple-tv,Apple TV
+  - RULE-SET,testflight,PROXY
+  # 用外区账号且直连加载慢时再加：apple-music、apple-podcasts、app-store
+  - RULE-SET,apple,DIRECT                           # 合集最后，其余 Apple 服务（含 iCloud、系统更新、推送）直连
+```
+
+另外，**xAI 要写在 X（Twitter）之前**：`grok.x.com` 收在 xAI 规则里，X 规则的 `x.com` 会覆盖它。X 网页和 App 里的 Grok 走 `x.com` 的接口，跟着 X 规则走。
+
+各规则的说明里「注意事项」一节有更具体的建议。
 
 ## 目录结构
 
@@ -130,6 +158,8 @@ rules/                     # 生成产物（勿手改）
 | `@policy` | 配置示例里使用的策略（如 `REJECT`），默认用 `@name` 作策略组名 |
 | `@note` | 注意事项，可写多行 |
 | `@source` | 数据来源，可写多行 |
+
+有 `include` 的规则如果包含多个规则，或 `@desc` 里写了「合集」（如只包含 GitHub Copilot 的 GitHub），在总览页标为「合集」。合集设了 `@policy`（如 Apple 的 `DIRECT`）时，细分规则的说明会提示必须写在合集之前。
 
 **规则**（`<类型>,<值>`）：
 
