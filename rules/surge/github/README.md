@@ -19,16 +19,16 @@ GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release �
 | DOMAIN | 31 |
 | DOMAIN-SUFFIX | 28 |
 | DOMAIN-KEYWORD | 2 |
-| IP-CIDR | 4 |
-| IP-CIDR6 | 3 |
+| IP-CIDR | 156 |
+| IP-CIDR6 | 2 |
 | PROCESS-NAME | 5 |
-| **合计** | **73** |
+| **合计** | **224** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [github.list](./github.list) | RULE-SET | 73 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/github/github.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/github/github.list) |
+| [github.list](./github.list) | RULE-SET | 224 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/github/github.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/github/github.list) |
 
 ## 使用
 
@@ -44,7 +44,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - 本规则包含 [GitHub Copilot](../github-copilot/) 规则的全部内容，使用本规则时不需要再单独添加它。想让 Copilot 走不同节点，把 GitHub Copilot 规则写在本规则**之前**，先匹配先生效。
 - **Copilot 离不开 GitHub 的共用域名**：登录、`api.github.com`（Copilot 取令牌的 `copilot_internal` 接口就在这里）、`github.githubassets.com` 等只收在本规则里，GitHub Copilot 规则走别的节点时，本规则本身也要走代理或能直连。
-- GitHub 在中国大陆通常能直连但不稳定，`raw.githubusercontent.com` 等常被 DNS 污染。IP 规则 = GitHub 官方 [meta 接口](https://api.github.com/meta) 公布的 `web`、`api`、`git`、`pages`、`packages`、`copilot` 网段（含 AS36459、`185.199.108.0/22` 和 GitHub 放在 Azure 上的各地区入口），每周自动刷新。**`git` 走 SSH（`git@github.com`）时没有域名可匹配，要靠 IP 规则**，请用带 IP 的规则。没有收 meta 里的 `actions`（GitHub 托管 Runner 用的 Azure 大段地址）和 `hooks`、`importer`、`dependabot`（GitHub 主动外连用的 IP）。
+- GitHub 在中国大陆通常能直连但不稳定，`raw.githubusercontent.com` 等常被 DNS 污染。IP 规则 = GitHub 官方 [meta 接口](https://api.github.com/meta) 公布的 `web`、`api`、`git`、`pages`、`packages`、`copilot` 网段（含 AS36459、`185.199.108.0/22` 和 GitHub 放在 Azure 上的各地区入口），每周自动刷新。**`git` 走 SSH（`git@github.com`）时没有域名可匹配，要靠 IP 规则**，请用带 IP 的规则。没有收 meta 里 `copilot` 一项中的 `13.107.5.93`（微软全球边缘网络的共用任播地址，多个微软服务共用），也没有收 meta 里的 `actions`（GitHub 托管 Runner 用的 Azure 大段地址）和 `hooks`、`importer`、`dependabot`（GitHub 主动外连用的 IP）。
 - 收录了 GitHub 专用的 AWS S3 存储桶（Release 附件、用户上传图片）和 Azure Blob（Actions 日志 `productionresultssa*.blob.core.windows.net`）主机名，只匹配这些主机。不收 npm（`npmjs.com`、`npmjs.org`，虽然也属于 GitHub，但是独立的包管理服务，国内常用镜像）、Electron 官网和 VS Code（`vscode.dev` 属于微软）。
 
 ## 数据来源

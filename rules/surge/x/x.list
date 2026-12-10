@@ -2,19 +2,21 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # ASN: AS13414, AS35995
 # DOMAIN: 1
-# DOMAIN-SUFFIX: 23
+# DOMAIN-SUFFIX: 25
 # IP-CIDR: 13
 # IP-CIDR6: 3
 # PROCESS-NAME: 1
-# TOTAL: 41
+# TOTAL: 43
 DOMAIN,twitter.map.fastly.net
 DOMAIN-SUFFIX,x.com
 DOMAIN-SUFFIX,twitter.com
 DOMAIN-SUFFIX,twitter.jp
+DOMAIN-SUFFIX,twitter.fr
 DOMAIN-SUFFIX,twttr.com
 DOMAIN-SUFFIX,twttr.net
 DOMAIN-SUFFIX,twitteroauth.com
 DOMAIN-SUFFIX,twimg.com
+DOMAIN-SUFFIX,twimg.org
 DOMAIN-SUFFIX,twvid.com
 DOMAIN-SUFFIX,cms-twdigitalassets.com
 DOMAIN-SUFFIX,t.co

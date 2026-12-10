@@ -17,12 +17,14 @@
 suffix,x.com
 suffix,twitter.com
 suffix,twitter.jp
+suffix,twitter.fr
 suffix,twttr.com
 suffix,twttr.net
 suffix,twitteroauth.com
 
 # 图片、视频与静态资源 CDN（pbs / video / abs.twimg.com）
 suffix,twimg.com
+suffix,twimg.org
 suffix,twvid.com
 suffix,cms-twdigitalassets.com
 domain,twitter.map.fastly.net

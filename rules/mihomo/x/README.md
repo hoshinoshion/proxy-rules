@@ -16,18 +16,18 @@ X（原 Twitter）网页版、App、API、图片与视频 CDN、短链接 t.co�
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 1 |
-| DOMAIN-SUFFIX | 23 |
+| DOMAIN-SUFFIX | 25 |
 | IP-CIDR | 13 |
 | IP-CIDR6 | 3 |
 | PROCESS-NAME | 1 |
-| **合计** | **41** |
+| **合计** | **43** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [x.yaml](./x.yaml) | classical | 41 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/x/x.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/x/x.yaml) |
-| [x_domain.txt](./x_domain.txt) | domain | 24 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/x/x_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/x/x_domain.txt) |
+| [x.yaml](./x.yaml) | classical | 43 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/x/x.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/x/x.yaml) |
+| [x_domain.txt](./x_domain.txt) | domain | 26 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/x/x_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/x/x_domain.txt) |
 | [x_ipcidr.txt](./x_ipcidr.txt) | ipcidr | 16 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/x/x_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/x/x_ipcidr.txt) |
 
 ## 使用

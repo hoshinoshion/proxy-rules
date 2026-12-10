@@ -108,6 +108,7 @@ def google() -> tuple[str, list]:
 
 
 GITHUB_META_KEYS = ("web", "api", "git", "pages", "packages", "copilot")
+GITHUB_EXCLUDE = [ipaddress.ip_network("13.107.0.0/16")]
 
 
 def github() -> tuple[str, list]:
@@ -116,8 +117,8 @@ def github() -> tuple[str, list]:
     https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-githubs-ip-addresses"""
     meta = fetch_json("https://api.github.com/meta")
     nets = [ipaddress.ip_network(p, strict=False) for k in GITHUB_META_KEYS for p in meta.get(k, [])]
-    for k in GITHUB_META_KEYS:
-        print(f"  github meta {k}: {len(meta.get(k, []))} 个网段：{' '.join(meta.get(k, [])[:400])}", file=sys.stderr)
+    # 13.107.0.0/16 是微软全球边缘网络的共用任播地址（copilot 里列了 13.107.5.93），多个微软服务共用，不收
+    nets = [n for n in nets if not any(n.version == x.version and n.subnet_of(x) for x in GITHUB_EXCLUDE)]
     nets = (list(ipaddress.collapse_addresses(n for n in nets if n.version == 4))
             + list(ipaddress.collapse_addresses(n for n in nets if n.version == 6)))
     return f"GitHub 官方 meta 接口（api.github.com/meta）的 {' / '.join(GITHUB_META_KEYS)} 网段", nets

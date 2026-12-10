@@ -16,17 +16,17 @@ X（原 Twitter）网页版、App、API、图片与视频 CDN、短链接 t.co�
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 1 |
-| DOMAIN-SUFFIX | 23 |
+| DOMAIN-SUFFIX | 25 |
 | IP-CIDR | 13 |
 | IP-CIDR6 | 3 |
 | PROCESS-NAME | 1 |
-| **合计** | **41** |
+| **合计** | **43** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [x.list](./x.list) | RULE-SET | 41 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/x/x.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/x/x.list) |
+| [x.list](./x.list) | RULE-SET | 43 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/x/x.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/x/x.list) |
 
 ## 使用
 
