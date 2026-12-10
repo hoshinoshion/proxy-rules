@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。
 
-共 45 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 46 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -63,12 +63,13 @@
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
 | [Anthropic](./anthropic/) | Claude（网页版、桌面版、App、Claude Code、Cowork、Artifacts 与 MCP 应用）、Claude API 与开发者平台、Anthropic 官网，以及 Anthropic 自有的 IP 段 | 29 | [anthropic.list](./anthropic/anthropic.list) |
+| [Cursor](./cursor/) | Cursor（现名 Grok Build）编辑器与 Agents Window、AI 补全 / Chat / Agent 接口（*.cursor.sh）、Cursor CLI、Cloud Agents 与 Grok Bot 用的云端电脑（cursorvm.com）、插件市场、下载与更新 | 15 | [cursor.list](./cursor/cursor.list) |
 | [GitHub Copilot](./github-copilot/) | GitHub Copilot 的代码补全、Chat、Copilot CLI、Copilot 编码智能体（云端会话）、代码引用检测与用量报告接口 | 10 | [github-copilot.list](./github-copilot/github-copilot.list) |
 | [Google AI](./google-ai/) | Google 的全部 AI 服务：Gemini（网页版、App、Workspace 侧边栏）、Gemini API 与 Google AI Studio、Vertex AI、Gemini Enterprise、Gemini Code Assist / Gemini CLI、NotebookLM、Antigravity、Jules、Firebase Studio、Colab、Google Labs（Flow、Whisk 等）、Opal、Stitch、Google Cloud 的 AI 接口（语音、视觉、翻译、自然语言等）、Dialogflow、Kaggle、TensorFlow 与 Google DeepMind / Google Research | 97 | [google-ai.list](./google-ai/google-ai.list) |
 | [OpenAI](./openai/) | ChatGPT（网页版、App、桌面版、语音、Atlas 浏览器的 ChatGPT 功能）、Codex、Sora、OpenAI API 与开发者平台、Prism，以及 OpenAI 自有的 IP 段 | 33 | [openai.list](./openai/openai.list) |
 | [OpenRouter](./openrouter/) | OpenRouter 网页版、聊天室、模型 API（openrouter.ai/api）与登录 | 1 | [openrouter.list](./openrouter/openrouter.list) |
 | [Perplexity](./perplexity/) | Perplexity 网页版、App、桌面版、Comet 浏览器的 Perplexity 功能、Perplexity Computer、Sonar API（api.perplexity.ai）与文件上传 / 图片 CDN | 8 | [perplexity.list](./perplexity/perplexity.list) |
-| [xAI](./xai/) | Grok 网页版与 App（grok.com）、Grok Imagine、Grokipedia、xAI API 与开发者控制台（api.x.ai、console.x.ai）、xAI 官网与文档 | 6 | [xai.list](./xai/xai.list) |
+| [xAI](./xai/) | Grok 网页版与 App（grok.com）、Grok Imagine、Grokipedia、Grok Build 终端版、xAI API 与开发者控制台（api.x.ai、console.x.ai）、SpaceXAI 账号登录、xAI 官网与文档 | 8 | [xai.list](./xai/xai.list) |
 
 ## 游戏
 

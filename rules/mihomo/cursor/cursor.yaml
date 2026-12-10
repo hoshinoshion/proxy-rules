@@ -1,0 +1,22 @@
+# NAME: Cursor
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 6
+# DOMAIN-SUFFIX: 5
+# PROCESS-NAME: 4
+# TOTAL: 15
+payload:
+  - DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
+  - DOMAIN,agent-stores.s3.us-east-1.amazonaws.com
+  - DOMAIN,agent-stores.s3.amazonaws.com
+  - DOMAIN,cursor.blob.core.windows.net
+  - DOMAIN,accounts.spacexsi.com
+  - DOMAIN,accounts.x.ai
+  - DOMAIN-SUFFIX,cursor.sh
+  - DOMAIN-SUFFIX,cursor.com
+  - DOMAIN-SUFFIX,cursorapi.com
+  - DOMAIN-SUFFIX,cursor-cdn.com
+  - DOMAIN-SUFFIX,cursorvm.com
+  - PROCESS-NAME,Cursor
+  - PROCESS-NAME,Cursor.exe
+  - PROCESS-NAME,cursor-agent
+  - PROCESS-NAME,cursor-agent.exe

@@ -1597,7 +1597,7 @@
           "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
           "format": "text",
           "family": "v2fly",
-          "match": "(^|\\.)(grok\\.com|x\\.ai|grokipedia\\.com|grokbot\\.com)$|^grok\\.x\\.com$"
+          "match": "(^|\\.)(grok\\.com|x\\.ai|grokipedia\\.com|grokbot\\.com|grokusercontent\\.com|spacexsi\\.com)$|^grok\\.x\\.com$"
         },
         {
           "title": "SukkaW/Surge（ai.conf）",
@@ -1605,7 +1605,7 @@
           "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
           "format": "text",
           "family": "sukka",
-          "match": "(^|\\.)(grok\\.com|x\\.ai|grokipedia\\.com|grokbot\\.com)$|^grok\\.x\\.com$"
+          "match": "(^|\\.)(grok\\.com|x\\.ai|grokipedia\\.com|grokbot\\.com|grokusercontent\\.com|spacexsi\\.com)$|^grok\\.x\\.com$"
         },
         {
           "title": "xai-org/xai-sdk-python",
@@ -1613,7 +1613,23 @@
           "url": "https://raw.githubusercontent.com/xai-org/xai-sdk-python/main/src/xai_sdk/client.py",
           "format": "text",
           "family": "xai-official",
-          "match": "(^|\\.)(grok\\.com|x\\.ai|grokipedia\\.com|grokbot\\.com)$|^grok\\.x\\.com$"
+          "match": "(^|\\.)(grok\\.com|x\\.ai|grokipedia\\.com|grokbot\\.com|grokusercontent\\.com|spacexsi\\.com)$|^grok\\.x\\.com$"
+        },
+        {
+          "title": "Grok 登录用到的域名（官方）",
+          "page": "https://docs.grok.com/x-subscription/sign-in-domains",
+          "url": "https://docs.grok.com/x-subscription/sign-in-domains.md",
+          "format": "text",
+          "family": "xai-official",
+          "match": "(^|\\.)(grok\\.com|x\\.ai|grokipedia\\.com|grokbot\\.com|grokusercontent\\.com|spacexsi\\.com)$|^grok\\.x\\.com$"
+        },
+        {
+          "title": "Grok Build 网络配置（官方，Grok Build 终端版部分）",
+          "page": "https://docs.grok.com/build/agents-window/enterprise/network-configuration",
+          "url": "https://docs.grok.com/build/agents-window/enterprise/network-configuration.md",
+          "format": "text",
+          "family": "xai-official",
+          "match": "(^|\\.)(grok\\.com|x\\.ai|grokipedia\\.com|grokbot\\.com|grokusercontent\\.com|spacexsi\\.com)$|^grok\\.x\\.com$"
         },
         {
           "title": "官方网页版（grok.com）",
@@ -1627,7 +1643,8 @@
         "X.AI",
         "xAI",
         "Twitter",
-        "X Corp"
+        "X Corp",
+        "SpaceX"
       ],
       "brands": [
         "grok",
@@ -1807,6 +1824,53 @@
       ],
       "brands": [
         "copilot"
+      ]
+    },
+    "cursor": {
+      "sources": {
+        "v2fly": "cursor",
+        "metacubex": "cursor"
+      },
+      "extra": [
+        {
+          "title": "SukkaW/Surge（ai.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "^(?!.*\\.exe$).*(?:(^|\\.)(cursor\\.(sh|com)|cursorapi\\.com|cursor-cdn\\.com|cursorvm\\.com)$|^anysphere[a-z0-9-]*\\.s3[a-z0-9.-]*\\.amazonaws\\.com$|^agent-stores\\.s3[a-z0-9.-]*\\.amazonaws\\.com$|^cursor\\.blob\\.core\\.windows\\.net$|^accounts\\.(spacexsi\\.com|x\\.ai)$)"
+        },
+        {
+          "title": "VPSDance/ai-proxy-rules（cursor）",
+          "page": "https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/cursor.list",
+          "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/HEAD/rules/surge/cursor.list",
+          "format": "text",
+          "family": "vpsdance",
+          "match": "^(?!.*\\.exe$).*(?:(^|\\.)(cursor\\.(sh|com)|cursorapi\\.com|cursor-cdn\\.com|cursorvm\\.com)$|^anysphere[a-z0-9-]*\\.s3[a-z0-9.-]*\\.amazonaws\\.com$|^agent-stores\\.s3[a-z0-9.-]*\\.amazonaws\\.com$|^cursor\\.blob\\.core\\.windows\\.net$|^accounts\\.(spacexsi\\.com|x\\.ai)$)"
+        },
+        {
+          "title": "Grok Build 网络配置（官方）",
+          "page": "https://docs.grok.com/build/agents-window/enterprise/network-configuration",
+          "url": "https://docs.grok.com/build/agents-window/enterprise/network-configuration.md",
+          "format": "text",
+          "family": "cursor-official",
+          "match": "^(?!.*\\.exe$).*(?:(^|\\.)(cursor\\.(sh|com)|cursorapi\\.com|cursor-cdn\\.com|cursorvm\\.com)$|^anysphere[a-z0-9-]*\\.s3[a-z0-9.-]*\\.amazonaws\\.com$|^agent-stores\\.s3[a-z0-9.-]*\\.amazonaws\\.com$|^cursor\\.blob\\.core\\.windows\\.net$|^accounts\\.(spacexsi\\.com|x\\.ai)$)"
+        },
+        {
+          "title": "官方网页版（cursor.com）",
+          "page": "https://cursor.com/",
+          "url": "https://cursor.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Anysphere",
+        "Cursor"
+      ],
+      "brands": [
+        "cursor",
+        "anysphere"
       ]
     }
   }

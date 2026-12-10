@@ -1,0 +1,16 @@
+# NAME: Cursor
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 6
+# DOMAIN-SUFFIX: 5
+# TOTAL: 11
+anysphere-binaries.s3.us-east-1.amazonaws.com
+agent-stores.s3.us-east-1.amazonaws.com
+agent-stores.s3.amazonaws.com
+cursor.blob.core.windows.net
+accounts.spacexsi.com
+accounts.x.ai
++.cursor.sh
++.cursor.com
++.cursorapi.com
++.cursor-cdn.com
++.cursorvm.com
