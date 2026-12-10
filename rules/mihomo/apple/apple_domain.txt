@@ -1,0 +1,62 @@
+# NAME: Apple
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# INCLUDES: apple-intelligence, apple-news, apple-tv, testflight, apple-music, apple-podcasts, app-store, icloud, apple-update, apple-push
+# ASN: AS714
+# DOMAIN: 9
+# DOMAIN-SUFFIX: 46
+# TOTAL: 55
+www.apple.com.edgekey.net.globalredir.akadns.net
+images.apple.com.edgekey.net.globalredir.akadns.net
+store.apple.com.edgekey.net.globalredir.akadns.net
+cl2.apple.com.edgekey.net.globalredir.akadns.net
+gsp4-cn.ls.apple.com.edgekey.net.globalredir.akadns.net
+apple-relay.cloudflare.com
+apple-relay.fastly-edge.com
+cp4.cloudflare.com
+apple.comscoreresearch.com
++.apple.com
++.apple
++.apple.com.cn
++.apple.cn
++.apple.co
++.itunes.com
++.itun.es
++.mzstatic.com
++.cdn-apple.com
++.aaplimg.com
++.apple-dns.net
++.apple-dns.cn
++.apple-mapkit.com
++.axm-usercontent-apple.com
++.apple.com.akadns.net
++.apple.com.edgekey.net
++.cdn-apple.com.akadns.net
++.origin-apple.com.akadns.net
++.ls-apple.com.akadns.net
++.itunes-apple.com.akadns.net
++.apple-support.akadns.net
++.applesurveys.com
++.tryrating.com
++.apple-studies.com
++.shazam.com
++.shazamid.com
++.beatsbydre.com
++.swift.org
++.webkit.org
++.apple.news
++.applemusic.com
++.appsto.re
++.appstore.com
++.icloud.com
++.icloud.com.cn
++.icloud-content.com
++.icloud-sandbox.com
++.me.com
++.mac.com
++.apple-cloudkit.com
++.apple-livephotoskit.com
++.apzones.com
++.icloud.com.akadns.net
++.icloud.com.edgekey.net
++.push-apple.com.akadns.net
++.courier-push-apple.com.akadns.net

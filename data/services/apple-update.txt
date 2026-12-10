@@ -1,0 +1,66 @@
+# Apple 系统更新与下载
+@name: Apple 系统更新与下载
+@category: 其他
+@desc: iOS / iPadOS / macOS 等系统更新、恢复与激活，App Store 的 App 下载，内容缓存、测试版、诊断与开发者下载
+@url: https://support.apple.com/en-us/101555
+@policy: DIRECT
+@note: **建议直连**：Apple 的下载 CDN 在国内有大量节点（国内运营商机房和 Apple 自建节点），直连最快；走代理反而慢，还会白白消耗代理流量。系统更新、App Store 下载的 App 与 TestFlight 测试版安装包都在这里。
+@note: 本规则已被 [Apple](../apple/) 合集包含。你把整个 Apple 合集指向代理时，可以把本规则单独写在前面并设为直连。
+@note: 只收具体主机，没有收整个 `cdn-apple.com`、`aaplimg.com`（Apple 的其他服务也在用），它们在 Apple 合集里。
+@source: 官方：Apple [在企业网络中使用 Apple 产品](https://support.apple.com/en-us/101555)（「设备设置」「软件更新」「App 和其他内容」「运营商更新」「内容缓存」「测试版更新」「Apple 诊断」各节）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/apple-update)
+@source: 国内 CDN：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master/apple.china.conf)（在国内有节点的 Apple 主机，交叉核对）
+
+# 系统更新、恢复、激活
+domain,appldnld.apple.com
+domain,configuration.apple.com
+domain,gdmf.apple.com
+domain,gdmf-ados.apple.com
+domain,gg.apple.com
+domain,gs.apple.com
+domain,gsra.apple.com
+domain,ig.apple.com
+domain,mesu.apple.com
+domain,oscdn.apple.com
+domain,osrecovery.apple.com
+domain,skl.apple.com
+domain,swcdn.apple.com
+domain,swdist.apple.com
+domain,swdownload.apple.com
+domain,swscan.apple.com
+domain,swcatalog.apple.com
+domain,xp.apple.com
+domain,wkms-public.apple.com
+domain,updates.cdn-apple.com
+domain,updates-http.cdn-apple.com
+domain,fcs-keys-pub-prod.cdn-apple.com
+domain,albert.apple.com
+domain,tbsc.apple.com
+domain,static.ips.apple.com
+
+# App Store 的 App 下载、附加内容
+domain,iosapps.itunes.apple.com
+domain,osxapps.itunes.apple.com
+domain,audiocontentdownload.apple.com
+domain,playground-cdn.apple.com
+domain,playground-assets-cdn.apple.com
+domain,sylvan.apple.com
+
+# 内容缓存（Mac 内容缓存服务）
+domain,lcdn-registration.apple.com
+domain,lcdn-locator.apple.com
+domain,suconfig.apple.com
+domain,serverstatus.apple.com
+domain,xp-cdn.apple.com
+
+# 测试版、诊断
+domain,bpapi.apple.com
+domain,cssubmissions.apple.com
+domain,fba.apple.com
+domain,diagassets.apple.com
+
+# 开发者下载（Xcode 等）
+domain,download.developer.apple.com
+domain,adcdownload.apple.com
+domain,devimages-cdn.apple.com
+domain,devstreaming-cdn.apple.com

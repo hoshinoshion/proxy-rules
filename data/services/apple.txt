@@ -1,0 +1,87 @@
+# Apple
+@name: Apple
+@category: 其他
+@desc: Apple 全家合集：Apple 账号、官网与在线商店、iCloud、系统更新与 App 下载、推送通知、App Store、Apple Music、Apple TV、Apple Podcasts、Apple News、Apple Intelligence、TestFlight、地图、Siri、天气、证书验证、开发者服务、Shazam、Beats，以及 Apple 官方公布的自有 IP 段
+@url: https://www.apple.com
+@policy: DIRECT
+@note: **推荐用法：合集直连，需要代理的子规则写在前面。** Apple 的大部分服务看的是 Apple 账号的地区（国区 / 美区 / 日区账号切换着用不需要换节点），而且 Apple 在国内有大量 CDN 节点，直连最快；国区 iCloud 由云上贵州运营，必须直连。只有大陆用不了或直连不稳定的服务才需要代理。
+@note: **推荐顺序**（先匹配先生效）：① 需要代理、按地区选节点：[Apple Intelligence](../apple-intelligence/)、[Apple News](../apple-news/)、[Apple TV](../apple-tv/)（指向和账号同地区的节点，News 只开放美英加澳），[TestFlight](../testflight/)（任意代理节点）；② 看情况：[Apple Music](../apple-music/)、[Apple Podcasts](../apple-podcasts/)、[App Store](../app-store/)，用外区账号且直连加载慢时指向代理，否则不用写；③ 最后写本合集，设为 `DIRECT`。[iCloud](../icloud/)、[Apple 系统更新与下载](../apple-update/)、[Apple 推送通知](../apple-push/) 已包含在本合集里随它直连，只有你把本合集整个指向代理时，才需要把它们单独写在前面设为直连。
+@note: 本规则包含上面所有子规则的全部内容，使用本规则时不需要再单独添加它们（除非要让它们走不同的策略）。
+@note: IP 规则 = Apple 在[企业网络文档](https://support.apple.com/en-us/101555)「防火墙」一节公布的自有网段（IPv4 `17.0.0.0/8`，IPv6 `2403:300::/32`、`2620:149::/32`、`2a01:b740::/32`），加上 Apple 自己的 AS714 宣告的其他网段（如 `57.102.0.0/15`、`144.178.0.0/18`，每周自动刷新）。Apple 不对外出租服务器，这些 IP 只有 Apple 自己使用。推送通知、iCloud 等服务的部分连接直接用 IP，靠它匹配。不收 Apple 借用的 Akamai、Cloudflare 等共用 CDN 的 IP，也不收上游列表里 AS714 已不再宣告的旧网段（`63.92.224.0/19` 等）。
+@note: 收录了中国大陆专用的 Apple 域名（`apple.com.cn`、`apple.cn`、`icloud.com.cn`、`api.smoot.apple.cn` 等）。不收只做跳转的品牌保护域名（`ipod.com`、`applestore.de` 等，v2fly 里有几百个）和第三方共用的证书服务（DigiCert 的 `ocsp.digicert.com` 等，其他网站也在用）。
+@source: 官方：Apple [在企业网络中使用 Apple 产品](https://support.apple.com/en-us/101555)（原 HT210060，列出各服务需要放行的主机名与 Apple 的 IP 段）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/apple)（含其 include 的 apple-dev、apple-pki、apple-update、icloud、itunes 等；去掉品牌保护域名。每周审计只取其中的功能性域名，见 `upstreams.json`）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Apple)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Apple.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/apple_services.conf)（含 [apple_cn.conf](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/apple_cn.conf) 的中国大陆专用主机，交叉核对）
+@source: 国内 CDN：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master/apple.china.conf)（在国内有节点、应直连的 Apple 主机）
+@source: ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS714，登记为 Apple Inc.）
+@source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Apple%20Inc..json)
+@source: 官方网页版：[www.apple.com](https://www.apple.com/)（每周审计读取网页及其脚本里引用的域名）
+
+include,apple-intelligence
+include,apple-news
+include,apple-tv
+include,testflight
+include,apple-music
+include,apple-podcasts
+include,app-store
+include,icloud
+include,apple-update
+include,apple-push
+
+# Apple 主站、账号、在线商店、支持、开发者、地图、Siri、天气、证书验证等（*.apple.com）
+suffix,apple.com
+# Apple 自有顶级域（.apple，如 token.safebrowsing.apple、app-site-association.networking.apple）
+suffix,apple
+# 中国大陆专用（Apple 中国官网、国内 Siri / 搜索建议 api.smoot.apple.cn）
+suffix,apple.com.cn
+suffix,apple.cn
+# 短链接
+suffix,apple.co
+suffix,itunes.com
+suffix,itun.es
+
+# 图片与静态资源、下载 CDN、Apple 自建 CDN
+suffix,mzstatic.com
+suffix,cdn-apple.com
+suffix,aaplimg.com
+suffix,apple-dns.net
+suffix,apple-dns.cn
+
+# MapKit（第三方 App 和网页里的 Apple 地图）
+suffix,apple-mapkit.com
+# Apple 商务 / 校园管理的用户内容
+suffix,axm-usercontent-apple.com
+
+# Akamai 上 Apple 专用的 CNAME 区域
+suffix,apple.com.akadns.net
+suffix,apple.com.edgekey.net
+suffix,cdn-apple.com.akadns.net
+suffix,origin-apple.com.akadns.net
+suffix,ls-apple.com.akadns.net
+suffix,itunes-apple.com.akadns.net
+suffix,apple-support.akadns.net
+domain,www.apple.com.edgekey.net.globalredir.akadns.net
+domain,images.apple.com.edgekey.net.globalredir.akadns.net
+domain,store.apple.com.edgekey.net.globalredir.akadns.net
+domain,cl2.apple.com.edgekey.net.globalredir.akadns.net
+domain,gsp4-cn.ls.apple.com.edgekey.net.globalredir.akadns.net
+
+# Apple 问卷调查、TryRating（Apple 的搜索结果评测平台）
+suffix,applesurveys.com
+suffix,tryrating.com
+# Apple 研究 App（健康研究项目）
+suffix,apple-studies.com
+
+# Apple 旗下产品与开源项目
+suffix,shazam.com
+suffix,shazamid.com
+suffix,beatsbydre.com
+suffix,swift.org
+suffix,webkit.org
+
+# IP：Apple 官方公布的自有网段 + AS714
+asn,714
+ip-cidr,17.0.0.0/8
+ip-cidr,2403:300::/32
+ip-cidr,2620:149::/32
+ip-cidr,2a01:b740::/32

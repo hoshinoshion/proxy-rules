@@ -356,3 +356,11 @@ github,github-atom-io-herokuapp-com.freetls.fastly.net  # Atom 已停止，旧�
 x,twimg.co  # 域名已停放（ns1.parkingcrew.net），不再属于 X
 github,turbo.hotwired.dev  # Hotwire Turbo 开源项目文档（托管在 GitHub Pages），github.com 网页引用；不复查
 xai,public.blob.vercel-storage.com  # Vercel Blob 共用存储（插件图标），多家网站共用；不复查
+
+# Apple：品牌保护 / 开源项目官网 / 非 TestFlight（2026-12 Apple 规则 dry_run 审计）
+testflight,beta.apple.com  # Apple 系统测试版计划（Beta Software Program），不是 TestFlight；已在 Apple 合集的 apple.com 后缀里
+*,apple-pay.com  # 品牌保护，跳转到 apple.com
+*,icloud.jp  # 品牌保护，跳转到 icloud.com
+*,calendarserver.org  # Apple 开源项目官网
+*,foundationdb.org  # Apple 开源项目官网（下载在 GitHub）
+*,straightouttasomewhere.com  # 旧推广活动域名
