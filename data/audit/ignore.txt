@@ -281,3 +281,49 @@ bilibili,bilibilipay.cn  # SukkaW 注明不属于哔哩哔哩；支付在 pay.bi
 bilibili,bilibilipay.com  # 同上
 # 斗鱼：直播流用到的第三方共用 CDN
 douyu,bytefcdnrd.com  # 字节跳动火山引擎的共用 CDN；不复查
+
+# Google：中国大陆专用域名（v2fly 标 @cn，国内可直连，交给用户自己的直连规则；见 data/services/google.txt 的 @note）；不复查
+google,265.com  # 中国大陆专用；不复查
+google,2mdn-cn.net  # 中国大陆专用；不复查
+google,admob-cn.com  # 中国大陆专用；不复查
+google,app-measurement-cn.com  # 中国大陆专用；不复查
+google,dartsearch-cn.net  # 中国大陆专用；不复查
+google,doubleclick-cn.net  # 中国大陆专用；不复查
+google,g.cn  # 中国大陆专用；不复查
+google,gkecnapps.cn  # 中国大陆专用；不复查
+google,gonglchuangl.net  # 中国大陆专用；不复查
+google,gongyichuangyi.net  # 中国大陆专用；不复查
+google,google-analytics-cn.com  # 中国大陆专用；不复查
+google,google.cn  # 中国大陆专用；不复查
+google,googleadservices-cn.com  # 中国大陆专用；不复查
+google,googleapis-cn.com  # 中国大陆专用；不复查
+google,googleapis.cn  # 中国大陆专用；不复查
+google,googleapps-cn.com  # 中国大陆专用；不复查
+google,googlecnapps.cn  # 中国大陆专用；不复查
+google,googleflights-cn.net  # 中国大陆专用；不复查
+google,googleoptimize-cn.com  # 中国大陆专用；不复查
+google,googlesyndication-cn.com  # 中国大陆专用；不复查
+google,googletagmanager-cn.com  # 中国大陆专用；不复查
+google,googletagservices-cn.com  # 中国大陆专用；不复查
+google,googletraveladservices-cn.com  # 中国大陆专用；不复查
+google,googlevads-cn.com  # 中国大陆专用；不复查
+google,gstatic-cn.com  # 中国大陆专用；不复查
+google,gstatic.cn  # 中国大陆专用；不复查
+google,gstaticcnapps.cn  # 中国大陆专用；不复查
+google,gvt1-cn.com  # 中国大陆专用；不复查
+google,gvt2-cn.com  # 中国大陆专用；不复查
+google,qiao-cn.com  # 中国大陆专用；不复查
+google,recaptcha-cn.net  # 中国大陆专用；不复查
+google,scholar.google.cn  # 中国大陆专用；不复查
+youtube,ggpht.cn  # 中国大陆专用；不复查
+# Google：v2fly @cn 段（来自 dnsmasq-china-list）里的第三方主机；不复查
+google,gtm.oasisfeng.com  # 第三方（Greenify 作者）的统计主机；不复查
+google,www.destinationurl.com  # 第三方；不复查
+google,www.pxcc.com  # 第三方；不复查
+google,apps5.oingo.com  # 旧品牌（AdSense 前身），只剩个别主机；不复查
+google,google-ohttp-relay-safebrowsing.fastly-edge.com  # Fastly 的域名（Chrome 安全浏览的 OHTTP 中继），不是 Google 的；不复查
+# YouTube / Gemini：部分上游收录的 Google 共用域名，留在 Google 规则里（不复查）
+youtube,gvt1.com  # Google 下载 CDN（Chrome / Play 更新），各产品共用；不复查
+youtube,gvt2.com  # 同上；不复查
+youtube,video.google.com  # Google 视频旧站 / Drive 视频，Google 共用；不复查
+gemini,apis.google.com  # Google 登录、通用 JS 接口，所有产品共用；不复查

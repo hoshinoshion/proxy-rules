@@ -1,0 +1,89 @@
+# Gemini
+@name: Gemini
+@category: AI
+@desc: Gemini 网页版与 App、Gemini API、Google AI Studio、Gemini Code Assist / Gemini CLI，以及 Google 的其他 AI 产品（NotebookLM、Antigravity、Jules、Google Labs / Flow、Opal、Stitch、Google DeepMind）
+@url: https://gemini.google.com
+@note: **请把本规则指向 Gemini 支持的地区的节点**（中国大陆、香港等地不提供 Gemini）：Gemini 网页版、App 和 Gemini API 按访问时的 IP 判断地区，不支持的地区会提示「不可用」或返回 `User location is not supported`。Google 的其他 AI 产品（NotebookLM、AI Studio、Antigravity、Labs 等）开放地区与 Gemini 相近，所以放在同一个规则里。
+@note: **还要同时使用 [Google](../google/) 规则**：Gemini 页面要加载 `www.google.com`、`accounts.google.com`（登录）、`gstatic.com`、`googleapis.com` 上的通用接口等 Google 共用域名（见 Google 官方 [Gemini 防火墙设置](https://support.google.com/a/answer/15627649)），这些只收在 Google 规则里。本规则已被 Google 合集包含，Gemini 想走不同节点时写在 Google 之前。
+@note: Gemini 偶尔会把请求转到 `www.google.com/sorry/…` 做人机验证，并核对两边的 IP 是否一致。如果 Gemini 和 Google 走了不同出口 IP，验证后可能又被转回来。遇到这种情况，让 Google 规则暂时走和 Gemini 相同的节点。
+@note: Gemini 在 Gmail、Docs 等 Google Workspace 应用里的侧边栏接口（`appsgenaiserver-pa`）已收录，但这些应用本身属于 Google 规则。Vertex AI（`aiplatform.googleapis.com`）是 Google Cloud 服务，不在本规则里。没有 IP 规则：Gemini 与其他 Google 服务共用前端服务器，没有专用 IP 段。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/google-deepmind)（`google-deepmind`，`google-gemini` 是它的别名）
+@source: [SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Gemini)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Gemini.list)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对；blackmatrix7 / ACL4SSR 里的 `apis.google.com` 和 `colab` 等关键词属于 Google 共用服务，不收）
+@source: 官方：Google Workspace [Gemini 应用防火墙设置](https://support.google.com/a/answer/15627649)、Gemini Code Assist [网络访问控制](https://docs.cloud.google.com/gemini/docs/codeassist/network-access)（`cloudcode-pa.googleapis.com`）
+@source: 官方开源客户端：[google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)（Code Assist 接口）、[googleapis/python-genai](https://github.com/googleapis/python-genai)（Gemini API 接口）
+@source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Gemini 地区检测）、[VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules)
+
+# Gemini 网页版 / App（robinfrontend-pa、proactivebackend-pa 是 Gemini App 的接口）
+suffix,gemini.google
+suffix,gemini.google.com
+suffix,bard.google.com
+suffix,gemini.gstatic.com
+suffix,secgemini.google
+domain,geminiweb-pa.clients.google.com
+domain,geminiweb-pa.clients6.google.com
+suffix,robinfrontend-pa.googleapis.com
+suffix,proactivebackend-pa.googleapis.com
+suffix,geller-pa.googleapis.com
+
+# Gemini 在 Gmail、Docs、Drive 等 Workspace 应用里的侧边栏
+domain,appsgenaiserver-pa.clients.google.com
+domain,appsgenaiserver-pa.clients6.google.com
+domain,appsgenaiserver-pa.googleapis.com
+
+# Gemini API / Google AI Studio
+suffix,generativelanguage.googleapis.com
+suffix,ai.studio
+suffix,aistudio.google.com
+suffix,makersuite.google.com
+suffix,generativeai.google
+domain,ai.google.dev
+domain,alkalicore-pa.clients6.google.com
+domain,alkalimakersuite-pa.clients6.google.com
+domain,webchannel-alkalimakersuite-pa.clients6.google.com
+
+# Gemini Code Assist / Gemini CLI / Android Studio 的 Gemini
+domain,cloudaicompanion.googleapis.com
+domain,cloudcode-pa.googleapis.com
+domain,daily-cloudcode-pa.googleapis.com
+domain,daily-cloudcode-pa.sandbox.googleapis.com
+suffix,aicode.googleapis.com
+suffix,aida.googleapis.com
+
+# NotebookLM
+suffix,notebooklm.google
+suffix,notebooklm.google.com
+suffix,notebook.google
+suffix,notebook.google.com
+domain,notebooklm.googleapis.com
+domain,notebooklm-pa.googleapis.com
+suffix,labstailwind.pa.googleapis.com
+
+# Google Antigravity（AI 编程 IDE / CLI）
+suffix,antigravity.google
+suffix,antigravity.google.com
+suffix,antigravity-unleash.goog
+domain,antigravity.googleapis.com
+domain,antigravity-pa.googleapis.com
+process,Antigravity
+process,Antigravity.exe
+process,antigravity
+
+# Jules（AI 编程助手）
+suffix,jules.google
+suffix,jules.google.com
+
+# Google Labs（Flow、Whisk 等）、Opal、Stitch
+suffix,labs.google
+suffix,labs.google.com
+suffix,flow.google
+suffix,flow.google.com
+suffix,aisandbox-pa.googleapis.com
+suffix,opal.google
+suffix,opal.google.com
+suffix,stitch.withgoogle.com
+
+# Google AI 与 Google DeepMind 官网、Gemma
+suffix,ai.google
+suffix,deepmind.com
+suffix,deepmind.google
+suffix,gemma.ai

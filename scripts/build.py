@@ -16,14 +16,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SERVICES_DIR = ROOT / "data" / "services"
 ASN_DIR = ROOT / "data" / "asn"
+IP_DIR = ROOT / "data" / "ip"
 OUT_DIR = ROOT / "rules"
 REPO = "https://github.com/hoshinoshion/proxy-rules"
 RAW = "https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules"
 CDN = "https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules"
 
-RULE_TYPES = ("domain", "suffix", "keyword", "ip-cidr", "asn", "process", "include")
+RULE_TYPES = ("domain", "suffix", "keyword", "ip-cidr", "asn", "ip-list", "process", "include")
 META_KEYS = ("name", "category", "desc", "url", "policy", "note", "source")
-CATEGORY_ORDER = ["广告", "流媒体", "音乐", "社交", "游戏", "其他"]
+CATEGORY_ORDER = ["广告", "流媒体", "音乐", "社交", "AI", "游戏", "其他"]
 
 GENERATED = "<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->"
 
@@ -49,6 +50,7 @@ class Service:
     keyword: list[str] = field(default_factory=list)
     nets: list = field(default_factory=list)
     asn: list[int] = field(default_factory=list)
+    ip_lists: list[str] = field(default_factory=list)  # 服务官方发布的 IP 列表（data/ip/<名>.txt）
     process: list[str] = field(default_factory=list)
     # 展开 include 并去重后的结果
     ip4: list[str] = field(default_factory=list)
@@ -65,6 +67,17 @@ def load_asn(asn: int) -> list:
         raise SourceError(f"缺少 {f.relative_to(ROOT)}，请先运行 scripts/update_asn.py")
     return [ipaddress.ip_network(l.strip()) for l in f.read_text(encoding="utf-8").splitlines()
             if l.strip() and not l.startswith("#")]
+
+
+def load_ip_list(name: str) -> list:
+    f = IP_DIR / f"{name}.txt"
+    if not f.exists():
+        raise SourceError(f"缺少 {f.relative_to(ROOT)}，请先运行 scripts/update_asn.py")
+    nets = [ipaddress.ip_network(l.strip()) for l in f.read_text(encoding="utf-8").splitlines()
+            if l.strip() and not l.startswith("#")]
+    if not nets:
+        raise SourceError(f"{f.relative_to(ROOT)} 是空的，请先运行 scripts/update_asn.py")
+    return nets
 
 
 def covered(d: str, suffixes: list[str]) -> str | None:
@@ -102,7 +115,7 @@ def parse(path: Path) -> Service:
         if kind not in RULE_TYPES:
             errors.append(f"{where}: 未知类型 {kind!r}，可用：{', '.join(RULE_TYPES)}")
             continue
-        if kind in ("domain", "suffix", "keyword", "include"):
+        if kind in ("domain", "suffix", "keyword", "include", "ip-list"):
             value = value.lower().strip(".")
         if (kind, value) in seen:
             errors.append(f"{where}: 重复条目 {kind},{value}")
@@ -113,6 +126,8 @@ def parse(path: Path) -> Service:
                 svc.nets.append(ipaddress.ip_network(value))
             elif kind == "asn":
                 svc.asn.append(int(value.upper().removeprefix("AS")))
+            elif kind == "ip-list":
+                svc.ip_lists.append(value)
             elif kind == "include":
                 svc.includes.append(value)
             else:
@@ -132,27 +147,29 @@ def parse(path: Path) -> Service:
 
 def resolve(services: dict[str, Service]) -> None:
     """展开 include（可递归），合并去重，算出最终 IP 段。"""
-    def expand(sid: str, stack: tuple[str, ...]) -> tuple[list, list, list, list, list, list]:
+    def expand(sid: str, stack: tuple[str, ...]) -> tuple[list, list, list, list, list, list, list]:
         if sid in stack:
             raise SourceError("include 循环：" + " → ".join(stack + (sid,)))
         if sid not in services:
             raise SourceError(f"{stack[-1]} include 了不存在的服务 {sid}")
         s = services[sid]
-        dom, suf, kw, nets, asn, proc = (list(s.domain), list(s.suffix), list(s.keyword),
-                                         list(s.nets), list(s.asn), list(s.process))
+        dom, suf, kw, nets, asn, proc, ipl = (list(s.domain), list(s.suffix), list(s.keyword),
+                                              list(s.nets), list(s.asn), list(s.process), list(s.ip_lists))
         for child in s.includes:
             c = expand(child, stack + (sid,))
-            for acc, extra in zip((dom, suf, kw, nets, asn, proc), c):
+            for acc, extra in zip((dom, suf, kw, nets, asn, proc, ipl), c):
                 acc.extend(x for x in extra if x not in acc)
-        return dom, suf, kw, nets, asn, proc
+        return dom, suf, kw, nets, asn, proc, ipl
 
     for sid, s in services.items():
-        dom, suf, kw, nets, asn, proc = expand(sid, ())
+        dom, suf, kw, nets, asn, proc, ipl = expand(sid, ())
         s.suffix = [d for d in suf if not covered(d, suf)]
         s.domain = [d for d in dom if d not in s.suffix and not covered(d, s.suffix)]
-        s.keyword, s.process, s.asn = kw, proc, asn
+        s.keyword, s.process, s.asn, s.ip_lists = kw, proc, asn, ipl
         for a in asn:
             nets = nets + load_asn(a)
+        for name in ipl:
+            nets = nets + load_ip_list(name)
         s.ip4 = [str(n) for n in ipaddress.collapse_addresses(n for n in nets if n.version == 4)]
         s.ip6 = [str(n) for n in ipaddress.collapse_addresses(n for n in nets if n.version == 6)]
         for child in s.includes:
@@ -179,6 +196,8 @@ def header(svc: Service, c: dict[str, int]) -> list[str]:
         out.append("# INCLUDES: " + ", ".join(svc.includes))
     if svc.asn:
         out.append("# ASN: " + ", ".join(f"AS{a}" for a in svc.asn))
+    if svc.ip_lists:
+        out.append("# IP-LIST: " + ", ".join(f"data/ip/{n}.txt" for n in svc.ip_lists))
     out += [f"# {k}: {v}" for k, v in c.items() if v]
     out.append(f"# TOTAL: {sum(c.values())}")
     return out
@@ -249,7 +268,7 @@ class Target:
                   "- 所有 IP 规则都带 `no-resolve`，不会为了匹配 IP 而触发 DNS 解析。",
                   "- 标注「合集」的规则包含其他规则的全部内容，二者选其一即可，不必重复添加。",
                   "- 每个规则目录的说明里都有 GitHub 和 jsDelivr 两种订阅链接；国内网络访问 `raw.githubusercontent.com` 不稳定时用 jsDelivr。",
-                  f"- 规则源文件在 [`data/services/`](../../data/services/)，每周一自动审计（多来源对比、归属验证、DNS 存活检查）并刷新 ASN 对应的 IP 段，变更经人工审核后合并。", ""]
+                  f"- 规则源文件在 [`data/services/`](../../data/services/)，每周一自动审计（多来源对比、归属验证、DNS 存活检查）并刷新 ASN 对应的 IP 段和服务官方公布的 IP 列表，变更经人工审核后合并。", ""]
         return "\n".join(lines)
 
     @staticmethod
@@ -282,6 +301,8 @@ class Target:
             meta.append(["建议策略", f"`{s.policy}`"])
         if s.asn:
             meta.append(["ASN", "、".join(f"AS{a}" for a in s.asn)])
+        if s.ip_lists:
+            meta.append(["官方 IP 列表", "、".join(f"[`data/ip/{n}.txt`](../../../data/ip/{n}.txt)" for n in s.ip_lists)])
         meta.append(["源文件", f"[`data/services/{s.id}.txt`](../../../data/services/{s.id}.txt)"])
         lines += md_table(meta) + [""]
 
