@@ -60,7 +60,7 @@ jobs:
         run: |
           echo "::error::only 只能和 dry_run 一起用：不完整的审计结果不能用来开每周审计 PR"
           exit 1
-      - name: 刷新 ASN 前缀
+      - name: 刷新 ASN 前缀与官方 IP 列表
         run: python3 scripts/update_asn.py
       - name: 多来源对比、归属验证、DNS 存活检查
         id: audit

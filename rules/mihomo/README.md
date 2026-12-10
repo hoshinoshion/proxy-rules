@@ -10,7 +10,7 @@
 | `<规则>_domain.txt` | `domain` | 仅域名，匹配最快，但不含关键词规则 |
 | `<规则>_ipcidr.txt` | `ipcidr` | 仅 IP 段，规则有 IP 时才提供 |
 
-共 34 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 37 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -31,6 +31,7 @@
 | [Prime Video](./prime-video/) | 亚马逊 Prime Video 网页版（primevideo.com）、App 接口与视频 CDN | 22 | [prime-video.yaml](./prime-video/prime-video.yaml) · [prime-video_domain.txt](./prime-video/prime-video_domain.txt) |
 | [Viu](./viu/) | 电讯盈科旗下的亚洲流媒体 Viu（`viu.com`，原 Vuclip）网页、App 接口与视频 CDN | 7 | [viu.yaml](./viu/viu.yaml) · [viu_domain.txt](./viu/viu_domain.txt) |
 | [ViuTV](./viutv/) | 香港电视台 ViuTV（香港电视娱乐 HKTVE，电讯盈科旗下）网页与 App 的直播、点播 | 3 | [viutv.yaml](./viutv/viutv.yaml) · [viutv_domain.txt](./viutv/viutv_domain.txt) |
+| [YouTube](./youtube/) | YouTube（含 YouTube Music、YouTube Kids、YouTube TV、YouTube Studio）网页、App 接口、图片与视频 CDN | 178 | [youtube.yaml](./youtube/youtube.yaml) · [youtube_domain.txt](./youtube/youtube_domain.txt) |
 | [哔哩哔哩](./bilibili/) | 哔哩哔哩（bilibili.com，中国大陆主站）：网页、App 接口、视频 / 图片 CDN、直播、番剧、游戏中心、会员购，含 2026 年重新面向全球推出的「bilibili 国际版」App（与主站同一套内容和服务器），以及旗下哔哩哔哩漫画、猫耳FM | 57 | [bilibili.yaml](./bilibili/bilibili.yaml) · [bilibili_domain.txt](./bilibili/bilibili_domain.txt) |
 | [哔哩哔哩国际（BStation）](./bilibili-intl/) | 哔哩哔哩的海外版 Bilibili（bilibili.tv，又称 BStation，由 Bilibili 新加坡运营）：网页、App 接口、视频 / 图片 CDN | 9 | [bilibili-intl.yaml](./bilibili-intl/bilibili-intl.yaml) · [bilibili-intl_domain.txt](./bilibili-intl/bilibili-intl_domain.txt) |
 | [巴哈姆特](./bahamut/) | 巴哈姆特电玩资讯站（论坛、哈拉区、GNN 新闻）与动画疯：网页、App 接口与视频 CDN | 8 | [bahamut.yaml](./bahamut/bahamut.yaml) · [bahamut_domain.txt](./bahamut/bahamut_domain.txt) |
@@ -62,6 +63,12 @@
 | [WhatsApp](./whatsapp/) | WhatsApp 消息、通话、媒体文件与网页版 | 11 | [whatsapp.yaml](./whatsapp/whatsapp.yaml) · [whatsapp_domain.txt](./whatsapp/whatsapp_domain.txt) |
 | [抖音](./douyin/) | 抖音（中国大陆版）：网页、App 接口、视频 / 图片 / 直播 CDN、抖音电商与支付，含抖音火山版、汽水音乐，以及抖音用到的字节跳动国内基础设施 | 84 | [douyin.yaml](./douyin/douyin.yaml) · [douyin_domain.txt](./douyin/douyin_domain.txt) |
 
+## AI
+
+| 名称 | 说明 | 规则数 | 文件 |
+| --- | --- | --- | --- |
+| [Google AI](./google-ai/) | Google 的全部 AI 服务：Gemini（网页版、App、Workspace 侧边栏）、Gemini API 与 Google AI Studio、Vertex AI、Gemini Enterprise、Gemini Code Assist / Gemini CLI、NotebookLM、Antigravity、Jules、Firebase Studio、Colab、Google Labs（Flow、Whisk 等）、Opal、Stitch、Google Cloud 的 AI 接口（语音、视觉、翻译、自然语言等）、Dialogflow、Kaggle、TensorFlow 与 Google DeepMind / Google Research | 97 | [google-ai.yaml](./google-ai/google-ai.yaml) · [google-ai_domain.txt](./google-ai/google-ai_domain.txt) |
+
 ## 游戏
 
 | 名称 | 说明 | 规则数 | 文件 |
@@ -73,6 +80,7 @@
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
+| [Google](./google/)（合集） | Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chrome / Android、Meet、Blogger、Google Cloud / Firebase、开发者平台等，含 YouTube、Google AI（Gemini 等）与 Google 官方公布的自有 IP 段 | 1310 | [google.yaml](./google/google.yaml) · [google_domain.txt](./google/google_domain.txt) · [google_ipcidr.txt](./google/google_ipcidr.txt) |
 | [特斯拉](./tesla/) | 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务 | 11 | [tesla.yaml](./tesla/tesla.yaml) · [tesla_domain.txt](./tesla/tesla_domain.txt) |
 | [特斯拉 中国](./tesla-cn/) | 特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区 | 5 | [tesla-cn.yaml](./tesla-cn/tesla-cn.yaml) · [tesla-cn_domain.txt](./tesla-cn/tesla-cn_domain.txt) |
 
@@ -82,4 +90,4 @@
 - 所有 IP 规则都带 `no-resolve`，不会为了匹配 IP 而触发 DNS 解析。
 - 标注「合集」的规则包含其他规则的全部内容，二者选其一即可，不必重复添加。
 - 每个规则目录的说明里都有 GitHub 和 jsDelivr 两种订阅链接；国内网络访问 `raw.githubusercontent.com` 不稳定时用 jsDelivr。
-- 规则源文件在 [`data/services/`](../../data/services/)，每周一自动审计（多来源对比、归属验证、DNS 存活检查）并刷新 ASN 对应的 IP 段，变更经人工审核后合并。
+- 规则源文件在 [`data/services/`](../../data/services/)，每周一自动审计（多来源对比、归属验证、DNS 存活检查）并刷新 ASN 对应的 IP 段和服务官方公布的 IP 列表，变更经人工审核后合并。

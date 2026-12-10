@@ -14,9 +14,10 @@
 | [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar) | 按公司整理的自有域名（`entities/<公司>.json` 的 `properties`），用来发现公司名下、代理规则列表没收录的域名 | DuckDuckGo |
 | [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry)（`services.json`） | 按服务整理的域名（AdGuard Home「屏蔽服务」功能用的数据），用服务 ID 选取。2026-12 实测它的 Meta 部分照搬了 v2fly（含几百个品牌保护域名），所以算 v2fly 系 | v2fly 系 |
 | 官方网页版（`extra` 的 `web` 格式） | 打开服务的官方网页，读取网页和它加载的脚本里写着的域名，用来发现新接口、新 CDN 域名 | 官方网页版 |
-| 各服务的官方资料、专门的社区列表与工具（`extra`） | 如 Telegram 官方 IP 列表、Discord 官方 API 文档、特斯拉官方 SDK、AdGuard 屏蔽服务列表、动画疯下载器、蔚蓝档案的资源下载器和私服抓包转发列表、流媒体解锁检测脚本 [RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)、yt-dlp 的提取器、Qobuz 下载器、DMM GAME PLAYER 开源启动器，见各规则的 `extra` | 按 `family` 分组 |
+| 各服务的官方资料、专门的社区列表与工具（`extra`） | 如 Telegram 官方 IP 列表、Discord 官方 API 文档、特斯拉官方 SDK、AdGuard 屏蔽服务列表、动画疯下载器、蔚蓝档案的资源下载器和私服抓包转发列表、YouTube 开源客户端（yt-dlp、NewPipe）、Gemini CLI 与 Gemini API SDK、AI 分流规则 [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules)、流媒体解锁检测脚本 [RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)、yt-dlp 的提取器、Qobuz 下载器、DMM GAME PLAYER 开源启动器，见各规则的 `extra` | 按 `family` 分组 |
 | [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)、[StevenBlack/hosts](https://github.com/StevenBlack/hosts)、[anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)、v2fly `category-ads-all` | 核对广告规则 | 各自一组 |
 | [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) | ASN 对应的 IP 段（BGP / RIR 数据，每日更新） | — |
+| 服务官方公布的 IP 列表（源文件的 `ip-list`） | 如 Google 的 [goog.json](https://www.gstatic.com/ipranges/goog.json) 减去 [cloud.json](https://www.gstatic.com/ipranges/cloud.json)（[官方算法](https://support.google.com/a/answer/10026322)）。由 `scripts/update_asn.py` 每周和 ASN 一起刷新进 `data/ip/`，变化出现在审计 PR 的文件改动里。适合 ASN 里混有云客户网段、不能直接用 ASN 的公司 | — |
 | 权威 DNS（NS 记录）、[RDAP](https://rdap.org)（WHOIS 的新标准） | 单一来源域名的归属验证：NS 设在本服务自家 DNS 上，或注册人是本服务的公司 | — |
 | Cloudflare、Google 的 DNS-over-HTTPS；国内的阿里 DNS、腾讯 DNSPod | DNS 存活检查（海外解析不到时用国内解析器交叉确认） | — |
 

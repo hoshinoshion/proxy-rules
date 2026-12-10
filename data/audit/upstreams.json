@@ -1219,6 +1219,176 @@
         "Huya",
         "虎牙"
       ]
+    },
+    "google": {
+      "sources": {
+        "v2fly": "google",
+        "metacubex": "google",
+        "blackmatrix7": "Google",
+        "acl4ssr": "Google",
+        "metacubex-ip": "google",
+        "ddg": "Google LLC"
+      },
+      "extra": [
+        {
+          "title": "官方网页版（www.google.com）",
+          "page": "https://www.google.com/",
+          "url": "https://www.google.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Google"
+      ],
+      "brands": [
+        "google",
+        "gmail",
+        "gstatic",
+        "goog"
+      ]
+    },
+    "youtube": {
+      "sources": {
+        "v2fly": "youtube",
+        "metacubex": "youtube",
+        "blackmatrix7": "YouTube",
+        "acl4ssr": "YouTube",
+        "sukka": "YouTube",
+        "adguard-services": "youtube"
+      },
+      "extra": [
+        {
+          "title": "DuckDuckGo Tracker Radar（Google LLC 的 YouTube 部分）",
+          "page": "https://github.com/duckduckgo/tracker-radar/blob/main/entities/Google%20LLC.json",
+          "url": "https://raw.githubusercontent.com/duckduckgo/tracker-radar/main/entities/Google%20LLC.json",
+          "format": "text",
+          "family": "ddg",
+          "match": "(^|\\.)(youtu[a-z0-9-]*\\.[a-z.]+|youtu\\.be|yt\\.be|ytimg\\.com|ggpht\\.com|googlevideo\\.com)$"
+        },
+        {
+          "title": "yt-dlp（YouTube 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/tree/master/yt_dlp/extractor/youtube",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/youtube/_base.py",
+          "format": "text",
+          "family": "youtube-clients",
+          "match": "youtu|ytimg|ggpht|googlevideo"
+        },
+        {
+          "title": "yt-dlp（YouTube 视频提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_video.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/youtube/_video.py",
+          "format": "text",
+          "family": "youtube-clients",
+          "match": "youtu|ytimg|ggpht|googlevideo"
+        },
+        {
+          "title": "NewPipe Extractor",
+          "page": "https://github.com/TeamNewPipe/NewPipeExtractor/blob/dev/extractor/src/main/java/org/schabi/newpipe/extractor/services/youtube/YoutubeParsingHelper.java",
+          "url": "https://raw.githubusercontent.com/TeamNewPipe/NewPipeExtractor/dev/extractor/src/main/java/org/schabi/newpipe/extractor/services/youtube/YoutubeParsingHelper.java",
+          "format": "text",
+          "family": "youtube-clients",
+          "match": "youtu|ytimg|ggpht|googlevideo"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "family": "region-check",
+          "match": "(^|\\.)(youtube\\.com|googlevideo\\.com)$"
+        },
+        {
+          "title": "官方网页版（www.youtube.com）",
+          "page": "https://www.youtube.com/",
+          "url": "https://www.youtube.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Google"
+      ],
+      "brands": [
+        "youtube",
+        "youtu"
+      ]
+    },
+    "google-ai": {
+      "sources": {
+        "v2fly": "google-deepmind",
+        "metacubex": "google-deepmind",
+        "blackmatrix7": "Gemini",
+        "acl4ssr": "Gemini",
+        "adguard-services": "gemini"
+      },
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（kaggle）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/kaggle",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/kaggle",
+          "format": "text",
+          "family": "v2fly",
+          "match": "kaggle"
+        },
+        {
+          "title": "SukkaW/Surge（ai.conf 的 Google 部分）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "google|gemini|deepmind|gstatic|ai\\.studio|gemma|colab|kaggle|tensorflow"
+        },
+        {
+          "title": "VPSDance/ai-proxy-rules（google-ai）",
+          "page": "https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/google-ai.list",
+          "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/HEAD/rules/surge/google-ai.list",
+          "format": "classical",
+          "family": "vpsdance"
+        },
+        {
+          "title": "google-gemini/gemini-cli（Code Assist 接口）",
+          "page": "https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/code_assist/server.ts",
+          "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/packages/core/src/code_assist/server.ts",
+          "format": "text",
+          "family": "google-official",
+          "match": "googleapis\\.com$"
+        },
+        {
+          "title": "googleapis/python-genai（Gemini API SDK）",
+          "page": "https://github.com/googleapis/python-genai/blob/main/google/genai/_api_client.py",
+          "url": "https://raw.githubusercontent.com/googleapis/python-genai/main/google/genai/_api_client.py",
+          "format": "text",
+          "family": "google-official",
+          "match": "^generativelanguage\\.googleapis\\.com$"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "family": "region-check",
+          "match": "(^|\\.)gemini\\.google\\.com$"
+        },
+        {
+          "title": "官方网页版（gemini.google.com）",
+          "page": "https://gemini.google.com/",
+          "url": "https://gemini.google.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Google"
+      ],
+      "brands": [
+        "gemini",
+        "deepmind",
+        "notebooklm",
+        "antigravity",
+        "colab",
+        "kaggle"
+      ]
     }
   }
 }

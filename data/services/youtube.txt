@@ -1,0 +1,202 @@
+# YouTube
+@name: YouTube
+@category: 流媒体
+@desc: YouTube（含 YouTube Music、YouTube Kids、YouTube TV、YouTube Studio）网页、App 接口、图片与视频 CDN
+@url: https://www.youtube.com
+@note: YouTube Premium、YouTube Music 的可用地区和价格按访问 `www.youtube.com` / App 接口时的 IP 判断：把本规则指向你订阅地区的节点。视频流（`googlevideo.com`）也在本规则里，换节点后播放和页面始终走同一出口。
+@note: **还要同时使用 [Google](../google/) 规则**（或其他让 Google 走代理的规则）：登录（`accounts.google.com`）、`www.google.com`、`gstatic.com`、`googleapis.com` 上的通用接口（如反机器人验证 `jnn-pa.googleapis.com`）、`play.google.com` 日志等由所有 Google 产品共用，只收在 Google 规则里。本规则已被 Google 合集包含，YouTube 想走不同节点时写在 Google 之前。
+@note: Google Drive、Google Photos 里的视频播放也会用到 `googlevideo.com`，YouTube 指向别的节点时这部分视频流也会走那里。
+@note: 收录了 YouTube 的各国家 / 地区域名（如 `youtube.co.jp`，访问后跳转到 `www.youtube.com`）；也收了中国大陆专用的 `ggpht.cn`。没有 IP 规则：YouTube 与其他 Google 服务共用前端服务器，视频缓存节点多在各地运营商机房里，没有专用 IP 段；Google 的自有 IP 段在 Google 合集里。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/youtube)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/YouTube)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/YouTube.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对）
+@source: 社区工具：[yt-dlp](https://github.com/yt-dlp/yt-dlp/tree/master/yt_dlp/extractor/youtube)、[NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor/blob/dev/extractor/src/main/java/org/schabi/newpipe/extractor/services/youtube/YoutubeParsingHelper.java)（开源 YouTube 客户端 / 下载器用到的接口主机）、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（YouTube Premium 地区检测接口）
+@source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Google%20LLC.json)（只取 YouTube 部分）
+@source: 官方网页版：[www.youtube.com](https://www.youtube.com/)（每周审计读取网页及其脚本里引用的域名）
+
+# 主站 / 网页版 / 短链接 / .youtube 顶级域（如 blog.youtube）
+suffix,withyoutube.com
+suffix,youtu.be
+suffix,youtube
+suffix,youtube-nocookie.com
+suffix,youtube.com
+suffix,yt.be
+
+# 图片、缩略图、头像与视频 CDN
+suffix,ggpht.com
+suffix,googlevideo.com
+suffix,ytimg.com
+suffix,ggpht.cn  # 中国大陆专用（v2fly 标 @cn）
+
+# App / 网页接口（在 googleapis.com、google.com 下的 YouTube 专用主机）
+suffix,wide-youtube.l.google.com
+suffix,youtube-ui.l.google.com
+suffix,youtube.googleapis.com
+suffix,youtubeembeddedplayer.googleapis.com
+suffix,youtubei.googleapis.com
+domain,yt3.googleusercontent.com
+
+# 其他 YouTube 产品与活动站点
+suffix,youtubeeducation.com
+suffix,youtubefanfest.com
+suffix,youtubegaming.com
+suffix,youtubego.co.id
+suffix,youtubego.co.in
+suffix,youtubego.com
+suffix,youtubego.com.br
+suffix,youtubego.id
+suffix,youtubego.in
+suffix,youtubekids.com
+suffix,youtubemobilesupport.com
+suffix,gamesnacks.com  # YouTube Playables（小游戏）的游戏托管域名，YouTube 网页版直接引用
+
+# 各国家 / 地区域名
+suffix,youtube.co.ae
+suffix,youtube.ae
+suffix,youtube.al
+suffix,youtube.am
+suffix,youtube.com.ar
+suffix,youtube.co.at
+suffix,youtube.at
+suffix,youtube.com.au
+suffix,youtube.com.az
+suffix,youtube.az
+suffix,youtube.ba
+suffix,youtube.com.bd
+suffix,youtube.be
+suffix,youtube.bg
+suffix,youtube.com.bh
+suffix,youtube.bh
+suffix,youtube.com.bo
+suffix,youtube.bo
+suffix,youtube.com.br
+suffix,youtube.com.by
+suffix,youtube.by
+suffix,youtube.ca
+suffix,youtube.cat
+suffix,youtube.ch
+suffix,youtube.cl
+suffix,youtube.com.co
+suffix,youtube.co
+suffix,youtube.co.cr
+suffix,youtube.cr
+suffix,youtube.cz
+suffix,youtube.de
+suffix,youtube.dk
+suffix,youtube.com.do
+suffix,youtube.com.ec
+suffix,youtube.com.ee
+suffix,youtube.ee
+suffix,youtube.com.eg
+suffix,youtube.com.es
+suffix,youtube.es
+suffix,youtube.fi
+suffix,youtube.fr
+suffix,youtube.ge
+suffix,youtube.com.gh
+suffix,youtube.com.gr
+suffix,youtube.gr
+suffix,youtube.com.gt
+suffix,youtube.gt
+suffix,youtube.com.hk
+suffix,youtube.hk
+suffix,youtube.com.hn
+suffix,youtube.com.hr
+suffix,youtube.hr
+suffix,youtube.co.hu
+suffix,youtube.hu
+suffix,youtube.co.id
+suffix,youtube.ie
+suffix,youtube.co.il
+suffix,youtube.co.in
+suffix,youtube.in
+suffix,youtube.iq
+suffix,youtube.is
+suffix,youtube.it
+suffix,youtube.com.jm
+suffix,youtube.com.jo
+suffix,youtube.jo
+suffix,youtube.co.jp
+suffix,youtube.jp
+suffix,youtube.co.ke
+suffix,youtube.co.kr
+suffix,youtube.kr
+suffix,youtube.com.kw
+suffix,youtube.kz
+suffix,youtube.la
+suffix,youtube.com.lb
+suffix,youtube.lk
+suffix,youtube.lt
+suffix,youtube.lu
+suffix,youtube.com.lv
+suffix,youtube.lv
+suffix,youtube.com.ly
+suffix,youtube.ly
+suffix,youtube.co.ma
+suffix,youtube.ma
+suffix,youtube.md
+suffix,youtube.me
+suffix,youtube.com.mk
+suffix,youtube.mk
+suffix,youtube.mn
+suffix,youtube.com.mt
+suffix,youtube.com.mx
+suffix,youtube.mx
+suffix,youtube.com.my
+suffix,youtube.my
+suffix,youtube.com.ng
+suffix,youtube.ng
+suffix,youtube.com.ni
+suffix,youtube.ni
+suffix,youtube.nl
+suffix,youtube.no
+suffix,youtube.co.nz
+suffix,youtube.com.om
+suffix,youtube.com.pa
+suffix,youtube.pa
+suffix,youtube.com.pe
+suffix,youtube.pe
+suffix,youtube.com.ph
+suffix,youtube.ph
+suffix,youtube.com.pk
+suffix,youtube.pk
+suffix,youtube.pl
+suffix,youtube.pr
+suffix,youtube.com.pt
+suffix,youtube.pt
+suffix,youtube.com.py
+suffix,youtube.com.qa
+suffix,youtube.qa
+suffix,youtube.com.ro
+suffix,youtube.ro
+suffix,youtube.rs
+suffix,youtube.ru
+suffix,youtube.com.sa
+suffix,youtube.sa
+suffix,youtube.se
+suffix,youtube.com.sg
+suffix,youtube.sg
+suffix,youtube.si
+suffix,youtube.sk
+suffix,youtube.sn
+suffix,youtube.soy
+suffix,youtube.com.sv
+suffix,youtube.sv
+suffix,youtube.co.th
+suffix,youtube.com.tn
+suffix,youtube.tn
+suffix,youtube.com.tr
+suffix,youtube.tv
+suffix,youtube.com.tw
+suffix,youtube.co.tz
+suffix,youtube.com.ua
+suffix,youtube.ua
+suffix,youtube.co.ug
+suffix,youtube.ug
+suffix,youtube.co.uk
+suffix,youtube.com.uy
+suffix,youtube.uy
+suffix,youtube.co.ve
+suffix,youtube.com.ve
+suffix,youtube.vn
+suffix,youtube.co.za
+suffix,youtube.co.zw

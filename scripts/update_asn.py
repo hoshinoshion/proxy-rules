@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""刷新 data/asn/ 下的 ASN 前缀缓存。
+"""刷新 data/asn/ 下的 ASN 前缀缓存，以及 data/ip/ 下服务官方公布的 IP 列表。
 
-数据源：ipverse/as-ip-blocks（每日根据 BGP / RIR 数据更新的聚合前缀）。
-用法：python3 scripts/update_asn.py            # 刷新所有服务源文件里引用到的 ASN
+ASN 数据源：ipverse/as-ip-blocks（每日根据 BGP / RIR 数据更新的聚合前缀）。
+官方 IP 列表：见 OFFICIAL_LISTS（如 Google 的 goog.json 减去 cloud.json）。
+用法：python3 scripts/update_asn.py            # 刷新所有服务源文件里引用到的 ASN 和官方 IP 列表
       python3 scripts/update_asn.py 2906 8403  # 只刷新指定 ASN
 """
 from __future__ import annotations
@@ -15,23 +16,33 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASN_DIR = ROOT / "data" / "asn"
+IP_DIR = ROOT / "data" / "ip"
 SERVICES_DIR = ROOT / "data" / "services"
 URL = "https://raw.githubusercontent.com/ipverse/as-ip-blocks/master/as/{asn}/aggregated.json"
 
 
-def referenced_asns() -> list[int]:
-    asns: set[int] = set()
+def referenced(kind: str) -> list[str]:
+    out: set[str] = set()
     for f in SERVICES_DIR.glob("*.txt"):
         for line in f.read_text(encoding="utf-8").splitlines():
             line = line.split("#", 1)[0].strip()
-            if line.lower().startswith("asn,"):
-                asns.add(int(line.split(",", 1)[1].strip().upper().removeprefix("AS")))
-    return sorted(asns)
+            if line.lower().startswith(kind + ","):
+                out.add(line.split(",", 1)[1].strip())
+    return sorted(out)
+
+
+def referenced_asns() -> list[int]:
+    return sorted(int(a.upper().removeprefix("AS")) for a in referenced("asn"))
+
+
+def fetch_json(url: str) -> dict:
+    req = urllib.request.Request(url, headers={"User-Agent": "proxy-rules-updater (+https://github.com/hoshinoshion/proxy-rules)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
 
 
 def fetch(asn: int) -> dict:
-    with urllib.request.urlopen(URL.format(asn=asn), timeout=30) as r:
-        return json.load(r)
+    return fetch_json(URL.format(asn=asn))
 
 
 def write(asn: int, data: dict) -> int:
@@ -52,11 +63,75 @@ def write(asn: int, data: dict) -> int:
     return len(v4) + len(v6)
 
 
+# ---------------------------------------------------------------------------
+# 服务官方公布的 IP 列表（源文件里写 ip-list,<名>）
+# ---------------------------------------------------------------------------
+
+def google_prefixes(data: dict) -> list:
+    return [ipaddress.ip_network(p.get("ipv4Prefix") or p.get("ipv6Prefix")) for p in data.get("prefixes", [])
+            if p.get("ipv4Prefix") or p.get("ipv6Prefix")]
+
+
+def subtract(nets: list, minus: list) -> list:
+    """nets 覆盖的地址减去 minus 覆盖的地址，返回聚合后的网段。"""
+    out = []
+    merged = [x for v in (4, 6) for x in ipaddress.collapse_addresses(n for n in nets if n.version == v)]
+    for n in merged:
+        parts = [n]
+        for m in minus:
+            if m.version != n.version:
+                continue
+            nxt = []
+            for p in parts:
+                if p.subnet_of(m):
+                    continue
+                if m.subnet_of(p):
+                    nxt.extend(p.address_exclude(m))
+                else:
+                    nxt.append(p)
+            parts = nxt
+        out.extend(parts)
+    return out
+
+
+def google() -> tuple[str, list]:
+    """Google 自有服务的 IP 段：goog.json（Google 所有对外 IP）减去 cloud.json（Google Cloud 客户的 IP）。
+    这是 Google 官方给出的算法：https://support.google.com/a/answer/10026322"""
+    goog = fetch_json("https://www.gstatic.com/ipranges/goog.json")
+    cloud = fetch_json("https://www.gstatic.com/ipranges/cloud.json")
+    v4 = [n for n in google_prefixes(goog) if n.version == 4]
+    v6 = [n for n in google_prefixes(goog) if n.version == 6]
+    minus = google_prefixes(cloud)
+    nets = (list(ipaddress.collapse_addresses(subtract(v4, minus)))
+            + list(ipaddress.collapse_addresses(subtract(v6, minus))))
+    return f"Google 自有服务 IP 段 = goog.json − cloud.json（goog.json syncToken {goog.get('syncToken', '?')}）", nets
+
+
+OFFICIAL_LISTS = {"google": google}
+
+
+def write_list(name: str) -> int:
+    if name not in OFFICIAL_LISTS:
+        raise SystemExit(f"不认识的官方 IP 列表 {name!r}，可用：{', '.join(OFFICIAL_LISTS)}")
+    title, nets = OFFICIAL_LISTS[name]()
+    if not nets:
+        raise SystemExit(f"{name}: 数据源返回 0 个网段，拒绝覆盖缓存")
+    v4 = [n for n in nets if n.version == 4]
+    v6 = [n for n in nets if n.version == 6]
+    lines = [f"# {title}", "# 由 scripts/update_asn.py 自动生成，请勿手动编辑", *map(str, v4), *map(str, v6)]
+    IP_DIR.mkdir(parents=True, exist_ok=True)
+    (IP_DIR / f"{name}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return len(nets)
+
+
 def main() -> None:
     ASN_DIR.mkdir(parents=True, exist_ok=True)
     asns = [int(a.upper().removeprefix("AS")) for a in sys.argv[1:]] or referenced_asns()
     for asn in asns:
         print(f"AS{asn}: {write(asn, fetch(asn))} 个前缀")
+    if len(sys.argv) == 1:
+        for name in referenced("ip-list"):
+            print(f"官方 IP 列表 {name}: {write_list(name)} 个网段")
 
 
 if __name__ == "__main__":
