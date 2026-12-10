@@ -3,11 +3,11 @@
 # INCLUDES: youtube, gemini
 # IP-LIST: data/ip/google.txt
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 867
+# DOMAIN-SUFFIX: 868
 # IP-CIDR: 300
 # IP-CIDR6: 98
 # PROCESS-NAME: 3
-# TOTAL: 1270
+# TOTAL: 1271
 DOMAIN,avail.googleflights.net
 DOMAIN,qpx.googleflights.net
 DOMAIN-SUFFIX,google
@@ -698,6 +698,7 @@ DOMAIN-SUFFIX,data-vocabulary.org
 DOMAIN-SUFFIX,digisfera.com
 DOMAIN-SUFFIX,digitalattackmap.com
 DOMAIN-SUFFIX,googlescholar.com
+DOMAIN-SUFFIX,schema.org
 DOMAIN-SUFFIX,meebo.com
 DOMAIN-SUFFIX,shoppingil.co.il
 DOMAIN-SUFFIX,verily.com

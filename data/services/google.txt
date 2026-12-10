@@ -719,6 +719,7 @@ suffix,data-vocabulary.org
 suffix,digisfera.com
 suffix,digitalattackmap.com
 suffix,googlescholar.com
+suffix,schema.org  # Google 等发起的网页结构化数据词汇表网站，托管在 Google 服务器上
 suffix,meebo.com
 suffix,shoppingil.co.il
 suffix,verily.com

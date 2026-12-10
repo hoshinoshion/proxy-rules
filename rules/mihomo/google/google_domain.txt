@@ -3,8 +3,8 @@
 # INCLUDES: youtube, gemini
 # IP-LIST: data/ip/google.txt
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 867
-# TOTAL: 869
+# DOMAIN-SUFFIX: 868
+# TOTAL: 870
 avail.googleflights.net
 qpx.googleflights.net
 +.google
@@ -695,6 +695,7 @@ qpx.googleflights.net
 +.digisfera.com
 +.digitalattackmap.com
 +.googlescholar.com
++.schema.org
 +.meebo.com
 +.shoppingil.co.il
 +.verily.com
