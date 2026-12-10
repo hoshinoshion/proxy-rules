@@ -1,0 +1,10 @@
+# NAME: Perplexity
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 3
+# TOTAL: 5
+pplx-res.cloudinary.com
+ppl-ai-file-upload.s3.amazonaws.com
++.perplexity.ai
++.perplexity.com
++.pplx.ai

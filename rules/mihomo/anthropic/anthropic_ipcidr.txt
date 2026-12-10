@@ -1,0 +1,10 @@
+# NAME: Anthropic
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# ASN: AS399358
+# IP-CIDR: 2
+# IP-CIDR6: 2
+# TOTAL: 4
+153.61.224.0/22
+160.79.104.0/23
+2607:6bc0::/48
+2607:6bc0:11::/48

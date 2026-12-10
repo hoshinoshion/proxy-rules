@@ -10,7 +10,7 @@
 | `<规则>_domain.txt` | `domain` | 仅域名，匹配最快，但不含关键词规则 |
 | `<规则>_ipcidr.txt` | `ipcidr` | 仅 IP 段，规则有 IP 时才提供 |
 
-共 37 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 45 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -61,13 +61,20 @@
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | [threads.yaml](./threads/threads.yaml) · [threads_domain.txt](./threads/threads_domain.txt) |
 | [TikTok](./tiktok/) | TikTok 国际版：网页、App 接口、视频 / 图片 CDN、直播、TikTok Shop，以及 TikTok 用到的字节跳动海外基础设施 | 57 | [tiktok.yaml](./tiktok/tiktok.yaml) · [tiktok_domain.txt](./tiktok/tiktok_domain.txt) |
 | [WhatsApp](./whatsapp/) | WhatsApp 消息、通话、媒体文件与网页版 | 11 | [whatsapp.yaml](./whatsapp/whatsapp.yaml) · [whatsapp_domain.txt](./whatsapp/whatsapp_domain.txt) |
+| [X（Twitter）](./x/) | X（原 Twitter）网页版、App、API、图片与视频 CDN、短链接 t.co、X 里的 Grok 入口、TweetDeck（X Pro）、Periscope 旧域名，以及 X 自有的 IP 段 | 41 | [x.yaml](./x/x.yaml) · [x_domain.txt](./x/x_domain.txt) · [x_ipcidr.txt](./x/x_ipcidr.txt) |
 | [抖音](./douyin/) | 抖音（中国大陆版）：网页、App 接口、视频 / 图片 / 直播 CDN、抖音电商与支付，含抖音火山版、汽水音乐，以及抖音用到的字节跳动国内基础设施 | 84 | [douyin.yaml](./douyin/douyin.yaml) · [douyin_domain.txt](./douyin/douyin_domain.txt) |
 
 ## AI
 
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
+| [Anthropic](./anthropic/) | Claude（网页版、桌面版、App、Claude Code、Cowork、Artifacts 与 MCP 应用）、Claude API 与开发者平台、Anthropic 官网，以及 Anthropic 自有的 IP 段 | 29 | [anthropic.yaml](./anthropic/anthropic.yaml) · [anthropic_domain.txt](./anthropic/anthropic_domain.txt) · [anthropic_ipcidr.txt](./anthropic/anthropic_ipcidr.txt) |
+| [GitHub Copilot](./github-copilot/) | GitHub Copilot 的代码补全、Chat、Copilot CLI、Copilot 编码智能体（云端会话）、代码引用检测与用量报告接口 | 10 | [github-copilot.yaml](./github-copilot/github-copilot.yaml) · [github-copilot_domain.txt](./github-copilot/github-copilot_domain.txt) |
 | [Google AI](./google-ai/) | Google 的全部 AI 服务：Gemini（网页版、App、Workspace 侧边栏）、Gemini API 与 Google AI Studio、Vertex AI、Gemini Enterprise、Gemini Code Assist / Gemini CLI、NotebookLM、Antigravity、Jules、Firebase Studio、Colab、Google Labs（Flow、Whisk 等）、Opal、Stitch、Google Cloud 的 AI 接口（语音、视觉、翻译、自然语言等）、Dialogflow、Kaggle、TensorFlow 与 Google DeepMind / Google Research | 97 | [google-ai.yaml](./google-ai/google-ai.yaml) · [google-ai_domain.txt](./google-ai/google-ai_domain.txt) |
+| [OpenAI](./openai/) | ChatGPT（网页版、App、桌面版、语音、Atlas 浏览器的 ChatGPT 功能）、Codex、Sora、OpenAI API 与开发者平台、Prism，以及 OpenAI 自有的 IP 段 | 33 | [openai.yaml](./openai/openai.yaml) · [openai_domain.txt](./openai/openai_domain.txt) · [openai_ipcidr.txt](./openai/openai_ipcidr.txt) |
+| [OpenRouter](./openrouter/) | OpenRouter 网页版、聊天室、模型 API（openrouter.ai/api）与登录 | 1 | [openrouter.yaml](./openrouter/openrouter.yaml) · [openrouter_domain.txt](./openrouter/openrouter_domain.txt) |
+| [Perplexity](./perplexity/) | Perplexity 网页版、App、桌面版、Comet 浏览器的 Perplexity 功能、Perplexity Computer、Sonar API（api.perplexity.ai）与文件上传 / 图片 CDN | 8 | [perplexity.yaml](./perplexity/perplexity.yaml) · [perplexity_domain.txt](./perplexity/perplexity_domain.txt) |
+| [xAI](./xai/) | Grok 网页版与 App（grok.com）、Grok Imagine、Grokipedia、xAI API 与开发者控制台（api.x.ai、console.x.ai）、xAI 官网与文档 | 6 | [xai.yaml](./xai/xai.yaml) · [xai_domain.txt](./xai/xai_domain.txt) |
 
 ## 游戏
 
@@ -81,6 +88,7 @@
 | 名称 | 说明 | 规则数 | 文件 |
 | --- | --- | --- | --- |
 | [Google](./google/)（合集） | Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chrome / Android、Meet、Blogger、Google Cloud / Firebase、开发者平台等，含 YouTube、Google AI（Gemini 等）与 Google 官方公布的自有 IP 段 | 1310 | [google.yaml](./google/google.yaml) · [google_domain.txt](./google/google_domain.txt) · [google_ipcidr.txt](./google/google_ipcidr.txt) |
+| [GitHub](./github/) | GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release 下载、GitHub Pages、Gist、Codespaces、Packages（ghcr.io）、Actions 日志与产物、GitHub Desktop、github.dev，含 GitHub Copilot 与 GitHub 官方公布的服务 IP 段 | 73 | [github.yaml](./github/github.yaml) · [github_domain.txt](./github/github_domain.txt) · [github_ipcidr.txt](./github/github_ipcidr.txt) |
 | [特斯拉](./tesla/) | 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务 | 11 | [tesla.yaml](./tesla/tesla.yaml) · [tesla_domain.txt](./tesla/tesla_domain.txt) |
 | [特斯拉 中国](./tesla-cn/) | 特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区 | 5 | [tesla-cn.yaml](./tesla-cn/tesla-cn.yaml) · [tesla-cn_domain.txt](./tesla-cn/tesla-cn_domain.txt) |
 

@@ -126,7 +126,7 @@ def parse_mihomo_domain(text: str) -> RuleSet:
 def parse_ip_list(text: str) -> RuleSet:
     rs = RuleSet()
     for line in text.splitlines():
-        line = line.split("#", 1)[0].strip().lstrip("- ").strip("'\"")
+        line = line.split("#", 1)[0].strip().lstrip("- ").strip("'\"`")
         if line:
             rs.add("ip-cidr", line)
     return rs
@@ -278,6 +278,13 @@ def load_extra(item: dict) -> RuleSet:
     if item.get("format") == "web":
         return load_web(item)
     text = fetch(item["url"])
+    if section := item.get("section"):
+        # section: [开始标记, 结束标记]，只取两者之间的文本（如官方文档里「入站 IP」一节，不要「出站 IP」）
+        start = text.find(section[0])
+        if start < 0:
+            raise ValueError(f"页面里找不到 {section[0]!r}，页面结构可能变了")
+        end = text.find(section[1], start + len(section[0])) if len(section) > 1 else -1
+        text = text[start:end if end >= 0 else None]
     if item.get("format", "classical") == "text":
         return parse_text(text, item.get("match"))
     return FORMATS[item.get("format", "classical")](text)

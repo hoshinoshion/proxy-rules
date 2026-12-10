@@ -1,0 +1,27 @@
+# Perplexity
+@name: Perplexity
+@category: AI
+@desc: Perplexity 网页版、App、桌面版、Comet 浏览器的 Perplexity 功能、Perplexity Computer、Sonar API（api.perplexity.ai）与文件上传 / 图片 CDN
+@url: https://www.perplexity.ai
+@note: Perplexity 在中国大陆无法直连，请把本规则指向代理节点；Pro 订阅价格和部分功能按访问时的 IP 判断地区。
+@note: 收录了 Perplexity 专用的第三方存储主机（Cloudinary 上的 `pplx-res.cloudinary.com`、AWS S3 上的 `ppl-ai-file-upload.s3.amazonaws.com`），只匹配这两个主机，不影响其他网站的 Cloudinary / S3 资源。
+@note: 进程规则只收 Perplexity 桌面版和安卓版，**不收 Comet 浏览器**：浏览器的全部网页流量都会被它带走。Comet 里的 Perplexity 功能走 `perplexity.ai`，靠域名匹配就够了。没有 IP 规则：Perplexity 在 Cloudflare 和 AWS 上，没有专用 IP 段。
+@source: 官方开源客户端：[perplexityai/perplexity-py](https://github.com/perplexityai/perplexity-py/blob/main/src/perplexity/_client.py)（`api.perplexity.ai`）
+@source: 官方：[Perplexity 帮助中心](https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer)、[API 文档](https://docs.perplexity.ai/)
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/perplexity)
+@source: [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/perplexity.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对）
+@source: 官方网页版：[www.perplexity.ai](https://www.perplexity.ai/)（每周审计读取网页及其脚本里引用的域名）
+
+# 主站、App 接口、Sonar API（api.perplexity.ai）、文档（docs.perplexity.ai）
+suffix,perplexity.ai
+suffix,perplexity.com
+suffix,pplx.ai
+
+# 图片 CDN 与文件上传
+domain,pplx-res.cloudinary.com
+domain,ppl-ai-file-upload.s3.amazonaws.com
+
+# 进程：桌面版、安卓版
+process,Perplexity
+process,Perplexity.exe
+process,ai.perplexity.app.android

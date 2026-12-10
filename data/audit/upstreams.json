@@ -1389,6 +1389,425 @@
         "colab",
         "kaggle"
       ]
+    },
+    "openai": {
+      "sources": {
+        "v2fly": "openai",
+        "metacubex": "openai",
+        "blackmatrix7": "OpenAI",
+        "acl4ssr": "OpenAi"
+      },
+      "extra": [
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(openai\\.com|chatgpt\\.com|oaiusercontent\\.com|oaistatic\\.com)$"
+        },
+        {
+          "title": "SukkaW/Surge（ai.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)(openai\\.(com|org)|chatgpt\\.(com|site)|oai[a-z]*\\.com|sora\\.com|chat\\.com|crixet\\.com|searchgpt\\.com|openaimerge\\.com)$|^openai[a-z0-9-]*\\.(blob\\.core\\.windows\\.net|azureedge\\.net|azurefd\\.net|imgix\\.net)$|^chatgpt\\.livekit\\.cloud$"
+        },
+        {
+          "title": "VPSDance/ai-proxy-rules（openai）",
+          "page": "https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/openai.list",
+          "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/HEAD/rules/surge/openai.list",
+          "format": "text",
+          "family": "vpsdance",
+          "match": "(^|\\.)(openai\\.(com|org)|chatgpt\\.(com|site)|oai[a-z]*\\.com|sora\\.com|chat\\.com|crixet\\.com|searchgpt\\.com|openaimerge\\.com)$|^openai[a-z0-9-]*\\.(blob\\.core\\.windows\\.net|azureedge\\.net|azurefd\\.net|imgix\\.net)$|^chatgpt\\.livekit\\.cloud$"
+        },
+        {
+          "title": "openai/codex（登录服务）",
+          "page": "https://github.com/openai/codex/blob/main/codex-rs/login/src/server.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/login/src/server.rs",
+          "format": "text",
+          "family": "openai-official",
+          "match": "(^|\\.)(openai\\.com|chatgpt\\.com)$"
+        },
+        {
+          "title": "官方网页版（chatgpt.com）",
+          "page": "https://chatgpt.com/",
+          "url": "https://chatgpt.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "asn_owner": [
+        "openai"
+      ],
+      "owner": [
+        "OpenAI"
+      ],
+      "brands": [
+        "openai",
+        "chatgpt",
+        "sora",
+        "oai"
+      ]
+    },
+    "anthropic": {
+      "sources": {
+        "v2fly": "anthropic",
+        "metacubex": "anthropic",
+        "blackmatrix7": "Claude",
+        "acl4ssr": "Claude"
+      },
+      "extra": [
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(claude\\.ai|claude\\.com|anthropic\\.com)$"
+        },
+        {
+          "title": "SukkaW/Surge（ai.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "^(?!.*\\.exe$).*(?:(^|\\.)(anthropic\\.(com|team|com\\.cn)|claude\\.[a-z]+|clau\\.de|claude[a-z]*\\.(com|dev)|chatbotclaude\\.com|antspace\\.dev|ant\\.dev)$)"
+        },
+        {
+          "title": "VPSDance/ai-proxy-rules（anthropic）",
+          "page": "https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/anthropic.list",
+          "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/HEAD/rules/surge/anthropic.list",
+          "format": "text",
+          "family": "vpsdance",
+          "match": "^(?!.*\\.exe$).*(?:(^|\\.)(anthropic\\.(com|team|com\\.cn)|claude\\.[a-z]+|clau\\.de|claude[a-z]*\\.(com|dev)|chatbotclaude\\.com|antspace\\.dev|ant\\.dev)$)"
+        },
+        {
+          "title": "Anthropic 官方 API 入站 IP",
+          "page": "https://platform.claude.com/docs/en/api/ip-addresses",
+          "url": "https://platform.claude.com/docs/en/api/ip-addresses.md",
+          "format": "ip-list",
+          "family": "anthropic-official",
+          "official_ip": true,
+          "section": [
+            "## Inbound IP addresses",
+            "## Outbound IP addresses"
+          ]
+        },
+        {
+          "title": "Claude Code 网络配置",
+          "page": "https://code.claude.com/docs/en/network-config",
+          "url": "https://code.claude.com/docs/en/network-config.md",
+          "format": "text",
+          "family": "anthropic-official",
+          "match": "(^|\\.)(claude\\.ai|claude\\.com|anthropic\\.com|claudeusercontent\\.com|claudemcpcontent\\.com)$"
+        },
+        {
+          "title": "Claude 桌面版网络与遥测",
+          "page": "https://claude.com/docs/third-party/claude-desktop/telemetry",
+          "url": "https://claude.com/docs/third-party/claude-desktop/telemetry.md",
+          "format": "text",
+          "family": "anthropic-official",
+          "match": "(^|\\.)(claude\\.ai|claude\\.com|anthropic\\.com|claudeusercontent\\.com|claudemcpcontent\\.com)$"
+        },
+        {
+          "title": "anthropics/anthropic-sdk-python",
+          "page": "https://github.com/anthropics/anthropic-sdk-python/blob/main/src/anthropic/_client.py",
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/_client.py",
+          "format": "text",
+          "family": "anthropic-official",
+          "match": "(^|\\.)(anthropic\\.com|claude\\.com|claude\\.ai)$"
+        },
+        {
+          "title": "官方网页版（claude.ai）",
+          "page": "https://claude.ai/login",
+          "url": "https://claude.ai/login",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "asn_owner": [
+        "anthropic"
+      ],
+      "owner": [
+        "Anthropic"
+      ],
+      "brands": [
+        "anthropic",
+        "claude"
+      ]
+    },
+    "x": {
+      "sources": {
+        "v2fly": "twitter",
+        "metacubex": "twitter",
+        "blackmatrix7": "Twitter",
+        "acl4ssr": "Twitter",
+        "metacubex-ip": "twitter",
+        "ddg": "Twitter, Inc."
+      },
+      "extra": [
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "v2fly",
+          "match": "twitter|twimg|twttr|twtr|(^|\\.)x\\.com$|(^|\\.)t\\.co$|periscope|pscp|tweetdeck|twitpic|vine\\.co|tellapart|twvid|twdigitalassets"
+        },
+        {
+          "title": "xdevplatform/xdk（官方 SDK）",
+          "page": "https://github.com/xdevplatform/xdk",
+          "url": "https://raw.githubusercontent.com/xdevplatform/xdk/HEAD/README.md",
+          "format": "text",
+          "family": "x-official",
+          "match": "(^|\\.)(x\\.com|twitter\\.com|twimg\\.com)$"
+        },
+        {
+          "title": "官方网页版（x.com）",
+          "page": "https://x.com/",
+          "url": "https://x.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "asn_owner": [
+        "twitter"
+      ],
+      "owner": [
+        "Twitter",
+        "X Corp"
+      ],
+      "brands": [
+        "twitter",
+        "twimg",
+        "twttr"
+      ]
+    },
+    "xai": {
+      "sources": {
+        "v2fly": "xai",
+        "metacubex": "xai"
+      },
+      "extra": [
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(grok\\.com|x\\.ai|grokipedia\\.com|grokbot\\.com)$|^grok\\.x\\.com$"
+        },
+        {
+          "title": "SukkaW/Surge（ai.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)(grok\\.com|x\\.ai|grokipedia\\.com|grokbot\\.com)$|^grok\\.x\\.com$"
+        },
+        {
+          "title": "xai-org/xai-sdk-python",
+          "page": "https://github.com/xai-org/xai-sdk-python/blob/main/src/xai_sdk/client.py",
+          "url": "https://raw.githubusercontent.com/xai-org/xai-sdk-python/main/src/xai_sdk/client.py",
+          "format": "text",
+          "family": "xai-official",
+          "match": "(^|\\.)(grok\\.com|x\\.ai|grokipedia\\.com|grokbot\\.com)$|^grok\\.x\\.com$"
+        },
+        {
+          "title": "官方网页版（grok.com）",
+          "page": "https://grok.com/",
+          "url": "https://grok.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "X.AI",
+        "xAI",
+        "Twitter",
+        "X Corp"
+      ],
+      "brands": [
+        "grok",
+        "xai"
+      ]
+    },
+    "perplexity": {
+      "sources": {
+        "v2fly": "perplexity",
+        "metacubex": "perplexity"
+      },
+      "extra": [
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(perplexity\\.(ai|com)|pplx\\.ai)$|^pplx-res\\.cloudinary\\.com$|^ppl-ai-[a-z0-9-]+\\.s3\\.amazonaws\\.com$"
+        },
+        {
+          "title": "SukkaW/Surge（ai.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)(perplexity\\.(ai|com)|pplx\\.ai)$|^pplx-res\\.cloudinary\\.com$|^ppl-ai-[a-z0-9-]+\\.s3\\.amazonaws\\.com$"
+        },
+        {
+          "title": "VPSDance/ai-proxy-rules（perplexity）",
+          "page": "https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/perplexity.list",
+          "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/HEAD/rules/surge/perplexity.list",
+          "format": "text",
+          "family": "vpsdance",
+          "match": "(^|\\.)(perplexity\\.(ai|com)|pplx\\.ai)$|^pplx-res\\.cloudinary\\.com$|^ppl-ai-[a-z0-9-]+\\.s3\\.amazonaws\\.com$"
+        },
+        {
+          "title": "perplexityai/perplexity-py",
+          "page": "https://github.com/perplexityai/perplexity-py/blob/main/src/perplexity/_client.py",
+          "url": "https://raw.githubusercontent.com/perplexityai/perplexity-py/main/src/perplexity/_client.py",
+          "format": "text",
+          "family": "perplexity-official",
+          "match": "(^|\\.)(perplexity\\.(ai|com)|pplx\\.ai)$|^pplx-res\\.cloudinary\\.com$|^ppl-ai-[a-z0-9-]+\\.s3\\.amazonaws\\.com$"
+        },
+        {
+          "title": "官方网页版（www.perplexity.ai）",
+          "page": "https://www.perplexity.ai/",
+          "url": "https://www.perplexity.ai/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Perplexity"
+      ],
+      "brands": [
+        "perplexity",
+        "pplx"
+      ]
+    },
+    "openrouter": {
+      "sources": {},
+      "extra": [
+        {
+          "title": "SukkaW/Surge（ai.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)openrouter\\.ai$"
+        },
+        {
+          "title": "VPSDance/ai-proxy-rules（openrouter）",
+          "page": "https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/openrouter.list",
+          "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/HEAD/rules/surge/openrouter.list",
+          "format": "text",
+          "family": "vpsdance",
+          "match": "(^|\\.)openrouter\\.ai$"
+        },
+        {
+          "title": "OpenRouterTeam/ai-sdk-provider",
+          "page": "https://github.com/OpenRouterTeam/ai-sdk-provider/blob/main/src/provider.ts",
+          "url": "https://raw.githubusercontent.com/OpenRouterTeam/ai-sdk-provider/main/src/provider.ts",
+          "format": "text",
+          "family": "openrouter-official",
+          "match": "(^|\\.)openrouter\\.ai$"
+        },
+        {
+          "title": "官方网页版（openrouter.ai）",
+          "page": "https://openrouter.ai/",
+          "url": "https://openrouter.ai/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "OpenRouter"
+      ],
+      "brands": [
+        "openrouter"
+      ]
+    },
+    "github": {
+      "sources": {
+        "v2fly": "github",
+        "metacubex": "github",
+        "blackmatrix7": "GitHub",
+        "acl4ssr": "Github",
+        "ddg": "GitHub, Inc."
+      },
+      "extra": [
+        {
+          "title": "GitHub 官方 meta 接口（domains）",
+          "page": "https://api.github.com/meta",
+          "url": "https://api.github.com/meta",
+          "format": "text",
+          "family": "github-official",
+          "match": "(^|\\.)(github\\.[a-z]+|githubusercontent\\.com|githubassets\\.com|githubstatus\\.com|githubapp\\.com|githubcopilot\\.com|ghcr\\.io|ghe\\.com)$|^github[a-z0-9-]*\\.s3\\.amazonaws\\.com$|^github\\.(global\\.ssl|map)\\.fastly\\.net$"
+        },
+        {
+          "title": "521xueweihan/GitHub520",
+          "page": "https://github.com/521xueweihan/GitHub520",
+          "url": "https://raw.githubusercontent.com/521xueweihan/GitHub520/main/hosts",
+          "format": "text",
+          "family": "github520",
+          "match": "(^|\\.)(github\\.[a-z]+|githubusercontent\\.com|githubassets\\.com|githubstatus\\.com|githubapp\\.com|githubcopilot\\.com|ghcr\\.io|ghe\\.com)$|^github[a-z0-9-]*\\.s3\\.amazonaws\\.com$|^github\\.(global\\.ssl|map)\\.fastly\\.net$"
+        },
+        {
+          "title": "官方网页版（github.com）",
+          "page": "https://github.com/login",
+          "url": "https://github.com/login",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "GitHub"
+      ],
+      "brands": [
+        "github",
+        "octocat"
+      ]
+    },
+    "github-copilot": {
+      "sources": {
+        "v2fly": "github-copilot",
+        "metacubex": "github-copilot"
+      },
+      "extra": [
+        {
+          "title": "VPSDance/ai-proxy-rules（copilot）",
+          "page": "https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/copilot.list",
+          "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/HEAD/rules/surge/copilot.list",
+          "format": "text",
+          "family": "vpsdance",
+          "match": "(^|\\.)githubcopilot\\.com$|^copilot[a-z0-9-]*\\.(githubusercontent\\.com|githubnext\\.com|github\\.com)$|^origin-tracker\\.githubusercontent\\.com$|^copilotprod[a-z0-9]*\\.blob\\.core\\.windows\\.net$|^production-copilot-host[a-z0-9-]*\\.webpubsub\\.azure\\.com$"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（Copilot 的 GitHub 部分）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Copilot",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Copilot/Copilot.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)githubcopilot\\.com$|^copilot[a-z0-9-]*\\.(githubusercontent\\.com|githubnext\\.com|github\\.com)$|^origin-tracker\\.githubusercontent\\.com$|^copilotprod[a-z0-9]*\\.blob\\.core\\.windows\\.net$|^production-copilot-host[a-z0-9-]*\\.webpubsub\\.azure\\.com$"
+        },
+        {
+          "title": "521xueweihan/GitHub520（Copilot）",
+          "page": "https://github.com/521xueweihan/GitHub520",
+          "url": "https://raw.githubusercontent.com/521xueweihan/GitHub520/main/hosts",
+          "format": "text",
+          "family": "github520",
+          "match": "(^|\\.)githubcopilot\\.com$|^copilot[a-z0-9-]*\\.(githubusercontent\\.com|githubnext\\.com|github\\.com)$|^origin-tracker\\.githubusercontent\\.com$|^copilotprod[a-z0-9]*\\.blob\\.core\\.windows\\.net$|^production-copilot-host[a-z0-9-]*\\.webpubsub\\.azure\\.com$"
+        }
+      ],
+      "owner": [
+        "GitHub"
+      ],
+      "brands": [
+        "copilot"
+      ]
     }
   }
 }

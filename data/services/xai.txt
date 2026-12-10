@@ -1,0 +1,31 @@
+# xAI
+@name: xAI
+@category: AI
+@desc: Grok 网页版与 App（grok.com）、Grok Imagine、Grokipedia、xAI API 与开发者控制台（api.x.ai、console.x.ai）、xAI 官网与文档
+@url: https://x.ai
+@note: **请把本规则指向 Grok 支持的地区的节点**（中国大陆等地不提供服务）：Grok 和 xAI API 按访问时的 IP 判断地区。
+@note: **和 X 的边界**：X 网页版和 X App 里的 Grok 走的是 `x.com` 上的接口，在 [X（Twitter）](../x/) 规则里，没法拆开；本规则只管独立的 Grok 网页版、Grok App 和 xAI API。`grok.x.com` 也收在本规则里，因为 X 规则的 `x.com` 后缀同样能匹配它，想让它走本规则时把本规则写在 X 规则**之前**。xAI 与 X 同属 SpaceX 旗下，但是两个不同的服务，所以分成两个规则、互不包含。
+@note: 不收 Cursor / Grok Build / Grok Bot 用到的 Cursor 服务器（`cursor.com`、`cursor.sh`、`cursorapi.com` 等）：2026 年 SpaceX 同意收购 Cursor 的母公司 Anysphere、与 SpaceXAI 合并，但 Cursor 是独立的编程工具，用户和地区限制都不同，需要的话可以另外做一个 Cursor 规则。
+@note: 没有 IP 规则：grok.com 和 api.x.ai 在 Cloudflare 上，IP 是多家网站共用的。xAI 自己的 AS400297 只有一个 `/24`，看不出 Grok 服务在用，暂不收录。
+@source: 官方开源客户端：[xai-org/xai-sdk-python](https://github.com/xai-org/xai-sdk-python/blob/main/src/xai_sdk/client.py)（`api.x.ai`、`management-api.x.ai`、`console.x.ai`）
+@source: 官方：[xAI 文档](https://docs.x.ai/)（现已跳转到 `docs.grok.com`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/xai)
+@source: [SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `grok`）、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Twitter)（`grok.com` 收在 Twitter 规则里）（交叉核对）
+@source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Twitter%2C%20Inc..json)（`grok.com`、`x.ai` 归在 Twitter, Inc. 实体下）
+@source: 官方网页版：[grok.com](https://grok.com/)（每周审计读取网页及其脚本里引用的域名）
+
+# Grok 网页版、App 接口、静态资源（assets.grok.com）、文档（docs.grok.com）
+suffix,grok.com
+domain,grok.x.com
+
+# xAI 官网、API、控制台、账号（accounts.x.ai）
+suffix,x.ai
+
+# Grokipedia
+suffix,grokipedia.com
+
+# 其他 xAI 域名
+suffix,grokbot.com
+
+# 进程：安卓版
+process,ai.x.grok

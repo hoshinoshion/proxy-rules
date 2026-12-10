@@ -107,7 +107,21 @@ def google() -> tuple[str, list]:
     return f"Google 自有服务 IP 段 = goog.json − cloud.json（goog.json syncToken {goog.get('syncToken', '?')}）", nets
 
 
-OFFICIAL_LISTS = {"google": google}
+GITHUB_META_KEYS = ("web", "api", "git", "pages", "packages", "copilot")
+
+
+def github() -> tuple[str, list]:
+    """GitHub 官方 meta 接口公布的服务 IP：只取用户会连接的 web / api / git / pages / packages / copilot。
+    不取 actions（GitHub 托管 Runner 用的 Azure 大段地址，是出站 IP）、hooks / importer / dependabot（GitHub 主动外连用的 IP）。
+    https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-githubs-ip-addresses"""
+    meta = fetch_json("https://api.github.com/meta")
+    nets = [ipaddress.ip_network(p, strict=False) for k in GITHUB_META_KEYS for p in meta.get(k, [])]
+    nets = (list(ipaddress.collapse_addresses(n for n in nets if n.version == 4))
+            + list(ipaddress.collapse_addresses(n for n in nets if n.version == 6)))
+    return f"GitHub 官方 meta 接口（api.github.com/meta）的 {' / '.join(GITHUB_META_KEYS)} 网段", nets
+
+
+OFFICIAL_LISTS = {"google": google, "github": github}
 
 
 def write_list(name: str) -> int:

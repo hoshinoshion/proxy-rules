@@ -1,0 +1,30 @@
+# GitHub Copilot
+@name: GitHub Copilot
+@category: AI
+@desc: GitHub Copilot 的代码补全、Chat、Copilot CLI、Copilot 编码智能体（云端会话）、代码引用检测与用量报告接口
+@url: https://github.com/features/copilot
+@note: **还要同时使用 [GitHub](../github/) 规则**（或让 GitHub 能正常访问）：Copilot 登录和取令牌走 `github.com`、`api.github.com`（`/copilot_internal/` 接口），网页版 Copilot Chat 就在 `github.com/copilot` 里，这些是 GitHub 共用的域名，只收在 GitHub 规则里。本规则已被 GitHub 合集包含，想让 Copilot 单独走别的节点（如 Claude、Gemini 等模型要求的地区）时写在 GitHub 之前。
+@note: Copilot 的模型接口（`api.githubcopilot.com`、`api.individual.githubcopilot.com`、`api.business.githubcopilot.com` 等）都在 `githubcopilot.com` 下。云端会话的实时推送用 Azure Web PubSub（`production-copilot-host-*.webpubsub.azure.com`，主机名按区域编号），用关键词匹配。
+@note: 不收微软共用的实验配置服务 `default.exp-tas.com`（VS Code 等也在用，被拦不影响 Copilot 使用）和用量报告用的 `usagereports*.blob.core.windows.net`（主机名不固定，只有企业管理员下载报告时用到）。没有单独的 IP 规则：Copilot 的 IP 段在 GitHub 合集的官方网段里。
+@source: 官方：GitHub [Copilot 放行清单参考](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference)、GitHub [meta 接口](https://api.github.com/meta)（`domains.copilot`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/github-copilot)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Copilot)、[VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/copilot.list)（交叉核对；这两份把微软 Copilot、Bing 和 ChatGPT 混在一起，只取 GitHub Copilot 部分）
+@source: 专门列表：[521xueweihan/GitHub520](https://github.com/521xueweihan/GitHub520)（`api.individual.githubcopilot.com`）
+
+# 模型接口、Chat、补全、Copilot CLI
+suffix,githubcopilot.com
+
+# 补全代理、代码引用检测、遥测
+domain,copilot-proxy.githubusercontent.com
+domain,origin-tracker.githubusercontent.com
+domain,copilot-telemetry.githubusercontent.com
+domain,copilot-telemetry-service.githubusercontent.com
+
+# 用量报告、Copilot Workspace（已并入编码智能体）
+domain,copilot-reports.github.com
+domain,copilot-workspace.githubnext.com
+keyword,copilot-reports-
+
+# 云端会话实时推送（Azure Web PubSub）与附件
+keyword,production-copilot-host
+domain,copilotprodattachments.blob.core.windows.net

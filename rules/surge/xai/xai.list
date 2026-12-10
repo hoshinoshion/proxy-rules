@@ -1,0 +1,12 @@
+# NAME: xAI
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 4
+# PROCESS-NAME: 1
+# TOTAL: 6
+DOMAIN,grok.x.com
+DOMAIN-SUFFIX,grok.com
+DOMAIN-SUFFIX,x.ai
+DOMAIN-SUFFIX,grokipedia.com
+DOMAIN-SUFFIX,grokbot.com
+PROCESS-NAME,ai.x.grok

@@ -1,0 +1,14 @@
+# NAME: GitHub
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# INCLUDES: github-copilot
+# IP-LIST: data/ip/github.txt
+# IP-CIDR: 4
+# IP-CIDR6: 3
+# TOTAL: 7
+140.82.112.0/20
+143.55.64.0/20
+185.199.108.0/22
+192.30.252.0/22
+2606:50c0::/32
+2620:112:3000::/44
+2a0a:a440::/29

@@ -1,0 +1,9 @@
+# NAME: OpenAI
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# ASN: AS401518
+# IP-CIDR: 4
+# TOTAL: 4
+48.101.196.0/22
+48.101.200.0/23
+48.101.204.0/23
+199.47.142.0/23
