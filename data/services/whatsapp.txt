@@ -3,6 +3,7 @@
 @category: 社交
 @desc: WhatsApp 消息、通话、媒体文件与网页版
 @url: https://www.whatsapp.com
+@explored: 2026-12-09
 @note: WhatsApp 客户端会访问 `graph.facebook.com`，本规则单独收录了这个域名，只用 WhatsApp 规则也能正常工作。
 @note: 语音、视频通话可能直接连接 Meta 服务器 IP，只用域名规则时通话偶尔会走直连；需要 IP 规则请使用 Meta 合集。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/whatsapp)

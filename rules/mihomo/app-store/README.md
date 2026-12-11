@@ -8,6 +8,7 @@ App Store 的商店页面、搜索、购买与 apps.apple.com 网页版（不含
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://apps.apple.com |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/app-store.txt`](../../../data/services/app-store.txt) |
 

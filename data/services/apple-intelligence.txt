@@ -3,6 +3,7 @@
 @category: AI
 @desc: Apple Intelligence 的私有云计算（Private Cloud Compute）中继入口，以及判断所在地区的定位接口
 @url: https://www.apple.com/apple-intelligence/
+@explored: 2026-12-10
 @note: **需要代理（外区设备 / 账号）**：写作工具、图乐园、Siri 的复杂请求等会送到 Apple 的私有云计算（PCC），设备先连 Apple 与 Cloudflare、Fastly 合作运营的 OHTTP 中继（`apple-relay.*`、`cp4.cloudflare.com`）。大陆网络直连这些中继常常超时，把本规则指向代理节点。功能是否开放还按设备地区、Apple 账号地区和 `gspe1-ssl.ls.apple.com` 判断出的所在地区决定。
 @note: **国行版不要用本规则**：2026 年起在中国大陆陆续推出的国行 Apple Intelligence 由阿里巴巴、百度提供模型，走国内的服务，直连即可。
 @note: Siri 与搜索建议的接口（`guzzoni.apple.com`、`*.smoot.apple.com`）官方和 Apple Intelligence 列在一起，但不开 Apple Intelligence 时 Siri 也在用，国内直连可用，所以留在 [Apple](../apple/) 合集里。接入 ChatGPT 的功能走 OpenAI 的服务器，见 [OpenAI](../openai/) 规则。

@@ -8,6 +8,7 @@ Meta AI 助手（含 Muse 智能体、Vibes AI 视频）、Meta AI 应用与 AI 
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.meta.ai |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 包含 | [Muse](../muse/) |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/meta-ai.txt`](../../../data/services/meta-ai.txt) |

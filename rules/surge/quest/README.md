@@ -8,6 +8,7 @@ Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.meta.com/quest/ |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/quest.txt`](../../../data/services/quest.txt) |
 

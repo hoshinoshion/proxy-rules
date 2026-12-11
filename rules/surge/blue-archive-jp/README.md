@@ -8,6 +8,7 @@ Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游
 | --- | --- |
 | 分类 | 游戏 |
 | 官网 | https://bluearchive.jp |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 源文件 | [`data/services/blue-archive-jp.txt`](../../../data/services/blue-archive-jp.txt) |
 
 ## 规则统计

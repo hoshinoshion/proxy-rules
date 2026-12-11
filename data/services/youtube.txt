@@ -3,6 +3,7 @@
 @category: 流媒体
 @desc: YouTube（含 YouTube Music、YouTube Kids、YouTube TV、YouTube Studio）网页、App 接口、图片与视频 CDN
 @url: https://www.youtube.com
+@explored: 2026-12-10
 @note: YouTube Premium、YouTube Music 的可用地区和价格按访问 `www.youtube.com` / App 接口时的 IP 判断：把本规则指向你订阅地区的节点。视频流（`googlevideo.com`）也在本规则里，换节点后播放和页面始终走同一出口。
 @note: **还要同时使用 [Google](../google/) 规则**（或其他让 Google 走代理的规则）：登录（`accounts.google.com`）、`www.google.com`、`gstatic.com`、`googleapis.com` 上的通用接口（如反机器人验证 `jnn-pa.googleapis.com`）、`play.google.com` 日志等由所有 Google 产品共用，只收在 Google 规则里。本规则已被 Google 合集包含，YouTube 想走不同节点时写在 Google 之前。
 @note: Google Drive、Google Photos 里的视频播放也会用到 `googlevideo.com`，YouTube 指向别的节点时这部分视频流也会走那里。

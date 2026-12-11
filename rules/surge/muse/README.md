@@ -8,6 +8,7 @@ Meta 的个人 AI 智能体 Muse（Meta 超级智能实验室出品，Muse Spark
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://ai.meta.com/muse/ |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 被包含于 | [Meta AI](../meta-ai/)、[Meta](../meta/) |
 | 源文件 | [`data/services/muse.txt`](../../../data/services/muse.txt) |
 

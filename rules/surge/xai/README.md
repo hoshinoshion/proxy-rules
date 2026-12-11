@@ -8,6 +8,7 @@ Grok 网页版与 App（grok.com）、Grok Imagine、Grokipedia、Grok Build（�
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://x.ai |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 源文件 | [`data/services/xai.txt`](../../../data/services/xai.txt) |
 
 ## 规则统计

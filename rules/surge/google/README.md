@@ -8,6 +8,7 @@ Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chr
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://about.google |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 包含 | [YouTube](../youtube/)、[Google AI](../google-ai/) |
 | 官方 IP 列表 | [`data/ip/google.txt`](../../../data/ip/google.txt) |
 | 源文件 | [`data/services/google.txt`](../../../data/services/google.txt) |

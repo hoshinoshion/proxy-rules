@@ -8,6 +8,7 @@ Netflix 网页、客户端、API 与 Open Connect 视频 CDN
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.netflix.com |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | ASN | AS2906、AS40027、AS55095 |
 | 源文件 | [`data/services/netflix.txt`](../../../data/services/netflix.txt) |
 

@@ -3,6 +3,7 @@
 @category: AI
 @desc: GitHub Copilot 的代码补全、Chat、Copilot CLI、Copilot 编码智能体（云端会话）、代码引用检测与用量报告接口
 @url: https://github.com/features/copilot
+@explored: 2026-12-10
 @note: **还要同时使用 [GitHub](../github/) 规则**（或让 GitHub 能正常访问）：Copilot 登录和取令牌走 `github.com`、`api.github.com`（`/copilot_internal/` 接口），网页版 Copilot Chat 就在 `github.com/copilot` 里，这些是 GitHub 共用的域名，只收在 GitHub 规则里。本规则已被 GitHub 合集包含，想让 Copilot 单独走别的节点（如 Claude、Gemini 等模型要求的地区）时写在 GitHub 之前。
 @note: Copilot 的模型接口（`api.githubcopilot.com`、`api.individual.githubcopilot.com`、`api.business.githubcopilot.com` 等）都在 `githubcopilot.com` 下。云端会话的实时推送用 Azure Web PubSub（`production-copilot-host-*.webpubsub.azure.com`，主机名按区域编号），用关键词匹配。
 @note: 不收微软共用的实验配置服务 `default.exp-tas.com`（VS Code 等也在用，被拦不影响 Copilot 使用）和用量报告用的 `usagereports*.blob.core.windows.net`（主机名不固定，只有企业管理员下载报告时用到）。没有单独的 IP 规则：Copilot 的 IP 段在 GitHub 合集的官方网段里。

@@ -8,6 +8,7 @@ YouTube（含 YouTube Music、YouTube Kids、YouTube TV、YouTube Studio）网�
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.youtube.com |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 被包含于 | [Google](../google/) |
 | 源文件 | [`data/services/youtube.txt`](../../../data/services/youtube.txt) |
 

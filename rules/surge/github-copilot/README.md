@@ -8,6 +8,7 @@ GitHub Copilot 的代码补全、Chat、Copilot CLI、Copilot 编码智能体（
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://github.com/features/copilot |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 被包含于 | [GitHub](../github/) |
 | 源文件 | [`data/services/github-copilot.txt`](../../../data/services/github-copilot.txt) |
 

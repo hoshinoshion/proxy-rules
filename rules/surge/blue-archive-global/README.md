@@ -8,6 +8,7 @@ Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 
 | --- | --- |
 | 分类 | 游戏 |
 | 官网 | https://bluearchive.nexon.com |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 源文件 | [`data/services/blue-archive-global.txt`](../../../data/services/blue-archive-global.txt) |
 
 ## 规则统计

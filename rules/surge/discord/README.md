@@ -8,6 +8,7 @@ Discord 网页、客户端、API、Gateway、CDN、语音服务器与 Activities
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://discord.com |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 源文件 | [`data/services/discord.txt`](../../../data/services/discord.txt) |
 
 ## 规则统计

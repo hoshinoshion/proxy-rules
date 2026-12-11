@@ -4,6 +4,7 @@
 @desc: Apple 全家合集：Apple 账号、官网与在线商店、iCloud、系统更新与 App 下载、推送通知、App Store、Apple Music、Apple TV、Apple Podcasts、Apple News、Apple Intelligence、TestFlight、地图、Siri、天气、证书验证、开发者服务、Shazam、Beats，以及 Apple 官方公布的自有 IP 段
 @url: https://www.apple.com
 @policy: DIRECT
+@explored: 2026-12-10
 @note: **推荐用法：合集直连，需要代理的子规则写在前面。** Apple 的大部分服务看的是 Apple 账号的地区（国区 / 美区 / 日区账号切换着用不需要换节点），而且 Apple 在国内有大量 CDN 节点，直连最快；国区 iCloud 由云上贵州运营，必须直连。只有大陆用不了或直连不稳定的服务才需要代理。
 @note: **推荐顺序**（先匹配先生效）：① 需要代理、按地区选节点：[Apple Intelligence](../apple-intelligence/)、[Apple News](../apple-news/)、[Apple TV](../apple-tv/)（指向和账号同地区的节点，News 只开放美英加澳），[TestFlight](../testflight/)（任意代理节点）；② 看情况：[Apple Music](../apple-music/)、[Apple Podcasts](../apple-podcasts/)、[App Store](../app-store/)，用外区账号且直连加载慢时指向代理，否则不用写；③ 最后写本合集，设为 `DIRECT`。[iCloud](../icloud/)、[Apple 系统更新与下载](../apple-update/)、[Apple 推送通知](../apple-push/) 已包含在本合集里随它直连，只有你把本合集整个指向代理时，才需要把它们单独写在前面设为直连。
 @note: 本规则包含上面所有子规则的全部内容，使用本规则时不需要再单独添加它们（除非要让它们走不同的策略）。

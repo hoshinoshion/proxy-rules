@@ -3,6 +3,7 @@
 @category: 其他
 @desc: 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务
 @url: https://www.tesla.com
+@explored: 2026-12-09
 @note: **只含国际站**。中国大陆的特斯拉账号、App 接口和官网都在 `tesla.cn` 上，见「特斯拉 中国」规则，两个规则没有重叠的域名。
 @note: 建议：中国大陆账号 → 「特斯拉 中国」直连；海外账号（如在港澳台、海外买的车，或用海外账号登录 App）→ 本规则走代理。车辆本身联网不经过手机或电脑上的代理工具，不受影响。
 @note: `tesla.services`、`teslaenergy.services` 是车辆、充电桩和 Powerwall 连接的云端服务（如官方文档里 Wall Connector 要放行的 `*.sn.tesla.services`）。

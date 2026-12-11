@@ -3,6 +3,7 @@
 @category: 社交
 @desc: Discord 网页、客户端、API、Gateway、CDN、语音服务器与 Activities
 @url: https://discord.com
+@explored: 2026-12-09
 @note: 语音 / 视频通话走 UDP，连的是 Discord 自有的 `66.22.192.0/18` 网段（RIPE 登记在 Discord Inc. 名下，由 i3D.net 等托管商代为宣告，所以没有 Discord 自己的 ASN 可用）。**语音要稳定，请用带 IP 的规则**，并确认代理节点支持 UDP。
 @note: Discord 的网页和 API 在 Cloudflare 上、部分语音节点在 Google Cloud 上，这些 IP 是多家网站共用的，没有收录，只能靠域名匹配。
 @note: 收录了 Discord 自己做的小游戏 / 机器人站点（`airhornbot.com`、`watchanimeattheoffice.com` 等）和附件上传用的 Google Cloud Storage 存储桶主机名。

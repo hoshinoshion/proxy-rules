@@ -8,6 +8,7 @@ Claude（网页版、桌面版、App、Claude Code、Cowork、Artifacts 与 MCP 
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://www.anthropic.com |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | ASN | AS399358 |
 | 源文件 | [`data/services/anthropic.txt`](../../../data/services/anthropic.txt) |
 

@@ -8,6 +8,7 @@ WhatsApp 消息、通话、媒体文件与网页版
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.whatsapp.com |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/whatsapp.txt`](../../../data/services/whatsapp.txt) |
 

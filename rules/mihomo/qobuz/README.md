@@ -8,6 +8,7 @@
 | --- | --- |
 | 分类 | 音乐 |
 | 官网 | https://www.qobuz.com |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 源文件 | [`data/services/qobuz.txt`](../../../data/services/qobuz.txt) |
 
 ## 规则统计

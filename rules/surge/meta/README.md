@@ -8,6 +8,7 @@ Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、M
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://about.meta.com |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 包含 | [Facebook](../facebook/)、[Instagram](../instagram/)、[WhatsApp](../whatsapp/)、[Threads](../threads/)、[Meta AI](../meta-ai/)、[Quest](../quest/)、[Messenger](../messenger/)、[Muse](../muse/) |
 | ASN | AS32934、AS63293、AS54115 |
 | 源文件 | [`data/services/meta.txt`](../../../data/services/meta.txt) |

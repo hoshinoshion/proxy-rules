@@ -3,6 +3,7 @@
 @category: 社交
 @desc: 抖音（中国大陆版）：网页、App 接口、视频 / 图片 / 直播 CDN、抖音电商与支付，含抖音火山版、汽水音乐，以及抖音用到的字节跳动国内基础设施
 @url: https://www.douyin.com
+@explored: 2026-12-09
 @note: 抖音是国内服务，**一般设为直连**；身在海外、想让抖音走回国节点时指向回国节点即可。
 @note: **与 TikTok 严格分开**：本规则只收抖音专用域名和字节跳动的**国内**基础设施（`snssdk.com`、`pstatp.com`、`byteimg.com`、`zjcdn.com`、`zijieapi.com` 等），TikTok 用的海外基础设施（`ibytedtos.com`、`ibyteimg.com`、`ipstatp.com`、`isnssdk.com`、`byteoversea.com` 等）一律不收。两个规则没有重叠的域名。
 @note: 国内基础设施也被今日头条、西瓜视频等字节跳动国内 App 使用，它们会跟着本规则走（同样是国内服务，直连没有影响）。`bytedance.com` 国内外都在用（公司官网、招聘、海外产品），两个规则都不收。

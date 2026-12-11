@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import datetime
 import ipaddress
 import sys
 from dataclasses import dataclass, field
@@ -23,7 +24,7 @@ RAW = "https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules"
 CDN = "https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules"
 
 RULE_TYPES = ("domain", "suffix", "keyword", "ip-cidr", "asn", "ip-list", "process", "include")
-META_KEYS = ("name", "category", "desc", "url", "policy", "note", "source")
+META_KEYS = ("name", "category", "desc", "url", "policy", "explored", "note", "source")
 CATEGORY_ORDER = ["广告", "流媒体", "音乐", "社交", "AI", "游戏", "其他"]
 
 GENERATED = "<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->"
@@ -41,6 +42,7 @@ class Service:
     desc: str = ""
     url: str = ""
     policy: str = ""   # 配置示例里的策略，默认用 name 作策略组名
+    explored: str = ""  # 最近一次人工探索（新增规则或重新探索来源 / 域名）的日期，YYYY-MM-DD，北京时间
     notes: list[str] = field(default_factory=list)
     sources: list[str] = field(default_factory=list)
     includes: list[str] = field(default_factory=list)
@@ -136,6 +138,17 @@ def parse(path: Path) -> Service:
             errors.append(f"{where}: {e}")
     if not svc.name:
         errors.append(f"{rel}: 缺少 @name")
+    if not svc.explored:
+        errors.append(f"{rel}: 缺少 @explored（最近一次探索该规则的日期，如 @explored: 2026-12-11）")
+    else:
+        try:
+            day = datetime.date.fromisoformat(svc.explored)
+        except ValueError:
+            day = None
+        if day is None or len(svc.explored) != 10:
+            errors.append(f"{rel}: @explored 要写成 YYYY-MM-DD，现在是 {svc.explored!r}")
+        elif day > datetime.date.today() + datetime.timedelta(days=1):  # 留一天给时区差
+            errors.append(f"{rel}: @explored {svc.explored} 是未来的日期")
     for kind in ("domain", "suffix"):
         for d in getattr(svc, kind):
             if s := covered(d, svc.suffix):
@@ -260,13 +273,13 @@ class Target:
                  f"共 {len(services)} 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。", ""]
         for cat, items in by_category(services):
             lines += [f"## {cat}", ""]
-            rows = [["名称", "说明", "规则数", "文件"]]
+            rows = [["名称", "说明", "规则数", "探索时间", "文件"]]
             for s in items:
                 name = f"[{s.name}](./{s.id}/)"
                 if is_collection(s):
                     name += "（合集）"
                 files = " · ".join(f"[{f.filename}](./{s.id}/{f.filename})" for f in built[s.id])
-                rows.append([name, s.desc, str(sum(counts(s).values())), files])
+                rows.append([name, s.desc, str(sum(counts(s).values())), s.explored, files])
             lines += md_table(rows) + [""]
         lines += ["## 说明", "",
                   "- 规则按从上到下的顺序匹配，先匹配先生效：广告规则放在最前面；细分规则（如 Instagram、YouTube、GitHub Copilot）要走不同策略时写在合集（如 Meta、Google、GitHub）之前。",
@@ -274,6 +287,7 @@ class Target:
                   "- 标注「合集」的规则包含其细分规则的全部内容：所有产品走同一策略时只写合集即可；想让某个产品走不同策略，就把它的细分规则写在合集之前。",
                   "- [Apple](./apple/) 合集建议设为 `DIRECT` 放在后面，需要代理的 Apple 细分规则（Apple Intelligence、Apple News、Apple TV、TestFlight 等）写在它之前，详见 Apple 规则的说明。",
                   "- [xAI](./xai/) 规则要写在 [X（Twitter）](./x/) 之前，否则 `grok.x.com` 会先被 X 规则匹配。",
+                  "- 「探索时间」是最近一次人工探索该规则（新增，或重新查找数据源与域名）的日期，不含每周自动审计的改动；时间久了可以考虑重新探索。",
                   "- 每个规则目录的说明里都有 GitHub 和 jsDelivr 两种订阅链接；国内网络访问 `raw.githubusercontent.com` 不稳定时用 jsDelivr。",
                   f"- 规则源文件在 [`data/services/`](../../data/services/)，每周一自动审计（多来源对比、归属验证、DNS 存活检查）并刷新 ASN 对应的 IP 段和服务官方公布的 IP 列表，变更经人工审核后合并。", ""]
         return "\n".join(lines)
@@ -298,6 +312,7 @@ class Target:
         meta = [["项目", "内容"], ["分类", s.category]]
         if s.url:
             meta.append(["官网", s.url])
+        meta.append(["探索时间", f"{s.explored}（最近一次新增或重新探索来源与域名；每周自动审计的改动不算）"])
         includes = self.closure(s, all_, "includes")
         included_by = self.closure(s, all_, "included_by")
         if includes:

@@ -8,6 +8,7 @@ Apple 播客 App 与 podcasts.apple.com 网页版的目录、搜索与订阅接�
 | --- | --- |
 | 分类 | 音乐 |
 | 官网 | https://podcasts.apple.com |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/apple-podcasts.txt`](../../../data/services/apple-podcasts.txt) |
 
