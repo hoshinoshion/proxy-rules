@@ -3193,22 +3193,6 @@
       ],
       "extra": [
         {
-          "title": "PS5 Developer Wiki：Online Connections",
-          "page": "https://www.psdevwiki.com/ps5/Online_Connections",
-          "url": "https://www.psdevwiki.com/ps5/Online_Connections",
-          "format": "text",
-          "family": "psdevwiki",
-          "match": "(^|\\.)(playstation(network|-cloud)?\\.(com|net)|sonyentertainmentnetwork\\.com|gaikai\\.(com|net)|playstation)$"
-        },
-        {
-          "title": "PS4 Developer Wiki：Online Connections",
-          "page": "https://www.psdevwiki.com/ps4/Online_Connections",
-          "url": "https://www.psdevwiki.com/ps4/Online_Connections",
-          "format": "text",
-          "family": "psdevwiki",
-          "match": "(^|\\.)(playstation(network|-cloud)?\\.(com|net)|sonyentertainmentnetwork\\.com|gaikai\\.(com|net)|playstation)$"
-        },
-        {
           "title": "官方网页版（www.playstation.com）",
           "page": "https://www.playstation.com/en-us/",
           "url": "https://www.playstation.com/en-us/",

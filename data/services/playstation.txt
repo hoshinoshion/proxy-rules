@@ -9,7 +9,7 @@
 @note: **游戏下载请用 [PlayStation 游戏下载](../playstation-download/) 规则直连**，它要写在本规则**之前**（下载主机也在 `playstation.net` 下）。
 @note: 国行 PS5 / PS4 和其他地区用同一套 PSN 与域名，国行官网是 `www.playstation.com/zh-hans-cn/`，没有单独的国行规则。
 @note: 只收 PlayStation 本身，不收索尼集团其他业务（`sony.com` 等）和索尼旗下的游戏工作室、发行商（Bungie、Sony Pictures 等）。PSN 的服务器大多在 AWS 等云平台上，没有可用的专用网段，不收 IP；联机时玩家之间直接连接的流量没有域名，无法用本规则匹配。
-@source: 社区：[PS5 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps5/Online_Connections)、[PS4 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps4/Online_Connections)（主机实际连接的服务器）
+@source: 社区：[PS5 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps5/Online_Connections)、[PS4 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps4/Online_Connections)（主机实际连接的服务器；网站拒绝脚本访问，人工核对，不在每周审计里）
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/playstation)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PlayStation)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`playstation`）
 @source: 官方网页版：[www.playstation.com](https://www.playstation.com/)
 

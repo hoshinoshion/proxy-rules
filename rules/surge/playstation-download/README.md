@@ -44,4 +44,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - 国内节点：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf)（`gs2`、`gst`、`sgst`、`vulcan` 与国行系统更新 `dcn01`）
 - 游戏下载缓存项目：[uklans/cache-domains](https://github.com/uklans/cache-domains/blob/master/sony.txt)（LanCache 用来识别 PlayStation 下载流量的域名）
-- 社区：[PS5 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps5/Online_Connections)（下载主机的用途）
+- 社区：[PS5 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps5/Online_Connections)（下载主机的用途，人工核对）

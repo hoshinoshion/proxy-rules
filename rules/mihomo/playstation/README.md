@@ -70,6 +70,6 @@ rules:
 
 ## 数据来源
 
-- 社区：[PS5 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps5/Online_Connections)、[PS4 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps4/Online_Connections)（主机实际连接的服务器）
+- 社区：[PS5 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps5/Online_Connections)、[PS4 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps4/Online_Connections)（主机实际连接的服务器；网站拒绝脚本访问，人工核对，不在每周审计里）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/playstation)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PlayStation)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`playstation`）
 - 官方网页版：[www.playstation.com](https://www.playstation.com/)

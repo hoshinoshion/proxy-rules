@@ -11,7 +11,7 @@
 @note: 只收下载用的具体主机，不收整个 `dl.playstation.net`（主机界面的 `*.rnps.dl.playstation.net` 等也在下面，它们跟 PlayStation 规则走）。
 @source: 国内节点：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf)（`gs2`、`gst`、`sgst`、`vulcan` 与国行系统更新 `dcn01`）
 @source: 游戏下载缓存项目：[uklans/cache-domains](https://github.com/uklans/cache-domains/blob/master/sony.txt)（LanCache 用来识别 PlayStation 下载流量的域名）
-@source: 社区：[PS5 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps5/Online_Connections)（下载主机的用途）
+@source: 社区：[PS5 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps5/Online_Connections)（下载主机的用途，人工核对）
 
 # 游戏与补丁下载
 suffix,gs2.ww.prod.dl.playstation.net
