@@ -5,7 +5,7 @@
 @url: https://copilot.microsoft.com
 @explored: 2026-12-11
 @note: **需要代理**：微软官方说明 Copilot 不对中国大陆开放（香港可用），大陆 IP 打开会提示所在地区不可用。指向香港、日本、美国等节点都可以。
-@note: 本规则已被 [Microsoft](../microsoft/) 合集包含。Microsoft 合集建议直连，所以本规则要写在合集**之前**；Microsoft 365 Copilot（`copilot.cloud.microsoft`）也在 [Microsoft 365](../microsoft-365/) 规则的 `cloud.microsoft` 下，用了那条规则时本规则要写在它前面。
+@note: Microsoft 365 Copilot（`copilot.cloud.microsoft`）也在 [Microsoft 365](../microsoft-365/) 规则的 `cloud.microsoft` 下，用了那条规则时本规则要写在它前面。
 @note: Copilot 的部分接口在必应域名下（`sydney.bing.com`、`edgeservices.bing.com`，Edge 侧边栏的 Copilot 也用它们），已收在本规则里，所以本规则也要写在 [必应](../bing/) 规则之前（必应设直连或走别的节点时才有区别）。Copilot 里的网页搜索结果、图片也会用到 `www.bing.com`、`th.bing.com`，在必应规则里。
 @note: 不收 Copilot 网页用的第三方共用服务（Cloudflare 人机验证、Statsig 等），也不收 `copilot.ai`（另一家公司的产品，与微软无关）。没有单独的 IP 规则：Copilot 跑在微软全球边缘网络上，和必应、Microsoft 365 共用 IP。
 @source: 官方：微软 [Copilot 支持的地区和语言](https://support.microsoft.com/en-us/Microsoft-Copilot/supported-regions-and-languages-in-microsoft-copilot)（中国大陆不提供）

@@ -14,7 +14,7 @@
 @source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `hulu`）
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/The%20Walt%20Disney%20Company.json)（只取 Hulu 部分）
 @source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Hulu 地区检测用的 `auth.hulu.com`）
-@source: 官方网页版：[www.hulu.com/welcome](https://www.hulu.com/welcome)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.hulu.com/welcome](https://www.hulu.com/welcome)
 
 # 主站 / 网页版 / App 接口 / 登录
 suffix,hulu.com

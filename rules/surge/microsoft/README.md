@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.microsoft.com |
-| 探索时间 | 2026-12-11（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-11 |
 | 包含 | [微软中国](../microsoft-cn/)、[Windows 更新与微软下载](../windows-update/)、[Microsoft Copilot](../microsoft-copilot/)、[必应](../bing/)、[Microsoft 365](../microsoft-365/)、[OneDrive](../onedrive/)、[Xbox](../xbox/) |
 | 建议策略 | `DIRECT` |
 | 官方 IP 列表 | [`data/ip/microsoft-365.txt`](../../../data/ip/microsoft-365.txt) |
@@ -37,13 +37,13 @@
 RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft/microsoft.list,DIRECT
 ```
 
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+- 本规则包含上表「包含」里所有规则的全部内容，所有产品走同一策略时不用再添加它们；想让某个产品走别的策略，把它的细分规则写在本规则之前。
 
 ## 注意事项
 
 - **推荐用法：合集直连，需要代理的子规则写在前面。** 微软的大部分服务在中国大陆能直连，Windows 更新、商店、Office 安装包和必应图片在国内都有 CDN 节点，世纪互联运营的 Azure、Microsoft 365 必须直连。
 - **推荐顺序**（先匹配先生效）：① 直连、和其他子规则重叠的：[微软中国](../microsoft-cn/)（必应国内版要先于必应国际版）、[Windows 更新与微软下载](../windows-update/)（游戏和 Office 下载要先于 Xbox、Microsoft 365）；② 需要代理：[Microsoft Copilot](../microsoft-copilot/)（大陆不提供），[必应](../bing/)（想用国际版时）；③ 看情况：[Microsoft 365](../microsoft-365/)、[OneDrive](../onedrive/)、[Xbox](../xbox/)，直连不稳定时指向代理，否则不用写；④ 最后写本合集，设为 `DIRECT`。只用合集、全部直连时不用写任何子规则。
-- 本规则包含上面所有子规则的全部内容，使用本规则时不需要再单独添加它们（除非要让它们走不同的策略）。**不包含** [GitHub](../github/)（虽然属于微软，但一般要走代理，是独立的服务）、LinkedIn、Minecraft、动视暴雪、Bethesda 等子公司的服务。
+- **不包含** [GitHub](../github/)（虽然属于微软，但一般要走代理，是独立的服务）、LinkedIn、Minecraft、动视暴雪、Bethesda 等子公司的服务。
 - 不收微软云上客户自己的共用主机（`blob.core.windows.net`、`azurewebsites.net`、`azureedge.net`、`azurefd.net`、`cloudapp.net`、`trafficmanager.net` 等，相当于其他网站在用的 CDN 和云服务器），只收其中微软自己用的具体主机。不用微软的 ASN（AS8075 里混着 Azure 客户的 IP）；本合集的 IP 规则只有 Microsoft 365 子规则里的官方网段。不收 v2fly 里只做跳转的活动 / 品牌保护域名（`microsoft.de`、`ie11.com` 等，有几百个）。
 
 ## 数据来源
@@ -53,4 +53,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Microsoft)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/microsoft.conf)（交叉核对）
 - 国内节点：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/domainset/cdn.conf)
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Microsoft%20Corporation.json)
-- 官方网页版：[www.microsoft.com](https://www.microsoft.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.microsoft.com](https://www.microsoft.com/)

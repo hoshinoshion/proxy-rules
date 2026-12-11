@@ -10,7 +10,7 @@
 @source: 社区工具：[rclone PikPak 后端](https://github.com/rclone/rclone/blob/master/backend/pikpak/pikpak.go)（`user.mypikpak.com` 登录、`api-drive.mypikpak.com` 文件接口、`idx.shub.mypikpak.com`）、[OpenList PikPak 驱动](https://github.com/OpenListTeam/OpenList/blob/main/drivers/pikpak/util.go)（`*.mypikpak.net` 接口与 Android 包名 com.pikcloud.pikpak）、[Quan666/PikPakAPI](https://github.com/Quan666/PikPakAPI)
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/pikpak)
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PikPak)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/domestic.ts)（交叉核对）
-@source: 官方网页版：[mypikpak.com/drive/](https://mypikpak.com/drive/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[mypikpak.com/drive/](https://mypikpak.com/drive/)
 
 # 主站 / 网页版 / 登录与文件接口 / 下载 / 缩略图
 suffix,mypikpak.com

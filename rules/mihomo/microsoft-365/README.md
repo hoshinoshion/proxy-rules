@@ -8,7 +8,7 @@ Microsoft 365（国际版，含个人版与家庭版）：Outlook / Hotmail 邮�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.microsoft365.com |
-| 探索时间 | 2026-12-11（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 官方 IP 列表 | [`data/ip/microsoft-365.txt`](../../../data/ip/microsoft-365.txt) |
 | 源文件 | [`data/services/microsoft-365.txt`](../../../data/services/microsoft-365.txt) |
@@ -74,7 +74,6 @@ rules:
 ```
 
 - 示例里的 `Microsoft 365` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 - Microsoft 规则建议设为 `DIRECT`，本规则要走别的策略时，必须写在 Microsoft 之前，否则会被它先匹配。
 
 ## 注意事项

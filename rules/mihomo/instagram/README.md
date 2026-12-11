@@ -8,7 +8,7 @@ Instagram 网页、客户端、API 与图片视频 CDN
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.instagram.com |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/instagram.txt`](../../../data/services/instagram.txt) |
 
@@ -62,8 +62,7 @@ rules:
 ```
 
 - 示例里的 `Instagram` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
-- 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前即可。
+- 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前。
 
 ## 注意事项
 
@@ -76,4 +75,4 @@ rules:
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Instagram)
 - Edits 包名 com.instagram.basel：[APKMirror「Edits, an Instagram app」](https://www.apkmirror.com/apk/instagram/edits-an-instagram-app/)
 - [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `instagram`）
-- 官方网页版：[www.instagram.com/](https://www.instagram.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.instagram.com/](https://www.instagram.com/)

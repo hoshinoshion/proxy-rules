@@ -12,7 +12,7 @@
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Twitter%2C%20Inc..json)（只取 X 部分，`grok.com`、`x.ai` 归 xAI）
 @source: 官方：[X 开发者文档](https://docs.x.com/)、[xdevplatform/xdk](https://github.com/xdevplatform/xdk)（官方 SDK，API 主机 `api.x.com`）
 @source: ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS13414、AS35995，登记为 Twitter Inc.）
-@source: 官方网页版：[x.com](https://x.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[x.com](https://x.com/)
 
 # 主站 / API（api.x.com）/ 上传 / X 里的 Grok
 suffix,x.com

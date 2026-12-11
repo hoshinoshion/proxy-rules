@@ -10,7 +10,7 @@
 @source: 官方：[Windows 11 非企业版连接端点](https://learn.microsoft.com/windows/privacy/windows-11-endpoints-non-enterprise-editions)（「Xbox Live」一节）
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/xbox)（不收其 include 的 bethesda、forza、mojang 和品牌保护域名）、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`xboxlive`）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Xbox)（交叉核对）
-@source: 官方网页版：[www.xbox.com](https://www.xbox.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.xbox.com](https://www.xbox.com/)
 
 # 官网、商店、Game Pass、云游戏（xbox.com/play）
 suffix,xbox.com

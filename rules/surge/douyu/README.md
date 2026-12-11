@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.douyu.com |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/douyu.txt`](../../../data/services/douyu.txt) |
 
 ## 规则统计
@@ -33,7 +33,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `斗鱼` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -42,7 +41,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 数据来源
 
-- 官方网页版：[www.douyu.com/](https://www.douyu.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.douyu.com/](https://www.douyu.com/)
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/DouYu%20International%20Holdings%20Ltd..json)（DouYu International Holdings Ltd. 实体）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/douyu)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Douyu)（人工筛选：其中的 `bytefcdnrd.com` 是字节跳动的共用 CDN，未收）

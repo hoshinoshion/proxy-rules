@@ -6,11 +6,11 @@
 @explored: 2026-12-10
 @note: **建议直连**：国区 Apple 账号的 iCloud 由云上贵州运营，数据在国内（`icloud.com.cn`），必须直连。外区账号的 iCloud 国内直连一般也能正常使用，速度通常比走代理快。
 @note: **iCloud 专用代理（Private Relay）** 的入口 `mask.icloud.com`、`mask-h2.icloud.com` 也在本规则里（`icloud.com` 后缀）。它在中国大陆不提供，开着代理软件时也不建议同时打开，否则流量会绕过你的分流规则。
-@note: 本规则已被 [Apple](../apple/) 合集包含。没有单独的 IP 规则：Apple 的 IP 段在 Apple 合集里。`me.com`、`mac.com` 是 iCloud 邮箱的旧域名，仍在使用。
+@note: 没有单独的 IP 规则：Apple 的 IP 段在 Apple 合集里。`me.com`、`mac.com` 是 iCloud 邮箱的旧域名，仍在使用。
 @source: 官方：Apple [在企业网络中使用 Apple 产品](https://support.apple.com/en-us/101555)（「iCloud」一节）
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/icloud)（不收拼写变体与只做跳转的品牌保护域名）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/iCloud)（交叉核对）
-@source: 官方网页版：[www.icloud.com](https://www.icloud.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.icloud.com](https://www.icloud.com/)
 
 # iCloud 与国区 iCloud（云上贵州）
 suffix,icloud.com

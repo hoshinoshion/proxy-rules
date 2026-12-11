@@ -10,7 +10,7 @@
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/HuluJP)（`HuluJP`）、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`Hulu Japan`）
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/hulu)（只取 `hulu.jp`：v2fly 把日本 Hulu 并在美国 Hulu 里）
 @source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Hulu 日本地区检测用的 `id.hulu.jp`）
-@source: 官方网页版：[www.hulu.jp/](https://www.hulu.jp/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.hulu.jp/](https://www.hulu.jp/)
 
 # 主站 / 网页版 / 登录（id.hulu.jp）
 suffix,hulu.jp

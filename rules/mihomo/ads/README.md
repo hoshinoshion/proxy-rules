@@ -7,7 +7,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 分类 | 广告 |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | 建议策略 | `REJECT` |
 | 源文件 | [`data/services/ads.txt`](../../../data/services/ads.txt) |
 
@@ -60,7 +60,6 @@ rules:
   - RULE-SET,ads-domain,REJECT
 ```
 
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 

@@ -8,7 +8,7 @@ PikPak 网盘：网页版、App 与客户端接口、分享链接、离线下载
 | --- | --- |
 | 分类 | 网盘 |
 | 官网 | https://mypikpak.com |
-| 探索时间 | 2026-12-11（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-11 |
 | 源文件 | [`data/services/pikpak.txt`](../../../data/services/pikpak.txt) |
 
 ## 规则统计
@@ -61,7 +61,6 @@ rules:
 ```
 
 - 示例里的 `PikPak` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -74,4 +73,4 @@ rules:
 - 社区工具：[rclone PikPak 后端](https://github.com/rclone/rclone/blob/master/backend/pikpak/pikpak.go)（`user.mypikpak.com` 登录、`api-drive.mypikpak.com` 文件接口、`idx.shub.mypikpak.com`）、[OpenList PikPak 驱动](https://github.com/OpenListTeam/OpenList/blob/main/drivers/pikpak/util.go)（`*.mypikpak.net` 接口与 Android 包名 com.pikcloud.pikpak）、[Quan666/PikPakAPI](https://github.com/Quan666/PikPakAPI)
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/pikpak)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PikPak)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/domestic.ts)（交叉核对）
-- 官方网页版：[mypikpak.com/drive/](https://mypikpak.com/drive/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[mypikpak.com/drive/](https://mypikpak.com/drive/)

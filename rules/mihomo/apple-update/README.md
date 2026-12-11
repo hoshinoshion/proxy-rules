@@ -8,7 +8,7 @@ iOS / iPadOS / macOS 等系统更新、恢复与激活，App Store 的 App 下�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://support.apple.com/en-us/101555 |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 建议策略 | `DIRECT` |
 | 源文件 | [`data/services/apple-update.txt`](../../../data/services/apple-update.txt) |
@@ -61,13 +61,11 @@ rules:
   - RULE-SET,apple-update-domain,DIRECT
 ```
 
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
-- 已使用 Apple 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Apple 之前即可。
+- 已使用 Apple 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Apple 之前。
 
 ## 注意事项
 
 - **建议直连**：Apple 的下载 CDN 在国内有大量节点（国内运营商机房和 Apple 自建节点），直连最快；走代理反而慢，还会白白消耗代理流量。系统更新、App Store 下载的 App 与 TestFlight 测试版安装包都在这里。
-- 本规则已被 [Apple](../apple/) 合集包含。你把整个 Apple 合集指向代理时，可以把本规则单独写在前面并设为直连。
 - 只收具体主机，没有收整个 `cdn-apple.com`、`aaplimg.com`（Apple 的其他服务也在用），它们在 Apple 合集里。
 
 ## 数据来源

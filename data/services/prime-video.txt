@@ -14,7 +14,7 @@
 @source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `amazon_streaming`，只取 Prime Video 部分，其中的 `atv-*` 接口主机其他规则仓库大多没有）
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Amazon%20Technologies%2C%20Inc..json)（只取 Prime Video 部分）
 @source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Prime Video 地区检测）
-@source: 官方网页版：[www.primevideo.com/](https://www.primevideo.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.primevideo.com/](https://www.primevideo.com/)
 
 # 主站 / 网页版 / 接口
 suffix,primevideo.com

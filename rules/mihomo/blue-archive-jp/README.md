@@ -8,7 +8,7 @@ Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游
 | --- | --- |
 | 分类 | 游戏 |
 | 官网 | https://bluearchive.jp |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/blue-archive-jp.txt`](../../../data/services/blue-archive-jp.txt) |
 
 ## 规则统计
@@ -62,7 +62,6 @@ rules:
 ```
 
 - 示例里的 `蔚蓝档案 日服` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -74,4 +73,4 @@ rules:
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/bluearchive)
 - 社区私服与资源工具抓包记录（[BanterSR/ci](https://github.com/BanterSR/ci/blob/main/BaPs/README.md)、[respectZ/blue-archive-viewer](https://github.com/respectZ/blue-archive-viewer)、[BA-SDKURL](https://github.com/BlueArchive-Translation/BA-SDKURL)、[arisu-archive/assets-dumper](https://github.com/arisu-archive/assets-dumper)）
 - 专门的分流规则：[jldxnb/openclash-rules](https://github.com/jldxnb/openclash-rules/blob/main/rules/BlueArchive.list)
-- 官方网页版：[bluearchive.jp/](https://bluearchive.jp/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[bluearchive.jp/](https://bluearchive.jp/)

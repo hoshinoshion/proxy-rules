@@ -8,7 +8,7 @@ X（原 Twitter）网页版、App、API、图片与视频 CDN、短链接 t.co�
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://x.com |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | ASN | AS13414、AS35995 |
 | 源文件 | [`data/services/x.txt`](../../../data/services/x.txt) |
 
@@ -37,7 +37,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `X（Twitter）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -52,4 +51,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Twitter%2C%20Inc..json)（只取 X 部分，`grok.com`、`x.ai` 归 xAI）
 - 官方：[X 开发者文档](https://docs.x.com/)、[xdevplatform/xdk](https://github.com/xdevplatform/xdk)（官方 SDK，API 主机 `api.x.com`）
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS13414、AS35995，登记为 Twitter Inc.）
-- 官方网页版：[x.com](https://x.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[x.com](https://x.com/)

@@ -13,7 +13,7 @@
 @source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `disneyplus`，不收其中的 Hotstar、DisneyNOW）
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/The%20Walt%20Disney%20Company.json)（只取 Disney+ / Disney Streaming 部分）
 @source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（流媒体解锁检测脚本，用到的 Disney+ 地区检测接口 `disney.api.edge.bamgrid.com`）
-@source: 官方网页版：[www.disneyplus.com/](https://www.disneyplus.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.disneyplus.com/](https://www.disneyplus.com/)
 
 # 主站 / 网页版
 suffix,disneyplus.com

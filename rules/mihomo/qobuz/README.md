@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 音乐 |
 | 官网 | https://www.qobuz.com |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/qobuz.txt`](../../../data/services/qobuz.txt) |
 
 ## 规则统计
@@ -61,7 +61,6 @@ rules:
 ```
 
 - 示例里的 `Qobuz` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -75,4 +74,4 @@ rules:
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Qobuz)（不收品牌保护域名和拼写变体）、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Qobuz.list)（交叉核对）
 - 社区工具：[nathom/streamrip](https://github.com/nathom/streamrip/blob/dev/streamrip/client/qobuz.py)、[vitiko98/qobuz-dl](https://github.com/vitiko98/qobuz-dl/blob/master/qobuz_dl/qopy.py)（Qobuz 下载器，用到的接口 `www.qobuz.com/api.json` 与网页播放器 `play.qobuz.com`）
 - 官方：[Qobuz 帮助中心：可用国家](https://help.qobuz.com/en/articles/10128-where-is-qobuz-available)
-- 官方网页版：[play.qobuz.com/](https://play.qobuz.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[play.qobuz.com/](https://play.qobuz.com/)

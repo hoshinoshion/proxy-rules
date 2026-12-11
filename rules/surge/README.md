@@ -118,11 +118,9 @@
 
 ## 说明
 
-- 规则按从上到下的顺序匹配，先匹配先生效：广告规则放在最前面；细分规则（如 Instagram、YouTube、GitHub Copilot）要走不同策略时写在合集（如 Meta、Google、GitHub）之前。
+- 规则从上到下匹配，先匹配先生效：广告规则放在最前面；标注「合集」的规则包含其细分规则的全部内容，所有产品走同一策略时只写合集，想让某个产品走别的策略就把细分规则写在合集之前。Apple、Microsoft 合集建议设为 `DIRECT` 放在最后，xAI 要写在 X（Twitter）之前，详见[根目录 README「合集与细分规则」](../../README.md#合集与细分规则)。
 - 所有 IP 规则都带 `no-resolve`，不会为了匹配 IP 而触发 DNS 解析。
-- 标注「合集」的规则包含其细分规则的全部内容：所有产品走同一策略时只写合集即可；想让某个产品走不同策略，就把它的细分规则写在合集之前。
-- [Apple](./apple/) 合集建议设为 `DIRECT` 放在后面，需要代理的 Apple 细分规则（Apple Intelligence、Apple News、Apple TV、TestFlight 等）写在它之前，详见 Apple 规则的说明。
-- [xAI](./xai/) 规则要写在 [X（Twitter）](./x/) 之前，否则 `grok.x.com` 会先被 X 规则匹配。
+- 「数据来源」里的「官方网页版」是每周审计会读取的网页，审计从网页及其脚本里找出引用的新域名。
 - 「探索时间」是最近一次人工探索该规则（新增，或重新查找数据源与域名）的日期，不含每周自动审计的改动；时间久了可以考虑重新探索。
-- 每个规则目录的说明里都有 GitHub 和 jsDelivr 两种订阅链接；国内网络访问 `raw.githubusercontent.com` 不稳定时用 jsDelivr。
+- 每个规则的说明里都有 GitHub 和 jsDelivr 两种订阅链接；国内网络访问 `raw.githubusercontent.com` 不稳定时用 jsDelivr（有缓存，规则更新后要晚一些才能拿到）。
 - 规则源文件在 [`data/services/`](../../data/services/)，每周一自动审计（多来源对比、归属验证、DNS 存活检查）并刷新 ASN 对应的 IP 段和服务官方公布的 IP 列表，变更经人工审核后合并。

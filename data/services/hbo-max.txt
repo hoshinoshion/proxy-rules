@@ -14,7 +14,7 @@
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Warner%20Bros.%20Discovery%2C%20Inc..json)（只取 HBO / Max 部分）
 @source: 主机名参考（人工查看）：[Netify：hbomax.com](https://www.netify.ai/resources/domains/hbomax.com)、[Netify：max.com](https://www.netify.ai/resources/domains/max.com)（按流量统计的主机名，确认 `max.com` 仍承载视频）
 @source: 官方：[华纳兄弟探索新闻稿](https://press.wbd.com/us/media-release/hbo-max-goes-live-eight-new-countries-including-germany-and-italy-highly-anticipated)（2026 年上线地区）
-@source: 官方网页版：[www.hbomax.com/](https://www.hbomax.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.hbomax.com/](https://www.hbomax.com/)
 
 # 主站 / 网页版（play.hbomax.com）/ App 接口（*.prd.api.hbomax.com）
 suffix,hbomax.com

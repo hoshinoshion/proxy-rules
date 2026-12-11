@@ -9,7 +9,7 @@
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/viu)（只取 Viu 部分）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/ViuTV)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/ViuTV.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（它们把 Viu 并在 ViuTV 里，只取 Viu 部分）
 @source: 社区工具：[yt-dlp 的 Viu 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/viu.py)（用到的接口 `api-gateway-global.viu.com`、`um.viuapi.io` 与视频 CDN）、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Viu 地区检测）
-@source: 官方网页版：[www.viu.com/](https://www.viu.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.viu.com/](https://www.viu.com/)
 
 # 主站 / 网页版 / App 接口
 suffix,viu.com

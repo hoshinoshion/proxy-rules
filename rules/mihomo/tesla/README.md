@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.tesla.com |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/tesla.txt`](../../../data/services/tesla.txt) |
 
 ## 规则统计
@@ -61,7 +61,6 @@ rules:
 ```
 
 - 示例里的 `特斯拉` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 

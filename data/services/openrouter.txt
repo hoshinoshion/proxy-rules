@@ -8,6 +8,6 @@
 @note: OpenRouter 的网页、API 和登录（`clerk.openrouter.ai`）都在 `openrouter.ai` 下，在 Cloudflare 上，没有专用 IP 段，没有 IP 规则。
 @source: 官方：[OpenRouter 文档](https://openrouter.ai/docs/quickstart)（API 地址 `https://openrouter.ai/api/v1`）、[OpenRouterTeam/ai-sdk-provider](https://github.com/OpenRouterTeam/ai-sdk-provider/blob/main/src/provider.ts)（官方 SDK 的 API 地址）
 @source: [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/openrouter.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)（交叉核对）
-@source: 官方网页版：[openrouter.ai](https://openrouter.ai/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[openrouter.ai](https://openrouter.ai/)
 
 suffix,openrouter.ai

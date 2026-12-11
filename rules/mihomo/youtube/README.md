@@ -8,7 +8,7 @@ YouTube（含 YouTube Music、YouTube Kids、YouTube TV、YouTube Studio）网�
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.youtube.com |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 被包含于 | [Google](../google/) |
 | 源文件 | [`data/services/youtube.txt`](../../../data/services/youtube.txt) |
 
@@ -62,8 +62,7 @@ rules:
 ```
 
 - 示例里的 `YouTube` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
-- 已使用 Google 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Google 之前即可。
+- 已使用 Google 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Google 之前。
 
 ## 注意事项
 
@@ -78,4 +77,4 @@ rules:
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/YouTube)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/YouTube.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对）
 - 社区工具：[yt-dlp](https://github.com/yt-dlp/yt-dlp/tree/master/yt_dlp/extractor/youtube)、[NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor/blob/dev/extractor/src/main/java/org/schabi/newpipe/extractor/services/youtube/YoutubeParsingHelper.java)（开源 YouTube 客户端 / 下载器用到的接口主机）、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（YouTube Premium 地区检测接口）
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Google%20LLC.json)（只取 YouTube 部分）
-- 官方网页版：[www.youtube.com](https://www.youtube.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.youtube.com](https://www.youtube.com/)

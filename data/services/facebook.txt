@@ -8,7 +8,7 @@
 @note: 不含 IP 规则：Facebook、Instagram、WhatsApp 共用 Meta 的同一批服务器 IP，无法按产品区分，需要 IP 规则请使用 Meta 合集。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/facebook)（人工筛选）
 @source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `facebook`）
-@source: 官方网页版：[www.facebook.com/](https://www.facebook.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.facebook.com/](https://www.facebook.com/)
 
 # 主站 / 短链
 suffix,facebook.com

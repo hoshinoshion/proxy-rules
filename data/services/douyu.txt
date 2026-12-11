@@ -6,7 +6,7 @@
 @explored: 2026-12-10
 @note: 斗鱼是国内服务，**一般设为直连**；身在海外、看直播卡顿或遇到地区限制时，把本规则指向回国节点即可。
 @note: 直播流除了斗鱼自有的 `douyucdn.cn`、`douyucdn2.cn` 等域名，还会用到云厂商 CDN（字节跳动火山引擎、阿里云、腾讯云等）上的主机，这些第三方共用 CDN 的域名（如 `bytefcdnrd.com`）不收；直连时没有影响，走回国节点时如有卡顿可发请求日志补充具体主机。
-@source: 官方网页版：[www.douyu.com/](https://www.douyu.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.douyu.com/](https://www.douyu.com/)
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/DouYu%20International%20Holdings%20Ltd..json)（DouYu International Holdings Ltd. 实体）
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/douyu)
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Douyu)（人工筛选：其中的 `bytefcdnrd.com` 是字节跳动的共用 CDN，未收）

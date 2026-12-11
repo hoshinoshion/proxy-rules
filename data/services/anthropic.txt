@@ -13,7 +13,7 @@
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/anthropic)（不收其中的第三方统计主机）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Claude)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Claude.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)、[VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/anthropic.list)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对；不收其中的共用服务）
 @source: ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS399358，登记为 Anthropic PBC）
-@source: 官方网页版：[claude.ai](https://claude.ai/login)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[claude.ai](https://claude.ai/login)
 
 # Claude（网页版、桌面版下载 downloads.claude.ai、Claude Code 文档 code.claude.com、开发者平台 platform.claude.com）
 suffix,claude.ai

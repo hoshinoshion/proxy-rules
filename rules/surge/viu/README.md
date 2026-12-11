@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.viu.com |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/viu.txt`](../../../data/services/viu.txt) |
 
 ## 规则统计
@@ -34,7 +34,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `Viu` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -46,4 +45,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/viu)（只取 Viu 部分）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/ViuTV)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/ViuTV.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（它们把 Viu 并在 ViuTV 里，只取 Viu 部分）
 - 社区工具：[yt-dlp 的 Viu 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/viu.py)（用到的接口 `api-gateway-global.viu.com`、`um.viuapi.io` 与视频 CDN）、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Viu 地区检测）
-- 官方网页版：[www.viu.com/](https://www.viu.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.viu.com/](https://www.viu.com/)

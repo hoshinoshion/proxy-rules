@@ -9,7 +9,7 @@
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/whatsapp)
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Whatsapp)
 @source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `whatsapp`）
-@source: 官方网页版：[web.whatsapp.com/](https://web.whatsapp.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[web.whatsapp.com/](https://web.whatsapp.com/)
 
 suffix,whatsapp.com
 suffix,whatsapp.net

@@ -8,7 +8,7 @@ OpenRouter 网页版、聊天室、模型 API（openrouter.ai/api）与登录
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://openrouter.ai |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/openrouter.txt`](../../../data/services/openrouter.txt) |
 
 ## 规则统计
@@ -32,7 +32,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `OpenRouter` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -43,4 +42,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - 官方：[OpenRouter 文档](https://openrouter.ai/docs/quickstart)（API 地址 `https://openrouter.ai/api/v1`）、[OpenRouterTeam/ai-sdk-provider](https://github.com/OpenRouterTeam/ai-sdk-provider/blob/main/src/provider.ts)（官方 SDK 的 API 地址）
 - [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/openrouter.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)（交叉核对）
-- 官方网页版：[openrouter.ai](https://openrouter.ai/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[openrouter.ai](https://openrouter.ai/)

@@ -8,7 +8,7 @@ Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.meta.com/quest/ |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/quest.txt`](../../../data/services/quest.txt) |
 
@@ -35,8 +35,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `Quest` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
-- 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前即可。
+- 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前。
 
 ## 注意事项
 
@@ -45,4 +44,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 数据来源
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/oculus)（人工筛选）
-- 官方网页版：[www.meta.com/quest/](https://www.meta.com/quest/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.meta.com/quest/](https://www.meta.com/quest/)

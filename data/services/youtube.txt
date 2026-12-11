@@ -12,7 +12,7 @@
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/YouTube)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/YouTube.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对）
 @source: 社区工具：[yt-dlp](https://github.com/yt-dlp/yt-dlp/tree/master/yt_dlp/extractor/youtube)、[NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor/blob/dev/extractor/src/main/java/org/schabi/newpipe/extractor/services/youtube/YoutubeParsingHelper.java)（开源 YouTube 客户端 / 下载器用到的接口主机）、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（YouTube Premium 地区检测接口）
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Google%20LLC.json)（只取 YouTube 部分）
-@source: 官方网页版：[www.youtube.com](https://www.youtube.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.youtube.com](https://www.youtube.com/)
 
 # 主站 / 网页版 / 短链接 / .youtube 顶级域（如 blog.youtube）
 suffix,withyoutube.com

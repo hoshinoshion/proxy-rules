@@ -8,7 +8,7 @@ Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger）
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.facebook.com |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | 包含 | [Messenger](../messenger/) |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/facebook.txt`](../../../data/services/facebook.txt) |
@@ -35,8 +35,8 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `Facebook` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
-- 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前即可。
+- 本规则包含上表「包含」里所有规则的全部内容，所有产品走同一策略时不用再添加它们；想让某个产品走别的策略，把它的细分规则写在本规则之前。
+- 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前。
 
 ## 注意事项
 
@@ -47,4 +47,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/facebook)（人工筛选）
 - [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `facebook`）
-- 官方网页版：[www.facebook.com/](https://www.facebook.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.facebook.com/](https://www.facebook.com/)

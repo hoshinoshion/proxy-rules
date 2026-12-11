@@ -8,7 +8,7 @@ Windows 更新、驱动与 Defender 病毒库更新，传递优化（Delivery Op
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://learn.microsoft.com/windows/deployment/do/delivery-optimization-endpoints |
-| 探索时间 | 2026-12-11（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 建议策略 | `DIRECT` |
 | 源文件 | [`data/services/windows-update.txt`](../../../data/services/windows-update.txt) |
@@ -34,8 +34,7 @@ Windows 更新、驱动与 Defender 病毒库更新，传递优化（Delivery Op
 RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/windows-update/windows-update.list,DIRECT
 ```
 
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
-- 已使用 Microsoft 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Microsoft 之前即可。
+- 已使用 Microsoft 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Microsoft 之前。
 
 ## 注意事项
 
