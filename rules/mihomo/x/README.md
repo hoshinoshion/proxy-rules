@@ -8,6 +8,7 @@ X（原 Twitter）网页版、App、API、图片与视频 CDN、短链接 t.co�
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://x.com |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | ASN | AS13414、AS35995 |
 | 源文件 | [`data/services/x.txt`](../../../data/services/x.txt) |
 

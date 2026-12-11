@@ -8,6 +8,7 @@ GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release �
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://github.com |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 包含 | [GitHub Copilot](../github-copilot/) |
 | 官方 IP 列表 | [`data/ip/github.txt`](../../../data/ip/github.txt) |
 | 源文件 | [`data/services/github.txt`](../../../data/services/github.txt) |

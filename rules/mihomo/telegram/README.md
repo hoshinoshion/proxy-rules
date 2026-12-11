@@ -8,6 +8,7 @@ Telegram 客户端、网页版、Telegraph、Fragment 等官方服务，以及 T
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://telegram.org |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | ASN | AS62041、AS62014、AS59930、AS44907、AS211157 |
 | 源文件 | [`data/services/telegram.txt`](../../../data/services/telegram.txt) |
 

@@ -3,6 +3,7 @@
 @category: 流媒体
 @desc: 虎牙直播（huya.com）：网页、App 接口、直播流、图片和静态资源
 @url: https://www.huya.com
+@explored: 2026-12-10
 @note: 虎牙是国内服务，**一般设为直连**；身在海外、看直播卡顿或遇到地区限制时，把本规则指向回国节点即可。
 @note: 虎牙原属欢聚集团（JOYY，YY 语音），公司域名归属数据里两者合在一起；本规则只收虎牙的域名，不收 `yy.com`、`duowan.com` 等 YY / 多玩的域名，也不收虎牙的海外直播平台 Nimo TV（`nimo.tv`，面向海外用户的另一个服务）。
 @note: 直播流的主机都在 `huya.com` 下（如 `al.flv.huya.com`、`tx.hls.huya.com`，前缀是 CDN 线路），图片和静态资源在 `msstatic.com`。

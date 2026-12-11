@@ -3,6 +3,7 @@
 @category: 游戏
 @desc: Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游戏服务器、资源下载、公告与 Yostar 登录 SDK
 @url: https://bluearchive.jp
+@explored: 2026-12-09
 @note: 只收日服专用域名。登录用的 `jp-sdk-api.yostarplat.com` 是 Yostar 日服账号平台的公共接口，Yostar 旗下其他日服游戏也会用到；没有收 `yostarplat.com`、`yostar.co.jp` 整个域名，避免把其他 Yostar 游戏也带进来。
 @note: 国服（`bluearchive-cn.com`）不在本规则内；国际服见「蔚蓝档案 国际服」规则，两者域名不重叠，可以分别走不同节点。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/bluearchive)

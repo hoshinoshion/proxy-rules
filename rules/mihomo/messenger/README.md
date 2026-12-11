@@ -8,6 +8,7 @@ Messenger 网页版、客户端与短链
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.messenger.com |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 被包含于 | [Facebook](../facebook/)、[Meta](../meta/) |
 | 源文件 | [`data/services/messenger.txt`](../../../data/services/messenger.txt) |
 

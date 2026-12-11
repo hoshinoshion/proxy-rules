@@ -8,6 +8,7 @@ TikTok 国际版：网页、App 接口、视频 / 图片 CDN、直播、TikTok S
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.tiktok.com |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 源文件 | [`data/services/tiktok.txt`](../../../data/services/tiktok.txt) |
 
 ## 规则统计

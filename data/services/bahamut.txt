@@ -3,6 +3,7 @@
 @category: 流媒体
 @desc: 巴哈姆特电玩资讯站（论坛、哈拉区、GNN 新闻）与动画疯：网页、App 接口与视频 CDN
 @url: https://www.gamer.com.tw
+@explored: 2026-12-09
 @note: **动画疯只允许台湾 IP 观看**，请把本规则指向台湾节点。巴哈姆特论坛本身没有地区限制，跟着走台湾节点也不影响。
 @note: 动画疯的视频走 Akamai（`bahamut.akamaized.net`）。其他规则仓库里的 HiNet CDN 主机 `gamer-cds.cdn.hinet.net`、`gamer2-cds.cdn.hinet.net` 已经不存在（2026-12 海外和国内 DNS 都确认 NXDOMAIN），没有收录；也不收 `hinet.net` 整个域名（那是中华电信的网域，有大量与巴哈姆特无关的网站）。
 @note: `viblast.com` 是动画疯播放器（Viblast Player）的授权验证服务，第三方公司提供，用到它的网站很少，一并收录以免播放器报错。

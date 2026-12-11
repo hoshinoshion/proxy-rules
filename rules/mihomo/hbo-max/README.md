@@ -8,6 +8,7 @@ HBO Max（2023～2025 年间叫 Max）网页、App 接口与视频 CDN，含 HBO
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.hbomax.com |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 源文件 | [`data/services/hbo-max.txt`](../../../data/services/hbo-max.txt) |
 
 ## 规则统计

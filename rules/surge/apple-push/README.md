@@ -8,6 +8,7 @@ Apple 推送通知服务（APNs）：所有 App 的通知、iMessage / FaceTime 
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://support.apple.com/en-us/102266 |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 被包含于 | [Apple](../apple/) |
 | 建议策略 | `DIRECT` |
 | 源文件 | [`data/services/apple-push.txt`](../../../data/services/apple-push.txt) |

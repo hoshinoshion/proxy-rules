@@ -3,6 +3,7 @@
 @category: 社交
 @desc: Meta 的个人 AI 智能体 Muse（Meta 超级智能实验室出品，Muse Spark 模型驱动）：muse.ai 网页、Muse 应用、智能体云端沙盒与 Muse 硬件接口
 @url: https://ai.meta.com/muse/
+@explored: 2026-12-09
 @note: Muse 属于 Meta AI 体系，已被 Meta AI 规则和 Meta 合集包含，使用它们时不需要再单独添加本规则。
 @note: Muse 用 Meta 账号登录，图片等资源走 `fbcdn.net`、`fbsbx.com`，网页还会用到 `meta.ai`；只用本规则时登录或图片可能走直连，建议同时添加 Meta AI、Facebook 规则，或直接使用 Meta 合集。在 WhatsApp 里和 Muse 聊天走的是 WhatsApp 的域名。
 @note: Muse Code 与 Meta Model API 的网站和接口在 `dev.meta.ai`，由 Meta AI 规则的 `meta.ai` 覆盖。

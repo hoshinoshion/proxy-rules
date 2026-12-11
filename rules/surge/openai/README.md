@@ -8,6 +8,7 @@ ChatGPT（网页版、App、桌面版、语音、Atlas 浏览器的 ChatGPT 功�
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://openai.com |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | ASN | AS401518 |
 | 源文件 | [`data/services/openai.txt`](../../../data/services/openai.txt) |
 

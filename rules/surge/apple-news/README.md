@@ -8,6 +8,7 @@ Apple News（含 Apple News+、apple.news 分享链接）的内容、搜索与�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.apple.com/apple-news/ |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/apple-news.txt`](../../../data/services/apple-news.txt) |
 

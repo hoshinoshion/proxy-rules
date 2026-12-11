@@ -3,6 +3,7 @@
 @category: 社交
 @desc: Threads 网页与客户端
 @url: https://www.threads.com
+@explored: 2026-12-09
 @note: Threads 的图片和视频走 Instagram 的 `cdninstagram.com` 与 Facebook 的 `fbcdn.net`，登录也依赖 Instagram 账号；只用本规则时请同时添加 Instagram、Facebook 规则，或使用 Meta 合集。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/threads)
 @source: 官方网页版：[www.threads.com/](https://www.threads.com/)（每周审计读取网页及其脚本里引用的域名）

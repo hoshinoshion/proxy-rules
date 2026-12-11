@@ -3,6 +3,7 @@
 @category: 社交
 @desc: Meta AI 助手（含 Muse 智能体、Vibes AI 视频）、Meta AI 应用与 AI 眼镜、Llama 官网与模型下载、Muse Code / Meta Model API、AI 生成内容 CDN
 @url: https://www.meta.ai
+@explored: 2026-12-09
 @note: 本规则包含 Muse 规则；只想让 Muse 走单独节点时，把 Muse 规则写在 Meta AI 之前。
 @note: Meta AI 应用（Android 包名 com.facebook.stella，原 Meta View）也是 Ray-Ban Meta 等 AI 眼镜的配套应用。
 @note: 在 Facebook、Instagram、WhatsApp 应用内使用 Meta AI 时，请求走的是这些应用自己的域名，由对应规则匹配。

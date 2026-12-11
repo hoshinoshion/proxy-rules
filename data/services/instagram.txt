@@ -3,6 +3,7 @@
 @category: 社交
 @desc: Instagram 网页、客户端、API 与图片视频 CDN
 @url: https://www.instagram.com
+@explored: 2026-12-09
 @note: Instagram 的部分图片和视频走 `fbcdn.net`（Facebook CDN），这部分包含在 Facebook 规则里；只用本规则时请同时添加 Facebook 规则，或直接使用 Meta 合集。
 @note: 不含 IP 规则，原因同 Facebook。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/instagram)（人工筛选）

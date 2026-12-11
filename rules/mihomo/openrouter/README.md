@@ -8,6 +8,7 @@ OpenRouter 网页版、聊天室、模型 API（openrouter.ai/api）与登录
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://openrouter.ai |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 源文件 | [`data/services/openrouter.txt`](../../../data/services/openrouter.txt) |
 
 ## 规则统计

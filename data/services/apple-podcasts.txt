@@ -3,6 +3,7 @@
 @category: 音乐
 @desc: Apple 播客 App 与 podcasts.apple.com 网页版的目录、搜索与订阅接口
 @url: https://podcasts.apple.com
+@explored: 2026-12-10
 @note: **看情况选择直连或代理**：Apple 播客的目录按 Apple 账号地区显示，直连一般就能用；外区账号加载慢时再把本规则指向代理。本规则已被 [Apple](../apple/) 合集包含，想走代理时写在 Apple 合集**之前**。
 @note: 播客的音频文件由各节目自己的托管平台提供（不在 Apple 的域名下），所以本规则只影响目录、搜索和订阅，不影响下载速度。Apple 自己托管的付费订阅节目音频走 `itunes.apple.com` 下的主机，见 [Apple Music](../apple-music/) 规则。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/apple-podcasts)

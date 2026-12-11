@@ -3,6 +3,7 @@
 @category: 社交
 @desc: X（原 Twitter）网页版、App、API、图片与视频 CDN、短链接 t.co、X 里的 Grok 入口、TweetDeck（X Pro）、Periscope 旧域名，以及 X 自有的 IP 段
 @url: https://x.com
+@explored: 2026-12-10
 @note: **X 里的 Grok 跟着本规则走**：x.com 网页和 X App 里的 Grok（`x.com/i/grok`）调用的是 `x.com` / `api.x.com` 上的接口，没法和 X 拆开；独立的 Grok 网页版、App（`grok.com`）和 xAI API 在 [xAI](../xai/) 规则里。`grok.x.com` 收在 xAI 规则里，想让它跟 xAI 走同一节点时，把 xAI 规则写在本规则**之前**（本规则的 `x.com` 后缀也能匹配它）。
 @note: IP 规则 = X 自己的 AS13414、AS35995（登记为 Twitter Inc.，只有 X 自己用）。X 的网页和 App 接口直接解析到这些 IP。没有收 AS63179：它的名字是 XAI、登记单位却是 Twitter Inc.，2026 年还看不出是 X 还是 xAI 在用，暂不归到任何一边。
 @note: 收录了 X 自家的广告与统计域名（`ads-twitter.com`、`twitter.biz` 等）：不拦截广告时网页上的 X 像素 / 分享按钮要能加载。想拦截广告就把 [广告](../ads/) 规则放在本规则**之前**。Vine、Twitpic、Periscope 已停止服务，但旧链接和图片仍会跳转到 X，一并收录。

@@ -3,6 +3,7 @@
 @category: 流媒体
 @desc: DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，以及 FANZA（`dmm.co.jp`）；共用 DMM 账号
 @url: https://www.dmm.com
+@explored: 2026-12-10
 @note: **DMM 的大部分服务只允许日本 IP，请把本规则指向日本节点。**
 @note: **没有拆分 `dmm.com` 和 `dmm.co.jp`**：`dmm.com` 是一般向（DMM TV、游戏、电子书），`dmm.co.jp` 是成人向的 FANZA。两者共用同一个 DMM 账号、登录（`accounts.dmm.com` / `accounts.dmm.co.jp`）和点数，都只允许日本 IP，拆开后只要一边没指向日本节点，登录和购买就会出错。
 @note: 其他规则仓库里的 `api-p.videomarket.jp`（VideoMarket 曾为 DMM TV 提供的接口）2026-12 已经不存在，没有收录。

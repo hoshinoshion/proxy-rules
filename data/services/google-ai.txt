@@ -3,6 +3,7 @@
 @category: AI
 @desc: Google 的全部 AI 服务：Gemini（网页版、App、Workspace 侧边栏）、Gemini API 与 Google AI Studio、Vertex AI、Gemini Enterprise、Gemini Code Assist / Gemini CLI、NotebookLM、Antigravity、Jules、Firebase Studio、Colab、Google Labs（Flow、Whisk 等）、Opal、Stitch、Google Cloud 的 AI 接口（语音、视觉、翻译、自然语言等）、Dialogflow、Kaggle、TensorFlow 与 Google DeepMind / Google Research
 @url: https://ai.google
+@explored: 2026-12-10
 @note: **请把本规则指向 Gemini 支持的地区的节点**（中国大陆、香港等地不提供 Gemini）：Gemini 网页版、App、Gemini API 和多数 Google AI 产品按访问时的 IP 判断地区，不支持的地区会提示「不可用」或返回 `User location is not supported`。
 @note: **还要同时使用 [Google](../google/) 规则**：AI 产品的页面要加载 `www.google.com`、`accounts.google.com`（登录）、`gstatic.com`、`googleapis.com` 上的通用接口等 Google 共用域名（见 Google 官方 [Gemini 防火墙设置](https://support.google.com/a/answer/15627649)），这些只收在 Google 规则里。本规则已被 Google 合集包含，想让 AI 单独走别的节点时写在 Google 之前。
 @note: Gemini 偶尔会把请求转到 `www.google.com/sorry/…` 做人机验证，并核对两边的 IP 是否一致。如果本规则和 Google 走了不同出口 IP，验证后可能又被转回来。遇到这种情况，让 Google 规则暂时走和本规则相同的节点。

@@ -8,6 +8,7 @@
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.tesla.cn |
+| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 源文件 | [`data/services/tesla-cn.txt`](../../../data/services/tesla-cn.txt) |
 
 ## 规则统计

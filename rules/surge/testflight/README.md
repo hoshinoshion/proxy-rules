@@ -8,6 +8,7 @@ TestFlight（App 测试版分发）的邀请页、测试版列表与反馈接口
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://testflight.apple.com |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/testflight.txt`](../../../data/services/testflight.txt) |
 

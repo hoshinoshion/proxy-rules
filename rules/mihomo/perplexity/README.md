@@ -8,6 +8,7 @@ Perplexity 网页版、App、桌面版、Comet 浏览器的 Perplexity 功能、
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://www.perplexity.ai |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 源文件 | [`data/services/perplexity.txt`](../../../data/services/perplexity.txt) |
 
 ## 规则统计

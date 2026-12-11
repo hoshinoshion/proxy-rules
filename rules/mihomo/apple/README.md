@@ -8,6 +8,7 @@ Apple 全家合集：Apple 账号、官网与在线商店、iCloud、系统更�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.apple.com |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 包含 | [Apple Intelligence](../apple-intelligence/)、[Apple News](../apple-news/)、[Apple TV](../apple-tv/)、[TestFlight](../testflight/)、[Apple Music](../apple-music/)、[Apple Podcasts](../apple-podcasts/)、[App Store](../app-store/)、[iCloud](../icloud/)、[Apple 系统更新与下载](../apple-update/)、[Apple 推送通知](../apple-push/) |
 | 建议策略 | `DIRECT` |
 | ASN | AS714 |

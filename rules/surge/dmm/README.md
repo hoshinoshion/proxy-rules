@@ -8,6 +8,7 @@ DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.dmm.com |
+| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
 | 源文件 | [`data/services/dmm.txt`](../../../data/services/dmm.txt) |
 
 ## 规则统计

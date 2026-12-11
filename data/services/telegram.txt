@@ -3,6 +3,7 @@
 @category: 社交
 @desc: Telegram 客户端、网页版、Telegraph、Fragment 等官方服务，以及 Telegram 官方公布的 IP 段
 @url: https://telegram.org
+@explored: 2026-12-09
 @note: **一定要用带 IP 的规则**（mihomo 的 classical 规则集，或 domain + ipcidr 两个都用）：Telegram 客户端大多直接连数据中心 IP，不经过域名，只用域名规则会导致消息收发失败。
 @note: IP 规则 = Telegram 官方 [cidr.txt](https://core.telegram.org/resources/cidr.txt) 里的全部网段 + Telegram 的 5 个 ASN（AS62041、AS62014、AS59930、AS44907、AS211157）。ASN 前缀每周自动刷新；官方列表每周审计对比，出现新网段会在审计 PR 里提示。
 @note: 不含 TON 区块链（`ton.org`、`toncenter.com`）和第三方钱包：它们由独立的 TON 基金会和第三方运营，不是 Telegram 公司的服务。第三方客户端（Nekogram、Nagram 等）的进程名已收录，但它们自己的更新 / 统计接口不收。

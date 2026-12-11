@@ -3,6 +3,7 @@
 @category: 广告
 @desc: 精简广告拦截：主流广告联盟、程序化广告交易平台、移动广告 SDK 与国内常见广告平台
 @policy: REJECT
+@explored: 2026-12-09
 @note: 取舍原则：只收录「整个域名只用于投放广告」的广告平台，按域名整体拦截，共七十多条，对匹配性能几乎没有影响。不收录 Google Analytics、Google Tag Manager、Firebase、友盟、AppsFlyer、Adjust 等统计 / 归因服务，拦截它们容易导致网页白屏、App 登录或深度链接失效。
 @note: 这不是完整的广告过滤列表，无法去除视频网站、社交 App 自带的广告（这些广告与正常内容共用域名，只能靠 MITM 改写去除）。追求更强效果请配合浏览器扩展（如 uBlock Origin）使用。
 @note: 请把本规则放在所有规则的最前面，否则可能被其他规则先匹配（例如 Facebook 规则会先匹配到 `an.facebook.com`）。
