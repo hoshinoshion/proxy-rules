@@ -1,0 +1,68 @@
+# Microsoft 365
+@name: Microsoft 365
+@category: 其他
+@desc: Microsoft 365（国际版，含个人版与家庭版）：Outlook / Hotmail 邮箱、Word / Excel / PowerPoint 网页版与客户端联网功能、OneNote、Teams（含免费版）、SharePoint 与 OneDrive 商业版、Loop、Sway、To Do、Viva Engage（Yammer），以及微软官方公布的 Exchange、Teams、SharePoint IP 段
+@url: https://www.microsoft365.com
+@explored: 2026-12-11
+@note: **看情况**：Microsoft 365 国际版在中国大陆一般能直连使用，但部分地区 Outlook 收发、Teams 通话不稳定。直连没问题就不用写本规则（[Microsoft](../microsoft/) 合集设直连即可）；不稳定时把本规则写在合集之前，指向代理。Skype 已在 2025 年 5 月停用，旧的 `skype.com` 主机仍被 Teams 使用，所以也收在这里。
+@note: **由世纪互联运营的中国版 Microsoft 365** 用的是另一套域名（`partner.outlook.cn`、`sharepoint.cn` 等），在 [微软中国](../microsoft-cn/) 规则里，必须直连。Microsoft 365 Copilot 在 [Microsoft Copilot](../microsoft-copilot/) 规则里；Office 安装包在 [Windows 更新与微软下载](../windows-update/) 规则里，要让安装包直连就把它写在本规则之前。微软账号登录（`login.live.com`、`login.microsoftonline.com`）是所有微软服务共用的，在 Microsoft 合集里。
+@note: IP 规则 = Microsoft 365 [官方端点接口](https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-ip-web-service) 里 Exchange Online（Outlook）、Teams、SharePoint 的网段，每周自动刷新。**Teams 通话、会议的音视频直接连 IP**，靠它匹配。没有收只给邮件服务器之间投递用的 Exchange Online Protection 网段、全微软共用的登录网段，以及微软全球边缘网络的共用任播地址（`13.107.0.0/16`、`150.171.0.0/16`，必应等服务也在用）。
+@source: 官方：[Microsoft 365 URL 和 IP 地址范围](https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7)（官方端点接口，Exchange、Skype for Business / Teams、SharePoint 与 Common 各项）、[Windows 11 非企业版连接端点](https://learn.microsoft.com/windows/privacy/windows-11-endpoints-non-enterprise-editions)（「Office」「Teams」「Skype」各节）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/microsoft)（只取 Microsoft 365 相关部分）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Teams)（Teams）、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`microsoft_teams`、`skype`）、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/microsoft.conf)（交叉核对）
+
+ip-list,microsoft-365
+
+# Microsoft 365 统一域名（m365.cloud.microsoft、outlook.cloud.microsoft、teams.cloud.microsoft 等）
+suffix,cloud.microsoft
+suffix,static.microsoft
+suffix,usercontent.microsoft
+suffix,microsoft365.com
+# Office 网页版、Office 门户与 CDN
+suffix,office.com
+suffix,office.net
+suffix,office365.com
+suffix,officeapps.live.com
+suffix,office.live.com
+suffix,msocdn.com
+suffix,o365weve.com
+suffix,onmicrosoft.com
+# Outlook / Hotmail
+suffix,outlook.com
+domain,outlook.live.com
+suffix,hotmail.com
+suffix,outlookmobile.com
+suffix,acompli.net
+suffix,acompli.com
+# OneNote
+suffix,onenote.com
+suffix,onenote.net
+# Teams（含免费版）与 Skype 旧主机
+suffix,teams.microsoft.com
+suffix,teams.live.com
+suffix,teams.cdn.live.net
+suffix,lync.com
+suffix,skype.com
+suffix,skype.net
+suffix,skypeassets.com
+suffix,skypeassets.net
+suffix,sfbassets.com
+suffix,trouter.io
+suffix,skypeforbusiness.com
+domain,teams.events.data.microsoft.com
+# SharePoint、OneDrive 商业版
+suffix,sharepoint.com
+suffix,sharepointonline.com
+suffix,svc.ms
+suffix,sharept.ms
+domain,spoprod-a.akamaihd.net
+# Loop、Sway、To Do、Whiteboard、Viva Engage（Yammer）
+suffix,loop.microsoft.com
+suffix,sway.com
+suffix,sway-cdn.com
+suffix,sway-extensions.com
+suffix,to-do.microsoft.com
+suffix,whiteboard.ms
+suffix,yammer.com
+suffix,yammerusercontent.com
+suffix,assets-yammer.com

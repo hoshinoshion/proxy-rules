@@ -1,0 +1,19 @@
+# NAME: OneDrive
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 4
+# DOMAIN-SUFFIX: 10
+# TOTAL: 14
+skyapi.live.net
+oneclient.sfx.ms
+g.live.com
+skydrive.wns.windows.com
++.onedrive.com
++.onedrive.live.com
++.1drv.com
++.1drv.ms
++.storage.live.com
++.livefilestore.com
++.microsoftpersonalcontent.com
++.photos.live.com
++.storage.msn.com
++.policies.live.net

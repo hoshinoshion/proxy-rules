@@ -1,0 +1,17 @@
+# NAME: Xbox
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 10
+# TOTAL: 12
+xbox.ipv6.microsoft.com
+xbox-guide-public.rec.mp.microsoft.com
++.xbox.com
++.xbox
++.gamepass.com
++.xboxgamepass.com
++.xboxplayanywhere.com
++.xbx.lv
++.xboxlive.com
++.xboxservices.com
++.xboxab.com
++.xboxab.net

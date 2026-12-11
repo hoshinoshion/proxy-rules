@@ -1,0 +1,30 @@
+# NAME: Windows 更新与微软下载
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 18
+# DOMAIN-SUFFIX: 7
+# TOTAL: 25
+tsfe.trafficshaping.dsp.mp.microsoft.com
+adl.windows.com
+definitionupdates.microsoft.com
+storeedge.microsoft.com
+sdx.microsoft.com
+download.microsoft.com
+download.visualstudio.microsoft.com
+officecdn.microsoft.com
+officecdn-microsoft-com.akamaized.net
+assets1.xboxlive.com
+assets2.xboxlive.com
+dlassets.xboxlive.com
+dlassets2.xboxlive.com
+dlassets-ssl.xboxlive.com
+d1.xboxlive.com
+d2.xboxlive.com
+xvcf1.xboxlive.com
+xvcf2.xboxlive.com
++.windowsupdate.com
++.update.microsoft.com
++.delivery.mp.microsoft.com
++.do.dsp.mp.microsoft.com
++.download.prss.microsoft.com
++.downloads.prss.microsoft.com
++.c2r.ts.cdn.office.net

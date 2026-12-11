@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。
 
-共 62 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 70 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -68,6 +68,7 @@
 | [Apple Intelligence](./apple-intelligence/) | Apple Intelligence 的私有云计算（Private Cloud Compute）中继入口，以及判断所在地区的定位接口 | 6 | 2026-12-10 | [apple-intelligence.list](./apple-intelligence/apple-intelligence.list) |
 | [GitHub Copilot](./github-copilot/) | GitHub Copilot 的代码补全、Chat、Copilot CLI、Copilot 编码智能体（云端会话）、代码引用检测与用量报告接口 | 10 | 2026-12-10 | [github-copilot.list](./github-copilot/github-copilot.list) |
 | [Google AI](./google-ai/) | Google 的全部 AI 服务：Gemini（网页版、App、Workspace 侧边栏）、Gemini API 与 Google AI Studio、Vertex AI、Gemini Enterprise、Gemini Code Assist / Gemini CLI、NotebookLM、Antigravity、Jules、Firebase Studio、Colab、Google Labs（Flow、Whisk 等）、Opal、Stitch、Google Cloud 的 AI 接口（语音、视觉、翻译、自然语言等）、Dialogflow、Kaggle、TensorFlow 与 Google DeepMind / Google Research | 97 | 2026-12-10 | [google-ai.list](./google-ai/google-ai.list) |
+| [Microsoft Copilot](./microsoft-copilot/) | 微软 Copilot（个人版网页、App、Windows 与 Edge 里的 Copilot，含 Copilot Vision、语音、图像生成），以及 Microsoft 365 Copilot、Copilot Studio、Security Copilot 和 Microsoft Designer | 13 | 2026-12-11 | [microsoft-copilot.list](./microsoft-copilot/microsoft-copilot.list) |
 | [OpenAI](./openai/) | ChatGPT（网页版、App、桌面版、语音、Atlas 浏览器的 ChatGPT 功能）、Codex、Sora、OpenAI API 与开发者平台、Prism，以及 OpenAI 自有的 IP 段 | 33 | 2026-12-10 | [openai.list](./openai/openai.list) |
 | [OpenRouter](./openrouter/) | OpenRouter 网页版、聊天室、模型 API（openrouter.ai/api）与登录 | 1 | 2026-12-10 | [openrouter.list](./openrouter/openrouter.list) |
 | [Perplexity](./perplexity/) | Perplexity 网页版、App、桌面版、Comet 浏览器的 Perplexity 功能、Perplexity Computer、Sonar API（api.perplexity.ai）与文件上传 / 图片 CDN | 8 | 2026-12-10 | [perplexity.list](./perplexity/perplexity.list) |
@@ -77,6 +78,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
+| [Xbox](./xbox/) | Xbox 网络（Xbox Live）：登录、好友与成就、多人联机服务、Xbox 商店、Game Pass、Xbox 云游戏、Xbox App 与 Xbox 官网 | 12 | 2026-12-11 | [xbox.list](./xbox/xbox.list) |
 | [蔚蓝档案 国际服](./blue-archive-global/) | Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 / 欧服等地区）：官网、游戏服务器、资源 CDN 与 Nexon 登录 / 反作弊 | 21 | 2026-12-09 | [blue-archive-global.list](./blue-archive-global/blue-archive-global.list) |
 | [蔚蓝档案 日服](./blue-archive-jp/) | Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游戏服务器、资源下载、公告与 Yostar 登录 SDK | 4 | 2026-12-09 | [blue-archive-jp.list](./blue-archive-jp/blue-archive-jp.list) |
 
@@ -96,15 +98,21 @@
 | --- | --- | --- | --- | --- |
 | [Apple](./apple/)（合集） | Apple 全家合集：Apple 账号、官网与在线商店、iCloud、系统更新与 App 下载、推送通知、App Store、Apple Music、Apple TV、Apple Podcasts、Apple News、Apple Intelligence、TestFlight、地图、Siri、天气、证书验证、开发者服务、Shazam、Beats，以及 Apple 官方公布的自有 IP 段 | 66 | 2026-12-10 | [apple.list](./apple/apple.list) |
 | [Google](./google/)（合集） | Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chrome / Android、Meet、Blogger、Google Cloud / Firebase、开发者平台等，含 YouTube、Google AI（Gemini 等）与 Google 官方公布的自有 IP 段 | 1310 | 2026-12-10 | [google.list](./google/google.list) |
+| [Microsoft](./microsoft/)（合集） | 微软全家合集：微软账号与 Entra ID 登录、微软官网与商店、Windows 系统服务（激活、时间、联网检测、小组件、聚焦）、Edge、MSN、Azure 门户与管理接口、开发者服务（Learn、Visual Studio、VS Code、.NET）、Power Platform 与 Dynamics 365、证书验证，含 Microsoft Copilot、必应、Microsoft 365、OneDrive、Xbox、Windows 更新与微软下载、微软中国 | 295 | 2026-12-11 | [microsoft.list](./microsoft/microsoft.list) |
 | [App Store](./app-store/) | App Store 的商店页面、搜索、购买与 apps.apple.com 网页版（不含 App 下载） | 9 | 2026-12-10 | [app-store.list](./app-store/app-store.list) |
 | [Apple News](./apple-news/) | Apple News（含 Apple News+、apple.news 分享链接）的内容、搜索与统计接口，以及判断所在地区的定位接口 | 8 | 2026-12-10 | [apple-news.list](./apple-news/apple-news.list) |
 | [Apple 推送通知](./apple-push/) | Apple 推送通知服务（APNs）：所有 App 的通知、iMessage / FaceTime 来电提醒、设备管理（MDM）指令 | 4 | 2026-12-10 | [apple-push.list](./apple-push/apple-push.list) |
 | [Apple 系统更新与下载](./apple-update/) | iOS / iPadOS / macOS 等系统更新、恢复与激活，App Store 的 App 下载，内容缓存、测试版、诊断与开发者下载 | 44 | 2026-12-10 | [apple-update.list](./apple-update/apple-update.list) |
 | [GitHub](./github/)（合集） | GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release 下载、GitHub Pages、Gist、Codespaces、Packages（ghcr.io）、Actions 日志与产物、GitHub Desktop、github.dev，含 GitHub Copilot 与 GitHub 官方公布的服务 IP 段 | 224 | 2026-12-10 | [github.list](./github/github.list) |
 | [iCloud](./icloud/) | iCloud（含国区云上贵州运营的 iCloud）：同步、照片、云盘、备份、邮件、查找、CloudKit、iWork 协作与 iCloud 专用代理（Private Relay） | 16 | 2026-12-10 | [icloud.list](./icloud/icloud.list) |
+| [Microsoft 365](./microsoft-365/) | Microsoft 365（国际版，含个人版与家庭版）：Outlook / Hotmail 邮箱、Word / Excel / PowerPoint 网页版与客户端联网功能、OneNote、Teams（含免费版）、SharePoint 与 OneDrive 商业版、Loop、Sway、To Do、Viva Engage（Yammer），以及微软官方公布的 Exchange、Teams、SharePoint IP 段 | 75 | 2026-12-11 | [microsoft-365.list](./microsoft-365/microsoft-365.list) |
+| [OneDrive](./onedrive/) | OneDrive 个人版：网页版、Windows / Mac / 手机客户端的同步与上传下载、分享链接（1drv.ms）、照片 | 14 | 2026-12-11 | [onedrive.list](./onedrive/onedrive.list) |
 | [PayPal](./paypal/) | PayPal：网页版与 App、登录与付款、商户结账按钮与接口（含 Braintree）、PayPal.Me 收款链接、帮助与社区，以及 PayPal 自有 IP 段 | 33 | 2026-12-11 | [paypal.list](./paypal/paypal.list) |
 | [TestFlight](./testflight/) | TestFlight（App 测试版分发）的邀请页、测试版列表与反馈接口 | 2 | 2026-12-10 | [testflight.list](./testflight/testflight.list) |
 | [vivo](./vivo/) | vivo 与 iQOO：官网与商城、vivo 账号、云服务、应用商店、系统更新、推送、蓝心大模型 / BlueOS，以及海外版服务（vivoglobal.com） | 11 | 2026-12-11 | [vivo.list](./vivo/vivo.list) |
+| [Windows 更新与微软下载](./windows-update/) | Windows 更新、驱动与 Defender 病毒库更新，传递优化（Delivery Optimization），微软商店与 Xbox 的 App / 游戏下载，Office 安装与更新，Edge 更新，微软下载中心、Windows 镜像、Surface 驱动和 Visual Studio / VS Code 安装包 | 25 | 2026-12-11 | [windows-update.list](./windows-update/windows-update.list) |
+| [微软中国](./microsoft-cn/) | 只在中国大陆使用的微软服务：必应国内版（含必应地图、必应词典），世纪互联运营的 Azure、Microsoft 365（Outlook、SharePoint、Teams）、Power BI、Dynamics 365，以及微软中国官网、商城、MSN 中国与 Xbox 国行 | 90 | 2026-12-11 | [microsoft-cn.list](./microsoft-cn/microsoft-cn.list) |
+| [必应](./bing/) | 必应国际版（Bing）：搜索、图片、视频、新闻、词典与翻译、必应地图、Bing Image Creator、必应接口，以及必应的图片和静态资源 CDN | 11 | 2026-12-11 | [bing.list](./bing/bing.list) |
 | [特斯拉](./tesla/) | 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务 | 11 | 2026-12-09 | [tesla.list](./tesla/tesla.list) |
 | [特斯拉 中国](./tesla-cn/) | 特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区 | 5 | 2026-12-09 | [tesla-cn.list](./tesla-cn/tesla-cn.list) |
 

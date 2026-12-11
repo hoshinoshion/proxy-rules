@@ -1,0 +1,28 @@
+# Xbox
+@name: Xbox
+@category: 游戏
+@desc: Xbox 网络（Xbox Live）：登录、好友与成就、多人联机服务、Xbox 商店、Game Pass、Xbox 云游戏、Xbox App 与 Xbox 官网
+@url: https://www.xbox.com
+@explored: 2026-12-11
+@note: **看情况**：Xbox 网络在中国大陆一般能直连，但登录、好友列表常常加载慢或失败，这时把本规则指向代理。**Xbox 云游戏不对中国大陆开放**，要用必须走代理（选延迟低的节点，如香港不开放时选日本）。国行 Xbox 的 `xboxlive.cn` 在 [微软中国](../microsoft-cn/) 规则里。
+@note: **游戏下载请直连**：游戏和 App 下载在 [Windows 更新与微软下载](../windows-update/) 规则里，它们也在 `xboxlive.com` 下，要把那条规则写在本规则**之前**，否则下载也会走代理。本规则已被 [Microsoft](../microsoft/) 合集包含。
+@note: 只收 Xbox 平台本身，不收微软旗下的游戏工作室和发行商（Minecraft / Mojang、动视暴雪、Bethesda 等，它们有自己的服务器，以后单独做规则），也不收 PlayFab（很多第三方游戏共用的游戏后端）。多人联机时玩家之间直接连接的流量没有域名，无法用本规则匹配。
+@source: 官方：[Windows 11 非企业版连接端点](https://learn.microsoft.com/windows/privacy/windows-11-endpoints-non-enterprise-editions)（「Xbox Live」一节）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/xbox)（不收其 include 的 bethesda、forza、mojang 和品牌保护域名）、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`xboxlive`）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Xbox)（交叉核对）
+@source: 官方网页版：[www.xbox.com](https://www.xbox.com/)（每周审计读取网页及其脚本里引用的域名）
+
+# 官网、商店、Game Pass、云游戏（xbox.com/play）
+suffix,xbox.com
+suffix,xbox
+suffix,gamepass.com
+suffix,xboxgamepass.com
+suffix,xboxplayanywhere.com
+suffix,xbx.lv
+# Xbox 网络（登录、好友、成就、多人联机、云游戏串流）
+suffix,xboxlive.com
+suffix,xboxservices.com
+suffix,xboxab.com
+suffix,xboxab.net
+domain,xbox.ipv6.microsoft.com
+domain,xbox-guide-public.rec.mp.microsoft.com

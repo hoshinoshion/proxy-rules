@@ -1,0 +1,45 @@
+# Windows 更新与微软下载
+@name: Windows 更新与微软下载
+@category: 其他
+@desc: Windows 更新、驱动与 Defender 病毒库更新，传递优化（Delivery Optimization），微软商店与 Xbox 的 App / 游戏下载，Office 安装与更新，Edge 更新，微软下载中心、Windows 镜像、Surface 驱动和 Visual Studio / VS Code 安装包
+@url: https://learn.microsoft.com/windows/deployment/do/delivery-optimization-endpoints
+@policy: DIRECT
+@explored: 2026-12-11
+@note: **建议直连**：这些下载服务在国内有大量 CDN 节点，直连最快；走代理反而慢，还会白白消耗大量代理流量（系统更新、游戏动辄几个 GB）。
+@note: **要写在其他微软子规则之前**：Xbox 游戏下载在 `xboxlive.com` 下，Office 安装包在 `office.net` 下，和 [Xbox](../xbox/)、[Microsoft 365](../microsoft-365/) 规则重叠。把本规则写在它们前面，Xbox、Microsoft 365 走代理时下载仍然直连。本规则已被 [Microsoft](../microsoft/) 合集包含。
+@note: 只收下载用的具体主机，不收整个 `microsoft.com`、`xboxlive.com`。商店的商品页、登录等接口不在本规则里，随 Microsoft 合集或 Xbox 规则。
+@source: 官方：微软 [Delivery Optimization 端点](https://learn.microsoft.com/windows/deployment/do/delivery-optimization-endpoints)、[Windows 11 非企业版连接端点](https://learn.microsoft.com/windows/privacy/windows-11-endpoints-non-enterprise-editions)（「Windows Update」「Microsoft Defender Antivirus」「Xbox Live」各节）、[Microsoft 365 端点](https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7)（Office 安装与更新）
+@source: 国内节点：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf)（在国内有节点、应直连的微软下载主机）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/microsoft)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/domainset/cdn.conf)（交叉核对）
+
+# Windows 更新、驱动、商店与 Edge 下载、传递优化
+suffix,windowsupdate.com
+suffix,update.microsoft.com
+suffix,delivery.mp.microsoft.com
+suffix,do.dsp.mp.microsoft.com
+domain,tsfe.trafficshaping.dsp.mp.microsoft.com
+domain,adl.windows.com
+# Defender 病毒库
+domain,definitionupdates.microsoft.com
+# 微软商店下载
+domain,storeedge.microsoft.com
+domain,sdx.microsoft.com
+# 微软下载中心、Windows 镜像、Surface 驱动、VS Code 与 Visual Studio 安装包
+domain,download.microsoft.com
+suffix,download.prss.microsoft.com
+suffix,downloads.prss.microsoft.com
+domain,download.visualstudio.microsoft.com
+# Office 安装与更新
+domain,officecdn.microsoft.com
+domain,officecdn-microsoft-com.akamaized.net
+suffix,c2r.ts.cdn.office.net
+# Xbox 与商店游戏下载
+domain,assets1.xboxlive.com
+domain,assets2.xboxlive.com
+domain,dlassets.xboxlive.com
+domain,dlassets2.xboxlive.com
+domain,dlassets-ssl.xboxlive.com
+domain,d1.xboxlive.com
+domain,d2.xboxlive.com
+domain,xvcf1.xboxlive.com
+domain,xvcf2.xboxlive.com
