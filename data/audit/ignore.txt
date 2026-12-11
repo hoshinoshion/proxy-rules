@@ -491,3 +491,5 @@ microsoft,edgesv.net  # 归属不明，无微软服务证据
 xbox,windows.net  # Azure 客户共用的存储等域名（微软自用主机单独收录）；不复查
 xbox,cloudapi.de  # Azure 德国云；不复查
 xbox,usgovcloudapi.net  # Azure 美国政府云；不复查
+microsoft-copilot,gateway.bingviz.microsoft.net  # 来源里有，2026-12 已 NXDOMAIN（microsoftapp.net 的同名主机仍在用）
+microsoft,atmrum.net  # 归属不明，无微软服务证据

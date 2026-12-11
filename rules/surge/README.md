@@ -89,7 +89,7 @@
 | --- | --- | --- | --- | --- |
 | [Apple](./apple/)（合集） | Apple 全家合集：Apple 账号、官网与在线商店、iCloud、系统更新与 App 下载、推送通知、App Store、Apple Music、Apple TV、Apple Podcasts、Apple News、Apple Intelligence、TestFlight、地图、Siri、天气、证书验证、开发者服务、Shazam、Beats，以及 Apple 官方公布的自有 IP 段 | 66 | 2026-12-10 | [apple.list](./apple/apple.list) |
 | [Google](./google/)（合集） | Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chrome / Android、Meet、Blogger、Google Cloud / Firebase、开发者平台等，含 YouTube、Google AI（Gemini 等）与 Google 官方公布的自有 IP 段 | 1310 | 2026-12-10 | [google.list](./google/google.list) |
-| [Microsoft](./microsoft/)（合集） | 微软全家合集：微软账号与 Entra ID 登录、微软官网与商店、Windows 系统服务（激活、时间、联网检测、小组件、聚焦）、Edge、MSN、Azure 门户与管理接口、开发者服务（Learn、Visual Studio、VS Code、.NET）、Power Platform 与 Dynamics 365、证书验证，含 Microsoft Copilot、必应、Microsoft 365、OneDrive、Xbox、Windows 更新与微软下载、微软中国 | 294 | 2026-12-11 | [microsoft.list](./microsoft/microsoft.list) |
+| [Microsoft](./microsoft/)（合集） | 微软全家合集：微软账号与 Entra ID 登录、微软官网与商店、Windows 系统服务（激活、时间、联网检测、小组件、聚焦）、Edge、MSN、Azure 门户与管理接口、开发者服务（Learn、Visual Studio、VS Code、.NET）、Power Platform 与 Dynamics 365、证书验证，含 Microsoft Copilot、必应、Microsoft 365、OneDrive、Xbox、Windows 更新与微软下载、微软中国 | 295 | 2026-12-11 | [microsoft.list](./microsoft/microsoft.list) |
 | [App Store](./app-store/) | App Store 的商店页面、搜索、购买与 apps.apple.com 网页版（不含 App 下载） | 9 | 2026-12-10 | [app-store.list](./app-store/app-store.list) |
 | [Apple News](./apple-news/) | Apple News（含 Apple News+、apple.news 分享链接）的内容、搜索与统计接口，以及判断所在地区的定位接口 | 8 | 2026-12-10 | [apple-news.list](./apple-news/apple-news.list) |
 | [Apple 推送通知](./apple-push/) | Apple 推送通知服务（APNs）：所有 App 的通知、iMessage / FaceTime 来电提醒、设备管理（MDM）指令 | 4 | 2026-12-10 | [apple-push.list](./apple-push/apple-push.list) |
@@ -100,7 +100,7 @@
 | [OneDrive](./onedrive/) | OneDrive 个人版：网页版、Windows / Mac / 手机客户端的同步与上传下载、分享链接（1drv.ms）、照片 | 14 | 2026-12-11 | [onedrive.list](./onedrive/onedrive.list) |
 | [TestFlight](./testflight/) | TestFlight（App 测试版分发）的邀请页、测试版列表与反馈接口 | 2 | 2026-12-10 | [testflight.list](./testflight/testflight.list) |
 | [Windows 更新与微软下载](./windows-update/) | Windows 更新、驱动与 Defender 病毒库更新，传递优化（Delivery Optimization），微软商店与 Xbox 的 App / 游戏下载，Office 安装与更新，Edge 更新，微软下载中心、Windows 镜像、Surface 驱动和 Visual Studio / VS Code 安装包 | 25 | 2026-12-11 | [windows-update.list](./windows-update/windows-update.list) |
-| [微软中国](./microsoft-cn/) | 只在中国大陆使用的微软服务：必应国内版（含必应地图、必应词典），世纪互联运营的 Azure、Microsoft 365（Outlook、SharePoint、Teams）、Power BI、Dynamics 365，以及微软中国官网、商城、MSN 中国与 Xbox 国行 | 89 | 2026-12-11 | [microsoft-cn.list](./microsoft-cn/microsoft-cn.list) |
+| [微软中国](./microsoft-cn/) | 只在中国大陆使用的微软服务：必应国内版（含必应地图、必应词典），世纪互联运营的 Azure、Microsoft 365（Outlook、SharePoint、Teams）、Power BI、Dynamics 365，以及微软中国官网、商城、MSN 中国与 Xbox 国行 | 90 | 2026-12-11 | [microsoft-cn.list](./microsoft-cn/microsoft-cn.list) |
 | [必应](./bing/) | 必应国际版（Bing）：搜索、图片、视频、新闻、词典与翻译、必应地图、Bing Image Creator、必应接口，以及必应的图片和静态资源 CDN | 11 | 2026-12-11 | [bing.list](./bing/bing.list) |
 | [特斯拉](./tesla/) | 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务 | 11 | 2026-12-09 | [tesla.list](./tesla/tesla.list) |
 | [特斯拉 中国](./tesla-cn/) | 特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区 | 5 | 2026-12-09 | [tesla-cn.list](./tesla-cn/tesla-cn.list) |

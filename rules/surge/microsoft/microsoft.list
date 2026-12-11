@@ -2,11 +2,11 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: microsoft-cn, windows-update, microsoft-copilot, bing, microsoft-365, onedrive, xbox
 # IP-LIST: data/ip/microsoft-365.txt
-# DOMAIN: 27
+# DOMAIN: 28
 # DOMAIN-SUFFIX: 238
 # IP-CIDR: 9
 # IP-CIDR6: 20
-# TOTAL: 294
+# TOTAL: 295
 DOMAIN,login.windows.net
 DOMAIN,graph.windows.net
 DOMAIN,enterpriseregistration.windows.net
@@ -31,6 +31,7 @@ DOMAIN,azure.com
 DOMAIN,management.azure.com
 DOMAIN,shell.azure.com
 DOMAIN,ad.azure.com
+DOMAIN,portal.partner.microsoftonline.cdnsvc.com
 DOMAIN,officecdn-microsoft-com.akamaized.net
 DOMAIN,copilotprodattachments.blob.core.windows.net
 DOMAIN,spoprod-a.akamaihd.net

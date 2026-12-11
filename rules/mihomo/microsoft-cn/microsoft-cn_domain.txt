@@ -1,12 +1,13 @@
 # NAME: 微软中国
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 4
+# DOMAIN: 5
 # DOMAIN-SUFFIX: 85
-# TOTAL: 89
+# TOTAL: 90
 cn.bing.com
 cncc.bingj.com
 bj1.api.bing.com
 ditu.live.com
+portal.partner.microsoftonline.cdnsvc.com
 +.cn.bing.net
 +.bing.com.cn
 +.engkoo.com

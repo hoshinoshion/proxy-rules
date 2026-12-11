@@ -2705,13 +2705,6 @@
           "format": "text",
           "family": "sukka",
           "match": "(^|\\.)(cloud\\.microsoft|static\\.microsoft|usercontent\\.microsoft|microsoft365\\.com|office(365)?\\.(com|net)|officeapps\\.live\\.com|office\\.live\\.com|msocdn\\.com|o365weve\\.com|outlook\\.(com|live\\.com)|hotmail\\.com|outlookmobile\\.com|acompli\\.(com|net)|onenote\\.(com|net)|teams\\.(microsoft|live)\\.com|teams\\.cdn\\.live\\.net|lync\\.com|skype(assets)?\\.(com|net)|sfbassets\\.com|trouter\\.io|sharepoint(online)?\\.com|svc\\.ms|sharept\\.ms|onmicrosoft\\.com|loop\\.microsoft\\.com|sway(-cdn|-extensions)?\\.com|to-do\\.microsoft\\.com|whiteboard\\.ms|yammer(usercontent)?\\.com|assets-yammer\\.com)$"
-        },
-        {
-          "title": "官方网页版（outlook.live.com）",
-          "page": "https://outlook.live.com/",
-          "url": "https://outlook.live.com/",
-          "format": "web",
-          "family": "official-web"
         }
       ],
       "owner": [

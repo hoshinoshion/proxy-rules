@@ -18,17 +18,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 27 |
+| DOMAIN | 28 |
 | DOMAIN-SUFFIX | 238 |
 | IP-CIDR | 9 |
 | IP-CIDR6 | 20 |
-| **合计** | **294** |
+| **合计** | **295** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [microsoft.list](./microsoft.list) | RULE-SET | 294 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft/microsoft.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft/microsoft.list) |
+| [microsoft.list](./microsoft.list) | RULE-SET | 295 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft/microsoft.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft/microsoft.list) |
 
 ## 使用
 

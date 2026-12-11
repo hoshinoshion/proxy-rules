@@ -17,15 +17,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 4 |
+| DOMAIN | 5 |
 | DOMAIN-SUFFIX | 85 |
-| **合计** | **89** |
+| **合计** | **90** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [microsoft-cn.list](./microsoft-cn.list) | RULE-SET | 89 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft-cn/microsoft-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft-cn/microsoft-cn.list) |
+| [microsoft-cn.list](./microsoft-cn.list) | RULE-SET | 90 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft-cn/microsoft-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft-cn/microsoft-cn.list) |
 
 ## 使用
 

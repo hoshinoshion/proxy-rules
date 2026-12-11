@@ -10,7 +10,6 @@
 @source: 官方：[Microsoft 365 URL 和 IP 地址范围](https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7)（官方端点接口，Exchange、Skype for Business / Teams、SharePoint 与 Common 各项）、[Windows 11 非企业版连接端点](https://learn.microsoft.com/windows/privacy/windows-11-endpoints-non-enterprise-editions)（「Office」「Teams」「Skype」各节）
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/microsoft)（只取 Microsoft 365 相关部分）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Teams)（Teams）、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`microsoft_teams`、`skype`）、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/microsoft.conf)（交叉核对）
-@source: 官方网页版：[outlook.live.com](https://outlook.live.com/)（每周审计读取网页及其脚本里引用的域名）
 
 ip-list,microsoft-365
 

@@ -17,16 +17,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 4 |
+| DOMAIN | 5 |
 | DOMAIN-SUFFIX | 85 |
-| **合计** | **89** |
+| **合计** | **90** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [microsoft-cn.yaml](./microsoft-cn.yaml) | classical | 89 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-cn/microsoft-cn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-cn/microsoft-cn.yaml) |
-| [microsoft-cn_domain.txt](./microsoft-cn_domain.txt) | domain | 89 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-cn/microsoft-cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-cn/microsoft-cn_domain.txt) |
+| [microsoft-cn.yaml](./microsoft-cn.yaml) | classical | 90 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-cn/microsoft-cn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-cn/microsoft-cn.yaml) |
+| [microsoft-cn_domain.txt](./microsoft-cn_domain.txt) | domain | 90 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-cn/microsoft-cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-cn/microsoft-cn_domain.txt) |
 
 ## 使用
 
