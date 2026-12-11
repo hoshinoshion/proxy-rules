@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。
 
-共 56 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 61 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -46,13 +46,12 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Meta](./meta/)（合集） | Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Quest（Oculus）与 Meta 自有 IP 段 | 211 | 2026-12-09 | [meta.list](./meta/meta.list) |
+| [Meta](./meta/)（合集） | Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse 智能体）、Quest（Oculus）与 Meta 自有 IP 段 | 211 | 2026-12-09 | [meta.list](./meta/meta.list) |
 | [Discord](./discord/) | Discord 网页、客户端、API、Gateway、CDN、语音服务器与 Activities | 35 | 2026-12-09 | [discord.list](./discord/discord.list) |
 | [Facebook](./facebook/) | Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger） | 29 | 2026-12-09 | [facebook.list](./facebook/facebook.list) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | 2026-12-09 | [instagram.list](./instagram/instagram.list) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 6 | 2026-12-09 | [messenger.list](./messenger/messenger.list) |
-| [Meta AI](./meta-ai/) | Meta AI 助手（含 Muse 智能体、Vibes AI 视频）、Meta AI 应用与 AI 眼镜、Llama 官网与模型下载、Muse Code / Meta Model API、AI 生成内容 CDN | 13 | 2026-12-09 | [meta-ai.list](./meta-ai/meta-ai.list) |
-| [Muse](./muse/) | Meta 的个人 AI 智能体 Muse（Meta 超级智能实验室出品，Muse Spark 模型驱动）：muse.ai 网页、Muse 应用、智能体云端沙盒与 Muse 硬件接口 | 4 | 2026-12-09 | [muse.list](./muse/muse.list) |
+| [Meta AI](./meta-ai/) | Meta AI 助手、Muse 个人 AI 智能体（muse.ai、智能体云端沙盒、Muse 硬件接口）、Vibes AI 视频、Meta AI 应用与 AI 眼镜、Llama 官网与模型下载、Muse Code / Meta Model API、AI 生成内容 CDN | 13 | 2026-12-09 | [meta-ai.list](./meta-ai/meta-ai.list) |
 | [Quest](./quest/) | Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载 | 7 | 2026-12-09 | [quest.list](./quest/quest.list) |
 | [Telegram](./telegram/) | Telegram 客户端、网页版、Telegraph、Fragment 等官方服务，以及 Telegram 官方公布的 IP 段 | 40 | 2026-12-09 | [telegram.list](./telegram/telegram.list) |
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | 2026-12-09 | [threads.list](./threads/threads.list) |
@@ -81,6 +80,15 @@
 | [蔚蓝档案 国际服](./blue-archive-global/) | Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 / 欧服等地区）：官网、游戏服务器、资源 CDN 与 Nexon 登录 / 反作弊 | 21 | 2026-12-09 | [blue-archive-global.list](./blue-archive-global/blue-archive-global.list) |
 | [蔚蓝档案 日服](./blue-archive-jp/) | Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游戏服务器、资源下载、公告与 Yostar 登录 SDK | 4 | 2026-12-09 | [blue-archive-jp.list](./blue-archive-jp/blue-archive-jp.list) |
 
+## 网盘
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [115 网盘](./115/) | 115 网盘（115 生活）：网页版、客户端接口、上传下载、云下载（离线下载）、视频转码播放与 115 开放平台 | 15 | 2026-12-11 | [115.list](./115/115.list) |
+| [PikPak](./pikpak/) | PikPak 网盘：网页版、App 与客户端接口、分享链接、离线下载与文件下载、缩略图和静态资源 | 7 | 2026-12-11 | [pikpak.list](./pikpak/pikpak.list) |
+| [群晖 Synology](./synology/) | 群晖国际站：官网与帮助中心、Synology 账户、套件与 DSM 系统更新下载、QuickConnect 中继、C2 云服务、文件分享链接 | 5 | 2026-12-11 | [synology.list](./synology/synology.list) |
+| [群晖 中国](./synology-cn/) | 群晖中国（中国大陆版）：synology.cn 官网与群晖中国账户、中国区套件与系统更新、QuickConnect 中国区中继 | 2 | 2026-12-11 | [synology-cn.list](./synology-cn/synology-cn.list) |
+
 ## 其他
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
@@ -93,7 +101,9 @@
 | [Apple 系统更新与下载](./apple-update/) | iOS / iPadOS / macOS 等系统更新、恢复与激活，App Store 的 App 下载，内容缓存、测试版、诊断与开发者下载 | 44 | 2026-12-10 | [apple-update.list](./apple-update/apple-update.list) |
 | [GitHub](./github/)（合集） | GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release 下载、GitHub Pages、Gist、Codespaces、Packages（ghcr.io）、Actions 日志与产物、GitHub Desktop、github.dev，含 GitHub Copilot 与 GitHub 官方公布的服务 IP 段 | 224 | 2026-12-10 | [github.list](./github/github.list) |
 | [iCloud](./icloud/) | iCloud（含国区云上贵州运营的 iCloud）：同步、照片、云盘、备份、邮件、查找、CloudKit、iWork 协作与 iCloud 专用代理（Private Relay） | 16 | 2026-12-10 | [icloud.list](./icloud/icloud.list) |
+| [PayPal](./paypal/) | PayPal：网页版与 App、登录与付款、商户结账按钮与接口（含 Braintree）、PayPal.Me 收款链接、帮助与社区，以及 PayPal 自有 IP 段 | 33 | 2026-12-11 | [paypal.list](./paypal/paypal.list) |
 | [TestFlight](./testflight/) | TestFlight（App 测试版分发）的邀请页、测试版列表与反馈接口 | 2 | 2026-12-10 | [testflight.list](./testflight/testflight.list) |
+| [vivo](./vivo/) | vivo 与 iQOO：官网与商城、vivo 账号、云服务、应用商店、系统更新、推送、蓝心大模型 / BlueOS，以及海外版服务（vivoglobal.com） | 9 | 2026-12-11 | [vivo.list](./vivo/vivo.list) |
 | [特斯拉](./tesla/) | 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务 | 11 | 2026-12-09 | [tesla.list](./tesla/tesla.list) |
 | [特斯拉 中国](./tesla-cn/) | 特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区 | 5 | 2026-12-09 | [tesla-cn.list](./tesla-cn/tesla-cn.list) |
 

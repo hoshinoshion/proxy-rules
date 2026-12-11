@@ -1,0 +1,6 @@
+# NAME: 群晖 中国
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 2
+# TOTAL: 2
+DOMAIN-SUFFIX,synology.cn
+DOMAIN-SUFFIX,quickconnect.cn

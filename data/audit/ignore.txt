@@ -364,3 +364,29 @@ testflight,beta.apple.com  # Apple 系统测试版计划（Beta Software Program
 *,calendarserver.org  # Apple 开源项目官网
 *,foundationdb.org  # Apple 开源项目官网（下载在 GitHub）
 *,straightouttasomewhere.com  # 旧推广活动域名
+
+# 群晖：DDNS 域名解析到用户自己 NAS 的 IP，不是群晖的服务器，不放进群晖规则（见 data/services/synology.txt 的 @note）
+synology,synology.me  # DDNS；不复查
+synology,myds.me  # DDNS；不复查
+synology,diskstation.me  # DDNS；不复查
+synology,dscloud.biz  # DDNS；不复查
+synology,dscloud.me  # DDNS；不复查
+synology,dscloud.mobi  # DDNS；不复查
+synology,dsmynas.com  # DDNS；不复查
+synology,dsmynas.net  # DDNS；不复查
+synology,dsmynas.org  # DDNS；不复查
+synology,dsmunas.com  # DDNS（blackmatrix7 的拼写）；不复查
+synology,dsmunas.net  # DDNS（blackmatrix7 的拼写）；不复查
+synology,dsmunas.org  # DDNS（blackmatrix7 的拼写）；不复查
+synology,familyds.com  # DDNS；不复查
+synology,familyds.net  # DDNS；不复查
+synology,familyds.org  # DDNS；不复查
+synology,i234.me  # DDNS；不复查
+
+# vivo：步步高（BBK）集团的其他公司，不是 vivo 的服务
+vivo,bbk.com  # 步步高集团；不复查
+vivo,bbktel.com.cn  # 步步高通信（旧）；不复查
+vivo,gdbbk.com  # 广东步步高电子（教育电子）；不复查
+
+# PikPak：迅雷自己的 P2P 索引服务，迅雷国内用户也在用
+pikpak,sandai.net  # 迅雷；不复查

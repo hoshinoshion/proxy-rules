@@ -1,0 +1,12 @@
+# NAME: PikPak
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 6
+# PROCESS-NAME: 1
+# TOTAL: 7
+DOMAIN-SUFFIX,mypikpak.com
+DOMAIN-SUFFIX,mypikpak.net
+DOMAIN-SUFFIX,pikpak.me
+DOMAIN-SUFFIX,pikpak.io
+DOMAIN-SUFFIX,pikpakdrive.com
+DOMAIN-SUFFIX,pickpackapp.com
+PROCESS-NAME,com.pikcloud.pikpak

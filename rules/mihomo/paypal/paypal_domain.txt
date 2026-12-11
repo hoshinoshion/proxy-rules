@@ -1,0 +1,17 @@
+# NAME: PayPal
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# ASN: AS17012, AS1449
+# DOMAIN-SUFFIX: 12
+# TOTAL: 12
++.paypal.com
++.paypalobjects.com
++.paypal.me
++.paypal.cn
++.paypal-communication.com
++.paypal-mktg.com
++.paypal-community.com
++.paypal-corp.com
++.paypalcorp.com
++.braintreegateway.com
++.braintree-api.com
++.braintreepayments.com
