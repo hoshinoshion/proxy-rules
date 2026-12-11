@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.hulu.com |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/hulu.txt`](../../../data/services/hulu.txt) |
 
 ## 规则统计
@@ -34,7 +34,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `Hulu（美国）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -51,4 +50,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `hulu`）
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/The%20Walt%20Disney%20Company.json)（只取 Hulu 部分）
 - 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Hulu 地区检测用的 `auth.hulu.com`）
-- 官方网页版：[www.hulu.com/welcome](https://www.hulu.com/welcome)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.hulu.com/welcome](https://www.hulu.com/welcome)

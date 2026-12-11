@@ -2,6 +2,7 @@
 @name: HBO Max
 @category: 流媒体
 @desc: HBO Max（2023～2025 年间叫 Max）网页、App 接口与视频 CDN，含 HBO 官网
+@summary: HBO Max（原 Max）与 HBO 官网
 @url: https://www.hbomax.com
 @explored: 2026-12-10
 @note: **请把本规则指向你订阅 HBO Max 的地区的节点**：HBO Max 按 IP 判断地区，账号只能在开通的地区观看。2026 年已覆盖美洲、欧洲大部分国家（含英国、德国、意大利）和亚太多数地区（含香港、台湾、新加坡、日本），中国大陆不提供服务。
@@ -14,7 +15,7 @@
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Warner%20Bros.%20Discovery%2C%20Inc..json)（只取 HBO / Max 部分）
 @source: 主机名参考（人工查看）：[Netify：hbomax.com](https://www.netify.ai/resources/domains/hbomax.com)、[Netify：max.com](https://www.netify.ai/resources/domains/max.com)（按流量统计的主机名，确认 `max.com` 仍承载视频）
 @source: 官方：[华纳兄弟探索新闻稿](https://press.wbd.com/us/media-release/hbo-max-goes-live-eight-new-countries-including-germany-and-italy-highly-anticipated)（2026 年上线地区）
-@source: 官方网页版：[www.hbomax.com/](https://www.hbomax.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.hbomax.com/](https://www.hbomax.com/)
 
 # 主站 / 网页版（play.hbomax.com）/ App 接口（*.prd.api.hbomax.com）
 suffix,hbomax.com

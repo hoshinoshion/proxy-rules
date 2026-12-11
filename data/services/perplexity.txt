@@ -2,6 +2,7 @@
 @name: Perplexity
 @category: AI
 @desc: Perplexity 网页版、App、桌面版、Comet 浏览器的 Perplexity 功能、Perplexity Computer、Sonar API（api.perplexity.ai）与文件上传 / 图片 CDN
+@summary: Perplexity 网页版、App、Comet、Sonar API
 @url: https://www.perplexity.ai
 @explored: 2026-12-10
 @note: Perplexity 在中国大陆无法直连，请把本规则指向代理节点；Pro 订阅价格和部分功能按访问时的 IP 判断地区。
@@ -11,7 +12,7 @@
 @source: 官方：[Perplexity 帮助中心](https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer)、[API 文档](https://docs.perplexity.ai/)
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/perplexity)
 @source: [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/perplexity.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对）
-@source: 官方网页版：[www.perplexity.ai](https://www.perplexity.ai/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.perplexity.ai](https://www.perplexity.ai/)
 
 # 主站、App 接口、Sonar API（api.perplexity.ai）、文档（docs.perplexity.ai）
 suffix,perplexity.ai

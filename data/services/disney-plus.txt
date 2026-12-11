@@ -2,6 +2,7 @@
 @name: Disney+
 @category: 流媒体
 @desc: Disney+ 网页、App 接口与视频 CDN（Disney Streaming / BAMTech 基础设施）
+@summary: Disney+ 网页、App 与视频 CDN
 @url: https://www.disneyplus.com
 @explored: 2026-12-10
 @note: **请把本规则指向你订阅 Disney+ 的地区的节点**：Disney+ 按 IP 判断地区，不同地区片库不同，中国大陆不提供服务。美国的 Disney+ App 里已经整合了 Hulu 的内容（2026-12 起 Hulu 直播频道也并入），在 Disney+ App 里看 Hulu 内容要用**美国节点**。
@@ -13,7 +14,7 @@
 @source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `disneyplus`，不收其中的 Hotstar、DisneyNOW）
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/The%20Walt%20Disney%20Company.json)（只取 Disney+ / Disney Streaming 部分）
 @source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（流媒体解锁检测脚本，用到的 Disney+ 地区检测接口 `disney.api.edge.bamgrid.com`）
-@source: 官方网页版：[www.disneyplus.com/](https://www.disneyplus.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.disneyplus.com/](https://www.disneyplus.com/)
 
 # 主站 / 网页版
 suffix,disneyplus.com

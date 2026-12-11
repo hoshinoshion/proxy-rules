@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://copilot.microsoft.com |
-| 探索时间 | 2026-12-11（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 源文件 | [`data/services/microsoft-copilot.txt`](../../../data/services/microsoft-copilot.txt) |
 
@@ -34,13 +34,12 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `Microsoft Copilot` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 - Microsoft 规则建议设为 `DIRECT`，本规则要走别的策略时，必须写在 Microsoft 之前，否则会被它先匹配。
 
 ## 注意事项
 
 - **需要代理**：微软官方说明 Copilot 不对中国大陆开放（香港可用），大陆 IP 打开会提示所在地区不可用。指向香港、日本、美国等节点都可以。
-- 本规则已被 [Microsoft](../microsoft/) 合集包含。Microsoft 合集建议直连，所以本规则要写在合集**之前**；Microsoft 365 Copilot（`copilot.cloud.microsoft`）也在 [Microsoft 365](../microsoft-365/) 规则的 `cloud.microsoft` 下，用了那条规则时本规则要写在它前面。
+- Microsoft 365 Copilot（`copilot.cloud.microsoft`）也在 [Microsoft 365](../microsoft-365/) 规则的 `cloud.microsoft` 下，用了那条规则时本规则要写在它前面。
 - Copilot 的部分接口在必应域名下（`sydney.bing.com`、`edgeservices.bing.com`，Edge 侧边栏的 Copilot 也用它们），已收在本规则里，所以本规则也要写在 [必应](../bing/) 规则之前（必应设直连或走别的节点时才有区别）。Copilot 里的网页搜索结果、图片也会用到 `www.bing.com`、`th.bing.com`，在必应规则里。
 - 不收 Copilot 网页用的第三方共用服务（Cloudflare 人机验证、Statsig 等），也不收 `copilot.ai`（另一家公司的产品，与微软无关）。没有单独的 IP 规则：Copilot 跑在微软全球边缘网络上，和必应、Microsoft 365 共用 IP。
 

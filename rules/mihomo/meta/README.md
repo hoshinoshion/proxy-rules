@@ -8,7 +8,7 @@ Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、M
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://about.meta.com |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | 包含 | [Facebook](../facebook/)、[Instagram](../instagram/)、[WhatsApp](../whatsapp/)、[Threads](../threads/)、[Meta AI](../meta-ai/)、[Quest](../quest/)、[Messenger](../messenger/) |
 | ASN | AS32934、AS63293、AS54115 |
 | 源文件 | [`data/services/meta.txt`](../../../data/services/meta.txt) |
@@ -75,12 +75,10 @@ rules:
 ```
 
 - 示例里的 `Meta` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+- 本规则包含上表「包含」里所有规则的全部内容，所有产品走同一策略时不用再添加它们；想让某个产品走别的策略，把它的细分规则写在本规则之前。
 
 ## 注意事项
 
-- 本规则包含 Facebook（含 Messenger）、Instagram、WhatsApp、Threads、Meta AI、Quest 规则的全部内容，使用本规则时不需要再单独添加它们。
-- 想让不同产品走不同节点时，把对应的细分规则写在 Meta 之前即可，先匹配先生效。
 - IP 规则来自 Meta 的三个 ASN（AS32934 主网络、AS63293 边缘节点、AS54115 企业网络），各产品共用这些 IP，因此只在合集中提供。
 
 ## 数据来源

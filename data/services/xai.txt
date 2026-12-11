@@ -2,6 +2,7 @@
 @name: xAI
 @category: AI
 @desc: Grok 网页版与 App（grok.com）、Grok Imagine、Grokipedia、Grok Build（原 Cursor：编辑器 / Agents Window、终端版、Cursor CLI、Cloud Agents 与 Grok Bot 的云端电脑）、xAI API 与开发者控制台（api.x.ai、console.x.ai）、SpaceXAI 账号登录、xAI 官网与文档
+@summary: Grok、xAI API 与 Grok Build（原 Cursor）
 @url: https://x.ai
 @explored: 2026-12-10
 @note: **请把本规则指向 Grok 支持的地区的节点**（中国大陆等地不提供服务）：Grok 和 xAI API 按访问时的 IP 判断地区。Grok Build（Cursor）按 `*.cursor.sh` 接口请求的 IP 判断地区，在中国大陆、香港等地调用 OpenAI、Anthropic、Google 的模型会提示「Model not available in your region」。
@@ -15,7 +16,7 @@
 @source: [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/cursor.list)（Cursor）
 @source: [SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `grok`）、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Twitter)（`grok.com` 收在 Twitter 规则里）（交叉核对）
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Twitter%2C%20Inc..json)（`grok.com`、`x.ai` 归在 Twitter, Inc. 实体下）
-@source: 官方网页版：[grok.com](https://grok.com/)、[cursor.com](https://cursor.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[grok.com](https://grok.com/)、[cursor.com](https://cursor.com/)
 
 # Grok 网页版、App 接口、静态资源（assets.grok.com）、文档（docs.grok.com）
 suffix,grok.com

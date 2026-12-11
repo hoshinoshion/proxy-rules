@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 网盘 |
 | 官网 | https://www.synology.cn |
-| 探索时间 | 2026-12-11（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-11 |
 | 源文件 | [`data/services/synology-cn.txt`](../../../data/services/synology-cn.txt) |
 
 ## 规则统计
@@ -60,7 +60,6 @@ rules:
 ```
 
 - 示例里的 `群晖 中国` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -72,4 +71,4 @@ rules:
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/synology)（带 `@cn` 的部分）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Synology)（交叉核对）
 - 社区整理：[007revad/Synology_enable_M2_volume Wiki：群晖更新服务器](https://github.com/007revad/Synology_enable_M2_volume/wiki/Synology-Update-sites)（中国区更新服务器 `autoupdate7.synology.cn`、`dataautoupdate7.synology.cn`）
-- 官方网页版：[www.synology.cn/](https://www.synology.cn/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.synology.cn/](https://www.synology.cn/)

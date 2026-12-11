@@ -10,7 +10,7 @@
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Instagram)
 @source: Edits 包名 com.instagram.basel：[APKMirror「Edits, an Instagram app」](https://www.apkmirror.com/apk/instagram/edits-an-instagram-app/)
 @source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `instagram`）
-@source: 官方网页版：[www.instagram.com/](https://www.instagram.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.instagram.com/](https://www.instagram.com/)
 
 suffix,instagram.com
 suffix,instagr.am

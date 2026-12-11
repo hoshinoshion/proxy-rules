@@ -2,6 +2,7 @@
 @name: DMM
 @category: 流媒体
 @desc: DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，以及 FANZA（`dmm.co.jp`）；共用 DMM 账号
+@summary: DMM TV、DMM GAMES、FANZA 等 DMM 全站
 @url: https://www.dmm.com
 @explored: 2026-12-10
 @note: **DMM 的大部分服务只允许日本 IP，请把本规则指向日本节点。**
@@ -11,7 +12,7 @@
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/dmm)（含 `dmm-porn`，不收广告条目）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/DMM)（人工筛选）、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（交叉核对）
 @source: 社区工具：[fa0311/DMMGamePlayerFastLauncher](https://github.com/fa0311/DMMGamePlayerFastLauncher)（DMM GAME PLAYER 的开源启动器，用到的登录与游戏接口）、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（DMM、DMM TV 地区检测用的 `api.beacon.dmm.com`）
-@source: 官方网页版：[www.dmm.com/](https://www.dmm.com/)、[tv.dmm.com](https://tv.dmm.com/vod/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.dmm.com/](https://www.dmm.com/)、[tv.dmm.com](https://tv.dmm.com/vod/)
 
 # 一般向：DMM TV、DMM GAMES、电子书、通贩、账号
 suffix,dmm.com

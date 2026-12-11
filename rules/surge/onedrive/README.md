@@ -8,7 +8,7 @@ OneDrive 个人版：网页版、Windows / Mac / 手机客户端的同步与上�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://onedrive.live.com |
-| 探索时间 | 2026-12-11（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 源文件 | [`data/services/onedrive.txt`](../../../data/services/onedrive.txt) |
 
@@ -34,7 +34,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `OneDrive` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 - Microsoft 规则建议设为 `DIRECT`，本规则要走别的策略时，必须写在 Microsoft 之前，否则会被它先匹配。
 
 ## 注意事项

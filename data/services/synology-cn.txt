@@ -2,6 +2,7 @@
 @name: 群晖 中国
 @category: 网盘
 @desc: 群晖中国（中国大陆版）：synology.cn 官网与群晖中国账户、中国区套件与系统更新、QuickConnect 中国区中继
+@summary: 群晖中国站、账户与 QuickConnect 中国区
 @url: https://www.synology.cn
 @explored: 2026-12-11
 @note: 中国大陆版 NAS 和群晖中国账户用这些域名，**一般设为直连**。国际站见「群晖 Synology」规则，两个规则没有重叠的域名。
@@ -9,7 +10,7 @@
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/synology)（带 `@cn` 的部分）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Synology)（交叉核对）
 @source: 社区整理：[007revad/Synology_enable_M2_volume Wiki：群晖更新服务器](https://github.com/007revad/Synology_enable_M2_volume/wiki/Synology-Update-sites)（中国区更新服务器 `autoupdate7.synology.cn`、`dataautoupdate7.synology.cn`）
-@source: 官方网页版：[www.synology.cn/](https://www.synology.cn/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.synology.cn/](https://www.synology.cn/)
 
 # 官网 / 群晖中国账户 / 中国区更新服务器
 suffix,synology.cn

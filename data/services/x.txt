@@ -2,6 +2,7 @@
 @name: X（Twitter）
 @category: 社交
 @desc: X（原 Twitter）网页版、App、API、图片与视频 CDN、短链接 t.co、X 里的 Grok 入口、TweetDeck（X Pro）、Periscope 旧域名，以及 X 自有的 IP 段
+@summary: X（Twitter）网页、App、API 与 CDN
 @url: https://x.com
 @explored: 2026-12-10
 @note: **X 里的 Grok 跟着本规则走**：x.com 网页和 X App 里的 Grok（`x.com/i/grok`）调用的是 `x.com` / `api.x.com` 上的接口，没法和 X 拆开；独立的 Grok 网页版、App（`grok.com`）和 xAI API 在 [xAI](../xai/) 规则里。`grok.x.com` 收在 xAI 规则里，想让它跟 xAI 走同一节点时，把 xAI 规则写在本规则**之前**（本规则的 `x.com` 后缀也能匹配它）。
@@ -12,7 +13,7 @@
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Twitter%2C%20Inc..json)（只取 X 部分，`grok.com`、`x.ai` 归 xAI）
 @source: 官方：[X 开发者文档](https://docs.x.com/)、[xdevplatform/xdk](https://github.com/xdevplatform/xdk)（官方 SDK，API 主机 `api.x.com`）
 @source: ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS13414、AS35995，登记为 Twitter Inc.）
-@source: 官方网页版：[x.com](https://x.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[x.com](https://x.com/)
 
 # 主站 / API（api.x.com）/ 上传 / X 里的 Grok
 suffix,x.com

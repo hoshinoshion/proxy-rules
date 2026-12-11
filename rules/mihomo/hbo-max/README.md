@@ -8,7 +8,7 @@ HBO Max（2023～2025 年间叫 Max）网页、App 接口与视频 CDN，含 HBO
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.hbomax.com |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/hbo-max.txt`](../../../data/services/hbo-max.txt) |
 
 ## 规则统计
@@ -62,7 +62,6 @@ rules:
 ```
 
 - 示例里的 `HBO Max` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -79,4 +78,4 @@ rules:
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Warner%20Bros.%20Discovery%2C%20Inc..json)（只取 HBO / Max 部分）
 - 主机名参考（人工查看）：[Netify：hbomax.com](https://www.netify.ai/resources/domains/hbomax.com)、[Netify：max.com](https://www.netify.ai/resources/domains/max.com)（按流量统计的主机名，确认 `max.com` 仍承载视频）
 - 官方：[华纳兄弟探索新闻稿](https://press.wbd.com/us/media-release/hbo-max-goes-live-eight-new-countries-including-germany-and-italy-highly-anticipated)（2026 年上线地区）
-- 官方网页版：[www.hbomax.com/](https://www.hbomax.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.hbomax.com/](https://www.hbomax.com/)

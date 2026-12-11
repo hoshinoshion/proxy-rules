@@ -8,7 +8,7 @@ Xbox 网络（Xbox Live）：登录、好友与成就、多人联机服务、Xbo
 | --- | --- |
 | 分类 | 游戏 |
 | 官网 | https://www.xbox.com |
-| 探索时间 | 2026-12-11（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 源文件 | [`data/services/xbox.txt`](../../../data/services/xbox.txt) |
 
@@ -34,7 +34,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `Xbox` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 - Microsoft 规则建议设为 `DIRECT`，本规则要走别的策略时，必须写在 Microsoft 之前，否则会被它先匹配。
 
 ## 注意事项
@@ -48,4 +47,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - 官方：[Windows 11 非企业版连接端点](https://learn.microsoft.com/windows/privacy/windows-11-endpoints-non-enterprise-editions)（「Xbox Live」一节）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/xbox)（不收其 include 的 bethesda、forza、mojang 和品牌保护域名）、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`xboxlive`）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Xbox)（交叉核对）
-- 官方网页版：[www.xbox.com](https://www.xbox.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.xbox.com](https://www.xbox.com/)

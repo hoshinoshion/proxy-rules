@@ -8,7 +8,7 @@ Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chr
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://about.google |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 包含 | [YouTube](../youtube/)、[Google AI](../google-ai/) |
 | 官方 IP 列表 | [`data/ip/google.txt`](../../../data/ip/google.txt) |
 | 源文件 | [`data/services/google.txt`](../../../data/services/google.txt) |
@@ -39,11 +39,11 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `Google` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+- 本规则包含上表「包含」里所有规则的全部内容，所有产品走同一策略时不用再添加它们；想让某个产品走别的策略，把它的细分规则写在本规则之前。
 
 ## 注意事项
 
-- 本规则包含 YouTube、Google AI 规则的全部内容，使用本规则时不需要再单独添加它们。想让 YouTube 或 Google AI 走不同节点（如 Gemini 等 AI 服务走美国节点），把对应的细分规则写在 Google **之前**，先匹配先生效。
+- 常见用法是让 Gemini 等 AI 服务走美国节点：把 [Google AI](../google-ai/) 写在本规则之前。
 - **YouTube 和 Google AI 离不开 Google 的共用域名**：登录（`accounts.google.com`）、`www.google.com`、静态资源（`gstatic.com`）、`googleapis.com` 上的通用接口、头像图片（`googleusercontent.com`）等都由所有 Google 产品共用，只收在本规则里。细分规则走别的节点时，Google 规则本身也要走代理，否则页面加载不全、无法登录。
 - IP 规则 = Google 官方 [goog.json](https://www.gstatic.com/ipranges/goog.json)（Google 所有对外 IP）减去 [cloud.json](https://www.gstatic.com/ipranges/cloud.json)（Google Cloud 客户的 IP），这是 [Google 官方给出的算法](https://support.google.com/a/answer/10026322)，只剩 Google 自己的服务，不含托管在 Google Cloud 上的第三方网站。Google Meet 的音视频服务器（如 `74.125.250.0/24`、`142.250.82.0/24`）、Google 公共 DNS（`8.8.8.8`）等直接用 IP 连接的服务靠它匹配。官方列表每周自动刷新。
 - 没有用 Google 的 ASN 做 IP 规则：AS15169 / AS396982 / AS43515 等都宣告了大量 Google Cloud 客户的网段（AS43515 里甚至有 Discord 的 `66.22.228.0/23`），AS36040 宣告的多是运营商机房里的 Google 缓存节点。IP 规则只在合集里提供，YouTube、Google AI 共用同一批前端服务器，没有专用 IP 段，只靠域名匹配。

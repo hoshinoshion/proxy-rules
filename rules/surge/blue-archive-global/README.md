@@ -8,7 +8,7 @@ Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 
 | --- | --- |
 | 分类 | 游戏 |
 | 官网 | https://bluearchive.nexon.com |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/blue-archive-global.txt`](../../../data/services/blue-archive-global.txt) |
 
 ## 规则统计
@@ -34,7 +34,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `蔚蓝档案 国际服` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 

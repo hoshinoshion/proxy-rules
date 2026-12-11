@@ -2,6 +2,7 @@
 @name: 115 网盘
 @category: 网盘
 @desc: 115 网盘（115 生活）：网页版、客户端接口、上传下载、云下载（离线下载）、视频转码播放与 115 开放平台
+@summary: 115 网盘网页版、客户端与云下载
 @url: https://115.com
 @explored: 2026-12-11
 @note: 115 是中国大陆服务，**一般设为直连**；在海外使用时可指向中国大陆节点。
@@ -9,7 +10,7 @@
 @source: 社区工具：[ChenyangGao/p115client](https://github.com/ChenyangGao/p115client/blob/main/p115client/client.py)（目前最完整的 115 接口封装，`webapi`、`proapi`、`passportapi`、`uplb`、`clouddownload` 等接口主机都在 `115.com` 下）
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/115)
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/115)（上传用的 OSS 存储桶）
-@source: 官方网页版：[115.com/](https://115.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[115.com/](https://115.com/)
 
 # 主站 / 网页版 / 接口（webapi、proapi、passportapi、qrcodeapi、uplb、clouddownload 等）
 suffix,115.com

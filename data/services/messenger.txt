@@ -6,7 +6,7 @@
 @explored: 2026-12-09
 @note: Messenger 的消息、图片和通话大量走 `facebook.com`、`fbcdn.net` 等 Facebook 域名，只用本规则通常不够，请同时添加 Facebook 规则（已包含本规则）或使用 Meta 合集。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/messenger)
-@source: 官方网页版：[www.messenger.com/](https://www.messenger.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.messenger.com/](https://www.messenger.com/)
 
 suffix,messenger.com
 suffix,fbmessenger.com

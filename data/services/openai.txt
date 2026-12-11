@@ -2,6 +2,7 @@
 @name: OpenAI
 @category: AI
 @desc: ChatGPT（网页版、App、桌面版、语音、Atlas 浏览器的 ChatGPT 功能）、Codex、Sora、OpenAI API 与开发者平台、Prism，以及 OpenAI 自有的 IP 段
+@summary: ChatGPT、Codex、Sora、OpenAI API
 @url: https://openai.com
 @explored: 2026-12-10
 @note: **请把本规则指向 OpenAI 支持的地区的节点**（中国大陆、香港等地不提供服务）：ChatGPT、Sora 和 OpenAI API 都按访问时的 IP 判断地区，不支持的地区会提示「unsupported_country_region_territory」或直接无法登录。网页、App 接口和静态资源最好走同一个节点，换出口 IP 容易触发 Cloudflare 人机验证。
@@ -14,7 +15,7 @@
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/openai)（不收其中的第三方统计 / 问卷主机）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/OpenAI)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/OpenAi.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)、[VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/openai.list)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对；不收其中的 Statsig、Intercom、Stripe、Sentry、Auth0 等共用服务和 DigitalOcean 共用 IP）
 @source: ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS401518，登记为 OpenAI OpCo LLC）
-@source: 官方网页版：[chatgpt.com](https://chatgpt.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[chatgpt.com](https://chatgpt.com/)
 
 # ChatGPT（网页版、App 接口、静态资源、用户上传文件）
 suffix,chatgpt.com

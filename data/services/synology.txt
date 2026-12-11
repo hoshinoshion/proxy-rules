@@ -2,6 +2,7 @@
 @name: 群晖 Synology
 @category: 网盘
 @desc: 群晖国际站：官网与帮助中心、Synology 账户、套件与 DSM 系统更新下载、QuickConnect 中继、C2 云服务、文件分享链接
+@summary: 群晖国际站、账户、套件更新、QuickConnect
 @url: https://www.synology.com
 @explored: 2026-12-11
 @note: 中国大陆版（群晖中国，`synology.cn`、`quickconnect.cn`）见「群晖 中国」规则，两个规则没有重叠的域名。
@@ -12,7 +13,7 @@
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/synology)（不含 `@cn` 部分和 DDNS 域名）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Synology)（交叉核对）
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Synology%20Inc..json)；[Netify：Synology](https://www.netify.ai/resources/applications/synology)（人工核对）
-@source: 官方网页版：[www.synology.com/](https://www.synology.com/)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[www.synology.com/](https://www.synology.com/)
 
 # 官网 / 帮助中心 / Synology 账户 / C2 云服务 / 推送与更新（*.synology.com）
 suffix,synology.com

@@ -8,7 +8,7 @@ Discord 网页、客户端、API、Gateway、CDN、语音服务器与 Activities
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://discord.com |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/discord.txt`](../../../data/services/discord.txt) |
 
 ## 规则统计
@@ -72,7 +72,6 @@ rules:
 ```
 
 - 示例里的 `Discord` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -87,4 +86,4 @@ rules:
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Discord)
 - [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Discord.list)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对）
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Discord%2C%20Inc..json)
-- 官方网页版：[discord.com/login](https://discord.com/login)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[discord.com/login](https://discord.com/login)

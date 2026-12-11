@@ -2,6 +2,7 @@
 @name: Windows 更新与微软下载
 @category: 其他
 @desc: Windows 更新、驱动与 Defender 病毒库更新，传递优化（Delivery Optimization），微软商店与 Xbox 的 App / 游戏下载，Office 安装与更新，Edge 更新，微软下载中心、Windows 镜像、Surface 驱动和 Visual Studio / VS Code 安装包
+@summary: Windows 更新、商店与游戏下载、Office 安装包
 @url: https://learn.microsoft.com/windows/deployment/do/delivery-optimization-endpoints
 @policy: DIRECT
 @explored: 2026-12-11

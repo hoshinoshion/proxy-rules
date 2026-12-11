@@ -8,7 +8,7 @@ TikTok 国际版：网页、App 接口、视频 / 图片 CDN、直播、TikTok S
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.tiktok.com |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/tiktok.txt`](../../../data/services/tiktok.txt) |
 
 ## 规则统计
@@ -35,7 +35,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `TikTok` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -51,4 +50,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/TikTok)（人工筛选：其中的 `snssdk.com` 是国内接口、`capcut.com`、`trae.ai`、`marscode.com` 是其他产品，未收）
 - [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（只取海外部分：它的 tiktok 条目混入了抖音和国内基础设施）
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/ByteDance%20Ltd..json)（ByteDance 实体，只取 TikTok 和海外基础设施部分）
-- 官方网页版：[www.tiktok.com/explore](https://www.tiktok.com/explore)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.tiktok.com/explore](https://www.tiktok.com/explore)

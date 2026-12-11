@@ -8,7 +8,7 @@ Meta AI 助手、Muse 个人 AI 智能体（muse.ai、智能体云端沙盒、Mu
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.meta.ai |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/meta-ai.txt`](../../../data/services/meta-ai.txt) |
 
@@ -63,8 +63,7 @@ rules:
 ```
 
 - 示例里的 `Meta AI` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
-- 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前即可。
+- 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前。
 
 ## 注意事项
 

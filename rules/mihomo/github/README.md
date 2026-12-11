@@ -8,7 +8,7 @@ GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release �
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://github.com |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 包含 | [GitHub Copilot](../github-copilot/) |
 | 官方 IP 列表 | [`data/ip/github.txt`](../../../data/ip/github.txt) |
 | 源文件 | [`data/services/github.txt`](../../../data/services/github.txt) |
@@ -76,11 +76,10 @@ rules:
 ```
 
 - 示例里的 `GitHub` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
+- 本规则包含上表「包含」里所有规则的全部内容，所有产品走同一策略时不用再添加它们；想让某个产品走别的策略，把它的细分规则写在本规则之前。
 
 ## 注意事项
 
-- 本规则包含 [GitHub Copilot](../github-copilot/) 规则的全部内容，使用本规则时不需要再单独添加它。想让 Copilot 走不同节点，把 GitHub Copilot 规则写在本规则**之前**，先匹配先生效。
 - **Copilot 离不开 GitHub 的共用域名**：登录、`api.github.com`（Copilot 取令牌的 `copilot_internal` 接口就在这里）、`github.githubassets.com` 等只收在本规则里，GitHub Copilot 规则走别的节点时，本规则本身也要走代理或能直连。
 - GitHub 在中国大陆通常能直连但不稳定，`raw.githubusercontent.com` 等常被 DNS 污染。IP 规则 = GitHub 官方 [meta 接口](https://api.github.com/meta) 公布的 `web`、`api`、`git`、`pages`、`packages`、`copilot` 网段（含 AS36459、`185.199.108.0/22` 和 GitHub 放在 Azure 上的各地区入口），每周自动刷新。**`git` 走 SSH（`git@github.com`）时没有域名可匹配，要靠 IP 规则**，请用带 IP 的规则。没有收 meta 里 `copilot` 一项中的 `13.107.5.93`（微软全球边缘网络的共用任播地址，多个微软服务共用），也没有收 meta 里的 `actions`（GitHub 托管 Runner 用的 Azure 大段地址）和 `hooks`、`importer`、`dependabot`（GitHub 主动外连用的 IP）。
 - 收录了 GitHub 专用的 AWS S3 存储桶（Release 附件、用户上传图片）和 Azure Blob（Actions 日志 `productionresultssa*.blob.core.windows.net`）主机名，只匹配这些主机。不收 npm（`npmjs.com`、`npmjs.org`，虽然也属于 GitHub，但是独立的包管理服务，国内常用镜像）、Electron 官网和 VS Code（`vscode.dev` 属于微软）。
@@ -92,4 +91,4 @@ rules:
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/GitHub)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Github.list)（交叉核对；不收其中的 npm、阿里云 OSS 镜像和 `rawgit.com` 等第三方站点）
 - 专门列表：[521xueweihan/GitHub520](https://github.com/521xueweihan/GitHub520)（国内访问 GitHub 用的 hosts，列出了 GitHub 实际用到的主机名）
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/GitHub%2C%20Inc..json)
-- 官方网页版：[github.com](https://github.com/login)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[github.com](https://github.com/login)

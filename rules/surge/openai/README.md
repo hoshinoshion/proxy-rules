@@ -8,7 +8,7 @@ ChatGPT（网页版、App、桌面版、语音、Atlas 浏览器的 ChatGPT 功�
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://openai.com |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | ASN | AS401518 |
 | 源文件 | [`data/services/openai.txt`](../../../data/services/openai.txt) |
 
@@ -37,7 +37,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `OpenAI` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -54,4 +53,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/openai)（不收其中的第三方统计 / 问卷主机）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/OpenAI)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/OpenAi.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)、[VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/openai.list)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对；不收其中的 Statsig、Intercom、Stripe、Sentry、Auth0 等共用服务和 DigitalOcean 共用 IP）
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS401518，登记为 OpenAI OpCo LLC）
-- 官方网页版：[chatgpt.com](https://chatgpt.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[chatgpt.com](https://chatgpt.com/)

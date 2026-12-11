@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.primevideo.com |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/prime-video.txt`](../../../data/services/prime-video.txt) |
 
 ## 规则统计
@@ -63,7 +63,6 @@ rules:
 ```
 
 - 示例里的 `Prime Video` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -80,4 +79,4 @@ rules:
 - [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `amazon_streaming`，只取 Prime Video 部分，其中的 `atv-*` 接口主机其他规则仓库大多没有）
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Amazon%20Technologies%2C%20Inc..json)（只取 Prime Video 部分）
 - 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Prime Video 地区检测）
-- 官方网页版：[www.primevideo.com/](https://www.primevideo.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.primevideo.com/](https://www.primevideo.com/)

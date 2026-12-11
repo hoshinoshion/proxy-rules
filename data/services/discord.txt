@@ -2,6 +2,7 @@
 @name: Discord
 @category: 社交
 @desc: Discord 网页、客户端、API、Gateway、CDN、语音服务器与 Activities
+@summary: Discord 网页、客户端与语音服务器
 @url: https://discord.com
 @explored: 2026-12-09
 @note: 语音 / 视频通话走 UDP，连的是 Discord 自有的 `66.22.192.0/18` 网段（RIPE 登记在 Discord Inc. 名下，由 i3D.net 等托管商代为宣告，所以没有 Discord 自己的 ASN 可用）。**语音要稳定，请用带 IP 的规则**，并确认代理节点支持 UDP。
@@ -12,7 +13,7 @@
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Discord)
 @source: [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Discord.list)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对）
 @source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Discord%2C%20Inc..json)
-@source: 官方网页版：[discord.com/login](https://discord.com/login)（每周审计读取网页及其脚本里引用的域名）
+@source: 官方网页版：[discord.com/login](https://discord.com/login)
 
 # 主站 / API / Gateway / 邀请链接
 suffix,discord.com

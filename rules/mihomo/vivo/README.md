@@ -8,7 +8,7 @@ vivo 与 iQOO：官网与商城、vivo 账号、云服务、应用商店、系�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.vivo.com.cn |
-| 探索时间 | 2026-12-11（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-11 |
 | 源文件 | [`data/services/vivo.txt`](../../../data/services/vivo.txt) |
 
 ## 规则统计
@@ -60,7 +60,6 @@ rules:
 ```
 
 - 示例里的 `vivo` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -73,4 +72,4 @@ rules:
 - 公司域名：[Netify：vivo](https://www.netify.ai/resources/applications/vivo)（`vivo.com.cn`、`vivo.com`、`vivoglobal.com`，人工核对）；[vivo 开发者文档](https://swsdl.vivo.com.cn/appstore/developer/uploadfile/20191210/we5XL6/PUSH-UPS-API接口文档%20-%202.7.0版.pdf)（推送接口在 `vivo.com.cn` 下）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/vivo)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Vivo)（交叉核对，不收步步高集团域名）
-- 官方网页版：[www.vivo.com.cn/](https://www.vivo.com.cn/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.vivo.com.cn/](https://www.vivo.com.cn/)

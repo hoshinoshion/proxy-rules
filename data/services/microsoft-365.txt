@@ -2,6 +2,7 @@
 @name: Microsoft 365
 @category: 其他
 @desc: Microsoft 365（国际版，含个人版与家庭版）：Outlook / Hotmail 邮箱、Word / Excel / PowerPoint 网页版与客户端联网功能、OneNote、Teams（含免费版）、SharePoint 与 OneDrive 商业版、Loop、Sway、To Do、Viva Engage（Yammer），以及微软官方公布的 Exchange、Teams、SharePoint IP 段
+@summary: Outlook、Office、Teams、SharePoint（国际版）
 @url: https://www.microsoft365.com
 @explored: 2026-12-11
 @note: **看情况**：Microsoft 365 国际版在中国大陆一般能直连使用，但部分地区 Outlook 收发、Teams 通话不稳定。直连没问题就不用写本规则（[Microsoft](../microsoft/) 合集设直连即可）；不稳定时把本规则写在合集之前，指向代理。Skype 已在 2025 年 5 月停用，旧的 `skype.com` 主机仍被 Teams 使用，所以也收在这里。

@@ -8,7 +8,7 @@ GitHub Copilot 的代码补全、Chat、Copilot CLI、Copilot 编码智能体（
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://github.com/features/copilot |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 被包含于 | [GitHub](../github/) |
 | 源文件 | [`data/services/github-copilot.txt`](../../../data/services/github-copilot.txt) |
 
@@ -35,8 +35,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `GitHub Copilot` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
-- 已使用 GitHub 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 GitHub 之前即可。
+- 已使用 GitHub 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 GitHub 之前。
 
 ## 注意事项
 

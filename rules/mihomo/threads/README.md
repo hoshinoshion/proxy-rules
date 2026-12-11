@@ -8,7 +8,7 @@ Threads 网页与客户端
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.threads.com |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/threads.txt`](../../../data/services/threads.txt) |
 
@@ -62,8 +62,7 @@ rules:
 ```
 
 - 示例里的 `Threads` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
-- 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前即可。
+- 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前。
 
 ## 注意事项
 
@@ -72,4 +71,4 @@ rules:
 ## 数据来源
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/threads)
-- 官方网页版：[www.threads.com/](https://www.threads.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.threads.com/](https://www.threads.com/)

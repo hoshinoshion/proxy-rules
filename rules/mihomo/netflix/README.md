@@ -8,7 +8,7 @@ Netflix 网页、客户端、API 与 Open Connect 视频 CDN
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.netflix.com |
-| 探索时间 | 2026-12-09（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-09 |
 | ASN | AS2906、AS40027、AS55095 |
 | 源文件 | [`data/services/netflix.txt`](../../../data/services/netflix.txt) |
 
@@ -75,7 +75,6 @@ rules:
 ```
 
 - 示例里的 `Netflix` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 
@@ -92,4 +91,4 @@ rules:
 - 官方：[Netflix 给 ISP 的说明](https://help.netflix.com/en/node/715999389577828)（Open Connect 缓存节点与 AS2906）
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
 - [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（服务 `netflix`）
-- 官方网页版：[www.netflix.com/](https://www.netflix.com/)（每周审计读取网页及其脚本里引用的域名）
+- 官方网页版：[www.netflix.com/](https://www.netflix.com/)

@@ -2,10 +2,11 @@
 @name: TestFlight
 @category: 其他
 @desc: TestFlight（App 测试版分发）的邀请页、测试版列表与反馈接口
+@summary: TestFlight 测试版分发
 @url: https://testflight.apple.com
 @explored: 2026-12-10
 @note: **建议走代理**：大陆网络直连 `testflight.apple.com` 经常打不开邀请链接，或在 TestFlight App 里一直转圈、提示「无法加载」。把本规则指向代理节点即可，不限地区。
-@note: 测试版安装包本身从 Apple 的下载 CDN 下载，在 [Apple 系统更新与下载](../apple-update/) 规则里，直连更快。本规则已被 [Apple](../apple/) 合集包含，要写在 Apple 合集**之前**才会生效。
+@note: 测试版安装包本身从 Apple 的下载 CDN 下载，在 [Apple 系统更新与下载](../apple-update/) 规则里，直连更快。
 @note: 没有收 `beta.apple.com`：那是 Apple 自己的系统测试版计划（Beta Software Program），不是 TestFlight。没有用关键词 `testflight`（会误匹配第三方网站）。
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/TestFlight)
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/itunes)（`tf-feedback.itunes.apple.com`）

@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 网盘 |
 | 官网 | https://kb.synology.com/en-global/DSM/help/DSM/AdminCenter/connection_ddns |
-| 探索时间 | 2026-12-11（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-11 |
 | 建议策略 | `DIRECT` |
 | 源文件 | [`data/services/synology-ddns.txt`](../../../data/services/synology-ddns.txt) |
 
@@ -32,7 +32,6 @@
 RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/synology-ddns/synology-ddns.list,DIRECT
 ```
 
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 
 ## 注意事项
 

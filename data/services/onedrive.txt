@@ -2,6 +2,7 @@
 @name: OneDrive
 @category: 其他
 @desc: OneDrive 个人版：网页版、Windows / Mac / 手机客户端的同步与上传下载、分享链接（1drv.ms）、照片
+@summary: OneDrive 个人版同步与分享
 @url: https://onedrive.live.com
 @explored: 2026-12-11
 @note: **看情况**：OneDrive 个人版在中国大陆直连时好时坏，分享链接 `1drv.ms`、`onedrive.live.com` 时常被 DNS 污染或连不上。直连正常就不用写本规则；打不开或同步很慢时把本规则写在 [Microsoft](../microsoft/) 合集之前，指向代理。本规则已被 Microsoft 合集包含。

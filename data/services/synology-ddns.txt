@@ -2,6 +2,7 @@
 @name: 群晖 DDNS
 @category: 网盘
 @desc: 群晖官方 DDNS 服务的域名（synology.me、myds.me、diskstation.me 等），用来访问你自己的群晖 NAS
+@summary: 群晖官方 DDNS 域名（访问自己的 NAS）
 @url: https://kb.synology.com/en-global/DSM/help/DSM/AdminCenter/connection_ddns
 @explored: 2026-12-11
 @policy: DIRECT

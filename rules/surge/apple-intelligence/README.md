@@ -8,7 +8,7 @@ Apple Intelligence 的私有云计算（Private Cloud Compute）中继入口，�
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://www.apple.com/apple-intelligence/ |
-| 探索时间 | 2026-12-10（最近一次新增或重新探索来源与域名；每周自动审计的改动不算） |
+| 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/apple-intelligence.txt`](../../../data/services/apple-intelligence.txt) |
 
@@ -33,7 +33,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `Apple Intelligence` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 国内网络访问 `raw.githubusercontent.com` 不稳定时，把链接换成上表的 jsDelivr 链接；jsDelivr 有缓存，规则更新后要晚一些才能拿到。
 - Apple 规则建议设为 `DIRECT`，本规则要走别的策略时，必须写在 Apple 之前，否则会被它先匹配。
 
 ## 注意事项
@@ -41,7 +40,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - **需要代理（外区设备 / 账号）**：写作工具、图乐园、Siri 的复杂请求等会送到 Apple 的私有云计算（PCC），设备先连 Apple 与 Cloudflare、Fastly 合作运营的 OHTTP 中继（`apple-relay.*`、`cp4.cloudflare.com`）。大陆网络直连这些中继常常超时，把本规则指向代理节点。功能是否开放还按设备地区、Apple 账号地区和 `gspe1-ssl.ls.apple.com` 判断出的所在地区决定。
 - **国行版不要用本规则**：2026 年起在中国大陆陆续推出的国行 Apple Intelligence 由阿里巴巴、百度提供模型，走国内的服务，直连即可。
 - Siri 与搜索建议的接口（`guzzoni.apple.com`、`*.smoot.apple.com`）官方和 Apple Intelligence 列在一起，但不开 Apple Intelligence 时 Siri 也在用，国内直连可用，所以留在 [Apple](../apple/) 合集里。接入 ChatGPT 的功能走 OpenAI 的服务器，见 [OpenAI](../openai/) 规则。
-- `gspe1-ssl.ls.apple.com` 和 [Apple News](../apple-news/) 共用，以写在前面的规则为准，建议两者指向同一地区的节点。本规则已被 [Apple](../apple/) 合集包含，要写在 Apple 合集**之前**才会生效。中继主机托管在 Cloudflare、Fastly 上，没有 IP 规则。
+- `gspe1-ssl.ls.apple.com` 和 [Apple News](../apple-news/) 共用，以写在前面的规则为准，建议两者指向同一地区的节点。中继主机托管在 Cloudflare、Fastly 上，没有 IP 规则。
 
 ## 数据来源
 
