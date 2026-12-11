@@ -364,3 +364,54 @@ testflight,beta.apple.com  # Apple 系统测试版计划（Beta Software Program
 *,calendarserver.org  # Apple 开源项目官网
 *,foundationdb.org  # Apple 开源项目官网（下载在 GitHub）
 *,straightouttasomewhere.com  # 旧推广活动域名
+
+# Microsoft：用户决定不放进微软合集的子公司 / 游戏 / 独立平台（2026-12-11），以后单独做规则
+microsoft,linkedin.com  # LinkedIn，独立平台，用户决定不放进微软合集；不复查
+microsoft,licdn.com  # LinkedIn 的 CDN；不复查
+microsoft,linkedinmobileapp.com  # LinkedIn；不复查
+microsoft,bizographics.com  # LinkedIn 广告；不复查
+microsoft,slideshare.net  # LinkedIn 旗下 SlideShare（已出售）；不复查
+microsoft,slidesharecdn.com  # 同上；不复查
+microsoft,lynda.com  # LinkedIn Learning 旧品牌；不复查
+microsoft,video2brain.com  # 同上；不复查
+microsoft,halowaypoint.com  # Halo 游戏，微软游戏工作室，以后在「游戏」分类单独做；不复查
+microsoft,halocdn.com  # 同上；不复查
+microsoft,seaofthieves.com  # 微软游戏工作室；不复查
+microsoft,forzamotorsport.net  # 同上；不复查
+microsoft,ageofempires.com  # 同上；不复查
+microsoft,playfabapi.com  # PlayFab，很多第三方游戏共用的游戏后端；不复查
+microsoft,nuget.org  # .NET 包管理（独立生态，国内常用镜像，类似 GitHub 规则不收 npm）；不复查
+microsoft,nuance.com  # 子公司 Nuance，独立业务；不复查
+# Microsoft：Azure 客户共用的云服务 / CDN 域名，其下是各家客户自己的网站，不收整个域名（微软自用的具体主机单独收录）
+microsoft,azure.net  # 客户的 Key Vault、媒体服务等；不复查
+microsoft,azure-api.net  # 客户的 API 管理；不复查
+microsoft,azureedge.net  # Azure CDN 客户；不复查
+microsoft,azurefd.net  # Azure Front Door 客户；不复查
+microsoft,azurestaticapps.net  # 客户的静态网站；不复查
+microsoft,azurewebsites.net  # 客户的 App Service 网站；不复查
+microsoft,cloudapp.net  # 客户的云服务器；不复查
+microsoft,trafficmanager.net  # 客户的流量管理器；不复查
+microsoft,windows.net  # 客户的存储（blob.core.windows.net 等）；不复查
+microsoft,msecnd.net  # 旧 Azure CDN 客户（*.vo.msecnd.net）；不复查
+microsoft,b2clogin.com  # 客户的 Azure AD B2C 登录页；不复查
+microsoft,azure-dns.com  # Azure DNS 托管的客户域名服务器；不复查
+microsoft,azure-dns.net  # 同上；不复查
+microsoft,azure-dns.org  # 同上；不复查
+microsoft,azure-dns.info  # 同上；不复查
+microsoft,botframework.com  # 客户的聊天机器人；不复查
+# Microsoft：已出售的广告业务 Xandr（AppNexus）
+microsoft,adnxs.net  # 不复查
+microsoft,adnxs-simple.com  # 不复查
+microsoft,appnexus.com  # 不复查
+microsoft-copilot,copilot.ai  # CoPilot AI，另一家公司的销售工具，与微软无关；不复查
+microsoft-cn,azure-dns.cn  # 世纪互联 Azure DNS 托管的客户域名服务器；不复查
+microsoft-cn,azure-dns-1.cn  # 同上；不复查
+microsoft-cn,azure-dns-2.cn  # 同上；不复查
+microsoft-cn,azure-dns-3.cn  # 同上；不复查
+microsoft-cn,azure-dns-4.cn  # 同上；不复查
+microsoft-cn,azure-dns-5.cn  # 同上；不复查
+microsoft-cn,azure-dns-6.cn  # 同上；不复查
+microsoft-cn,azure-dns-7.cn  # 同上；不复查
+microsoft-cn,azure-dns-8.cn  # 同上；不复查
+microsoft-cn,azure-dns-9.cn  # 同上；不复查
+microsoft-cn,azure-dns-10.cn  # 同上；不复查

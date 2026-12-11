@@ -2261,6 +2261,587 @@
         "appstore",
         "applestore"
       ]
+    },
+    "microsoft": {
+      "sources": {
+        "acl4ssr": "Microsoft",
+        "ddg": "Microsoft Corporation"
+      },
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（microsoft，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/microsoft",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/microsoft",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(microsoft(\\.com|\\.net)?|live\\.(com|net)|msn\\.(com|net)|s-msn\\.com|microsoftstart\\.com|windows\\.com|windowsupdate\\.com|office(365)?\\.(com|net)|microsoft365\\.com|outlook\\.com|hotmail\\.com|onenote\\.(com|net)|sharepoint(online)?\\.com|onedrive\\.com|1drv\\.(com|ms)|skype(assets)?\\.(com|net)|lync\\.com|bing(j|apis|static)?\\.(com|net)|virtualearth\\.net|xbox(live|services|ab)?\\.(com|net)|gamepass\\.com|msauth(images)?\\.net|msftauth(images)?\\.net|microsoftonline(-p)?\\.(com|net)|msftidentity\\.com|msidentity\\.com|[a-z]-?msedge\\.net|msedge\\.net|[a-z]+-msedge\\.net|msocsp\\.com|msocdn\\.com|msftconnecttest\\.com|msftncsi\\.com|s-microsoft\\.com|s-msft\\.com|msft\\.net|visualstudio\\.com|vsassets\\.io|vscode(-cdn|-unpkg)?\\.(dev|net)|aka\\.ms|gfx\\.ms|sfx\\.ms|svc\\.ms|microsoftapp\\.net|microsoftedge\\.com|copilot\\.com|powerbi\\.com|powerapps\\.com|powerautomate\\.com|dynamics\\.com|microsofttranslator\\.com|aspnetcdn\\.com|dot\\.net|asp\\.net|appcenter\\.ms|exp-tas\\.com|onestore\\.ms|clarity\\.ms|aria\\.ms)$|^(portal|management|shell|ad)\\.azure\\.com$|(microsoft|msn|edge|office|bing|windows|xbox|widget|msedge)[a-z0-9-]*\\.(akamaized\\.net|azureedge\\.net|azurefd\\.net)$"
+        },
+        {
+          "title": "v2fly/domain-list-community（microsoft-dev，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/microsoft-dev",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/microsoft-dev",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(microsoft(\\.com|\\.net)?|live\\.(com|net)|msn\\.(com|net)|s-msn\\.com|microsoftstart\\.com|windows\\.com|windowsupdate\\.com|office(365)?\\.(com|net)|microsoft365\\.com|outlook\\.com|hotmail\\.com|onenote\\.(com|net)|sharepoint(online)?\\.com|onedrive\\.com|1drv\\.(com|ms)|skype(assets)?\\.(com|net)|lync\\.com|bing(j|apis|static)?\\.(com|net)|virtualearth\\.net|xbox(live|services|ab)?\\.(com|net)|gamepass\\.com|msauth(images)?\\.net|msftauth(images)?\\.net|microsoftonline(-p)?\\.(com|net)|msftidentity\\.com|msidentity\\.com|[a-z]-?msedge\\.net|msedge\\.net|[a-z]+-msedge\\.net|msocsp\\.com|msocdn\\.com|msftconnecttest\\.com|msftncsi\\.com|s-microsoft\\.com|s-msft\\.com|msft\\.net|visualstudio\\.com|vsassets\\.io|vscode(-cdn|-unpkg)?\\.(dev|net)|aka\\.ms|gfx\\.ms|sfx\\.ms|svc\\.ms|microsoftapp\\.net|microsoftedge\\.com|copilot\\.com|powerbi\\.com|powerapps\\.com|powerautomate\\.com|dynamics\\.com|microsofttranslator\\.com|aspnetcdn\\.com|dot\\.net|asp\\.net|appcenter\\.ms|exp-tas\\.com|onestore\\.ms|clarity\\.ms|aria\\.ms)$|^(portal|management|shell|ad)\\.azure\\.com$|(microsoft|msn|edge|office|bing|windows|xbox|widget|msedge)[a-z0-9-]*\\.(akamaized\\.net|azureedge\\.net|azurefd\\.net)$"
+        },
+        {
+          "title": "v2fly/domain-list-community（msn，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/msn",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/msn",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(microsoft(\\.com|\\.net)?|live\\.(com|net)|msn\\.(com|net)|s-msn\\.com|microsoftstart\\.com|windows\\.com|windowsupdate\\.com|office(365)?\\.(com|net)|microsoft365\\.com|outlook\\.com|hotmail\\.com|onenote\\.(com|net)|sharepoint(online)?\\.com|onedrive\\.com|1drv\\.(com|ms)|skype(assets)?\\.(com|net)|lync\\.com|bing(j|apis|static)?\\.(com|net)|virtualearth\\.net|xbox(live|services|ab)?\\.(com|net)|gamepass\\.com|msauth(images)?\\.net|msftauth(images)?\\.net|microsoftonline(-p)?\\.(com|net)|msftidentity\\.com|msidentity\\.com|[a-z]-?msedge\\.net|msedge\\.net|[a-z]+-msedge\\.net|msocsp\\.com|msocdn\\.com|msftconnecttest\\.com|msftncsi\\.com|s-microsoft\\.com|s-msft\\.com|msft\\.net|visualstudio\\.com|vsassets\\.io|vscode(-cdn|-unpkg)?\\.(dev|net)|aka\\.ms|gfx\\.ms|sfx\\.ms|svc\\.ms|microsoftapp\\.net|microsoftedge\\.com|copilot\\.com|powerbi\\.com|powerapps\\.com|powerautomate\\.com|dynamics\\.com|microsofttranslator\\.com|aspnetcdn\\.com|dot\\.net|asp\\.net|appcenter\\.ms|exp-tas\\.com|onestore\\.ms|clarity\\.ms|aria\\.ms)$|^(portal|management|shell|ad)\\.azure\\.com$|(microsoft|msn|edge|office|bing|windows|xbox|widget|msedge)[a-z0-9-]*\\.(akamaized\\.net|azureedge\\.net|azurefd\\.net)$"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（Microsoft）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Microsoft",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Microsoft/Microsoft.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(microsoft(\\.com|\\.net)?|live\\.(com|net)|msn\\.(com|net)|s-msn\\.com|microsoftstart\\.com|windows\\.com|windowsupdate\\.com|office(365)?\\.(com|net)|microsoft365\\.com|outlook\\.com|hotmail\\.com|onenote\\.(com|net)|sharepoint(online)?\\.com|onedrive\\.com|1drv\\.(com|ms)|skype(assets)?\\.(com|net)|lync\\.com|bing(j|apis|static)?\\.(com|net)|virtualearth\\.net|xbox(live|services|ab)?\\.(com|net)|gamepass\\.com|msauth(images)?\\.net|msftauth(images)?\\.net|microsoftonline(-p)?\\.(com|net)|msftidentity\\.com|msidentity\\.com|[a-z]-?msedge\\.net|msedge\\.net|[a-z]+-msedge\\.net|msocsp\\.com|msocdn\\.com|msftconnecttest\\.com|msftncsi\\.com|s-microsoft\\.com|s-msft\\.com|msft\\.net|visualstudio\\.com|vsassets\\.io|vscode(-cdn|-unpkg)?\\.(dev|net)|aka\\.ms|gfx\\.ms|sfx\\.ms|svc\\.ms|microsoftapp\\.net|microsoftedge\\.com|copilot\\.com|powerbi\\.com|powerapps\\.com|powerautomate\\.com|dynamics\\.com|microsofttranslator\\.com|aspnetcdn\\.com|dot\\.net|asp\\.net|appcenter\\.ms|exp-tas\\.com|onestore\\.ms|clarity\\.ms|aria\\.ms)$|^(portal|management|shell|ad)\\.azure\\.com$|(microsoft|msn|edge|office|bing|windows|xbox|widget|msedge)[a-z0-9-]*\\.(akamaized\\.net|azureedge\\.net|azurefd\\.net)$"
+        },
+        {
+          "title": "SukkaW/Surge（microsoft.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/microsoft.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/microsoft.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)(microsoft(\\.com|\\.net)?|live\\.(com|net)|msn\\.(com|net)|s-msn\\.com|microsoftstart\\.com|windows\\.com|windowsupdate\\.com|office(365)?\\.(com|net)|microsoft365\\.com|outlook\\.com|hotmail\\.com|onenote\\.(com|net)|sharepoint(online)?\\.com|onedrive\\.com|1drv\\.(com|ms)|skype(assets)?\\.(com|net)|lync\\.com|bing(j|apis|static)?\\.(com|net)|virtualearth\\.net|xbox(live|services|ab)?\\.(com|net)|gamepass\\.com|msauth(images)?\\.net|msftauth(images)?\\.net|microsoftonline(-p)?\\.(com|net)|msftidentity\\.com|msidentity\\.com|[a-z]-?msedge\\.net|msedge\\.net|[a-z]+-msedge\\.net|msocsp\\.com|msocdn\\.com|msftconnecttest\\.com|msftncsi\\.com|s-microsoft\\.com|s-msft\\.com|msft\\.net|visualstudio\\.com|vsassets\\.io|vscode(-cdn|-unpkg)?\\.(dev|net)|aka\\.ms|gfx\\.ms|sfx\\.ms|svc\\.ms|microsoftapp\\.net|microsoftedge\\.com|copilot\\.com|powerbi\\.com|powerapps\\.com|powerautomate\\.com|dynamics\\.com|microsofttranslator\\.com|aspnetcdn\\.com|dot\\.net|asp\\.net|appcenter\\.ms|exp-tas\\.com|onestore\\.ms|clarity\\.ms|aria\\.ms)$|^(portal|management|shell|ad)\\.azure\\.com$|(microsoft|msn|edge|office|bing|windows|xbox|widget|msedge)[a-z0-9-]*\\.(akamaized\\.net|azureedge\\.net|azurefd\\.net)$"
+        },
+        {
+          "title": "微软官方：Microsoft 365 端点接口（全球版）",
+          "page": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges",
+          "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(microsoft(\\.com|\\.net)?|live\\.(com|net)|msn\\.(com|net)|s-msn\\.com|microsoftstart\\.com|windows\\.com|windowsupdate\\.com|office(365)?\\.(com|net)|microsoft365\\.com|outlook\\.com|hotmail\\.com|onenote\\.(com|net)|sharepoint(online)?\\.com|onedrive\\.com|1drv\\.(com|ms)|skype(assets)?\\.(com|net)|lync\\.com|bing(j|apis|static)?\\.(com|net)|virtualearth\\.net|xbox(live|services|ab)?\\.(com|net)|gamepass\\.com|msauth(images)?\\.net|msftauth(images)?\\.net|microsoftonline(-p)?\\.(com|net)|msftidentity\\.com|msidentity\\.com|[a-z]-?msedge\\.net|msedge\\.net|[a-z]+-msedge\\.net|msocsp\\.com|msocdn\\.com|msftconnecttest\\.com|msftncsi\\.com|s-microsoft\\.com|s-msft\\.com|msft\\.net|visualstudio\\.com|vsassets\\.io|vscode(-cdn|-unpkg)?\\.(dev|net)|aka\\.ms|gfx\\.ms|sfx\\.ms|svc\\.ms|microsoftapp\\.net|microsoftedge\\.com|copilot\\.com|powerbi\\.com|powerapps\\.com|powerautomate\\.com|dynamics\\.com|microsofttranslator\\.com|aspnetcdn\\.com|dot\\.net|asp\\.net|appcenter\\.ms|exp-tas\\.com|onestore\\.ms|clarity\\.ms|aria\\.ms)$|^(portal|management|shell|ad)\\.azure\\.com$|(microsoft|msn|edge|office|bing|windows|xbox|widget|msedge)[a-z0-9-]*\\.(akamaized\\.net|azureedge\\.net|azurefd\\.net)$"
+        },
+        {
+          "title": "微软官方：Windows 11 非企业版连接端点",
+          "page": "https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions",
+          "url": "https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(microsoft(\\.com|\\.net)?|live\\.(com|net)|msn\\.(com|net)|s-msn\\.com|microsoftstart\\.com|windows\\.com|windowsupdate\\.com|office(365)?\\.(com|net)|microsoft365\\.com|outlook\\.com|hotmail\\.com|onenote\\.(com|net)|sharepoint(online)?\\.com|onedrive\\.com|1drv\\.(com|ms)|skype(assets)?\\.(com|net)|lync\\.com|bing(j|apis|static)?\\.(com|net)|virtualearth\\.net|xbox(live|services|ab)?\\.(com|net)|gamepass\\.com|msauth(images)?\\.net|msftauth(images)?\\.net|microsoftonline(-p)?\\.(com|net)|msftidentity\\.com|msidentity\\.com|[a-z]-?msedge\\.net|msedge\\.net|[a-z]+-msedge\\.net|msocsp\\.com|msocdn\\.com|msftconnecttest\\.com|msftncsi\\.com|s-microsoft\\.com|s-msft\\.com|msft\\.net|visualstudio\\.com|vsassets\\.io|vscode(-cdn|-unpkg)?\\.(dev|net)|aka\\.ms|gfx\\.ms|sfx\\.ms|svc\\.ms|microsoftapp\\.net|microsoftedge\\.com|copilot\\.com|powerbi\\.com|powerapps\\.com|powerautomate\\.com|dynamics\\.com|microsofttranslator\\.com|aspnetcdn\\.com|dot\\.net|asp\\.net|appcenter\\.ms|exp-tas\\.com|onestore\\.ms|clarity\\.ms|aria\\.ms)$|^(portal|management|shell|ad)\\.azure\\.com$|(microsoft|msn|edge|office|bing|windows|xbox|widget|msedge)[a-z0-9-]*\\.(akamaized\\.net|azureedge\\.net|azurefd\\.net)$"
+        },
+        {
+          "title": "SukkaW/Surge（cdn.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/domainset/cdn.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/domainset/cdn.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)(microsoft(\\.com|\\.net)?|live\\.(com|net)|msn\\.(com|net)|s-msn\\.com|microsoftstart\\.com|windows\\.com|windowsupdate\\.com|office(365)?\\.(com|net)|microsoft365\\.com|outlook\\.com|hotmail\\.com|onenote\\.(com|net)|sharepoint(online)?\\.com|onedrive\\.com|1drv\\.(com|ms)|skype(assets)?\\.(com|net)|lync\\.com|bing(j|apis|static)?\\.(com|net)|virtualearth\\.net|xbox(live|services|ab)?\\.(com|net)|gamepass\\.com|msauth(images)?\\.net|msftauth(images)?\\.net|microsoftonline(-p)?\\.(com|net)|msftidentity\\.com|msidentity\\.com|[a-z]-?msedge\\.net|msedge\\.net|[a-z]+-msedge\\.net|msocsp\\.com|msocdn\\.com|msftconnecttest\\.com|msftncsi\\.com|s-microsoft\\.com|s-msft\\.com|msft\\.net|visualstudio\\.com|vsassets\\.io|vscode(-cdn|-unpkg)?\\.(dev|net)|aka\\.ms|gfx\\.ms|sfx\\.ms|svc\\.ms|microsoftapp\\.net|microsoftedge\\.com|copilot\\.com|powerbi\\.com|powerapps\\.com|powerautomate\\.com|dynamics\\.com|microsofttranslator\\.com|aspnetcdn\\.com|dot\\.net|asp\\.net|appcenter\\.ms|exp-tas\\.com|onestore\\.ms|clarity\\.ms|aria\\.ms)$|^(portal|management|shell|ad)\\.azure\\.com$|(microsoft|msn|edge|office|bing|windows|xbox|widget|msedge)[a-z0-9-]*\\.(akamaized\\.net|azureedge\\.net|azurefd\\.net)$"
+        },
+        {
+          "title": "官方网页版（www.microsoft.com）",
+          "page": "https://www.microsoft.com/",
+          "url": "https://www.microsoft.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Microsoft Corporation"
+      ],
+      "brands": [
+        "microsoft",
+        "msft",
+        "windows",
+        "xbox",
+        "bing",
+        "office",
+        "outlook",
+        "hotmail",
+        "onedrive",
+        "skype",
+        "azure",
+        "msn",
+        "copilot"
+      ]
+    },
+    "microsoft-copilot": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（bing，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/bing",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/bing",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(copilot(-stg)?\\.com|copilot\\.microsoft\\.com|copilot\\.cloud\\.microsoft|copilotstudio\\.microsoft\\.com|securitycopilot\\.microsoft\\.com|designer\\.microsoft\\.com)$|^(sydney|[a-z0-9-]*edgeservices)\\.bing\\.com$|bingviz|^[a-z0-9-]*\\.?api\\.microsoftapp\\.net$|^copilot[a-z0-9-]*\\.blob\\.core\\.windows\\.net$"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（Copilot）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Copilot",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Copilot/Copilot.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(copilot(-stg)?\\.com|copilot\\.microsoft\\.com|copilot\\.cloud\\.microsoft|copilotstudio\\.microsoft\\.com|securitycopilot\\.microsoft\\.com|designer\\.microsoft\\.com)$|^(sydney|[a-z0-9-]*edgeservices)\\.bing\\.com$|bingviz|^[a-z0-9-]*\\.?api\\.microsoftapp\\.net$|^copilot[a-z0-9-]*\\.blob\\.core\\.windows\\.net$"
+        },
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(copilot(-stg)?\\.com|copilot\\.microsoft\\.com|copilot\\.cloud\\.microsoft|copilotstudio\\.microsoft\\.com|securitycopilot\\.microsoft\\.com|designer\\.microsoft\\.com)$|^(sydney|[a-z0-9-]*edgeservices)\\.bing\\.com$|bingviz|^[a-z0-9-]*\\.?api\\.microsoftapp\\.net$|^copilot[a-z0-9-]*\\.blob\\.core\\.windows\\.net$"
+        },
+        {
+          "title": "VPSDance/ai-proxy-rules（copilot）",
+          "page": "https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/copilot.list",
+          "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/HEAD/rules/surge/copilot.list",
+          "format": "text",
+          "family": "vpsdance",
+          "match": "(^|\\.)(copilot(-stg)?\\.com|copilot\\.microsoft\\.com|copilot\\.cloud\\.microsoft|copilotstudio\\.microsoft\\.com|securitycopilot\\.microsoft\\.com|designer\\.microsoft\\.com)$|^(sydney|[a-z0-9-]*edgeservices)\\.bing\\.com$|bingviz|^[a-z0-9-]*\\.?api\\.microsoftapp\\.net$|^copilot[a-z0-9-]*\\.blob\\.core\\.windows\\.net$"
+        },
+        {
+          "title": "微软官方：Microsoft 365 端点接口（全球版）",
+          "page": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges",
+          "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(copilot(-stg)?\\.com|copilot\\.microsoft\\.com|copilot\\.cloud\\.microsoft|copilotstudio\\.microsoft\\.com|securitycopilot\\.microsoft\\.com|designer\\.microsoft\\.com)$|^(sydney|[a-z0-9-]*edgeservices)\\.bing\\.com$|bingviz|^[a-z0-9-]*\\.?api\\.microsoftapp\\.net$|^copilot[a-z0-9-]*\\.blob\\.core\\.windows\\.net$"
+        },
+        {
+          "title": "官方网页版（copilot.microsoft.com）",
+          "page": "https://copilot.microsoft.com/",
+          "url": "https://copilot.microsoft.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Microsoft Corporation"
+      ],
+      "brands": [
+        "microsoft",
+        "msft",
+        "windows",
+        "xbox",
+        "bing",
+        "office",
+        "outlook",
+        "hotmail",
+        "onedrive",
+        "skype",
+        "azure",
+        "msn",
+        "copilot"
+      ]
+    },
+    "bing": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（bing，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/bing",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/bing",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(bing(j|apis|static|visualsearch|parachute|apistatistics|sandbox)?\\.(com|net)|bing|virtualearth\\.net)$"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（Bing）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Bing",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Bing/Bing.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(bing(j|apis|static|visualsearch|parachute|apistatistics|sandbox)?\\.(com|net)|bing|virtualearth\\.net)$"
+        },
+        {
+          "title": "微软官方：Windows 11 非企业版连接端点",
+          "page": "https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions",
+          "url": "https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(bing(j|apis|static|visualsearch|parachute|apistatistics|sandbox)?\\.(com|net)|bing|virtualearth\\.net)$"
+        },
+        {
+          "title": "felixonmars/dnsmasq-china-list（accelerated-domains）",
+          "page": "https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf",
+          "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
+          "format": "text",
+          "family": "felixonmars",
+          "match": "(^|\\.)(bing(j|apis|static|visualsearch|parachute|apistatistics|sandbox)?\\.(com|net)|bing|virtualearth\\.net)$"
+        },
+        {
+          "title": "SukkaW/Surge（cdn.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/domainset/cdn.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/domainset/cdn.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)(bing(j|apis|static|visualsearch|parachute|apistatistics|sandbox)?\\.(com|net)|bing|virtualearth\\.net)$"
+        },
+        {
+          "title": "官方网页版（www.bing.com）",
+          "page": "https://www.bing.com/",
+          "url": "https://www.bing.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Microsoft Corporation"
+      ],
+      "brands": [
+        "microsoft",
+        "msft",
+        "windows",
+        "xbox",
+        "bing",
+        "office",
+        "outlook",
+        "hotmail",
+        "onedrive",
+        "skype",
+        "azure",
+        "msn",
+        "copilot"
+      ]
+    },
+    "microsoft-cn": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（microsoft，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/microsoft",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/microsoft",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(cn\\.bing\\.(com|net)|bing\\.com\\.cn|cncc\\.bingj\\.com|ditu\\.live\\.com|[a-z0-9-]*(azure|chinacloud|microsoft|msft|msauth|msidentity|msappproxy|office|outlook|sharepoint|onmschina|o365|power|pbiwebcontent|dynamics|xbox|msn|sovcloud|21v|aadrm|b2clogin|azk8s|hdinsight|lync|msra)[a-z0-9-]*\\.(cn|com\\.cn|net\\.cn))$|^[a-z0-9.-]*\\.partner\\.microsoftonline\\.cdnsvc\\.com$"
+        },
+        {
+          "title": "v2fly/domain-list-community（azure，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/azure",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/azure",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(cn\\.bing\\.(com|net)|bing\\.com\\.cn|cncc\\.bingj\\.com|ditu\\.live\\.com|[a-z0-9-]*(azure|chinacloud|microsoft|msft|msauth|msidentity|msappproxy|office|outlook|sharepoint|onmschina|o365|power|pbiwebcontent|dynamics|xbox|msn|sovcloud|21v|aadrm|b2clogin|azk8s|hdinsight|lync|msra)[a-z0-9-]*\\.(cn|com\\.cn|net\\.cn))$|^[a-z0-9.-]*\\.partner\\.microsoftonline\\.cdnsvc\\.com$"
+        },
+        {
+          "title": "v2fly/domain-list-community（bing，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/bing",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/bing",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(cn\\.bing\\.(com|net)|bing\\.com\\.cn|cncc\\.bingj\\.com|ditu\\.live\\.com|[a-z0-9-]*(azure|chinacloud|microsoft|msft|msauth|msidentity|msappproxy|office|outlook|sharepoint|onmschina|o365|power|pbiwebcontent|dynamics|xbox|msn|sovcloud|21v|aadrm|b2clogin|azk8s|hdinsight|lync|msra)[a-z0-9-]*\\.(cn|com\\.cn|net\\.cn))$|^[a-z0-9.-]*\\.partner\\.microsoftonline\\.cdnsvc\\.com$"
+        },
+        {
+          "title": "v2fly/domain-list-community（msn，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/msn",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/msn",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(cn\\.bing\\.(com|net)|bing\\.com\\.cn|cncc\\.bingj\\.com|ditu\\.live\\.com|[a-z0-9-]*(azure|chinacloud|microsoft|msft|msauth|msidentity|msappproxy|office|outlook|sharepoint|onmschina|o365|power|pbiwebcontent|dynamics|xbox|msn|sovcloud|21v|aadrm|b2clogin|azk8s|hdinsight|lync|msra)[a-z0-9-]*\\.(cn|com\\.cn|net\\.cn))$|^[a-z0-9.-]*\\.partner\\.microsoftonline\\.cdnsvc\\.com$"
+        },
+        {
+          "title": "v2fly/domain-list-community（xbox，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/xbox",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/xbox",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(cn\\.bing\\.(com|net)|bing\\.com\\.cn|cncc\\.bingj\\.com|ditu\\.live\\.com|[a-z0-9-]*(azure|chinacloud|microsoft|msft|msauth|msidentity|msappproxy|office|outlook|sharepoint|onmschina|o365|power|pbiwebcontent|dynamics|xbox|msn|sovcloud|21v|aadrm|b2clogin|azk8s|hdinsight|lync|msra)[a-z0-9-]*\\.(cn|com\\.cn|net\\.cn))$|^[a-z0-9.-]*\\.partner\\.microsoftonline\\.cdnsvc\\.com$"
+        },
+        {
+          "title": "v2fly/domain-list-community（microsoft-dev，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/microsoft-dev",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/microsoft-dev",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(cn\\.bing\\.(com|net)|bing\\.com\\.cn|cncc\\.bingj\\.com|ditu\\.live\\.com|[a-z0-9-]*(azure|chinacloud|microsoft|msft|msauth|msidentity|msappproxy|office|outlook|sharepoint|onmschina|o365|power|pbiwebcontent|dynamics|xbox|msn|sovcloud|21v|aadrm|b2clogin|azk8s|hdinsight|lync|msra)[a-z0-9-]*\\.(cn|com\\.cn|net\\.cn))$|^[a-z0-9.-]*\\.partner\\.microsoftonline\\.cdnsvc\\.com$"
+        },
+        {
+          "title": "微软官方：Microsoft 365 端点接口（世纪互联版）",
+          "page": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges-21vianet",
+          "url": "https://endpoints.office.com/endpoints/China?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(cn\\.bing\\.(com|net)|bing\\.com\\.cn|cncc\\.bingj\\.com|ditu\\.live\\.com|[a-z0-9-]*(azure|chinacloud|microsoft|msft|msauth|msidentity|msappproxy|office|outlook|sharepoint|onmschina|o365|power|pbiwebcontent|dynamics|xbox|msn|sovcloud|21v|aadrm|b2clogin|azk8s|hdinsight|lync|msra)[a-z0-9-]*\\.(cn|com\\.cn|net\\.cn))$|^[a-z0-9.-]*\\.partner\\.microsoftonline\\.cdnsvc\\.com$"
+        },
+        {
+          "title": "felixonmars/dnsmasq-china-list（accelerated-domains）",
+          "page": "https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf",
+          "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
+          "format": "text",
+          "family": "felixonmars",
+          "match": "(^|\\.)(cn\\.bing\\.(com|net)|bing\\.com\\.cn|cncc\\.bingj\\.com|ditu\\.live\\.com|[a-z0-9-]*(azure|chinacloud|microsoft|msft|msauth|msidentity|msappproxy|office|outlook|sharepoint|onmschina|o365|power|pbiwebcontent|dynamics|xbox|msn|sovcloud|21v|aadrm|b2clogin|azk8s|hdinsight|lync|msra)[a-z0-9-]*\\.(cn|com\\.cn|net\\.cn))$|^[a-z0-9.-]*\\.partner\\.microsoftonline\\.cdnsvc\\.com$"
+        }
+      ],
+      "owner": [
+        "Microsoft Corporation"
+      ],
+      "brands": [
+        "microsoft",
+        "msft",
+        "windows",
+        "xbox",
+        "bing",
+        "office",
+        "outlook",
+        "hotmail",
+        "onedrive",
+        "skype",
+        "azure",
+        "msn",
+        "copilot"
+      ]
+    },
+    "windows-update": {
+      "extra": [
+        {
+          "title": "微软官方：Windows 11 非企业版连接端点",
+          "page": "https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions",
+          "url": "https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(windowsupdate\\.com|update\\.microsoft\\.com|delivery\\.mp\\.microsoft\\.com|do\\.dsp\\.mp\\.microsoft\\.com|downloads?\\.prss\\.microsoft\\.com|download\\.microsoft\\.com|download\\.visualstudio\\.microsoft\\.com|officecdn\\.microsoft\\.com|c2r\\.ts\\.cdn\\.office\\.net|definitionupdates\\.microsoft\\.com|storeedge\\.microsoft\\.com|sdx\\.microsoft\\.com|emdl\\.ws\\.microsoft\\.com)$|^(assets|dlassets|d|xvcf)[0-9a-z-]*\\.xboxlive\\.com$|^officecdn-microsoft-com\\.akamaized\\.net$"
+        },
+        {
+          "title": "微软官方：Delivery Optimization 端点",
+          "page": "https://learn.microsoft.com/en-us/windows/deployment/do/delivery-optimization-endpoints",
+          "url": "https://learn.microsoft.com/en-us/windows/deployment/do/delivery-optimization-endpoints",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(windowsupdate\\.com|update\\.microsoft\\.com|delivery\\.mp\\.microsoft\\.com|do\\.dsp\\.mp\\.microsoft\\.com|downloads?\\.prss\\.microsoft\\.com|download\\.microsoft\\.com|download\\.visualstudio\\.microsoft\\.com|officecdn\\.microsoft\\.com|c2r\\.ts\\.cdn\\.office\\.net|definitionupdates\\.microsoft\\.com|storeedge\\.microsoft\\.com|sdx\\.microsoft\\.com|emdl\\.ws\\.microsoft\\.com)$|^(assets|dlassets|d|xvcf)[0-9a-z-]*\\.xboxlive\\.com$|^officecdn-microsoft-com\\.akamaized\\.net$"
+        },
+        {
+          "title": "微软官方：Microsoft 365 端点接口（全球版）",
+          "page": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges",
+          "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(windowsupdate\\.com|update\\.microsoft\\.com|delivery\\.mp\\.microsoft\\.com|do\\.dsp\\.mp\\.microsoft\\.com|downloads?\\.prss\\.microsoft\\.com|download\\.microsoft\\.com|download\\.visualstudio\\.microsoft\\.com|officecdn\\.microsoft\\.com|c2r\\.ts\\.cdn\\.office\\.net|definitionupdates\\.microsoft\\.com|storeedge\\.microsoft\\.com|sdx\\.microsoft\\.com|emdl\\.ws\\.microsoft\\.com)$|^(assets|dlassets|d|xvcf)[0-9a-z-]*\\.xboxlive\\.com$|^officecdn-microsoft-com\\.akamaized\\.net$"
+        },
+        {
+          "title": "felixonmars/dnsmasq-china-list（accelerated-domains）",
+          "page": "https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf",
+          "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
+          "format": "text",
+          "family": "felixonmars",
+          "match": "(^|\\.)(windowsupdate\\.com|update\\.microsoft\\.com|delivery\\.mp\\.microsoft\\.com|do\\.dsp\\.mp\\.microsoft\\.com|downloads?\\.prss\\.microsoft\\.com|download\\.microsoft\\.com|download\\.visualstudio\\.microsoft\\.com|officecdn\\.microsoft\\.com|c2r\\.ts\\.cdn\\.office\\.net|definitionupdates\\.microsoft\\.com|storeedge\\.microsoft\\.com|sdx\\.microsoft\\.com|emdl\\.ws\\.microsoft\\.com)$|^(assets|dlassets|d|xvcf)[0-9a-z-]*\\.xboxlive\\.com$|^officecdn-microsoft-com\\.akamaized\\.net$"
+        },
+        {
+          "title": "v2fly/domain-list-community（microsoft，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/microsoft",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/microsoft",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(windowsupdate\\.com|update\\.microsoft\\.com|delivery\\.mp\\.microsoft\\.com|do\\.dsp\\.mp\\.microsoft\\.com|downloads?\\.prss\\.microsoft\\.com|download\\.microsoft\\.com|download\\.visualstudio\\.microsoft\\.com|officecdn\\.microsoft\\.com|c2r\\.ts\\.cdn\\.office\\.net|definitionupdates\\.microsoft\\.com|storeedge\\.microsoft\\.com|sdx\\.microsoft\\.com|emdl\\.ws\\.microsoft\\.com)$|^(assets|dlassets|d|xvcf)[0-9a-z-]*\\.xboxlive\\.com$|^officecdn-microsoft-com\\.akamaized\\.net$"
+        },
+        {
+          "title": "v2fly/domain-list-community（microsoft-dev，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/microsoft-dev",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/microsoft-dev",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(windowsupdate\\.com|update\\.microsoft\\.com|delivery\\.mp\\.microsoft\\.com|do\\.dsp\\.mp\\.microsoft\\.com|downloads?\\.prss\\.microsoft\\.com|download\\.microsoft\\.com|download\\.visualstudio\\.microsoft\\.com|officecdn\\.microsoft\\.com|c2r\\.ts\\.cdn\\.office\\.net|definitionupdates\\.microsoft\\.com|storeedge\\.microsoft\\.com|sdx\\.microsoft\\.com|emdl\\.ws\\.microsoft\\.com)$|^(assets|dlassets|d|xvcf)[0-9a-z-]*\\.xboxlive\\.com$|^officecdn-microsoft-com\\.akamaized\\.net$"
+        },
+        {
+          "title": "SukkaW/Surge（cdn.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/domainset/cdn.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/domainset/cdn.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)(windowsupdate\\.com|update\\.microsoft\\.com|delivery\\.mp\\.microsoft\\.com|do\\.dsp\\.mp\\.microsoft\\.com|downloads?\\.prss\\.microsoft\\.com|download\\.microsoft\\.com|download\\.visualstudio\\.microsoft\\.com|officecdn\\.microsoft\\.com|c2r\\.ts\\.cdn\\.office\\.net|definitionupdates\\.microsoft\\.com|storeedge\\.microsoft\\.com|sdx\\.microsoft\\.com|emdl\\.ws\\.microsoft\\.com)$|^(assets|dlassets|d|xvcf)[0-9a-z-]*\\.xboxlive\\.com$|^officecdn-microsoft-com\\.akamaized\\.net$"
+        }
+      ],
+      "owner": [
+        "Microsoft Corporation"
+      ],
+      "brands": [
+        "microsoft",
+        "msft",
+        "windows",
+        "xbox",
+        "bing",
+        "office",
+        "outlook",
+        "hotmail",
+        "onedrive",
+        "skype",
+        "azure",
+        "msn",
+        "copilot"
+      ]
+    },
+    "microsoft-365": {
+      "sources": {
+        "blackmatrix7": "Teams"
+      },
+      "extra": [
+        {
+          "title": "微软官方：Microsoft 365 端点接口（全球版）",
+          "page": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges",
+          "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(cloud\\.microsoft|static\\.microsoft|usercontent\\.microsoft|microsoft365\\.com|office(365)?\\.(com|net)|officeapps\\.live\\.com|office\\.live\\.com|msocdn\\.com|o365weve\\.com|outlook\\.(com|live\\.com)|hotmail\\.com|outlookmobile\\.com|acompli\\.(com|net)|onenote\\.(com|net)|teams\\.(microsoft|live)\\.com|teams\\.cdn\\.live\\.net|lync\\.com|skype(assets)?\\.(com|net)|sfbassets\\.com|trouter\\.io|sharepoint(online)?\\.com|svc\\.ms|sharept\\.ms|onmicrosoft\\.com|loop\\.microsoft\\.com|sway(-cdn|-extensions)?\\.com|to-do\\.microsoft\\.com|whiteboard\\.ms|yammer(usercontent)?\\.com|assets-yammer\\.com)$"
+        },
+        {
+          "title": "微软官方：Windows 11 非企业版连接端点",
+          "page": "https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions",
+          "url": "https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(cloud\\.microsoft|static\\.microsoft|usercontent\\.microsoft|microsoft365\\.com|office(365)?\\.(com|net)|officeapps\\.live\\.com|office\\.live\\.com|msocdn\\.com|o365weve\\.com|outlook\\.(com|live\\.com)|hotmail\\.com|outlookmobile\\.com|acompli\\.(com|net)|onenote\\.(com|net)|teams\\.(microsoft|live)\\.com|teams\\.cdn\\.live\\.net|lync\\.com|skype(assets)?\\.(com|net)|sfbassets\\.com|trouter\\.io|sharepoint(online)?\\.com|svc\\.ms|sharept\\.ms|onmicrosoft\\.com|loop\\.microsoft\\.com|sway(-cdn|-extensions)?\\.com|to-do\\.microsoft\\.com|whiteboard\\.ms|yammer(usercontent)?\\.com|assets-yammer\\.com)$"
+        },
+        {
+          "title": "v2fly/domain-list-community（microsoft，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/microsoft",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/microsoft",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(cloud\\.microsoft|static\\.microsoft|usercontent\\.microsoft|microsoft365\\.com|office(365)?\\.(com|net)|officeapps\\.live\\.com|office\\.live\\.com|msocdn\\.com|o365weve\\.com|outlook\\.(com|live\\.com)|hotmail\\.com|outlookmobile\\.com|acompli\\.(com|net)|onenote\\.(com|net)|teams\\.(microsoft|live)\\.com|teams\\.cdn\\.live\\.net|lync\\.com|skype(assets)?\\.(com|net)|sfbassets\\.com|trouter\\.io|sharepoint(online)?\\.com|svc\\.ms|sharept\\.ms|onmicrosoft\\.com|loop\\.microsoft\\.com|sway(-cdn|-extensions)?\\.com|to-do\\.microsoft\\.com|whiteboard\\.ms|yammer(usercontent)?\\.com|assets-yammer\\.com)$"
+        },
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(cloud\\.microsoft|static\\.microsoft|usercontent\\.microsoft|microsoft365\\.com|office(365)?\\.(com|net)|officeapps\\.live\\.com|office\\.live\\.com|msocdn\\.com|o365weve\\.com|outlook\\.(com|live\\.com)|hotmail\\.com|outlookmobile\\.com|acompli\\.(com|net)|onenote\\.(com|net)|teams\\.(microsoft|live)\\.com|teams\\.cdn\\.live\\.net|lync\\.com|skype(assets)?\\.(com|net)|sfbassets\\.com|trouter\\.io|sharepoint(online)?\\.com|svc\\.ms|sharept\\.ms|onmicrosoft\\.com|loop\\.microsoft\\.com|sway(-cdn|-extensions)?\\.com|to-do\\.microsoft\\.com|whiteboard\\.ms|yammer(usercontent)?\\.com|assets-yammer\\.com)$"
+        },
+        {
+          "title": "SukkaW/Surge（microsoft.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/microsoft.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/microsoft.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)(cloud\\.microsoft|static\\.microsoft|usercontent\\.microsoft|microsoft365\\.com|office(365)?\\.(com|net)|officeapps\\.live\\.com|office\\.live\\.com|msocdn\\.com|o365weve\\.com|outlook\\.(com|live\\.com)|hotmail\\.com|outlookmobile\\.com|acompli\\.(com|net)|onenote\\.(com|net)|teams\\.(microsoft|live)\\.com|teams\\.cdn\\.live\\.net|lync\\.com|skype(assets)?\\.(com|net)|sfbassets\\.com|trouter\\.io|sharepoint(online)?\\.com|svc\\.ms|sharept\\.ms|onmicrosoft\\.com|loop\\.microsoft\\.com|sway(-cdn|-extensions)?\\.com|to-do\\.microsoft\\.com|whiteboard\\.ms|yammer(usercontent)?\\.com|assets-yammer\\.com)$"
+        },
+        {
+          "title": "官方网页版（outlook.live.com）",
+          "page": "https://outlook.live.com/",
+          "url": "https://outlook.live.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Microsoft Corporation"
+      ],
+      "brands": [
+        "microsoft",
+        "msft",
+        "windows",
+        "xbox",
+        "bing",
+        "office",
+        "outlook",
+        "hotmail",
+        "onedrive",
+        "skype",
+        "azure",
+        "msn",
+        "copilot"
+      ]
+    },
+    "onedrive": {
+      "sources": {
+        "blackmatrix7": "OneDrive"
+      },
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（onedrive，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/onedrive",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/onedrive",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(onedrive\\.(com|live\\.com)|1drv\\.(com|ms)|storage\\.live\\.com|livefilestore\\.com|microsoftpersonalcontent\\.com|policies\\.live\\.net|skyapi\\.live\\.net)$|^oneclient\\.sfx\\.ms$"
+        },
+        {
+          "title": "微软官方：Windows 11 非企业版连接端点",
+          "page": "https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions",
+          "url": "https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(onedrive\\.(com|live\\.com)|1drv\\.(com|ms)|storage\\.live\\.com|livefilestore\\.com|microsoftpersonalcontent\\.com|policies\\.live\\.net|skyapi\\.live\\.net)$|^oneclient\\.sfx\\.ms$"
+        },
+        {
+          "title": "微软官方：Microsoft 365 端点接口（全球版）",
+          "page": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges",
+          "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(onedrive\\.(com|live\\.com)|1drv\\.(com|ms)|storage\\.live\\.com|livefilestore\\.com|microsoftpersonalcontent\\.com|policies\\.live\\.net|skyapi\\.live\\.net)$|^oneclient\\.sfx\\.ms$"
+        }
+      ],
+      "owner": [
+        "Microsoft Corporation"
+      ],
+      "brands": [
+        "microsoft",
+        "msft",
+        "windows",
+        "xbox",
+        "bing",
+        "office",
+        "outlook",
+        "hotmail",
+        "onedrive",
+        "skype",
+        "azure",
+        "msn",
+        "copilot"
+      ]
+    },
+    "xbox": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（xbox，只取功能性域名）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/xbox",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/xbox",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(xbox(live|services|ab|gamepass|playanywhere)?\\.(com|net)|xbox|gamepass\\.com|xbx\\.lv)$|^xbox[a-z0-9.-]*\\.(microsoft|windows)\\.com$"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（Xbox）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Xbox",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Xbox/Xbox.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(xbox(live|services|ab|gamepass|playanywhere)?\\.(com|net)|xbox|gamepass\\.com|xbx\\.lv)$|^xbox[a-z0-9.-]*\\.(microsoft|windows)\\.com$"
+        },
+        {
+          "title": "AdGuard 屏蔽服务列表",
+          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
+          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(xbox(live|services|ab|gamepass|playanywhere)?\\.(com|net)|xbox|gamepass\\.com|xbx\\.lv)$|^xbox[a-z0-9.-]*\\.(microsoft|windows)\\.com$"
+        },
+        {
+          "title": "微软官方：Windows 11 非企业版连接端点",
+          "page": "https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions",
+          "url": "https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions",
+          "format": "text",
+          "family": "microsoft-official",
+          "match": "(^|\\.)(xbox(live|services|ab|gamepass|playanywhere)?\\.(com|net)|xbox|gamepass\\.com|xbx\\.lv)$|^xbox[a-z0-9.-]*\\.(microsoft|windows)\\.com$"
+        },
+        {
+          "title": "官方网页版（www.xbox.com）",
+          "page": "https://www.xbox.com/",
+          "url": "https://www.xbox.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "Microsoft Corporation"
+      ],
+      "brands": [
+        "microsoft",
+        "msft",
+        "windows",
+        "xbox",
+        "bing",
+        "office",
+        "outlook",
+        "hotmail",
+        "onedrive",
+        "skype",
+        "azure",
+        "msn",
+        "copilot"
+      ]
     }
   }
 }

@@ -1,0 +1,111 @@
+# 微软中国
+@name: 微软中国
+@category: 其他
+@desc: 只在中国大陆使用的微软服务：必应国内版（含必应地图、必应词典），世纪互联运营的 Azure、Microsoft 365（Outlook、SharePoint、Teams）、Power BI、Dynamics 365，以及微软中国官网、商城、MSN 中国与 Xbox 国行
+@url: https://cn.bing.com
+@policy: DIRECT
+@explored: 2026-12-11
+@note: **必须直连**：这些服务的服务器在中国大陆，走代理反而慢，世纪互联的 Azure、Microsoft 365 还可能拒绝境外 IP。
+@note: **要写在 [必应](../bing/) 规则之前**：必应国内版 `cn.bing.com` 也在 `bing.com` 下，写在前面才能让国内版直连、国际版走代理。本规则已被 [Microsoft](../microsoft/) 合集包含，只用合集（设直连）时不需要单独写；用了必应规则时，要把本规则单独写在必应之前。
+@note: 不收世纪互联 Azure 上客户自己的 CDN 主机（`azchcdn*.com`、`mschcdn.com` 等，相当于其他网站在用的 CDN）。
+@source: 官方：微软 [由世纪互联运营的 Microsoft 365 端点](https://endpoints.office.com/endpoints/China?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7)（官方端点接口）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/microsoft)（`microsoft`、`azure`、`bing`、`msn`、`xbox` 等文件里带 `@cn` 的条目）
+@source: 国内节点：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf)
+
+# 必应国内版
+domain,cn.bing.com
+suffix,cn.bing.net
+suffix,bing.com.cn
+domain,cncc.bingj.com
+domain,bj1.api.bing.com
+domain,ditu.live.com
+suffix,engkoo.com
+# 世纪互联 Azure
+suffix,azure.cn
+suffix,windowsazure.cn
+suffix,chinacloudapi.cn
+suffix,chinacloudapp.cn
+suffix,chinacloudsites.cn
+suffix,azure-mobile.cn
+suffix,chinacloud-mobile.cn
+suffix,azure-api.cn
+suffix,azure-apihub.cn
+suffix,azure-automation.cn
+suffix,azure-devices.cn
+suffix,azure-devices-provisioning.cn
+suffix,azurecr.cn
+suffix,azk8s.cn
+suffix,azurehdinsight.cn
+suffix,hdinsightservices.cn
+suffix,azureiotsuite.cn
+suffix,azurerms.cn
+suffix,appserviceenvironment.cn
+suffix,trafficmanager.cn
+suffix,b2clogin.cn
+suffix,msidentity.cn
+suffix,msappproxy.cn
+suffix,aadrm.cn
+suffix,windowsazurestatus.cn
+suffix,microsoftazurestatus.cn
+suffix,azure-connectedvehicles.cn
+suffix,azure-connectedvehicles-stage.cn
+suffix,azurecr-test.cn
+suffix,azuremresolver.cn
+suffix,azureprivatedns.cn
+suffix,azuresandbox.cn
+suffix,management-azure-devices.cn
+suffix,management-azure-devices-provisioning.cn
+suffix,mgmt-azure-api.cn
+suffix,microsoftmetrics.cn
+suffix,msftcloudes.cn
+suffix,21vbluecloud.com
+suffix,21vbluecloud.net
+suffix,sovcloud.cn
+suffix,sovcloud-static.cn
+suffix,sovcloud-usercontent.cn
+suffix,sovcloud-mx.cn
+# 世纪互联 Microsoft 365 与登录
+suffix,outlook.cn
+suffix,sharepoint.cn
+suffix,office365.cn
+suffix,office365-net.cn
+suffix,officewebapps.cn
+suffix,onmschina.cn
+suffix,o365cn.com
+suffix,o365files.cn
+suffix,lync.cn
+suffix,microsoftonline.cn
+suffix,microsoftonline-p.cn
+suffix,microsoftonline-i.cn
+suffix,microsoftonline-m.cn
+suffix,microsoftonline-m-i.cn
+suffix,microsoftonline-p-i.cn
+suffix,microsoftonline-p.net.cn
+suffix,microsoftonline-p-i.net.cn
+suffix,microsoftonline-m.net.cn
+suffix,microsoftonline-m-i.net.cn
+suffix,msauth.cn
+suffix,msauthimages.cn
+suffix,msftauth.cn
+suffix,msftauthimages.cn
+suffix,auth.microsoft.cn
+domain,portal.partner.microsoftonline.cdnsvc.com
+# 世纪互联 Power BI、Power Apps、Dynamics 365
+suffix,powerbi.cn
+suffix,pbiwebcontent.cn
+suffix,powerapps.cn
+suffix,powerappsportals.cn
+suffix,powerautomate.cn
+suffix,dynamics.cn
+# 微软中国官网、商城、MSN 中国、Xbox 国行、微软亚洲研究院等
+suffix,microsoftstore.com.cn
+suffix,msn.cn
+suffix,microsoftnews.cn
+suffix,xboxlive.cn
+suffix,msra.cn
+suffix,officeplus.cn
+suffix,microsoft-smb.cn
+suffix,microsofttranslator-int.cn
+suffix,mspil.cn
+suffix,microsoftreactor.cn
+suffix,microsoftreactor.com.cn

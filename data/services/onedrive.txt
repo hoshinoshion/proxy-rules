@@ -1,0 +1,27 @@
+# OneDrive
+@name: OneDrive
+@category: 其他
+@desc: OneDrive 个人版：网页版、Windows / Mac / 手机客户端的同步与上传下载、分享链接（1drv.ms）、照片
+@url: https://onedrive.live.com
+@explored: 2026-12-11
+@note: **看情况**：OneDrive 个人版在中国大陆直连时好时坏，分享链接 `1drv.ms`、`onedrive.live.com` 时常被 DNS 污染或连不上。直连正常就不用写本规则；打不开或同步很慢时把本规则写在 [Microsoft](../microsoft/) 合集之前，指向代理。本规则已被 Microsoft 合集包含。
+@note: **OneDrive 商业版**（公司或学校账号，`*-my.sharepoint.com`）在 [Microsoft 365](../microsoft-365/) 规则里；世纪互联运营的中国版在 [微软中国](../microsoft-cn/) 规则里。登录用的 `login.live.com` 在 Microsoft 合集里。
+@note: 不收 v2fly 里只做跳转的品牌保护域名（`onedrive.co.uk`、`onedrive.eu` 等）。没有单独的 IP 规则：OneDrive 个人版用微软共用的网段。
+@source: 官方：[Windows 11 非企业版连接端点](https://learn.microsoft.com/windows/privacy/windows-11-endpoints-non-enterprise-editions)（「OneDrive」一节）、[Microsoft 365 端点](https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7)（SharePoint 一项里的 OneDrive 客户端主机）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/onedrive)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/OneDrive)（交叉核对）
+
+# 网页版、分享链接
+suffix,onedrive.com
+suffix,onedrive.live.com
+suffix,1drv.com
+suffix,1drv.ms
+# 文件存储与照片
+suffix,storage.live.com
+suffix,livefilestore.com
+suffix,microsoftpersonalcontent.com
+# 客户端同步、策略与更新
+domain,skyapi.live.net
+suffix,policies.live.net
+domain,oneclient.sfx.ms
+domain,g.live.com

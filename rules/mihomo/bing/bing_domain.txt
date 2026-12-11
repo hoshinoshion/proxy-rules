@@ -1,0 +1,15 @@
+# NAME: 必应
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 11
+# TOTAL: 11
++.bing.com
++.bing.net
++.bing
++.bingj.com
++.bingstatic.com
++.bingapis.com
++.bingvisualsearch.com
++.bingparachute.com
++.bingapistatistics.com
++.bingsandbox.com
++.virtualearth.net

@@ -13,9 +13,9 @@
 - **流媒体**：Netflix、Disney+、Hulu（美国）、Hulu（日本）、HBO Max、Prime Video、Apple TV、YouTube、DMM、ViuTV、Viu、巴哈姆特（动画疯）、哔哩哔哩、哔哩哔哩国际（BStation）、斗鱼、虎牙
 - **音乐**：Spotify、Apple Music、Apple Podcasts、Qobuz
 - **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Muse、Quest、Telegram、Discord、X（Twitter）、TikTok、抖音
-- **AI**：OpenAI、Anthropic、Google AI、xAI（含 Grok Build，原 Cursor）、Perplexity、OpenRouter、GitHub Copilot、Apple Intelligence
-- **游戏**：蔚蓝档案 日服、蔚蓝档案 国际服
-- **其他**：Google（合集，含 YouTube、Google AI）、GitHub（合集，含 GitHub Copilot）、Apple（合集）、iCloud、App Store、Apple News、TestFlight、Apple 系统更新与下载、Apple 推送通知、特斯拉（国际）、特斯拉 中国
+- **AI**：OpenAI、Anthropic、Google AI、xAI（含 Grok Build，原 Cursor）、Perplexity、OpenRouter、GitHub Copilot、Apple Intelligence、Microsoft Copilot
+- **游戏**：蔚蓝档案 日服、蔚蓝档案 国际服、Xbox
+- **其他**：Google（合集，含 YouTube、Google AI）、GitHub（合集，含 GitHub Copilot）、Apple（合集）、iCloud、App Store、Apple News、TestFlight、Apple 系统更新与下载、Apple 推送通知、Microsoft（合集）、必应（国际版）、微软中国（含必应国内版、世纪互联）、Microsoft 365、OneDrive、Windows 更新与微软下载、特斯拉（国际）、特斯拉 中国
 
 完整列表按分类列在上面两个总览页里。
 
@@ -101,6 +101,7 @@ FINAL,PROXY
 | [Google](rules/mihomo/google/) | YouTube、Google AI | AI 服务常要指定地区：`Google AI` → `YouTube` → `Google`。YouTube、Google AI 离不开 Google 的共用域名（登录、`gstatic.com` 等），所以 Google 合集本身也要走代理 |
 | [GitHub](rules/mihomo/github/) | GitHub Copilot | `GitHub Copilot` → `GitHub`；Copilot 也要用 GitHub 的登录和 `api.github.com`，GitHub 本身同样要能连通 |
 | [Apple](rules/mihomo/apple/) | Apple Intelligence、Apple News、Apple TV、TestFlight、Apple Music、Apple Podcasts、App Store、iCloud、系统更新与下载、推送通知 | **反过来用**：需要代理的子规则写在前面，Apple 合集放在最后设为 `DIRECT`（Apple 在国内有 CDN，国区 iCloud 必须直连）。见下例 |
+| [Microsoft](rules/mihomo/microsoft/) | 微软中国、Windows 更新与微软下载、Microsoft Copilot、必应、Microsoft 365、OneDrive、Xbox | **和 Apple 一样反过来用**，合集放最后设为 `DIRECT`。子规则之间有重叠，顺序见下例。不包含 GitHub、LinkedIn、Minecraft 等子公司的服务 |
 
 Apple 的推荐写法（mihomo，Surge 同理；策略组按你的 Apple 账号地区选节点）：
 
@@ -112,6 +113,18 @@ rules:
   - RULE-SET,testflight,PROXY
   # 用外区账号且直连加载慢时再加：apple-music、apple-podcasts、app-store
   - RULE-SET,apple,DIRECT                           # 合集最后，其余 Apple 服务（含 iCloud、系统更新、推送）直连
+```
+
+微软的推荐写法（mihomo，Surge 同理）：
+
+```yaml
+rules:
+  - RULE-SET,microsoft-cn,DIRECT          # 必应国内版、世纪互联：先于必应国际版
+  - RULE-SET,windows-update,DIRECT        # 系统更新、游戏与 Office 下载：先于 Xbox、Microsoft 365
+  - RULE-SET,microsoft-copilot,Copilot    # 大陆不提供，走代理
+  - RULE-SET,bing,PROXY                   # 想用必应国际版时
+  # 直连不稳定时再加：microsoft-365、onedrive、xbox（Xbox 云游戏必须走代理）
+  - RULE-SET,microsoft,DIRECT             # 合集最后，其余微软服务直连
 ```
 
 另外，**xAI 要写在 X（Twitter）之前**：`grok.x.com` 收在 xAI 规则里，X 规则的 `x.com` 会覆盖它。X 网页和 App 里的 Grok 走 `x.com` 的接口，跟着 X 规则走。

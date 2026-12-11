@@ -1,0 +1,49 @@
+# NAME: Microsoft 365
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# IP-LIST: data/ip/microsoft-365.txt
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 42
+# TOTAL: 43
+outlook.live.com
++.cloud.microsoft
++.static.microsoft
++.usercontent.microsoft
++.microsoft365.com
++.office.com
++.office.net
++.office365.com
++.officeapps.live.com
++.office.live.com
++.msocdn.com
++.o365weve.com
++.onmicrosoft.com
++.outlook.com
++.hotmail.com
++.outlookmobile.com
++.acompli.net
++.acompli.com
++.onenote.com
++.onenote.net
++.teams.microsoft.com
++.teams.live.com
++.teams.cdn.live.net
++.lync.com
++.skype.com
++.skype.net
++.skypeassets.com
++.skypeassets.net
++.sfbassets.com
++.trouter.io
++.sharepoint.com
++.sharepointonline.com
++.svc.ms
++.sharept.ms
++.loop.microsoft.com
++.sway.com
++.sway-cdn.com
++.sway-extensions.com
++.to-do.microsoft.com
++.whiteboard.ms
++.yammer.com
++.yammerusercontent.com
++.assets-yammer.com

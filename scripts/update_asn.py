@@ -126,7 +126,38 @@ def github() -> tuple[str, list]:
     return f"GitHub 官方 meta 接口（api.github.com/meta）的 {' / '.join(GITHUB_META_KEYS)} 网段", nets
 
 
-OFFICIAL_LISTS = {"google": google, "github": github}
+M365_AREAS = ("Exchange", "Skype", "SharePoint")
+# 微软全球边缘网络（Azure Front Door）的共用任播地址：必应、Copilot 等多个微软服务也在用，不收
+M365_EXCLUDE = [ipaddress.ip_network(n) for n in ("13.107.0.0/16", "150.171.0.0/16")]
+
+
+def microsoft_365() -> tuple[str, list]:
+    """Microsoft 365 官方端点接口里 Exchange Online（Outlook）、Teams、SharePoint / OneDrive 商业版的 IP 段。
+    https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-ip-web-service
+    不取：只给邮件服务器之间投递用的 Exchange Online Protection（*.protection.outlook.com，端口 25 等）；
+    「Common」一项（Entra ID 登录等全微软共用的地址）；单个 IP（/32、/128，多为共用任播地址）；
+    13.107.0.0/16、150.171.0.0/16（微软全球边缘网络的共用任播段）。"""
+    data = fetch_json("https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7")
+    nets = []
+    for e in data:
+        if e.get("serviceArea") not in M365_AREAS or not e.get("ips"):
+            continue
+        urls = e.get("urls", [])
+        if urls and all(u.endswith("protection.outlook.com") for u in urls):
+            continue
+        for p in e["ips"]:
+            n = ipaddress.ip_network(p, strict=False)
+            if n.prefixlen == n.max_prefixlen:
+                continue
+            if any(n.version == x.version and n.overlaps(x) for x in M365_EXCLUDE):
+                continue
+            nets.append(n)
+    nets = (list(ipaddress.collapse_addresses(n for n in nets if n.version == 4))
+            + list(ipaddress.collapse_addresses(n for n in nets if n.version == 6)))
+    return "Microsoft 365 官方端点接口（endpoints.office.com）的 Exchange / Teams / SharePoint 网段", nets
+
+
+OFFICIAL_LISTS = {"google": google, "github": github, "microsoft-365": microsoft_365}
 
 
 def write_list(name: str) -> int:
