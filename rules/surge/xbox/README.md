@@ -8,16 +8,23 @@ Xbox 网络（Xbox Live）：登录、好友与成就、多人联机服务、Xbo
 | --- | --- |
 | 分类 | 游戏 |
 | 官网 | https://www.xbox.com |
-| 规则数 | 12（DOMAIN 2、DOMAIN-SUFFIX 10） |
 | 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 源文件 | [`data/services/xbox.txt`](../../../data/services/xbox.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [xbox.list](./xbox.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/xbox/xbox.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/xbox/xbox.list) |
+| DOMAIN | 2 |
+| DOMAIN-SUFFIX | 10 |
+| **合计** | **12** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [xbox.list](./xbox.list) | RULE-SET | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/xbox/xbox.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/xbox/xbox.list) |
 
 ## 使用
 

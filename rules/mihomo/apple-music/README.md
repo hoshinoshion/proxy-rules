@@ -8,12 +8,19 @@ Apple Music（含 Apple Music Classical、Apple Music 网页版 music.apple.com�
 | --- | --- |
 | 分类 | 音乐 |
 | 官网 | https://music.apple.com |
-| 规则数 | 11（DOMAIN 7、DOMAIN-SUFFIX 4） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/apple-music.txt`](../../../data/services/apple-music.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 7 |
+| DOMAIN-SUFFIX | 4 |
+| **合计** | **11** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

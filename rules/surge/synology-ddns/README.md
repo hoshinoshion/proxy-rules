@@ -8,16 +8,22 @@
 | --- | --- |
 | 分类 | 网盘 |
 | 官网 | https://kb.synology.com/en-global/DSM/help/DSM/AdminCenter/connection_ddns |
-| 规则数 | 13（DOMAIN-SUFFIX） |
 | 探索时间 | 2026-12-11 |
 | 建议策略 | `DIRECT` |
 | 源文件 | [`data/services/synology-ddns.txt`](../../../data/services/synology-ddns.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [synology-ddns.list](./synology-ddns.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/synology-ddns/synology-ddns.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/synology-ddns/synology-ddns.list) |
+| DOMAIN-SUFFIX | 13 |
+| **合计** | **13** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [synology-ddns.list](./synology-ddns.list) | RULE-SET | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/synology-ddns/synology-ddns.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/synology-ddns/synology-ddns.list) |
 
 ## 使用
 

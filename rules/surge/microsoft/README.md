@@ -8,18 +8,27 @@
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.microsoft.com |
-| 规则数 | 295（DOMAIN 28、DOMAIN-SUFFIX 238、IP-CIDR 9、IP-CIDR6 20） |
 | 探索时间 | 2026-12-11 |
 | 包含 | [微软中国](../microsoft-cn/)、[Windows 更新与微软下载](../windows-update/)、[Microsoft Copilot](../microsoft-copilot/)、[必应](../bing/)、[Microsoft 365](../microsoft-365/)、[OneDrive](../onedrive/)、[Xbox](../xbox/) |
 | 建议策略 | `DIRECT` |
 | 官方 IP 列表 | [`data/ip/microsoft-365.txt`](../../../data/ip/microsoft-365.txt) |
 | 源文件 | [`data/services/microsoft.txt`](../../../data/services/microsoft.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [microsoft.list](./microsoft.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft/microsoft.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft/microsoft.list) |
+| DOMAIN | 28 |
+| DOMAIN-SUFFIX | 238 |
+| IP-CIDR | 9 |
+| IP-CIDR6 | 20 |
+| **合计** | **295** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [microsoft.list](./microsoft.list) | RULE-SET | 295 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft/microsoft.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft/microsoft.list) |
 
 ## 使用
 

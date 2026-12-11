@@ -8,17 +8,27 @@ Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、M
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://about.meta.com |
-| 规则数 | 211（DOMAIN 1、DOMAIN-SUFFIX 67、IP-CIDR 81、IP-CIDR6 45、PROCESS-NAME 17） |
 | 探索时间 | 2026-12-09 |
 | 包含 | [Facebook](../facebook/)、[Instagram](../instagram/)、[WhatsApp](../whatsapp/)、[Threads](../threads/)、[Meta AI](../meta-ai/)、[Quest](../quest/)、[Messenger](../messenger/) |
 | ASN | AS32934、AS63293、AS54115 |
 | 源文件 | [`data/services/meta.txt`](../../../data/services/meta.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [meta.list](./meta.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/meta/meta.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/meta/meta.list) |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 67 |
+| IP-CIDR | 81 |
+| IP-CIDR6 | 45 |
+| PROCESS-NAME | 17 |
+| **合计** | **211** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [meta.list](./meta.list) | RULE-SET | 211 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/meta/meta.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/meta/meta.list) |
 
 ## 使用
 

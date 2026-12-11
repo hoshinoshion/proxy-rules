@@ -8,12 +8,21 @@ Google 的全部 AI 服务：Gemini（网页版、App、Workspace 侧边栏）�
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://ai.google |
-| 规则数 | 97（DOMAIN 33、DOMAIN-SUFFIX 59、DOMAIN-KEYWORD 2、PROCESS-NAME 3） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Google](../google/) |
 | 源文件 | [`data/services/google-ai.txt`](../../../data/services/google-ai.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 33 |
+| DOMAIN-SUFFIX | 59 |
+| DOMAIN-KEYWORD | 2 |
+| PROCESS-NAME | 3 |
+| **合计** | **97** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

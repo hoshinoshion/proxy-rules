@@ -8,16 +8,24 @@ WhatsApp 消息、通话、媒体文件与网页版
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.whatsapp.com |
-| 规则数 | 11（DOMAIN 2、DOMAIN-SUFFIX 5、PROCESS-NAME 4） |
 | 探索时间 | 2026-12-09 |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/whatsapp.txt`](../../../data/services/whatsapp.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [whatsapp.list](./whatsapp.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/whatsapp/whatsapp.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/whatsapp/whatsapp.list) |
+| DOMAIN | 2 |
+| DOMAIN-SUFFIX | 5 |
+| PROCESS-NAME | 4 |
+| **合计** | **11** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [whatsapp.list](./whatsapp.list) | RULE-SET | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/whatsapp/whatsapp.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/whatsapp/whatsapp.list) |
 
 ## 使用
 

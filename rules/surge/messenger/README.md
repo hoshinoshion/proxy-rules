@@ -8,16 +8,23 @@ Messenger 网页版、客户端与短链
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.messenger.com |
-| 规则数 | 6（DOMAIN-SUFFIX 4、PROCESS-NAME 2） |
 | 探索时间 | 2026-12-09 |
 | 被包含于 | [Facebook](../facebook/)、[Meta](../meta/) |
 | 源文件 | [`data/services/messenger.txt`](../../../data/services/messenger.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [messenger.list](./messenger.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/messenger/messenger.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/messenger/messenger.list) |
+| DOMAIN-SUFFIX | 4 |
+| PROCESS-NAME | 2 |
+| **合计** | **6** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [messenger.list](./messenger.list) | RULE-SET | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/messenger/messenger.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/messenger/messenger.list) |
 
 ## 使用
 

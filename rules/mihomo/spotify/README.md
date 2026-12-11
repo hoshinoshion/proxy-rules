@@ -8,11 +8,20 @@ Spotify 网页、客户端、API 与音频 CDN
 | --- | --- |
 | 分类 | 音乐 |
 | 官网 | https://www.spotify.com |
-| 规则数 | 34（DOMAIN 6、DOMAIN-SUFFIX 24、DOMAIN-KEYWORD 1、PROCESS-NAME 3） |
 | 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/spotify.txt`](../../../data/services/spotify.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 6 |
+| DOMAIN-SUFFIX | 24 |
+| DOMAIN-KEYWORD | 1 |
+| PROCESS-NAME | 3 |
+| **合计** | **34** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

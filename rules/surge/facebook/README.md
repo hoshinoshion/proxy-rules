@@ -8,17 +8,24 @@ Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger）
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.facebook.com |
-| 规则数 | 29（DOMAIN-SUFFIX 23、PROCESS-NAME 6） |
 | 探索时间 | 2026-12-09 |
 | 包含 | [Messenger](../messenger/) |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/facebook.txt`](../../../data/services/facebook.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [facebook.list](./facebook.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/facebook/facebook.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/facebook/facebook.list) |
+| DOMAIN-SUFFIX | 23 |
+| PROCESS-NAME | 6 |
+| **合计** | **29** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [facebook.list](./facebook.list) | RULE-SET | 29 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/facebook/facebook.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/facebook/facebook.list) |
 
 ## 使用
 

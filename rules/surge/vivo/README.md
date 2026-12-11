@@ -8,15 +8,21 @@ vivo 与 iQOO：官网与商城、vivo 账号、云服务、应用商店、系�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.vivo.com.cn |
-| 规则数 | 11（DOMAIN-SUFFIX） |
 | 探索时间 | 2026-12-11 |
 | 源文件 | [`data/services/vivo.txt`](../../../data/services/vivo.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [vivo.list](./vivo.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/vivo/vivo.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/vivo/vivo.list) |
+| DOMAIN-SUFFIX | 11 |
+| **合计** | **11** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [vivo.list](./vivo.list) | RULE-SET | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/vivo/vivo.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/vivo/vivo.list) |
 
 ## 使用
 

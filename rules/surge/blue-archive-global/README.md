@@ -8,15 +8,23 @@ Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 
 | --- | --- |
 | 分类 | 游戏 |
 | 官网 | https://bluearchive.nexon.com |
-| 规则数 | 21（DOMAIN 17、DOMAIN-SUFFIX 3、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/blue-archive-global.txt`](../../../data/services/blue-archive-global.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [blue-archive-global.list](./blue-archive-global.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/blue-archive-global/blue-archive-global.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/blue-archive-global/blue-archive-global.list) |
+| DOMAIN | 17 |
+| DOMAIN-SUFFIX | 3 |
+| PROCESS-NAME | 1 |
+| **合计** | **21** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [blue-archive-global.list](./blue-archive-global.list) | RULE-SET | 21 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/blue-archive-global/blue-archive-global.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/blue-archive-global/blue-archive-global.list) |
 
 ## 使用
 

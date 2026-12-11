@@ -8,11 +8,20 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.primevideo.com |
-| 规则数 | 22（DOMAIN 15、DOMAIN-SUFFIX 5、DOMAIN-KEYWORD 1、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/prime-video.txt`](../../../data/services/prime-video.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 15 |
+| DOMAIN-SUFFIX | 5 |
+| DOMAIN-KEYWORD | 1 |
+| PROCESS-NAME | 1 |
+| **合计** | **22** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

@@ -8,12 +8,19 @@ Apple TV App 与 tv.apple.com 网页版：Apple TV（2025-10 前叫 Apple TV+）
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://tv.apple.com |
-| 规则数 | 9（DOMAIN 8、DOMAIN-SUFFIX 1） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/apple-tv.txt`](../../../data/services/apple-tv.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 8 |
+| DOMAIN-SUFFIX | 1 |
+| **合计** | **9** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

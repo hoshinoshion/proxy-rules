@@ -8,16 +8,23 @@ Apple News（含 Apple News+、apple.news 分享链接）的内容、搜索与�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.apple.com/apple-news/ |
-| 规则数 | 8（DOMAIN 7、DOMAIN-SUFFIX 1） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/apple-news.txt`](../../../data/services/apple-news.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [apple-news.list](./apple-news.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple-news/apple-news.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple-news/apple-news.list) |
+| DOMAIN | 7 |
+| DOMAIN-SUFFIX | 1 |
+| **合计** | **8** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [apple-news.list](./apple-news.list) | RULE-SET | 8 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple-news/apple-news.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple-news/apple-news.list) |
 
 ## 使用
 

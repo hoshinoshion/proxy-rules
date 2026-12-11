@@ -8,12 +8,19 @@ TestFlight（App 测试版分发）的邀请页、测试版列表与反馈接口
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://testflight.apple.com |
-| 规则数 | 2（DOMAIN 1、DOMAIN-SUFFIX 1） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/testflight.txt`](../../../data/services/testflight.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 1 |
+| **合计** | **2** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

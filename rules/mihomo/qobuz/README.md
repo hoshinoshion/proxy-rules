@@ -8,11 +8,18 @@
 | --- | --- |
 | 分类 | 音乐 |
 | 官网 | https://www.qobuz.com |
-| 规则数 | 3（DOMAIN-SUFFIX 2、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/qobuz.txt`](../../../data/services/qobuz.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN-SUFFIX | 2 |
+| PROCESS-NAME | 1 |
+| **合计** | **3** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

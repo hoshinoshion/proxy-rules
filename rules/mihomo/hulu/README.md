@@ -8,11 +8,19 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.hulu.com |
-| 规则数 | 11（DOMAIN 3、DOMAIN-SUFFIX 7、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/hulu.txt`](../../../data/services/hulu.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 3 |
+| DOMAIN-SUFFIX | 7 |
+| PROCESS-NAME | 1 |
+| **合计** | **11** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

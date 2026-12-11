@@ -8,17 +8,23 @@ iOS / iPadOS / macOS 等系统更新、恢复与激活，App Store 的 App 下�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://support.apple.com/en-us/101555 |
-| 规则数 | 44（DOMAIN） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 建议策略 | `DIRECT` |
 | 源文件 | [`data/services/apple-update.txt`](../../../data/services/apple-update.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [apple-update.list](./apple-update.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple-update/apple-update.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple-update/apple-update.list) |
+| DOMAIN | 44 |
+| **合计** | **44** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [apple-update.list](./apple-update.list) | RULE-SET | 44 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple-update/apple-update.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple-update/apple-update.list) |
 
 ## 使用
 

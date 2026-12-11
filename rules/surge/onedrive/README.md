@@ -8,16 +8,23 @@ OneDrive 个人版：网页版、Windows / Mac / 手机客户端的同步与上�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://onedrive.live.com |
-| 规则数 | 14（DOMAIN 4、DOMAIN-SUFFIX 10） |
 | 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 源文件 | [`data/services/onedrive.txt`](../../../data/services/onedrive.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [onedrive.list](./onedrive.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/onedrive/onedrive.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/onedrive/onedrive.list) |
+| DOMAIN | 4 |
+| DOMAIN-SUFFIX | 10 |
+| **合计** | **14** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [onedrive.list](./onedrive.list) | RULE-SET | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/onedrive/onedrive.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/onedrive/onedrive.list) |
 
 ## 使用
 

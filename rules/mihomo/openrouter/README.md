@@ -8,11 +8,17 @@ OpenRouter 网页版、聊天室、模型 API（openrouter.ai/api）与登录
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://openrouter.ai |
-| 规则数 | 1（DOMAIN-SUFFIX） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/openrouter.txt`](../../../data/services/openrouter.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN-SUFFIX | 1 |
+| **合计** | **1** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

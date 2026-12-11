@@ -8,12 +8,19 @@ Instagram 网页、客户端、API 与图片视频 CDN
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.instagram.com |
-| 规则数 | 15（DOMAIN-SUFFIX 12、PROCESS-NAME 3） |
 | 探索时间 | 2026-12-09 |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/instagram.txt`](../../../data/services/instagram.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN-SUFFIX | 12 |
+| PROCESS-NAME | 3 |
+| **合计** | **15** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

@@ -8,16 +8,24 @@ App Store 的商店页面、搜索、购买与 apps.apple.com 网页版（不含
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://apps.apple.com |
-| 规则数 | 9（DOMAIN 4、DOMAIN-SUFFIX 4、DOMAIN-KEYWORD 1） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/app-store.txt`](../../../data/services/app-store.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [app-store.list](./app-store.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/app-store/app-store.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/app-store/app-store.list) |
+| DOMAIN | 4 |
+| DOMAIN-SUFFIX | 4 |
+| DOMAIN-KEYWORD | 1 |
+| **合计** | **9** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [app-store.list](./app-store.list) | RULE-SET | 9 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/app-store/app-store.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/app-store/app-store.list) |
 
 ## 使用
 

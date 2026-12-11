@@ -8,12 +8,18 @@
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.bing.com |
-| 规则数 | 11（DOMAIN-SUFFIX） |
 | 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 源文件 | [`data/services/bing.txt`](../../../data/services/bing.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN-SUFFIX | 11 |
+| **合计** | **11** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

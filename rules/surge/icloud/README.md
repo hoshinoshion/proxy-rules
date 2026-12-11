@@ -8,16 +8,23 @@ iCloud（含国区云上贵州运营的 iCloud）：同步、照片、云盘、�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.icloud.com |
-| 规则数 | 16（DOMAIN 2、DOMAIN-SUFFIX 14） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/icloud.txt`](../../../data/services/icloud.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [icloud.list](./icloud.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/icloud/icloud.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/icloud/icloud.list) |
+| DOMAIN | 2 |
+| DOMAIN-SUFFIX | 14 |
+| **合计** | **16** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [icloud.list](./icloud.list) | RULE-SET | 16 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/icloud/icloud.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/icloud/icloud.list) |
 
 ## 使用
 

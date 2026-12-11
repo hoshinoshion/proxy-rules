@@ -8,18 +8,28 @@ Apple 全家合集：Apple 账号、官网与在线商店、iCloud、系统更�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.apple.com |
-| 规则数 | 66（DOMAIN 9、DOMAIN-SUFFIX 46、DOMAIN-KEYWORD 1、IP-CIDR 5、IP-CIDR6 5） |
 | 探索时间 | 2026-12-10 |
 | 包含 | [Apple Intelligence](../apple-intelligence/)、[Apple News](../apple-news/)、[Apple TV](../apple-tv/)、[TestFlight](../testflight/)、[Apple Music](../apple-music/)、[Apple Podcasts](../apple-podcasts/)、[App Store](../app-store/)、[iCloud](../icloud/)、[Apple 系统更新与下载](../apple-update/)、[Apple 推送通知](../apple-push/) |
 | 建议策略 | `DIRECT` |
 | ASN | AS714 |
 | 源文件 | [`data/services/apple.txt`](../../../data/services/apple.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [apple.list](./apple.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple/apple.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple/apple.list) |
+| DOMAIN | 9 |
+| DOMAIN-SUFFIX | 46 |
+| DOMAIN-KEYWORD | 1 |
+| IP-CIDR | 5 |
+| IP-CIDR6 | 5 |
+| **合计** | **66** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [apple.list](./apple.list) | RULE-SET | 66 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple/apple.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple/apple.list) |
 
 ## 使用
 

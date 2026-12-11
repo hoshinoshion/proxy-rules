@@ -8,15 +8,24 @@ TikTok 国际版：网页、App 接口、视频 / 图片 CDN、直播、TikTok S
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.tiktok.com |
-| 规则数 | 57（DOMAIN 4、DOMAIN-SUFFIX 50、DOMAIN-KEYWORD 1、PROCESS-NAME 2） |
 | 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/tiktok.txt`](../../../data/services/tiktok.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [tiktok.list](./tiktok.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tiktok/tiktok.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/tiktok/tiktok.list) |
+| DOMAIN | 4 |
+| DOMAIN-SUFFIX | 50 |
+| DOMAIN-KEYWORD | 1 |
+| PROCESS-NAME | 2 |
+| **合计** | **57** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [tiktok.list](./tiktok.list) | RULE-SET | 57 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tiktok/tiktok.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/tiktok/tiktok.list) |
 
 ## 使用
 

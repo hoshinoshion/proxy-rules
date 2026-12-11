@@ -8,16 +8,23 @@
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://copilot.microsoft.com |
-| 规则数 | 13（DOMAIN 4、DOMAIN-SUFFIX 9） |
 | 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 源文件 | [`data/services/microsoft-copilot.txt`](../../../data/services/microsoft-copilot.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [microsoft-copilot.list](./microsoft-copilot.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft-copilot/microsoft-copilot.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft-copilot/microsoft-copilot.list) |
+| DOMAIN | 4 |
+| DOMAIN-SUFFIX | 9 |
+| **合计** | **13** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [microsoft-copilot.list](./microsoft-copilot.list) | RULE-SET | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft-copilot/microsoft-copilot.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft-copilot/microsoft-copilot.list) |
 
 ## 使用
 

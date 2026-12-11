@@ -8,11 +8,19 @@ Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游
 | --- | --- |
 | 分类 | 游戏 |
 | 官网 | https://bluearchive.jp |
-| 规则数 | 4（DOMAIN 1、DOMAIN-SUFFIX 2、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/blue-archive-jp.txt`](../../../data/services/blue-archive-jp.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 2 |
+| PROCESS-NAME | 1 |
+| **合计** | **4** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

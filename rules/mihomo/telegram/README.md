@@ -8,12 +8,21 @@ Telegram 客户端、网页版、Telegraph、Fragment 等官方服务，以及 T
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://telegram.org |
-| 规则数 | 40（DOMAIN-SUFFIX 19、IP-CIDR 8、IP-CIDR6 4、PROCESS-NAME 9） |
 | 探索时间 | 2026-12-09 |
 | ASN | AS62041、AS62014、AS59930、AS44907、AS211157 |
 | 源文件 | [`data/services/telegram.txt`](../../../data/services/telegram.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN-SUFFIX | 19 |
+| IP-CIDR | 8 |
+| IP-CIDR6 | 4 |
+| PROCESS-NAME | 9 |
+| **合计** | **40** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

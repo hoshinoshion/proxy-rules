@@ -8,12 +8,18 @@ Apple Intelligence 的私有云计算（Private Cloud Compute）中继入口，�
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://www.apple.com/apple-intelligence/ |
-| 规则数 | 6（DOMAIN） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/apple-intelligence.txt`](../../../data/services/apple-intelligence.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 6 |
+| **合计** | **6** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

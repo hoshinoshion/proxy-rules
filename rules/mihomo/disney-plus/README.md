@@ -8,11 +8,19 @@ Disney+ 网页、App 接口与视频 CDN（Disney Streaming / BAMTech 基础设�
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.disneyplus.com |
-| 规则数 | 7（DOMAIN 1、DOMAIN-SUFFIX 5、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/disney-plus.txt`](../../../data/services/disney-plus.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 5 |
+| PROCESS-NAME | 1 |
+| **合计** | **7** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

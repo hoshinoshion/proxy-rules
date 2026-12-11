@@ -8,11 +8,17 @@
 | --- | --- |
 | 分类 | 网盘 |
 | 官网 | https://www.synology.com |
-| 规则数 | 5（DOMAIN-SUFFIX） |
 | 探索时间 | 2026-12-11 |
 | 源文件 | [`data/services/synology.txt`](../../../data/services/synology.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN-SUFFIX | 5 |
+| **合计** | **5** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

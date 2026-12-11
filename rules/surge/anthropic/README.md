@@ -8,16 +8,26 @@ Claude（网页版、桌面版、App、Claude Code、Cowork、Artifacts 与 MCP 
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://www.anthropic.com |
-| 规则数 | 29（DOMAIN 2、DOMAIN-SUFFIX 18、IP-CIDR 2、IP-CIDR6 2、PROCESS-NAME 5） |
 | 探索时间 | 2026-12-10 |
 | ASN | AS399358 |
 | 源文件 | [`data/services/anthropic.txt`](../../../data/services/anthropic.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [anthropic.list](./anthropic.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/anthropic/anthropic.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/anthropic/anthropic.list) |
+| DOMAIN | 2 |
+| DOMAIN-SUFFIX | 18 |
+| IP-CIDR | 2 |
+| IP-CIDR6 | 2 |
+| PROCESS-NAME | 5 |
+| **合计** | **29** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [anthropic.list](./anthropic.list) | RULE-SET | 29 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/anthropic/anthropic.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/anthropic/anthropic.list) |
 
 ## 使用
 

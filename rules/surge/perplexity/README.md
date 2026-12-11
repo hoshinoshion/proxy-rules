@@ -8,15 +8,23 @@ Perplexity 网页版、App、桌面版、Comet 浏览器的 Perplexity 功能、
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://www.perplexity.ai |
-| 规则数 | 8（DOMAIN 2、DOMAIN-SUFFIX 3、PROCESS-NAME 3） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/perplexity.txt`](../../../data/services/perplexity.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [perplexity.list](./perplexity.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/perplexity/perplexity.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/perplexity/perplexity.list) |
+| DOMAIN | 2 |
+| DOMAIN-SUFFIX | 3 |
+| PROCESS-NAME | 3 |
+| **合计** | **8** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [perplexity.list](./perplexity.list) | RULE-SET | 8 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/perplexity/perplexity.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/perplexity/perplexity.list) |
 
 ## 使用
 

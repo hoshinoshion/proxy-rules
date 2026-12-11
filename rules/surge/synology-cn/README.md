@@ -8,15 +8,21 @@
 | --- | --- |
 | 分类 | 网盘 |
 | 官网 | https://www.synology.cn |
-| 规则数 | 2（DOMAIN-SUFFIX） |
 | 探索时间 | 2026-12-11 |
 | 源文件 | [`data/services/synology-cn.txt`](../../../data/services/synology-cn.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [synology-cn.list](./synology-cn.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/synology-cn/synology-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/synology-cn/synology-cn.list) |
+| DOMAIN-SUFFIX | 2 |
+| **合计** | **2** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [synology-cn.list](./synology-cn.list) | RULE-SET | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/synology-cn/synology-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/synology-cn/synology-cn.list) |
 
 ## 使用
 

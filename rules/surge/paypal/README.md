@@ -8,16 +8,24 @@ PayPal：网页版与 App、登录与付款、商户结账按钮与接口（含 
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.paypal.com |
-| 规则数 | 33（DOMAIN-SUFFIX 12、IP-CIDR 20、IP-CIDR6 1） |
 | 探索时间 | 2026-12-11 |
 | ASN | AS17012、AS1449 |
 | 源文件 | [`data/services/paypal.txt`](../../../data/services/paypal.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [paypal.list](./paypal.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/paypal/paypal.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/paypal/paypal.list) |
+| DOMAIN-SUFFIX | 12 |
+| IP-CIDR | 20 |
+| IP-CIDR6 | 1 |
+| **合计** | **33** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [paypal.list](./paypal.list) | RULE-SET | 33 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/paypal/paypal.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/paypal/paypal.list) |
 
 ## 使用
 

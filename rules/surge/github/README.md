@@ -8,17 +8,28 @@ GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release �
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://github.com |
-| 规则数 | 224（DOMAIN 31、DOMAIN-SUFFIX 28、DOMAIN-KEYWORD 2、IP-CIDR 156、IP-CIDR6 2、PROCESS-NAME 5） |
 | 探索时间 | 2026-12-10 |
 | 包含 | [GitHub Copilot](../github-copilot/) |
 | 官方 IP 列表 | [`data/ip/github.txt`](../../../data/ip/github.txt) |
 | 源文件 | [`data/services/github.txt`](../../../data/services/github.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [github.list](./github.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/github/github.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/github/github.list) |
+| DOMAIN | 31 |
+| DOMAIN-SUFFIX | 28 |
+| DOMAIN-KEYWORD | 2 |
+| IP-CIDR | 156 |
+| IP-CIDR6 | 2 |
+| PROCESS-NAME | 5 |
+| **合计** | **224** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [github.list](./github.list) | RULE-SET | 224 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/github/github.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/github/github.list) |
 
 ## 使用
 

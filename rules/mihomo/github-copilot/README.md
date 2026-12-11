@@ -8,12 +8,20 @@ GitHub Copilot 的代码补全、Chat、Copilot CLI、Copilot 编码智能体（
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://github.com/features/copilot |
-| 规则数 | 10（DOMAIN 7、DOMAIN-SUFFIX 1、DOMAIN-KEYWORD 2） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [GitHub](../github/) |
 | 源文件 | [`data/services/github-copilot.txt`](../../../data/services/github-copilot.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 7 |
+| DOMAIN-SUFFIX | 1 |
+| DOMAIN-KEYWORD | 2 |
+| **合计** | **10** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

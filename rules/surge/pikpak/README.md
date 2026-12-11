@@ -8,15 +8,22 @@ PikPak 网盘：网页版、App 与客户端接口、分享链接、离线下载
 | --- | --- |
 | 分类 | 网盘 |
 | 官网 | https://mypikpak.com |
-| 规则数 | 9（DOMAIN-SUFFIX 8、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-11 |
 | 源文件 | [`data/services/pikpak.txt`](../../../data/services/pikpak.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [pikpak.list](./pikpak.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pikpak/pikpak.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pikpak/pikpak.list) |
+| DOMAIN-SUFFIX | 8 |
+| PROCESS-NAME | 1 |
+| **合计** | **9** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [pikpak.list](./pikpak.list) | RULE-SET | 9 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pikpak/pikpak.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pikpak/pikpak.list) |
 
 ## 使用
 

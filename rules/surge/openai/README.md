@@ -8,16 +8,26 @@ ChatGPT（网页版、App、桌面版、语音、Atlas 浏览器的 ChatGPT 功�
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://openai.com |
-| 规则数 | 33（DOMAIN 7、DOMAIN-SUFFIX 13、DOMAIN-KEYWORD 1、IP-CIDR 4、PROCESS-NAME 8） |
 | 探索时间 | 2026-12-10 |
 | ASN | AS401518 |
 | 源文件 | [`data/services/openai.txt`](../../../data/services/openai.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [openai.list](./openai.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/openai/openai.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/openai/openai.list) |
+| DOMAIN | 7 |
+| DOMAIN-SUFFIX | 13 |
+| DOMAIN-KEYWORD | 1 |
+| IP-CIDR | 4 |
+| PROCESS-NAME | 8 |
+| **合计** | **33** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [openai.list](./openai.list) | RULE-SET | 33 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/openai/openai.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/openai/openai.list) |
 
 ## 使用
 

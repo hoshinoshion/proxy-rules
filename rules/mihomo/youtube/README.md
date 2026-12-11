@@ -8,12 +8,19 @@ YouTube（含 YouTube Music、YouTube Kids、YouTube TV、YouTube Studio）网�
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.youtube.com |
-| 规则数 | 178（DOMAIN 1、DOMAIN-SUFFIX 177） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Google](../google/) |
 | 源文件 | [`data/services/youtube.txt`](../../../data/services/youtube.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 177 |
+| **合计** | **178** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

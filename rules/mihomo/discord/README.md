@@ -8,11 +8,20 @@ Discord 网页、客户端、API、Gateway、CDN、语音服务器与 Activities
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://discord.com |
-| 规则数 | 35（DOMAIN 3、DOMAIN-SUFFIX 26、IP-CIDR 1、PROCESS-NAME 5） |
 | 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/discord.txt`](../../../data/services/discord.txt) |
 
-## 文件与订阅
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 3 |
+| DOMAIN-SUFFIX | 26 |
+| IP-CIDR | 1 |
+| PROCESS-NAME | 5 |
+| **合计** | **35** |
+
+## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

@@ -8,15 +8,23 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.gamer.com.tw |
-| 规则数 | 8（DOMAIN 1、DOMAIN-SUFFIX 5、PROCESS-NAME 2） |
 | 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/bahamut.txt`](../../../data/services/bahamut.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [bahamut.list](./bahamut.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/bahamut/bahamut.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/bahamut/bahamut.list) |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 5 |
+| PROCESS-NAME | 2 |
+| **合计** | **8** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [bahamut.list](./bahamut.list) | RULE-SET | 8 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/bahamut/bahamut.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/bahamut/bahamut.list) |
 
 ## 使用
 

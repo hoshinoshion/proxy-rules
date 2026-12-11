@@ -8,15 +8,22 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://viu.tv |
-| 规则数 | 3（DOMAIN-SUFFIX 2、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/viutv.txt`](../../../data/services/viutv.txt) |
 
-## 文件与订阅
+## 规则统计
 
-| 文件 | 订阅链接 |
+| 类型 | 数量 |
 | --- | --- |
-| [viutv.list](./viutv.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/viutv/viutv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/viutv/viutv.list) |
+| DOMAIN-SUFFIX | 2 |
+| PROCESS-NAME | 1 |
+| **合计** | **3** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [viutv.list](./viutv.list) | RULE-SET | 3 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/viutv/viutv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/viutv/viutv.list) |
 
 ## 使用
 
