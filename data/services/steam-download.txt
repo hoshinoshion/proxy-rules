@@ -1,7 +1,7 @@
 # Steam 游戏下载
 @name: Steam 游戏下载
 @category: 游戏
-@desc: Steam 游戏与更新下载（SteamPipe 内容服务器，含阿里云、腾讯云、白山云、金山云等国内下载节点）、Steam 客户端更新、Steam Deck 系统更新
+@desc: Steam 游戏与更新下载（SteamPipe 内容服务器，含阿里云、腾讯云、白山云等国内下载节点）、Steam 客户端更新、Steam Deck 系统更新
 @summary: Steam 游戏下载（国内有节点，建议直连）
 @url: https://partner.steamgames.com/doc/sdk/uploading
 @policy: DIRECT
@@ -19,9 +19,8 @@ suffix,steamcontent.com
 domain,steampipe.akamaized.net
 domain,steampipe-kr.akamaized.net
 domain,steampipe-partner.akamaized.net
-# 国内下载节点（白山云、金山云、新流云、腾讯云等）
+# 国内下载节点（白山云、新流云、腾讯云等）
 domain,dl.steam.clngaa.com
-domain,dl.steam.ksyna.com
 domain,st.dl.bscstorage.net
 domain,st.dl.eccdnx.com
 domain,st.dl.pinyuncloud.com

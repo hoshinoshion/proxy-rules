@@ -16,15 +16,14 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 4 |
-| **合计** | **6** |
+| **合计** | **4** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [steam-china.list](./steam-china.list) | RULE-SET | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/steam-china/steam-china.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/steam-china/steam-china.list) |
+| [steam-china.list](./steam-china.list) | RULE-SET | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/steam-china/steam-china.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/steam-china/steam-china.list) |
 
 ## 使用
 

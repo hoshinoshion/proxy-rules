@@ -16,16 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 4 |
-| **合计** | **6** |
+| **合计** | **4** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [steam-china.yaml](./steam-china.yaml) | classical | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/steam-china/steam-china.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/steam-china/steam-china.yaml) |
-| [steam-china_domain.txt](./steam-china_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/steam-china/steam-china_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/steam-china/steam-china_domain.txt) |
+| [steam-china.yaml](./steam-china.yaml) | classical | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/steam-china/steam-china.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/steam-china/steam-china.yaml) |
+| [steam-china_domain.txt](./steam-china_domain.txt) | domain | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/steam-china/steam-china_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/steam-china/steam-china_domain.txt) |
 
 ## 使用
 

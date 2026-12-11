@@ -18,8 +18,9 @@
 suffix,nintendo.com
 # Switch / Switch 2 网络服务（eShop、下载 *.d4c、Switch Online、联机 *.srv、推送、云存档、连接测试 ctest.cdn）
 suffix,nintendo.net
-# 3DS / Wii U 商店重新下载、连接测试（nintendowifi.net）
+# 3DS / Wii U 商店重新下载、连接测试与 Nintendo Network 账号（联机已于 2024-04 停止，商店重新下载仍在用）
 suffix,nintendowifi.net
+suffix,nintendonetwork.net
 # 各地区官网
 suffix,nintendo.co.jp
 suffix,nintendo.jp

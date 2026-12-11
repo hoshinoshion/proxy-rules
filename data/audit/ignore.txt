@@ -543,6 +543,9 @@ steam,steamunlocked.net  # 盗版下载网站，与 Valve 无关；不复查
 *,steam.cdn.slingshot.co.nz  # 同上
 *,steam.cdn.webra.ru  # 俄罗斯运营商缓存节点
 *,steamcommunity-a.akamaihd.net.edgesuite.net  # Akamai CNAME 别名
+*,csgo.wmsj.cn  # 2026-12 已 NXDOMAIN（国内外解析器都确认）
+*,dota2.wmsj.cn  # 同上
+*,dl.steam.ksyna.com  # 同上
 
 # Nintendo：早年单款游戏、主机的宣传网站（多已停用或跳转官网）、已停服的国行与 Wii U / 3DS 网络
 nintendo,nintendo3ds.com  # 3DS 宣传网站
@@ -553,8 +556,10 @@ nintendo,nintendo-europe-sales.com  # 欧洲经销商网站
 nintendo,nintendostore.com  # 跳转到 My Nintendo Store
 nintendo,nintendoswitch.net  # 品牌保护
 nintendo,nintendoswitchtogether.com  # 宣传活动网站
-nintendo,nintendonetwork.net  # Wii U / 3DS 的 Nintendo Network，2024-04 已停止联机服务
 nintendo,nintendo.ru  # 任天堂已退出俄罗斯市场
+*,geisha-wup.cdn.nintendo.net.edgekey.net  # Akamai CNAME 别名，客户端不会直接访问
+*,idbe-wup.cdn.nintendo.net.edgekey.net  # 同上
+*,ccs.cdn.wup.shop.nintendo.net.edgesuite.net  # 同上
 *,nintendoswitch.cn  # 腾讯国行 Switch，网络服务 2026-05-15 已停止
 *,nintendoswitch.com.cn  # 同上
 *,nintendolabo.cn  # 同上

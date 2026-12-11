@@ -2,7 +2,7 @@
 
 # Steam 游戏下载
 
-Steam 游戏与更新下载（SteamPipe 内容服务器，含阿里云、腾讯云、白山云、金山云等国内下载节点）、Steam 客户端更新、Steam Deck 系统更新
+Steam 游戏与更新下载（SteamPipe 内容服务器，含阿里云、腾讯云、白山云等国内下载节点）、Steam 客户端更新、Steam Deck 系统更新
 
 | 项目 | 内容 |
 | --- | --- |
@@ -16,15 +16,15 @@ Steam 游戏与更新下载（SteamPipe 内容服务器，含阿里云、腾讯�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 13 |
+| DOMAIN | 12 |
 | DOMAIN-SUFFIX | 4 |
-| **合计** | **17** |
+| **合计** | **16** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [steam-download.list](./steam-download.list) | RULE-SET | 17 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/steam-download/steam-download.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/steam-download/steam-download.list) |
+| [steam-download.list](./steam-download.list) | RULE-SET | 16 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/steam-download/steam-download.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/steam-download/steam-download.list) |
 
 ## 使用
 

@@ -16,7 +16,5 @@
 suffix,steamchina.com
 # 完美世界：CS2、Dota 2 国服官网与蒸汽平台合作页
 suffix,wmsjsteam.com
-domain,csgo.wmsj.cn
-domain,dota2.wmsj.cn
 suffix,csgo.com.cn
 suffix,dota2.com.cn

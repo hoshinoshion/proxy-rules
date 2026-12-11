@@ -1,13 +1,12 @@
 # NAME: Steam 游戏下载
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 13
+# DOMAIN: 12
 # DOMAIN-SUFFIX: 4
-# TOTAL: 17
+# TOTAL: 16
 steampipe.akamaized.net
 steampipe-kr.akamaized.net
 steampipe-partner.akamaized.net
 dl.steam.clngaa.com
-dl.steam.ksyna.com
 st.dl.bscstorage.net
 st.dl.eccdnx.com
 st.dl.pinyuncloud.com

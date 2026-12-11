@@ -16,14 +16,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 4 |
-| DOMAIN-SUFFIX | 35 |
-| **合计** | **39** |
+| DOMAIN-SUFFIX | 36 |
+| **合计** | **40** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [nintendo.list](./nintendo.list) | RULE-SET | 39 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/nintendo/nintendo.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/nintendo/nintendo.list) |
+| [nintendo.list](./nintendo.list) | RULE-SET | 40 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/nintendo/nintendo.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/nintendo/nintendo.list) |
 
 ## 使用
 
