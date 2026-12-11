@@ -1,0 +1,44 @@
+# NAME: Nintendo
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 4
+# DOMAIN-SUFFIX: 35
+# TOTAL: 39
+download-cdn-supermariorun.akamaized.net
+download-cdn-mariokarttour.akamaized.net
+scsi-upload-lp1.s3.us-west-2.amazonaws.com
+nega-lp1-upload.s3.us-east-1.amazonaws.com
++.nintendo.com
++.nintendo.net
++.nintendowifi.net
++.nintendo.co.jp
++.nintendo.jp
++.nintendo.com.hk
++.nintendo.tw
++.nintendo.co.kr
++.nintendo.com.au
++.nintendo.co.nz
++.nintendo-europe.com
++.nintendo.eu
++.nintendo.co.uk
++.nintendo.de
++.nintendo.fr
++.nintendo.es
++.nintendo.it
++.nintendo.nl
++.nintendo.be
++.nintendo.at
++.nintendo.ch
++.nintendo.pt
++.nintendo.com.pt
++.nintendo.se
++.nintendo.dk
++.nintendo.no
++.nintendo.fi
++.nintendo.co.za
++.nintendoswitch.com
++.smashbros.com
++.nintendonyc.com
++.supermariorun.com
++.mariokarttour.com
++.fire-emblem-heroes.com
++.ac-pocketcamp.com

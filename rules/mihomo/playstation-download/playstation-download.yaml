@@ -1,0 +1,14 @@
+# NAME: PlayStation 游戏下载
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 6
+# DOMAIN-SUFFIX: 2
+# TOTAL: 8
+payload:
+  - DOMAIN,gst.prod.dl.playstation.net
+  - DOMAIN,sgst.prod.dl.playstation.net
+  - DOMAIN,gs-sec.ww.np.dl.playstation.net
+  - DOMAIN,psnobj.prod.dl.playstation.net
+  - DOMAIN,vulcan.dl.playstation.net
+  - DOMAIN,theia.dl.playstation.net
+  - DOMAIN-SUFFIX,gs2.ww.prod.dl.playstation.net
+  - DOMAIN-SUFFIX,update.playstation.net

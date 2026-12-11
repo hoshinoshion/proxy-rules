@@ -1,0 +1,28 @@
+# PlayStation
+@name: PlayStation
+@category: 游戏
+@desc: PlayStation Network（PSN）：登录、好友与奖杯、联机、PlayStation Store、PlayStation Plus（含云游戏串流）、PS5 / PS4 主机界面与系统服务、PlayStation App 与官网（含国行官网 zh-hans-cn）
+@summary: PSN 登录、商店、PS Plus、联机
+@url: https://www.playstation.com
+@explored: 2026-12-11
+@note: **看情况**：PSN 在中国大陆一般能直连，但登录、商店页面、好友列表有时加载慢或报错，这时把本规则指向代理。港服、日服、美服账号的商店都在 `store.playstation.com`，按账号地区显示，和节点所在地无关。
+@note: **游戏下载请用 [PlayStation 游戏下载](../playstation-download/) 规则直连**，它要写在本规则**之前**（下载主机也在 `playstation.net` 下）。
+@note: 国行 PS5 / PS4 和其他地区用同一套 PSN 与域名，国行官网是 `www.playstation.com/zh-hans-cn/`，没有单独的国行规则。
+@note: 只收 PlayStation 本身，不收索尼集团其他业务（`sony.com` 等）和索尼旗下的游戏工作室、发行商（Bungie、Sony Pictures 等）。PSN 的服务器大多在 AWS 等云平台上，没有可用的专用网段，不收 IP；联机时玩家之间直接连接的流量没有域名，无法用本规则匹配。
+@source: 社区：[PS5 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps5/Online_Connections)、[PS4 Developer Wiki：Online Connections](https://www.psdevwiki.com/ps4/Online_Connections)（主机实际连接的服务器）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/playstation)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PlayStation)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`playstation`）
+@source: 官方网页版：[www.playstation.com](https://www.playstation.com/)
+
+# 官网、PlayStation Store、账号与 Web API（www / store / my / id / web.np / *.api）
+suffix,playstation.com
+# PSN 与主机系统服务（*.np、主机界面 *.rnps.dl、STUN）
+suffix,playstation.net
+suffix,playstationnetwork.com
+# 旧版账号与登录接口（PS4、PlayStation App 仍在使用 auth.api.sonyentertainmentnetwork.com）
+suffix,sonyentertainmentnetwork.com
+# PlayStation Plus 云游戏串流（含旧名 Gaikai）
+suffix,playstation-cloud.com
+suffix,playstation-cloud.net
+suffix,gaikai.com
+# .playstation 顶级域名
+suffix,playstation

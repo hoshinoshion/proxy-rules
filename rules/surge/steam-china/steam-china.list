@@ -1,0 +1,11 @@
+# NAME: 蒸汽平台
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 4
+# TOTAL: 6
+DOMAIN,csgo.wmsj.cn
+DOMAIN,dota2.wmsj.cn
+DOMAIN-SUFFIX,steamchina.com
+DOMAIN-SUFFIX,wmsjsteam.com
+DOMAIN-SUFFIX,csgo.com.cn
+DOMAIN-SUFFIX,dota2.com.cn

@@ -1,0 +1,63 @@
+# Nintendo
+@name: Nintendo
+@category: 游戏
+@desc: 任天堂：Nintendo 账号、Switch / Switch 2 网络服务（eShop、游戏与系统更新下载、Nintendo Switch Online、联机、GameChat、云存档、推送）、3DS / Wii U 商店重新下载、Nintendo Switch Online 等手机 App、My Nintendo Store 与各地区官网、任天堂手机游戏
+@summary: Nintendo 账号、Switch 网络服务、eShop
+@url: https://www.nintendo.com
+@explored: 2026-12-11
+@note: **看情况**：Switch 网络服务在中国大陆一般能直连，但 eShop 打开慢、下载慢、联机 NAT 类型差的情况很常见，这时把本规则指向代理（日本、香港节点延迟较低）。任天堂的下载 CDN 在国内没有节点，所以下载没有单独拆出直连规则：直连下载慢就让下载也走代理。
+@note: **腾讯代理的国行 Switch 网络服务已于 2026 年 5 月 15 日全部停止**（eShop、下载、联机），国行专用域名（`nintendoswitch.cn` 等）不再收录，也没有单独的国行规则。
+@note: 不收宝可梦（The Pokémon Company 是独立公司，`pokemon.com`、Pokémon HOME 等不在本规则里）、Niantic 的 Pikmin Bloom，也不收早年的单款游戏宣传网站（多已停用或跳转到任天堂官网）。联机时玩家之间直接连接的流量没有域名，无法用本规则匹配；任天堂服务器大多在 AWS 等云平台上，没有可用的专用网段，不收 IP。
+@source: 社区：[SwitchBrew：Domains](https://switchbrew.org/wiki/Domains)（Switch 系统连接的全部服务器及用途）、[kinnay/NintendoClients 服务器列表](https://github.com/kinnay/NintendoClients/wiki/Server-List)（Switch / Switch 2 / 3DS / Wii U 与手机游戏的服务器）、[kinnay/NintendoClients 游戏服务器列表](https://github.com/kinnay/NintendoClients/wiki/Game-Server-List)
+@source: 游戏下载缓存项目：[uklans/cache-domains](https://github.com/uklans/cache-domains/blob/master/nintendo.txt)（LanCache 用来识别任天堂下载流量的域名）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/nintendo)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Nintendo)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Nintendo.list)（只取任天堂官网与服务域名，不收宣传网站和宝可梦）、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`nintendo`）
+@source: [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar)（Nintendo Co., Ltd. 实体）
+@source: 官方网页版：[www.nintendo.com](https://www.nintendo.com/)、[www.nintendo.co.jp](https://www.nintendo.co.jp/)
+
+# Nintendo 账号、官网与 My Nintendo Store（accounts / api.accounts / *.baas / store / assets）
+suffix,nintendo.com
+# Switch / Switch 2 网络服务（eShop、下载 *.d4c、Switch Online、联机 *.srv、推送、云存档、连接测试 ctest.cdn）
+suffix,nintendo.net
+# 3DS / Wii U 商店重新下载、连接测试（nintendowifi.net）
+suffix,nintendowifi.net
+# 各地区官网
+suffix,nintendo.co.jp
+suffix,nintendo.jp
+suffix,nintendo.com.hk
+suffix,nintendo.tw
+suffix,nintendo.co.kr
+suffix,nintendo.com.au
+suffix,nintendo.co.nz
+suffix,nintendo-europe.com
+suffix,nintendo.eu
+suffix,nintendo.co.uk
+suffix,nintendo.de
+suffix,nintendo.fr
+suffix,nintendo.es
+suffix,nintendo.it
+suffix,nintendo.nl
+suffix,nintendo.be
+suffix,nintendo.at
+suffix,nintendo.ch
+suffix,nintendo.pt
+suffix,nintendo.com.pt
+suffix,nintendo.se
+suffix,nintendo.dk
+suffix,nintendo.no
+suffix,nintendo.fi
+suffix,nintendo.co.za
+suffix,nintendoswitch.com
+# 任天堂明星大乱斗官网（游戏内公告会打开）
+suffix,smashbros.com
+# 任天堂直营店（Nintendo New York）
+suffix,nintendonyc.com
+# 任天堂手机游戏（超级马力欧酷跑、马力欧赛车巡回赛、火焰纹章英雄、动物森友会 口袋营地）
+suffix,supermariorun.com
+domain,download-cdn-supermariorun.akamaized.net
+suffix,mariokarttour.com
+domain,download-cdn-mariokarttour.akamaized.net
+suffix,fire-emblem-heroes.com
+suffix,ac-pocketcamp.com
+# 任天堂在 AWS S3 上的上传存储（错误报告、存档迁移）
+domain,scsi-upload-lp1.s3.us-west-2.amazonaws.com
+domain,nega-lp1-upload.s3.us-east-1.amazonaws.com

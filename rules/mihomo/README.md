@@ -10,7 +10,7 @@
 | `<规则>_domain.txt` | `domain` | 仅域名，匹配最快，但不含关键词规则 |
 | `<规则>_ipcidr.txt` | `ipcidr` | 仅 IP 段，规则有 IP 时才提供 |
 
-共 70 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 76 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -84,7 +84,13 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
+| [Nintendo](./nintendo/) | Nintendo 账号、Switch 网络服务、eShop | 39 | 2026-12-11 | [nintendo.yaml](./nintendo/nintendo.yaml) · [nintendo_domain.txt](./nintendo/nintendo_domain.txt) |
+| [PlayStation](./playstation/) | PSN 登录、商店、PS Plus、联机 | 8 | 2026-12-11 | [playstation.yaml](./playstation/playstation.yaml) · [playstation_domain.txt](./playstation/playstation_domain.txt) |
+| [PlayStation 游戏下载](./playstation-download/) | PS 游戏与系统更新下载（国内有节点，建议直连） | 8 | 2026-12-11 | [playstation-download.yaml](./playstation-download/playstation-download.yaml) · [playstation-download_domain.txt](./playstation-download/playstation-download_domain.txt) |
+| [Steam](./steam/) | Steam 商店、社区、登录与 Valve 联机 | 60 | 2026-12-11 | [steam.yaml](./steam/steam.yaml) · [steam_domain.txt](./steam/steam_domain.txt) · [steam_ipcidr.txt](./steam/steam_ipcidr.txt) |
+| [Steam 游戏下载](./steam-download/) | Steam 游戏下载（国内有节点，建议直连） | 17 | 2026-12-11 | [steam-download.yaml](./steam-download/steam-download.yaml) · [steam-download_domain.txt](./steam-download/steam-download_domain.txt) |
 | [Xbox](./xbox/) | Xbox 网络、商店、Game Pass、云游戏 | 12 | 2026-12-11 | [xbox.yaml](./xbox/xbox.yaml) · [xbox_domain.txt](./xbox/xbox_domain.txt) |
+| [蒸汽平台](./steam-china/) | 蒸汽平台与 CS2 / Dota 2 国服 | 6 | 2026-12-11 | [steam-china.yaml](./steam-china/steam-china.yaml) · [steam-china_domain.txt](./steam-china/steam-china_domain.txt) |
 | [蔚蓝档案 国际服](./blue-archive-global/) | 蔚蓝档案国际服（Nexon） | 21 | 2026-12-09 | [blue-archive-global.yaml](./blue-archive-global/blue-archive-global.yaml) · [blue-archive-global_domain.txt](./blue-archive-global/blue-archive-global_domain.txt) |
 | [蔚蓝档案 日服](./blue-archive-jp/) | 蔚蓝档案日服（Yostar） | 4 | 2026-12-09 | [blue-archive-jp.yaml](./blue-archive-jp/blue-archive-jp.yaml) · [blue-archive-jp_domain.txt](./blue-archive-jp/blue-archive-jp_domain.txt) |
 

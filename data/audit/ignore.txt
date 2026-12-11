@@ -523,3 +523,42 @@ xbox,cloudapi.de  # Azure 德国云；不复查
 xbox,usgovcloudapi.net  # Azure 美国政府云；不复查
 microsoft-copilot,gateway.bingviz.microsoft.net  # 来源里有，2026-12 已 NXDOMAIN（microsoftapp.net 的同名主机仍在用）
 microsoft,atmrum.net  # 归属不明，无微软服务证据
+
+# Steam：第三方网站、CDN 别名主机、海外运营商缓存节点（见 data/services/steam*.txt 的 @note）
+steam,fanatical.com  # 第三方游戏商店；不复查
+steam,humblebundle.com  # 第三方游戏商店；不复查
+steam,steamstat.us  # 第三方 Steam 状态网站；不复查
+steam,steamunlocked.net  # 盗版下载网站，与 Valve 无关；不复查
+*,steampowered.com.8686c.com  # 网宿 CDN 的 CNAME 别名，客户端不会直接访问
+*,steamstatic.com.8686c.com  # 同上
+*,edge.steam-dns.top.comcast.net  # 海外运营商缓存节点，国内不会分配
+*,steam.apac.qtlglb.com  # 网宿海外节点的别名，客户端不会直接访问
+*,steam.eca.qtlglb.com  # 同上
+*,steam.naeu.qtlglb.com  # 同上
+*,steam.ru.qtlglb.com  # 同上
+*,a4e8s8k3.map2.ssl.hwcdn.net  # Highwinds CDN 别名
+*,f3b7q2p3.ssl.hwcdn.net  # 同上
+*,steam.cdn.on.net  # 澳洲运营商缓存节点，国内不会分配
+*,steam.cdn.orcon.net.nz  # 新西兰运营商缓存节点
+*,steam.cdn.slingshot.co.nz  # 同上
+*,steam.cdn.webra.ru  # 俄罗斯运营商缓存节点
+*,steamcommunity-a.akamaihd.net.edgesuite.net  # Akamai CNAME 别名
+
+# Nintendo：早年单款游戏、主机的宣传网站（多已停用或跳转官网）、已停服的国行与 Wii U / 3DS 网络
+nintendo,nintendo3ds.com  # 3DS 宣传网站
+nintendo,nintendodsi.com  # DSi 宣传网站
+nintendo,nintendowii.com  # Wii 宣传网站
+nintendo,nintendoeurope.com  # 旧欧洲站域名，现用 nintendo-europe.com / nintendo.com
+nintendo,nintendo-europe-sales.com  # 欧洲经销商网站
+nintendo,nintendostore.com  # 跳转到 My Nintendo Store
+nintendo,nintendoswitch.net  # 品牌保护
+nintendo,nintendoswitchtogether.com  # 宣传活动网站
+nintendo,nintendonetwork.net  # Wii U / 3DS 的 Nintendo Network，2024-04 已停止联机服务
+nintendo,nintendo.ru  # 任天堂已退出俄罗斯市场
+*,nintendoswitch.cn  # 腾讯国行 Switch，网络服务 2026-05-15 已停止
+*,nintendoswitch.com.cn  # 同上
+*,nintendolabo.cn  # 同上
+
+# PlayStation：旧品牌
+playstation,scea.com  # 旧 SCEA（索尼电脑娱乐美国）官网
+playstation,station.sony.com  # 旧 Sony Online Entertainment 平台
