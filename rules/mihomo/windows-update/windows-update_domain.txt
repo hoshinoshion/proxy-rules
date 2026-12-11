@@ -1,11 +1,10 @@
 # NAME: Windows 更新与微软下载
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 19
+# DOMAIN: 18
 # DOMAIN-SUFFIX: 7
-# TOTAL: 26
+# TOTAL: 25
 tsfe.trafficshaping.dsp.mp.microsoft.com
 adl.windows.com
-emdl.ws.microsoft.com
 definitionupdates.microsoft.com
 storeedge.microsoft.com
 sdx.microsoft.com

@@ -143,7 +143,7 @@ def microsoft_365() -> tuple[str, list]:
         if e.get("serviceArea") not in M365_AREAS or not e.get("ips"):
             continue
         urls = e.get("urls", [])
-        if urls and all(u.endswith("protection.outlook.com") for u in urls):
+        if any(u.endswith("protection.outlook.com") for u in urls):
             continue
         for p in e["ips"]:
             n = ipaddress.ip_network(p, strict=False)

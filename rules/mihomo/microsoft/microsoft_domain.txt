@@ -2,17 +2,14 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: microsoft-cn, windows-update, microsoft-copilot, bing, microsoft-365, onedrive, xbox
 # IP-LIST: data/ip/microsoft-365.txt
-# DOMAIN: 30
-# DOMAIN-SUFFIX: 230
-# TOTAL: 260
+# DOMAIN: 27
+# DOMAIN-SUFFIX: 238
+# TOTAL: 265
 login.windows.net
 graph.windows.net
 enterpriseregistration.windows.net
-widgetcdn.azureedge.net
 widgetservice.azurefd.net
-fp-vs.azureedge.net
 prod-azurecdn-akamai-iris.azureedge.net
-edgeassetservice.azureedge.net
 edgestatic.azureedge.net
 edge-consumer-static.azureedge.net
 edge-mobile-static.azureedge.net
@@ -32,9 +29,9 @@ azure.com
 management.azure.com
 shell.azure.com
 ad.azure.com
-portal.partner.microsoftonline.cdnsvc.com
 officecdn-microsoft-com.akamaized.net
 copilotprodattachments.blob.core.windows.net
+spoprod-a.akamaihd.net
 +.microsoft.com
 +.microsoft
 +.microsoft.net
@@ -118,6 +115,15 @@ copilotprodattachments.blob.core.windows.net
 +.aria.ms
 +.nelreports.net
 +.surface.com
++.aadrm.com
++.cloudappsecurity.com
++.ch9.ms
++.customsearch.ai
++.iis.net
++.typescriptlang.org
++.microsoftpartnernetwork.com
++.groupme.com
++.mileiq.com
 +.bing.com.cn
 +.engkoo.com
 +.azure.cn
@@ -136,7 +142,6 @@ copilotprodattachments.blob.core.windows.net
 +.azk8s.cn
 +.azurehdinsight.cn
 +.hdinsightservices.cn
-+.azureiotsuite.cn
 +.azurerms.cn
 +.appserviceenvironment.cn
 +.trafficmanager.cn
@@ -199,7 +204,6 @@ copilotprodattachments.blob.core.windows.net
 +.xboxlive.cn
 +.msra.cn
 +.officeplus.cn
-+.microsoft-smb.cn
 +.microsofttranslator-int.cn
 +.mspil.cn
 +.microsoftreactor.cn
@@ -239,6 +243,7 @@ copilotprodattachments.blob.core.windows.net
 +.skypeassets.net
 +.sfbassets.com
 +.trouter.io
++.skypeforbusiness.com
 +.sharepoint.com
 +.sharepointonline.com
 +.svc.ms

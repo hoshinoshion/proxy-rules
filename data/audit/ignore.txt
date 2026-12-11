@@ -415,3 +415,79 @@ microsoft-cn,azure-dns-7.cn  # 同上；不复查
 microsoft-cn,azure-dns-8.cn  # 同上；不复查
 microsoft-cn,azure-dns-9.cn  # 同上；不复查
 microsoft-cn,azure-dns-10.cn  # 同上；不复查
+
+# Microsoft：首次审计（2026-12-11 dry_run）复查后排除
+microsoft,buildmypinnedsite.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,gigjam.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,hololens.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,imaginecup.pl  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,microsoft.fi  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,microsoft.it  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,revolution-computing.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,revolutionanalytics.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,staffhub.ms  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,start.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,wbd.ms  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,windowsmarketplace.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,windowsphone.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,winhec.net  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,winhec.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,windows.de  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,xamarin.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,live.jp  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,carpoint.ca  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,carpoint.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,digitalwpc.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,livespacevision.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,livevz.net  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,messenger.fr  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,mixer.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,msn.at  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.be  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.ca  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.ch  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.de  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.dk  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.es  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.fi  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.fr  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.gr  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.it  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.jp  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.nl  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.pl  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.pt  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.ru  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.se  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.co.il  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.co.in  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.co.jp  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.co.kr  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.co.nz  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.co.uk  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.com.au  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.com.br  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.com.my  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.com.tw  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,officeppe.net  # Office 预发布测试环境；不复查
+microsoft,spoppe.com  # SharePoint 预发布测试环境；不复查
+microsoft,sharepoint-df.com  # SharePoint 内部测试（dogfood）环境；不复查
+microsoft,windows-ppe.net  # Entra ID 预发布测试环境；不复查
+microsoft,wunderlist.com  # 已停用，并入 Microsoft To Do
+microsoft,microsoftstudios.com  # 微软游戏工作室，不放进微软合集；不复查
+microsoft,msappproxy.net  # 客户的 Entra 应用代理；不复查
+microsoft,omniroot.com  # 第三方证书机构（Cybertrust，已归 DigiCert）；不复查
+microsoft,adnxs.com  # 已出售的广告业务 Xandr；不复查
+microsoft,mono-project.com  # 开源项目官网；不复查
+microsoft,uservoice.com  # 第三方反馈平台；不复查
+microsoft,3plearning.com  # 与微软无关的教育公司（DDG 归属有误）；不复查
+microsoft,detelefoonvanbritt.nl  # 营销活动旧站
+microsoft,digitaldemocracy.tv  # 营销活动旧站
+microsoft,doterracertifiedsite.com  # 与微软无关（托管在 Azure 上的客户站）；不复查
+microsoft,irbi.de  # 归属不明，无微软服务证据
+microsoft,liga-tippgemeinschaft.de  # 营销活动旧站
+microsoft,securitymap.de  # 营销活动旧站
+microsoft,edgesv.net  # 归属不明，无微软服务证据
+xbox,windows.net  # Azure 客户共用的存储等域名（微软自用主机单独收录）；不复查
+xbox,cloudapi.de  # Azure 德国云；不复查
+xbox,usgovcloudapi.net  # Azure 美国政府云；不复查

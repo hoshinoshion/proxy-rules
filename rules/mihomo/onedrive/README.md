@@ -16,16 +16,16 @@ OneDrive 个人版：网页版、Windows / Mac / 手机客户端的同步与上�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 3 |
-| DOMAIN-SUFFIX | 8 |
-| **合计** | **11** |
+| DOMAIN | 4 |
+| DOMAIN-SUFFIX | 10 |
+| **合计** | **14** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [onedrive.yaml](./onedrive.yaml) | classical | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/onedrive/onedrive.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/onedrive/onedrive.yaml) |
-| [onedrive_domain.txt](./onedrive_domain.txt) | domain | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/onedrive/onedrive_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/onedrive/onedrive_domain.txt) |
+| [onedrive.yaml](./onedrive.yaml) | classical | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/onedrive/onedrive.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/onedrive/onedrive.yaml) |
+| [onedrive_domain.txt](./onedrive_domain.txt) | domain | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/onedrive/onedrive_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/onedrive/onedrive_domain.txt) |
 
 ## 使用
 

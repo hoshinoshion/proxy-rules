@@ -2,20 +2,17 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: microsoft-cn, windows-update, microsoft-copilot, bing, microsoft-365, onedrive, xbox
 # IP-LIST: data/ip/microsoft-365.txt
-# DOMAIN: 30
-# DOMAIN-SUFFIX: 230
+# DOMAIN: 27
+# DOMAIN-SUFFIX: 238
 # IP-CIDR: 9
 # IP-CIDR6: 20
-# TOTAL: 289
+# TOTAL: 294
 payload:
   - DOMAIN,login.windows.net
   - DOMAIN,graph.windows.net
   - DOMAIN,enterpriseregistration.windows.net
-  - DOMAIN,widgetcdn.azureedge.net
   - DOMAIN,widgetservice.azurefd.net
-  - DOMAIN,fp-vs.azureedge.net
   - DOMAIN,prod-azurecdn-akamai-iris.azureedge.net
-  - DOMAIN,edgeassetservice.azureedge.net
   - DOMAIN,edgestatic.azureedge.net
   - DOMAIN,edge-consumer-static.azureedge.net
   - DOMAIN,edge-mobile-static.azureedge.net
@@ -35,9 +32,9 @@ payload:
   - DOMAIN,management.azure.com
   - DOMAIN,shell.azure.com
   - DOMAIN,ad.azure.com
-  - DOMAIN,portal.partner.microsoftonline.cdnsvc.com
   - DOMAIN,officecdn-microsoft-com.akamaized.net
   - DOMAIN,copilotprodattachments.blob.core.windows.net
+  - DOMAIN,spoprod-a.akamaihd.net
   - DOMAIN-SUFFIX,microsoft.com
   - DOMAIN-SUFFIX,microsoft
   - DOMAIN-SUFFIX,microsoft.net
@@ -121,6 +118,15 @@ payload:
   - DOMAIN-SUFFIX,aria.ms
   - DOMAIN-SUFFIX,nelreports.net
   - DOMAIN-SUFFIX,surface.com
+  - DOMAIN-SUFFIX,aadrm.com
+  - DOMAIN-SUFFIX,cloudappsecurity.com
+  - DOMAIN-SUFFIX,ch9.ms
+  - DOMAIN-SUFFIX,customsearch.ai
+  - DOMAIN-SUFFIX,iis.net
+  - DOMAIN-SUFFIX,typescriptlang.org
+  - DOMAIN-SUFFIX,microsoftpartnernetwork.com
+  - DOMAIN-SUFFIX,groupme.com
+  - DOMAIN-SUFFIX,mileiq.com
   - DOMAIN-SUFFIX,bing.com.cn
   - DOMAIN-SUFFIX,engkoo.com
   - DOMAIN-SUFFIX,azure.cn
@@ -139,7 +145,6 @@ payload:
   - DOMAIN-SUFFIX,azk8s.cn
   - DOMAIN-SUFFIX,azurehdinsight.cn
   - DOMAIN-SUFFIX,hdinsightservices.cn
-  - DOMAIN-SUFFIX,azureiotsuite.cn
   - DOMAIN-SUFFIX,azurerms.cn
   - DOMAIN-SUFFIX,appserviceenvironment.cn
   - DOMAIN-SUFFIX,trafficmanager.cn
@@ -202,7 +207,6 @@ payload:
   - DOMAIN-SUFFIX,xboxlive.cn
   - DOMAIN-SUFFIX,msra.cn
   - DOMAIN-SUFFIX,officeplus.cn
-  - DOMAIN-SUFFIX,microsoft-smb.cn
   - DOMAIN-SUFFIX,microsofttranslator-int.cn
   - DOMAIN-SUFFIX,mspil.cn
   - DOMAIN-SUFFIX,microsoftreactor.cn
@@ -242,6 +246,7 @@ payload:
   - DOMAIN-SUFFIX,skypeassets.net
   - DOMAIN-SUFFIX,sfbassets.com
   - DOMAIN-SUFFIX,trouter.io
+  - DOMAIN-SUFFIX,skypeforbusiness.com
   - DOMAIN-SUFFIX,sharepoint.com
   - DOMAIN-SUFFIX,sharepointonline.com
   - DOMAIN-SUFFIX,svc.ms

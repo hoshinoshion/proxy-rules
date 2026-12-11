@@ -61,9 +61,7 @@ suffix,windows.com
 suffix,msftconnecttest.com
 suffix,msftncsi.com
 suffix,onestore.ms
-domain,widgetcdn.azureedge.net
 domain,widgetservice.azurefd.net
-domain,fp-vs.azureedge.net
 domain,prod-azurecdn-akamai-iris.azureedge.net
 # 证书验证
 suffix,msocsp.com
@@ -83,7 +81,6 @@ suffix,e-msedge.net
 # Edge 浏览器
 suffix,microsoftedge.com
 suffix,microsoftedgeinsider.com
-domain,edgeassetservice.azureedge.net
 domain,edgestatic.azureedge.net
 domain,edge-consumer-static.azureedge.net
 domain,edge-mobile-static.azureedge.net
@@ -145,3 +142,13 @@ suffix,aria.ms
 suffix,nelreports.net
 # Surface
 suffix,surface.com
+# 其他微软服务与开发者网站（Azure 信息保护、Defender for Cloud Apps、Channel 9 视频、必应自定义搜索、IIS、TypeScript、合作伙伴网络、GroupMe、MileIQ）
+suffix,aadrm.com
+suffix,cloudappsecurity.com
+suffix,ch9.ms
+suffix,customsearch.ai
+suffix,iis.net
+suffix,typescriptlang.org
+suffix,microsoftpartnernetwork.com
+suffix,groupme.com
+suffix,mileiq.com

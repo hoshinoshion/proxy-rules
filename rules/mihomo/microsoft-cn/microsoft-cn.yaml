@@ -1,14 +1,13 @@
 # NAME: 微软中国
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 5
-# DOMAIN-SUFFIX: 87
-# TOTAL: 92
+# DOMAIN: 4
+# DOMAIN-SUFFIX: 85
+# TOTAL: 89
 payload:
   - DOMAIN,cn.bing.com
   - DOMAIN,cncc.bingj.com
   - DOMAIN,bj1.api.bing.com
   - DOMAIN,ditu.live.com
-  - DOMAIN,portal.partner.microsoftonline.cdnsvc.com
   - DOMAIN-SUFFIX,cn.bing.net
   - DOMAIN-SUFFIX,bing.com.cn
   - DOMAIN-SUFFIX,engkoo.com
@@ -28,7 +27,6 @@ payload:
   - DOMAIN-SUFFIX,azk8s.cn
   - DOMAIN-SUFFIX,azurehdinsight.cn
   - DOMAIN-SUFFIX,hdinsightservices.cn
-  - DOMAIN-SUFFIX,azureiotsuite.cn
   - DOMAIN-SUFFIX,azurerms.cn
   - DOMAIN-SUFFIX,appserviceenvironment.cn
   - DOMAIN-SUFFIX,trafficmanager.cn
@@ -91,7 +89,6 @@ payload:
   - DOMAIN-SUFFIX,xboxlive.cn
   - DOMAIN-SUFFIX,msra.cn
   - DOMAIN-SUFFIX,officeplus.cn
-  - DOMAIN-SUFFIX,microsoft-smb.cn
   - DOMAIN-SUFFIX,microsofttranslator-int.cn
   - DOMAIN-SUFFIX,mspil.cn
   - DOMAIN-SUFFIX,microsoftreactor.cn

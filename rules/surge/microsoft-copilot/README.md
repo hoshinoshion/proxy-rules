@@ -16,15 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 5 |
+| DOMAIN | 4 |
 | DOMAIN-SUFFIX | 9 |
-| **合计** | **14** |
+| **合计** | **13** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [microsoft-copilot.list](./microsoft-copilot.list) | RULE-SET | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft-copilot/microsoft-copilot.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft-copilot/microsoft-copilot.list) |
+| [microsoft-copilot.list](./microsoft-copilot.list) | RULE-SET | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft-copilot/microsoft-copilot.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft-copilot/microsoft-copilot.list) |
 
 ## 使用
 

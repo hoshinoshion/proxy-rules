@@ -37,7 +37,6 @@ suffix,azurecr.cn
 suffix,azk8s.cn
 suffix,azurehdinsight.cn
 suffix,hdinsightservices.cn
-suffix,azureiotsuite.cn
 suffix,azurerms.cn
 suffix,appserviceenvironment.cn
 suffix,trafficmanager.cn
@@ -89,7 +88,6 @@ suffix,msauthimages.cn
 suffix,msftauth.cn
 suffix,msftauthimages.cn
 suffix,auth.microsoft.cn
-domain,portal.partner.microsoftonline.cdnsvc.com
 # 世纪互联 Power BI、Power Apps、Dynamics 365
 suffix,powerbi.cn
 suffix,pbiwebcontent.cn
@@ -104,7 +102,6 @@ suffix,microsoftnews.cn
 suffix,xboxlive.cn
 suffix,msra.cn
 suffix,officeplus.cn
-suffix,microsoft-smb.cn
 suffix,microsofttranslator-int.cn
 suffix,mspil.cn
 suffix,microsoftreactor.cn

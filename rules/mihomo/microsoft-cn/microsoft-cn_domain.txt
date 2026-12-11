@@ -1,13 +1,12 @@
 # NAME: 微软中国
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 5
-# DOMAIN-SUFFIX: 87
-# TOTAL: 92
+# DOMAIN: 4
+# DOMAIN-SUFFIX: 85
+# TOTAL: 89
 cn.bing.com
 cncc.bingj.com
 bj1.api.bing.com
 ditu.live.com
-portal.partner.microsoftonline.cdnsvc.com
 +.cn.bing.net
 +.bing.com.cn
 +.engkoo.com
@@ -27,7 +26,6 @@ portal.partner.microsoftonline.cdnsvc.com
 +.azk8s.cn
 +.azurehdinsight.cn
 +.hdinsightservices.cn
-+.azureiotsuite.cn
 +.azurerms.cn
 +.appserviceenvironment.cn
 +.trafficmanager.cn
@@ -90,7 +88,6 @@ portal.partner.microsoftonline.cdnsvc.com
 +.xboxlive.cn
 +.msra.cn
 +.officeplus.cn
-+.microsoft-smb.cn
 +.microsofttranslator-int.cn
 +.mspil.cn
 +.microsoftreactor.cn

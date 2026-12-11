@@ -18,7 +18,6 @@ suffix,copilot.com
 suffix,copilot-stg.com
 domain,location.microsoft.com
 suffix,api.microsoftapp.net
-domain,gateway.bingviz.microsoft.net
 domain,gateway.bingviz.microsoftapp.net
 domain,copilotprodattachments.blob.core.windows.net
 # Copilot 在必应域名下的接口（含 Edge 侧边栏）

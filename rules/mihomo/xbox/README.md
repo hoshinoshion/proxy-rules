@@ -16,16 +16,16 @@ Xbox 网络（Xbox Live）：登录、好友与成就、多人联机服务、Xbo
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 3 |
+| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 10 |
-| **合计** | **13** |
+| **合计** | **12** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [xbox.yaml](./xbox.yaml) | classical | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/xbox/xbox.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/xbox/xbox.yaml) |
-| [xbox_domain.txt](./xbox_domain.txt) | domain | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/xbox/xbox_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/xbox/xbox_domain.txt) |
+| [xbox.yaml](./xbox.yaml) | classical | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/xbox/xbox.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/xbox/xbox.yaml) |
+| [xbox_domain.txt](./xbox_domain.txt) | domain | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/xbox/xbox_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/xbox/xbox_domain.txt) |
 
 ## 使用
 

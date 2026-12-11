@@ -1,12 +1,14 @@
 # NAME: Microsoft 365
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # IP-LIST: data/ip/microsoft-365.txt
-# DOMAIN: 1
-# DOMAIN-SUFFIX: 42
+# DOMAIN: 3
+# DOMAIN-SUFFIX: 43
 # IP-CIDR: 9
 # IP-CIDR6: 20
-# TOTAL: 72
+# TOTAL: 75
 DOMAIN,outlook.live.com
+DOMAIN,teams.events.data.microsoft.com
+DOMAIN,spoprod-a.akamaihd.net
 DOMAIN-SUFFIX,cloud.microsoft
 DOMAIN-SUFFIX,static.microsoft
 DOMAIN-SUFFIX,usercontent.microsoft
@@ -36,6 +38,7 @@ DOMAIN-SUFFIX,skypeassets.com
 DOMAIN-SUFFIX,skypeassets.net
 DOMAIN-SUFFIX,sfbassets.com
 DOMAIN-SUFFIX,trouter.io
+DOMAIN-SUFFIX,skypeforbusiness.com
 DOMAIN-SUFFIX,sharepoint.com
 DOMAIN-SUFFIX,sharepointonline.com
 DOMAIN-SUFFIX,svc.ms

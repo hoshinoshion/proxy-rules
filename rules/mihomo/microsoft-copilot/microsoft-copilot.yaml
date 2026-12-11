@@ -1,11 +1,10 @@
 # NAME: Microsoft Copilot
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 5
+# DOMAIN: 4
 # DOMAIN-SUFFIX: 9
-# TOTAL: 14
+# TOTAL: 13
 payload:
   - DOMAIN,location.microsoft.com
-  - DOMAIN,gateway.bingviz.microsoft.net
   - DOMAIN,gateway.bingviz.microsoftapp.net
   - DOMAIN,copilotprodattachments.blob.core.windows.net
   - DOMAIN,sydney.bing.com

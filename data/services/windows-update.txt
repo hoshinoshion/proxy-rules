@@ -19,7 +19,6 @@ suffix,delivery.mp.microsoft.com
 suffix,do.dsp.mp.microsoft.com
 domain,tsfe.trafficshaping.dsp.mp.microsoft.com
 domain,adl.windows.com
-domain,emdl.ws.microsoft.com
 # Defender 病毒库
 domain,definitionupdates.microsoft.com
 # 微软商店下载

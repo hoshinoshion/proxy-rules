@@ -26,4 +26,3 @@ suffix,xboxab.com
 suffix,xboxab.net
 domain,xbox.ipv6.microsoft.com
 domain,xbox-guide-public.rec.mp.microsoft.com
-domain,xbox-global.ifs.windows.com

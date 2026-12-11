@@ -16,16 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 5 |
+| DOMAIN | 4 |
 | DOMAIN-SUFFIX | 9 |
-| **合计** | **14** |
+| **合计** | **13** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [microsoft-copilot.yaml](./microsoft-copilot.yaml) | classical | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-copilot/microsoft-copilot.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-copilot/microsoft-copilot.yaml) |
-| [microsoft-copilot_domain.txt](./microsoft-copilot_domain.txt) | domain | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-copilot/microsoft-copilot_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-copilot/microsoft-copilot_domain.txt) |
+| [microsoft-copilot.yaml](./microsoft-copilot.yaml) | classical | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-copilot/microsoft-copilot.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-copilot/microsoft-copilot.yaml) |
+| [microsoft-copilot_domain.txt](./microsoft-copilot_domain.txt) | domain | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-copilot/microsoft-copilot_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-copilot/microsoft-copilot_domain.txt) |
 
 ## 使用
 

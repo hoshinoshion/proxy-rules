@@ -17,16 +17,16 @@ Windows 更新、驱动与 Defender 病毒库更新，传递优化（Delivery Op
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 19 |
+| DOMAIN | 18 |
 | DOMAIN-SUFFIX | 7 |
-| **合计** | **26** |
+| **合计** | **25** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [windows-update.yaml](./windows-update.yaml) | classical | 26 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/windows-update/windows-update.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/windows-update/windows-update.yaml) |
-| [windows-update_domain.txt](./windows-update_domain.txt) | domain | 26 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/windows-update/windows-update_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/windows-update/windows-update_domain.txt) |
+| [windows-update.yaml](./windows-update.yaml) | classical | 25 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/windows-update/windows-update.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/windows-update/windows-update.yaml) |
+| [windows-update_domain.txt](./windows-update_domain.txt) | domain | 25 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/windows-update/windows-update_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/windows-update/windows-update_domain.txt) |
 
 ## 使用
 

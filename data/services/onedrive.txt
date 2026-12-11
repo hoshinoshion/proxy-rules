@@ -20,8 +20,11 @@ suffix,1drv.ms
 suffix,storage.live.com
 suffix,livefilestore.com
 suffix,microsoftpersonalcontent.com
+suffix,photos.live.com
+suffix,storage.msn.com
 # 客户端同步、策略与更新
 domain,skyapi.live.net
 suffix,policies.live.net
 domain,oneclient.sfx.ms
 domain,g.live.com
+domain,skydrive.wns.windows.com

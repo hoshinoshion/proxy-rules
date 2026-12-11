@@ -16,15 +16,15 @@ Xbox 网络（Xbox Live）：登录、好友与成就、多人联机服务、Xbo
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 3 |
+| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 10 |
-| **合计** | **13** |
+| **合计** | **12** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [xbox.list](./xbox.list) | RULE-SET | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/xbox/xbox.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/xbox/xbox.list) |
+| [xbox.list](./xbox.list) | RULE-SET | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/xbox/xbox.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/xbox/xbox.list) |
 
 ## 使用
 

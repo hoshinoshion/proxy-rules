@@ -16,15 +16,15 @@ OneDrive 个人版：网页版、Windows / Mac / 手机客户端的同步与上�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 3 |
-| DOMAIN-SUFFIX | 8 |
-| **合计** | **11** |
+| DOMAIN | 4 |
+| DOMAIN-SUFFIX | 10 |
+| **合计** | **14** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [onedrive.list](./onedrive.list) | RULE-SET | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/onedrive/onedrive.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/onedrive/onedrive.list) |
+| [onedrive.list](./onedrive.list) | RULE-SET | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/onedrive/onedrive.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/onedrive/onedrive.list) |
 
 ## 使用
 

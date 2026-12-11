@@ -17,18 +17,18 @@ Microsoft 365（国际版，含个人版与家庭版）：Outlook / Hotmail 邮�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 1 |
-| DOMAIN-SUFFIX | 42 |
+| DOMAIN | 3 |
+| DOMAIN-SUFFIX | 43 |
 | IP-CIDR | 9 |
 | IP-CIDR6 | 20 |
-| **合计** | **72** |
+| **合计** | **75** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [microsoft-365.yaml](./microsoft-365.yaml) | classical | 72 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-365/microsoft-365.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-365/microsoft-365.yaml) |
-| [microsoft-365_domain.txt](./microsoft-365_domain.txt) | domain | 43 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-365/microsoft-365_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-365/microsoft-365_domain.txt) |
+| [microsoft-365.yaml](./microsoft-365.yaml) | classical | 75 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-365/microsoft-365.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-365/microsoft-365.yaml) |
+| [microsoft-365_domain.txt](./microsoft-365_domain.txt) | domain | 46 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-365/microsoft-365_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-365/microsoft-365_domain.txt) |
 | [microsoft-365_ipcidr.txt](./microsoft-365_ipcidr.txt) | ipcidr | 29 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft-365/microsoft-365_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft-365/microsoft-365_ipcidr.txt) |
 
 ## 使用

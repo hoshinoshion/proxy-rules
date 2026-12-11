@@ -49,11 +49,14 @@ suffix,skypeassets.com
 suffix,skypeassets.net
 suffix,sfbassets.com
 suffix,trouter.io
+suffix,skypeforbusiness.com
+domain,teams.events.data.microsoft.com
 # SharePoint、OneDrive 商业版
 suffix,sharepoint.com
 suffix,sharepointonline.com
 suffix,svc.ms
 suffix,sharept.ms
+domain,spoprod-a.akamaihd.net
 # Loop、Sway、To Do、Whiteboard、Viva Engage（Yammer）
 suffix,loop.microsoft.com
 suffix,sway.com

@@ -17,15 +17,15 @@ Windows 更新、驱动与 Defender 病毒库更新，传递优化（Delivery Op
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 19 |
+| DOMAIN | 18 |
 | DOMAIN-SUFFIX | 7 |
-| **合计** | **26** |
+| **合计** | **25** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [windows-update.list](./windows-update.list) | RULE-SET | 26 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/windows-update/windows-update.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/windows-update/windows-update.list) |
+| [windows-update.list](./windows-update.list) | RULE-SET | 25 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/windows-update/windows-update.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/windows-update/windows-update.list) |
 
 ## 使用
 
