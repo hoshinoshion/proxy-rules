@@ -15,7 +15,7 @@
 - **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Quest、Telegram、Discord、X（Twitter）、TikTok、抖音
 - **AI**：OpenAI、Anthropic、Google AI、xAI（含 Grok Build，原 Cursor）、Perplexity、OpenRouter、GitHub Copilot、Apple Intelligence
 - **游戏**：蔚蓝档案 日服、蔚蓝档案 国际服
-- **网盘**：115 网盘、PikPak、群晖 Synology、群晖 中国
+- **网盘**：115 网盘、PikPak、群晖 Synology、群晖 中国、群晖 DDNS
 - **其他**：Google（合集，含 YouTube、Google AI）、GitHub（合集，含 GitHub Copilot）、Apple（合集）、iCloud、App Store、Apple News、TestFlight、Apple 系统更新与下载、Apple 推送通知、特斯拉（国际）、特斯拉 中国、PayPal、vivo
 
 完整列表按分类列在上面两个总览页里。

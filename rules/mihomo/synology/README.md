@@ -65,7 +65,7 @@ rules:
 ## 注意事项
 
 - 中国大陆版（群晖中国，`synology.cn`、`quickconnect.cn`）见「群晖 中国」规则，两个规则没有重叠的域名。
-- **不收 DDNS 域名**（`synology.me`、`myds.me`、`diskstation.me`、`dscloud.me`、`i234.me`、`familyds.com` 等）：这些地址解析到你自己 NAS 的 IP，走代理通常反而连不上家里的 NAS。需要的话自己写一条直连，比如 `DOMAIN-SUFFIX,synology.me,DIRECT`。
+- DDNS 域名（`synology.me`、`myds.me` 等）解析到你自己 NAS 的 IP，单独放在「群晖 DDNS」规则里（一般直连），本规则不含。
 - QuickConnect 地址（`xxx.quickconnect.to`）会先尝试直连 NAS，失败才走群晖中继；本规则把它整个交给同一个策略，NAS 在家里内网时建议设为直连。
 
 ## 数据来源

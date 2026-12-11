@@ -1,0 +1,27 @@
+# 群晖 DDNS
+@name: 群晖 DDNS
+@category: 网盘
+@desc: 群晖官方 DDNS 服务的域名（synology.me、myds.me、diskstation.me 等），用来访问你自己的群晖 NAS
+@url: https://kb.synology.com/en-global/DSM/help/DSM/AdminCenter/connection_ddns
+@explored: 2026-12-11
+@policy: DIRECT
+@note: 这些域名解析到**你自己 NAS 的公网 IP**，不是群晖的服务器，**一般设为直连**：走代理时，NAS 在家里内网的话反而连不上，或者绕远路。只有在外面访问、且本地网络连不上家里时才需要指向特定节点。
+@note: 和「群晖 Synology」「群晖 中国」规则没有重叠的域名，写在哪里都可以；Apple 合集等直连规则也不包含它们。
+@note: QuickConnect 地址（`xxx.quickconnect.to` / `.cn`）不在这里，它们在群晖规则里。
+@source: 官方：[群晖知识中心：DDNS 设置](https://kb.synology.com/en-global/DSM/help/DSM/AdminCenter/connection_ddns)（DSM 里「服务提供商：Synology」可选的域名，人工核对）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/synology)（「Synology DDNS」部分）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Synology)（交叉核对）
+
+suffix,synology.me
+suffix,myds.me
+suffix,diskstation.me
+suffix,dscloud.biz
+suffix,dscloud.me
+suffix,dscloud.mobi
+suffix,dsmynas.com
+suffix,dsmynas.net
+suffix,dsmynas.org
+suffix,familyds.com
+suffix,familyds.net
+suffix,familyds.org
+suffix,i234.me

@@ -2454,6 +2454,37 @@
       "owner": [
         "PayPal"
       ]
+    },
+    "synology-ddns": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（synology 的 DDNS 部分）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/synology",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/synology",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(synology\\.me|myds\\.me|diskstation\\.me|dscloud\\.(me|biz|mobi)|dsm[yu]nas\\.(com|net|org)|familyds\\.(com|net|org)|i234\\.me)$"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（Synology 的 DDNS 部分）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Synology",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Synology/Synology.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(synology\\.me|myds\\.me|diskstation\\.me|dscloud\\.(me|biz|mobi)|dsm[yu]nas\\.(com|net|org)|familyds\\.(com|net|org)|i234\\.me)$"
+        }
+      ],
+      "brands": [
+        "synology",
+        "myds",
+        "diskstation",
+        "dscloud",
+        "familyds",
+        "dsmynas"
+      ],
+      "owner": [
+        "Synology"
+      ]
     }
   }
 }
