@@ -1,0 +1,9 @@
+# NAME: 群晖 Synology
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 5
+# TOTAL: 5
+DOMAIN-SUFFIX,synology.com
+DOMAIN-SUFFIX,synologydownload.com
+DOMAIN-SUFFIX,synologyupdate.com
+DOMAIN-SUFFIX,quickconnect.to
+DOMAIN-SUFFIX,gofile.me

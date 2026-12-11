@@ -197,33 +197,6 @@
         }
       ]
     },
-    "muse": {
-      "extra": [
-        {
-          "title": "facebookincubator/muse-gadget-sdk",
-          "page": "https://github.com/facebookincubator/muse-gadget-sdk/blob/main/linux/src/musegadget/server_hosts.py",
-          "url": "https://raw.githubusercontent.com/facebookincubator/muse-gadget-sdk/HEAD/linux/src/musegadget/server_hosts.py",
-          "format": "text",
-          "match": "(^|\\.)(muse\\.ai|meta\\.ai|metaaivm\\.com)$",
-          "family": "meta-official"
-        },
-        {
-          "title": "AdGuard 屏蔽服务列表",
-          "page": "https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
-          "url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/HEAD/assets/services.json",
-          "format": "text",
-          "family": "v2fly",
-          "match": "(^|\\.)muse\\.ai$"
-        },
-        {
-          "title": "VPSDance/ai-proxy-rules",
-          "page": "https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/meta-ai.list",
-          "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/HEAD/rules/surge/meta-ai.list",
-          "format": "text",
-          "match": "(^|\\.)(muse\\.ai|metaaivm\\.com)$"
-        }
-      ]
-    },
     "quest": {
       "sources": {
         "v2fly": "oculus",
@@ -2260,6 +2233,257 @@
         "macbook",
         "appstore",
         "applestore"
+      ]
+    },
+    "vivo": {
+      "sources": {
+        "v2fly": "vivo",
+        "metacubex": "vivo",
+        "blackmatrix7": "Vivo"
+      },
+      "extra": [
+        {
+          "title": "官方网页版（www.vivo.com.cn）",
+          "page": "https://www.vivo.com.cn/",
+          "url": "https://www.vivo.com.cn/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "vivo",
+        "iqoo"
+      ],
+      "owner": [
+        "vivo",
+        "维沃"
+      ]
+    },
+    "115": {
+      "sources": {
+        "v2fly": "115",
+        "metacubex": "115",
+        "blackmatrix7": "115"
+      },
+      "extra": [
+        {
+          "title": "ChenyangGao/p115client",
+          "page": "https://github.com/ChenyangGao/p115client/blob/main/p115client/client.py",
+          "url": "https://raw.githubusercontent.com/ChenyangGao/p115client/main/p115client/client.py",
+          "format": "text",
+          "family": "115-community",
+          "match": "(^|\\.)(115[a-z0-9]*\\.(com|cn|net)|116cd\\.(com|cn|net)|anxia\\.com)$"
+        },
+        {
+          "title": "官方网页版（115.com）",
+          "page": "https://115.com/",
+          "url": "https://115.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "115",
+        "anxia"
+      ],
+      "owner": [
+        "115",
+        "安夏"
+      ]
+    },
+    "pikpak": {
+      "sources": {
+        "v2fly": "pikpak",
+        "metacubex": "pikpak"
+      },
+      "extra": [
+        {
+          "title": "blackmatrix7/ios_rule_script（PikPak，去掉迅雷主机）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PikPak",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/PikPak/PikPak.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "^(?!.*(sandai\\.net|github\\.com)$)"
+        },
+        {
+          "title": "rclone PikPak 后端",
+          "page": "https://github.com/rclone/rclone/blob/master/backend/pikpak/pikpak.go",
+          "url": "https://raw.githubusercontent.com/rclone/rclone/master/backend/pikpak/pikpak.go",
+          "format": "text",
+          "family": "pikpak-community",
+          "match": "(^|\\.)(mypikpak\\.(com|net)|pikpak\\.[a-z]+)$"
+        },
+        {
+          "title": "OpenList PikPak 驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/blob/main/drivers/pikpak/util.go",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/pikpak/util.go",
+          "format": "text",
+          "family": "pikpak-community",
+          "match": "(^|\\.)(mypikpak\\.(com|net)|pikpak\\.[a-z]+)$"
+        },
+        {
+          "title": "SukkaW/Surge（domestic.ts 的 PikPak 部分）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/domestic.ts",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/domestic.ts",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)(mypikpak\\.(com|net)|pikpak\\.[a-z]+)$"
+        },
+        {
+          "title": "官方网页版（mypikpak.com/drive）",
+          "page": "https://mypikpak.com/drive/",
+          "url": "https://mypikpak.com/drive/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "pikpak"
+      ],
+      "owner": [
+        "PikPak",
+        "PIKCLOUD"
+      ]
+    },
+    "synology": {
+      "sources": {
+        "ddg": "Synology Inc."
+      },
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（synology，不含 @cn）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/synology",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/synology",
+          "format": "text",
+          "family": "v2fly",
+          "match": "^(?!.*(\\.cn|github\\.com)$)"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（Synology，不含 .cn）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Synology",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Synology/Synology.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "^(?!.*(\\.cn|github\\.com)$)"
+        },
+        {
+          "title": "官方网页版（www.synology.com）",
+          "page": "https://www.synology.com/",
+          "url": "https://www.synology.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "synology",
+        "quickconnect"
+      ],
+      "owner": [
+        "Synology"
+      ]
+    },
+    "synology-cn": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（synology 的 @cn 部分）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/synology",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/synology",
+          "format": "text",
+          "family": "v2fly",
+          "match": "\\.cn$"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（Synology 的 .cn 部分）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Synology",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Synology/Synology.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "\\.cn$"
+        },
+        {
+          "title": "官方网页版（www.synology.cn）",
+          "page": "https://www.synology.cn/",
+          "url": "https://www.synology.cn/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "synology",
+        "quickconnect"
+      ],
+      "owner": [
+        "Synology",
+        "群晖"
+      ]
+    },
+    "paypal": {
+      "extra": [
+        {
+          "title": "DuckDuckGo Tracker Radar（PayPal, Inc.，只取 PayPal 与 Braintree）",
+          "page": "https://github.com/duckduckgo/tracker-radar/blob/main/entities/PayPal%2C%20Inc..json",
+          "url": "https://raw.githubusercontent.com/duckduckgo/tracker-radar/main/entities/PayPal%2C%20Inc..json",
+          "format": "text",
+          "family": "ddg",
+          "match": "(^|\\.)(paypal(objects|corp)?\\.[a-z.]+|paypal-[a-z]+\\.[a-z.]+|braintree[a-z-]*\\.com)$"
+        },
+        {
+          "title": "v2fly/domain-list-community（paypal，只取 PayPal 主要域名与 Braintree）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/paypal",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/paypal",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(paypal(objects)?\\.(com|me|cn)|paypal-(communication|community|corp|mktg|status)\\.com|paypalcorp\\.com|braintree(gateway|payments|-api)\\.com)$"
+        },
+        {
+          "title": "SukkaW/Surge（domestic.ts 的 PayPal 部分）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/domestic.ts",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/domestic.ts",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)paypal(objects)?\\.com$"
+        }
+      ],
+      "asn_owner": [
+        "paypal"
+      ],
+      "brands": [
+        "paypal",
+        "braintree"
+      ],
+      "owner": [
+        "PayPal"
+      ]
+    },
+    "synology-ddns": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（synology 的 DDNS 部分）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/synology",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/synology",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(synology\\.me|myds\\.me|diskstation\\.me|dscloud\\.(me|biz|mobi)|dsm[yu]nas\\.(com|net|org)|familyds\\.(com|net|org)|i234\\.me)$"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（Synology 的 DDNS 部分）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Synology",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Synology/Synology.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(synology\\.me|myds\\.me|diskstation\\.me|dscloud\\.(me|biz|mobi)|dsm[yu]nas\\.(com|net|org)|familyds\\.(com|net|org)|i234\\.me)$"
+        }
+      ],
+      "brands": [
+        "synology",
+        "myds",
+        "diskstation",
+        "dscloud",
+        "familyds",
+        "dsmynas"
+      ],
+      "owner": [
+        "Synology"
       ]
     },
     "microsoft": {

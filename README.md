@@ -12,10 +12,11 @@
 - **广告**：精简广告拦截（配合 `REJECT` 使用）
 - **流媒体**：Netflix、Disney+、Hulu（美国）、Hulu（日本）、HBO Max、Prime Video、Apple TV、YouTube、DMM、ViuTV、Viu、巴哈姆特（动画疯）、哔哩哔哩、哔哩哔哩国际（BStation）、斗鱼、虎牙
 - **音乐**：Spotify、Apple Music、Apple Podcasts、Qobuz
-- **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI、Muse、Quest、Telegram、Discord、X（Twitter）、TikTok、抖音
+- **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Quest、Telegram、Discord、X（Twitter）、TikTok、抖音
 - **AI**：OpenAI、Anthropic、Google AI、xAI（含 Grok Build，原 Cursor）、Perplexity、OpenRouter、GitHub Copilot、Apple Intelligence、Microsoft Copilot
 - **游戏**：蔚蓝档案 日服、蔚蓝档案 国际服、Xbox
-- **其他**：Google（合集，含 YouTube、Google AI）、GitHub（合集，含 GitHub Copilot）、Apple（合集）、iCloud、App Store、Apple News、TestFlight、Apple 系统更新与下载、Apple 推送通知、Microsoft（合集）、必应（国际版）、微软中国（含必应国内版、世纪互联）、Microsoft 365、OneDrive、Windows 更新与微软下载、特斯拉（国际）、特斯拉 中国
+- **网盘**：115 网盘、PikPak、群晖 Synology、群晖 中国、群晖 DDNS
+- **其他**：Google（合集，含 YouTube、Google AI）、GitHub（合集，含 GitHub Copilot）、Apple（合集）、iCloud、App Store、Apple News、TestFlight、Apple 系统更新与下载、Apple 推送通知、Microsoft（合集）、必应（国际版）、微软中国（含必应国内版、世纪互联）、Microsoft 365、OneDrive、Windows 更新与微软下载、特斯拉（国际）、特斯拉 中国、PayPal、vivo
 
 完整列表按分类列在上面两个总览页里。
 
@@ -97,7 +98,7 @@ FINAL,PROXY
 
 | 合集 | 细分规则 | 常见写法 |
 | --- | --- | --- |
-| [Meta](rules/mihomo/meta/) | Facebook（含 Messenger）、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Muse、Quest | 只写 Meta；某个产品要单独走节点时把它写在 Meta 前面 |
+| [Meta](rules/mihomo/meta/) | Facebook（含 Messenger）、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Quest | 只写 Meta；某个产品要单独走节点时把它写在 Meta 前面 |
 | [Google](rules/mihomo/google/) | YouTube、Google AI | AI 服务常要指定地区：`Google AI` → `YouTube` → `Google`。YouTube、Google AI 离不开 Google 的共用域名（登录、`gstatic.com` 等），所以 Google 合集本身也要走代理 |
 | [GitHub](rules/mihomo/github/) | GitHub Copilot | `GitHub Copilot` → `GitHub`；Copilot 也要用 GitHub 的登录和 `api.github.com`，GitHub 本身同样要能连通 |
 | [Apple](rules/mihomo/apple/) | Apple Intelligence、Apple News、Apple TV、TestFlight、Apple Music、Apple Podcasts、App Store、iCloud、系统更新与下载、推送通知 | **反过来用**：需要代理的子规则写在前面，Apple 合集放在最后设为 `DIRECT`（Apple 在国内有 CDN，国区 iCloud 必须直连）。见下例 |

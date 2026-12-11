@@ -1,0 +1,15 @@
+# NAME: vivo
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 11
+# TOTAL: 11
++.vivo.com.cn
++.vivo.cn
++.vivo.com
++.vivoglobal.com
++.iqoo.com
++.blueos.com.cn
++.funtouchos.com
++.vvstc.com
++.budingscan.com
++.vivo.xyz
++.vivotc.com

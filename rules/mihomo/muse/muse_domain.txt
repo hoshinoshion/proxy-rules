@@ -1,8 +1,0 @@
-# NAME: Muse
-# REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 1
-# DOMAIN-SUFFIX: 2
-# TOTAL: 3
-hatch-api.meta.ai
-+.muse.ai
-+.metaaivm.com
