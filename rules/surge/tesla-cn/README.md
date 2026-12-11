@@ -8,21 +8,15 @@
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.tesla.cn |
+| 规则数 | 5（DOMAIN-SUFFIX） |
 | 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/tesla-cn.txt`](../../../data/services/tesla-cn.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN-SUFFIX | 5 |
-| **合计** | **5** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [tesla-cn.list](./tesla-cn.list) | RULE-SET | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tesla-cn/tesla-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/tesla-cn/tesla-cn.list) |
+| [tesla-cn.list](./tesla-cn.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tesla-cn/tesla-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/tesla-cn/tesla-cn.list) |
 
 ## 使用
 

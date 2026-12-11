@@ -2,6 +2,7 @@
 @name: DMM
 @category: 流媒体
 @desc: DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，以及 FANZA（`dmm.co.jp`）；共用 DMM 账号
+@summary: DMM TV、DMM GAMES、FANZA 等 DMM 全站
 @url: https://www.dmm.com
 @explored: 2026-12-10
 @note: **DMM 的大部分服务只允许日本 IP，请把本规则指向日本节点。**

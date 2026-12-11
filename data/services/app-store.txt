@@ -2,6 +2,7 @@
 @name: App Store
 @category: 其他
 @desc: App Store 的商店页面、搜索、购买与 apps.apple.com 网页版（不含 App 下载）
+@summary: App Store 商店页面与购买（不含下载）
 @url: https://apps.apple.com
 @explored: 2026-12-10
 @note: **看情况选择直连或代理**：商店里能看到哪些 App、价格多少看的是 Apple 账号的地区，不看 IP。国区账号直连即可；切到美区、日区等外区账号时，直连有时商店页面加载慢、搜索或购买报错，这时把本规则指向代理会更稳定。

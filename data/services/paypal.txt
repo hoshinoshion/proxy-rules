@@ -2,6 +2,7 @@
 @name: PayPal
 @category: 其他
 @desc: PayPal：网页版与 App、登录与付款、商户结账按钮与接口（含 Braintree）、PayPal.Me 收款链接、帮助与社区，以及 PayPal 自有 IP 段
+@summary: PayPal 与 Braintree 付款
 @url: https://www.paypal.com
 @explored: 2026-12-11
 @note: PayPal 会根据登录 IP 做风险判断，**建议固定指向账号所在国家 / 地区的同一个节点**，频繁换 IP 容易触发验证或风控。

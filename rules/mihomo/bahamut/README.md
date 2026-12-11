@@ -8,19 +8,11 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.gamer.com.tw |
+| 规则数 | 8（DOMAIN 1、DOMAIN-SUFFIX 5、PROCESS-NAME 2） |
 | 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/bahamut.txt`](../../../data/services/bahamut.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN | 1 |
-| DOMAIN-SUFFIX | 5 |
-| PROCESS-NAME | 2 |
-| **合计** | **8** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

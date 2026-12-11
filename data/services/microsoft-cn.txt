@@ -2,6 +2,7 @@
 @name: 微软中国
 @category: 其他
 @desc: 只在中国大陆使用的微软服务：必应国内版（含必应地图、必应词典），世纪互联运营的 Azure、Microsoft 365（Outlook、SharePoint、Teams）、Power BI、Dynamics 365，以及微软中国官网、商城、MSN 中国与 Xbox 国行
+@summary: 必应国内版、世纪互联 Azure / Microsoft 365
 @url: https://cn.bing.com
 @policy: DIRECT
 @explored: 2026-12-11

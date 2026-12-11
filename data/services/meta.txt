@@ -2,6 +2,7 @@
 @name: Meta
 @category: 社交
 @desc: Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse 智能体）、Quest（Oculus）与 Meta 自有 IP 段
+@summary: Meta 全家合集，含 Meta 自有 IP 段
 @url: https://about.meta.com
 @explored: 2026-12-09
 @note: IP 规则来自 Meta 的三个 ASN（AS32934 主网络、AS63293 边缘节点、AS54115 企业网络），各产品共用这些 IP，因此只在合集中提供。

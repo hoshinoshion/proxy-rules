@@ -8,24 +8,13 @@ Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chr
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://about.google |
+| 规则数 | 1310（DOMAIN 2、DOMAIN-SUFFIX 905、DOMAIN-KEYWORD 2、IP-CIDR 300、IP-CIDR6 98、PROCESS-NAME 3） |
 | 探索时间 | 2026-12-10 |
 | 包含 | [YouTube](../youtube/)、[Google AI](../google-ai/) |
 | 官方 IP 列表 | [`data/ip/google.txt`](../../../data/ip/google.txt) |
 | 源文件 | [`data/services/google.txt`](../../../data/services/google.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN | 2 |
-| DOMAIN-SUFFIX | 905 |
-| DOMAIN-KEYWORD | 2 |
-| IP-CIDR | 300 |
-| IP-CIDR6 | 98 |
-| PROCESS-NAME | 3 |
-| **合计** | **1310** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

@@ -2,6 +2,7 @@
 @name: PikPak
 @category: 网盘
 @desc: PikPak 网盘：网页版、App 与客户端接口、分享链接、离线下载与文件下载、缩略图和静态资源
+@summary: PikPak 网盘网页版、App 与下载
 @url: https://mypikpak.com
 @explored: 2026-12-11
 @note: PikPak 在中国大陆无法直连，**需要走代理**。文件下载走 `mypikpak.com` / `mypikpak.net` 下的下载主机，流量较大，可以单独指向不限流量的节点。

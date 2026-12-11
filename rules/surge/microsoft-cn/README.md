@@ -8,24 +8,17 @@
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://cn.bing.com |
+| 规则数 | 90（DOMAIN 5、DOMAIN-SUFFIX 85） |
 | 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 建议策略 | `DIRECT` |
 | 源文件 | [`data/services/microsoft-cn.txt`](../../../data/services/microsoft-cn.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN | 5 |
-| DOMAIN-SUFFIX | 85 |
-| **合计** | **90** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [microsoft-cn.list](./microsoft-cn.list) | RULE-SET | 90 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft-cn/microsoft-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft-cn/microsoft-cn.list) |
+| [microsoft-cn.list](./microsoft-cn.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft-cn/microsoft-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft-cn/microsoft-cn.list) |
 
 ## 使用
 

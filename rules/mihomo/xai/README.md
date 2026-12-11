@@ -8,19 +8,11 @@ Grok 网页版与 App（grok.com）、Grok Imagine、Grokipedia、Grok Build（�
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://x.ai |
+| 规则数 | 21（DOMAIN 5、DOMAIN-SUFFIX 11、PROCESS-NAME 5） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/xai.txt`](../../../data/services/xai.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN | 5 |
-| DOMAIN-SUFFIX | 11 |
-| PROCESS-NAME | 5 |
-| **合计** | **21** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

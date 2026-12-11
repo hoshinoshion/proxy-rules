@@ -2,6 +2,7 @@
 @name: Viu
 @category: 流媒体
 @desc: 电讯盈科旗下的亚洲流媒体 Viu（`viu.com`，原 Vuclip）网页、App 接口与视频 CDN
+@summary: 亚洲流媒体 Viu（viu.com）
 @url: https://www.viu.com
 @explored: 2026-12-10
 @note: **请把本规则指向你的 Viu 账号所属地区的节点**：Viu 在香港、新加坡、马来西亚、印尼、泰国、菲律宾、中东等地分区运营，按 IP 判断地区，片库各不相同，中国大陆不提供服务。看 Viu 香港就用香港节点。

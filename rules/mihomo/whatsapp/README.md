@@ -8,20 +8,12 @@ WhatsApp 消息、通话、媒体文件与网页版
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.whatsapp.com |
+| 规则数 | 11（DOMAIN 2、DOMAIN-SUFFIX 5、PROCESS-NAME 4） |
 | 探索时间 | 2026-12-09 |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/whatsapp.txt`](../../../data/services/whatsapp.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN | 2 |
-| DOMAIN-SUFFIX | 5 |
-| PROCESS-NAME | 4 |
-| **合计** | **11** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

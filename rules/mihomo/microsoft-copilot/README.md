@@ -8,19 +8,12 @@
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://copilot.microsoft.com |
+| 规则数 | 13（DOMAIN 4、DOMAIN-SUFFIX 9） |
 | 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 源文件 | [`data/services/microsoft-copilot.txt`](../../../data/services/microsoft-copilot.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN | 4 |
-| DOMAIN-SUFFIX | 9 |
-| **合计** | **13** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

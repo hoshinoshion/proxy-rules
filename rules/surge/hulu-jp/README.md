@@ -8,22 +8,15 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.hulu.jp |
+| 规则数 | 6（DOMAIN-SUFFIX 5、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/hulu-jp.txt`](../../../data/services/hulu-jp.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN-SUFFIX | 5 |
-| PROCESS-NAME | 1 |
-| **合计** | **6** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [hulu-jp.list](./hulu-jp.list) | RULE-SET | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/hulu-jp/hulu-jp.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/hulu-jp/hulu-jp.list) |
+| [hulu-jp.list](./hulu-jp.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/hulu-jp/hulu-jp.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/hulu-jp/hulu-jp.list) |
 
 ## 使用
 

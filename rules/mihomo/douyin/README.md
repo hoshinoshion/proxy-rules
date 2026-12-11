@@ -8,18 +8,11 @@
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.douyin.com |
+| 规则数 | 84（DOMAIN-SUFFIX 81、PROCESS-NAME 3） |
 | 探索时间 | 2026-12-09 |
 | 源文件 | [`data/services/douyin.txt`](../../../data/services/douyin.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN-SUFFIX | 81 |
-| PROCESS-NAME | 3 |
-| **合计** | **84** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

@@ -8,20 +8,13 @@ Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger）
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.facebook.com |
+| 规则数 | 29（DOMAIN-SUFFIX 23、PROCESS-NAME 6） |
 | 探索时间 | 2026-12-09 |
 | 包含 | [Messenger](../messenger/) |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/facebook.txt`](../../../data/services/facebook.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN-SUFFIX | 23 |
-| PROCESS-NAME | 6 |
-| **合计** | **29** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

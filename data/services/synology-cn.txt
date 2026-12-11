@@ -2,6 +2,7 @@
 @name: 群晖 中国
 @category: 网盘
 @desc: 群晖中国（中国大陆版）：synology.cn 官网与群晖中国账户、中国区套件与系统更新、QuickConnect 中国区中继
+@summary: 群晖中国站、账户与 QuickConnect 中国区
 @url: https://www.synology.cn
 @explored: 2026-12-11
 @note: 中国大陆版 NAS 和群晖中国账户用这些域名，**一般设为直连**。国际站见「群晖 Synology」规则，两个规则没有重叠的域名。

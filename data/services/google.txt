@@ -2,6 +2,7 @@
 @name: Google
 @category: 其他
 @desc: Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chrome / Android、Meet、Blogger、Google Cloud / Firebase、开发者平台等，含 YouTube、Google AI（Gemini 等）与 Google 官方公布的自有 IP 段
+@summary: Google 全家合集，含 YouTube、Google AI
 @url: https://about.google
 @explored: 2026-12-10
 @note: 常见用法是让 Gemini 等 AI 服务走美国节点：把 [Google AI](../google-ai/) 写在本规则之前。

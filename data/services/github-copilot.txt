@@ -2,6 +2,7 @@
 @name: GitHub Copilot
 @category: AI
 @desc: GitHub Copilot 的代码补全、Chat、Copilot CLI、Copilot 编码智能体（云端会话）、代码引用检测与用量报告接口
+@summary: Copilot 代码补全、Chat、CLI 与编码智能体
 @url: https://github.com/features/copilot
 @explored: 2026-12-10
 @note: **还要同时使用 [GitHub](../github/) 规则**（或让 GitHub 能正常访问）：Copilot 登录和取令牌走 `github.com`、`api.github.com`（`/copilot_internal/` 接口），网页版 Copilot Chat 就在 `github.com/copilot` 里，这些是 GitHub 共用的域名，只收在 GitHub 规则里。本规则已被 GitHub 合集包含，想让 Copilot 单独走别的节点（如 Claude、Gemini 等模型要求的地区）时写在 GitHub 之前。

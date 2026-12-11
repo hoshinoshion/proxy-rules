@@ -8,23 +8,16 @@ Apple TV App 与 tv.apple.com 网页版：Apple TV（2025-10 前叫 Apple TV+）
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://tv.apple.com |
+| 规则数 | 9（DOMAIN 8、DOMAIN-SUFFIX 1） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/apple-tv.txt`](../../../data/services/apple-tv.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN | 8 |
-| DOMAIN-SUFFIX | 1 |
-| **合计** | **9** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [apple-tv.list](./apple-tv.list) | RULE-SET | 9 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple-tv/apple-tv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple-tv/apple-tv.list) |
+| [apple-tv.list](./apple-tv.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple-tv/apple-tv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple-tv/apple-tv.list) |
 
 ## 使用
 

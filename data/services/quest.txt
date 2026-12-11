@@ -2,6 +2,7 @@
 @name: Quest
 @category: 社交
 @desc: Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载
+@summary: Meta Quest 头显、商店与下载
 @url: https://www.meta.com/quest/
 @explored: 2026-12-09
 @note: Quest 使用 Meta 账号登录，部分账号页面在 `meta.com` 的其他子域上；遇到登录问题请使用 Meta 合集。

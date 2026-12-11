@@ -8,19 +8,11 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.viu.com |
+| 规则数 | 7（DOMAIN 4、DOMAIN-SUFFIX 2、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/viu.txt`](../../../data/services/viu.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN | 4 |
-| DOMAIN-SUFFIX | 2 |
-| PROCESS-NAME | 1 |
-| **合计** | **7** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

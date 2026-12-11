@@ -2,6 +2,7 @@
 @name: GitHub
 @category: 其他
 @desc: GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release 下载、GitHub Pages、Gist、Codespaces、Packages（ghcr.io）、Actions 日志与产物、GitHub Desktop、github.dev，含 GitHub Copilot 与 GitHub 官方公布的服务 IP 段
+@summary: GitHub 合集，含 Copilot 与官方 IP 段
 @url: https://github.com
 @explored: 2026-12-10
 @note: **Copilot 离不开 GitHub 的共用域名**：登录、`api.github.com`（Copilot 取令牌的 `copilot_internal` 接口就在这里）、`github.githubassets.com` 等只收在本规则里，GitHub Copilot 规则走别的节点时，本规则本身也要走代理或能直连。

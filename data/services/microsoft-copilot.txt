@@ -2,6 +2,7 @@
 @name: Microsoft Copilot
 @category: AI
 @desc: 微软 Copilot（个人版网页、App、Windows 与 Edge 里的 Copilot，含 Copilot Vision、语音、图像生成），以及 Microsoft 365 Copilot、Copilot Studio、Security Copilot 和 Microsoft Designer
+@summary: Copilot 个人版、Microsoft 365 Copilot、Designer
 @url: https://copilot.microsoft.com
 @explored: 2026-12-11
 @note: **需要代理**：微软官方说明 Copilot 不对中国大陆开放（香港可用），大陆 IP 打开会提示所在地区不可用。指向香港、日本、美国等节点都可以。

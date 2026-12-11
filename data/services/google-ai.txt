@@ -2,6 +2,7 @@
 @name: Google AI
 @category: AI
 @desc: Google 的全部 AI 服务：Gemini（网页版、App、Workspace 侧边栏）、Gemini API 与 Google AI Studio、Vertex AI、Gemini Enterprise、Gemini Code Assist / Gemini CLI、NotebookLM、Antigravity、Jules、Firebase Studio、Colab、Google Labs（Flow、Whisk 等）、Opal、Stitch、Google Cloud 的 AI 接口（语音、视觉、翻译、自然语言等）、Dialogflow、Kaggle、TensorFlow 与 Google DeepMind / Google Research
+@summary: Gemini、AI Studio、Vertex AI、NotebookLM 等 Google 全部 AI 服务
 @url: https://ai.google
 @explored: 2026-12-10
 @note: **请把本规则指向 Gemini 支持的地区的节点**（中国大陆、香港等地不提供 Gemini）：Gemini 网页版、App、Gemini API 和多数 Google AI 产品按访问时的 IP 判断地区，不支持的地区会提示「不可用」或返回 `User location is not supported`。

@@ -2,6 +2,7 @@
 @name: Meta AI
 @category: 社交
 @desc: Meta AI 助手、Muse 个人 AI 智能体（muse.ai、智能体云端沙盒、Muse 硬件接口）、Vibes AI 视频、Meta AI 应用与 AI 眼镜、Llama 官网与模型下载、Muse Code / Meta Model API、AI 生成内容 CDN
+@summary: Meta AI 助手、Muse 智能体、Vibes、Llama
 @url: https://www.meta.ai
 @explored: 2026-12-09
 @note: 2026-12 起 Muse 不再单独成规则，并入本规则：Muse 用 Meta 账号登录，网页和接口与 Meta AI 共用 `meta.ai`、`metaaivm.com`，单独分流反而容易漏。

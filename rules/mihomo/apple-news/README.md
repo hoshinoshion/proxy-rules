@@ -8,19 +8,12 @@ Apple News（含 Apple News+、apple.news 分享链接）的内容、搜索与�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.apple.com/apple-news/ |
+| 规则数 | 8（DOMAIN 7、DOMAIN-SUFFIX 1） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/apple-news.txt`](../../../data/services/apple-news.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN | 7 |
-| DOMAIN-SUFFIX | 1 |
-| **合计** | **8** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

@@ -8,22 +8,15 @@
 | --- | --- |
 | 分类 | 网盘 |
 | 官网 | https://115.com |
+| 规则数 | 15（DOMAIN 1、DOMAIN-SUFFIX 14） |
 | 探索时间 | 2026-12-11 |
 | 源文件 | [`data/services/115.txt`](../../../data/services/115.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN | 1 |
-| DOMAIN-SUFFIX | 14 |
-| **合计** | **15** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [115.list](./115.list) | RULE-SET | 15 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/115/115.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/115/115.list) |
+| [115.list](./115.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/115/115.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/115/115.list) |
 
 ## 使用
 

@@ -2,6 +2,7 @@
 @name: Apple 推送通知
 @category: 其他
 @desc: Apple 推送通知服务（APNs）：所有 App 的通知、iMessage / FaceTime 来电提醒、设备管理（MDM）指令
+@summary: Apple 推送通知（APNs），建议直连
 @url: https://support.apple.com/en-us/102266
 @policy: DIRECT
 @explored: 2026-12-10

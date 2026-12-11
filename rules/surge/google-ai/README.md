@@ -8,25 +8,16 @@ Google 的全部 AI 服务：Gemini（网页版、App、Workspace 侧边栏）�
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://ai.google |
+| 规则数 | 97（DOMAIN 33、DOMAIN-SUFFIX 59、DOMAIN-KEYWORD 2、PROCESS-NAME 3） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Google](../google/) |
 | 源文件 | [`data/services/google-ai.txt`](../../../data/services/google-ai.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN | 33 |
-| DOMAIN-SUFFIX | 59 |
-| DOMAIN-KEYWORD | 2 |
-| PROCESS-NAME | 3 |
-| **合计** | **97** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [google-ai.list](./google-ai.list) | RULE-SET | 97 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/google-ai/google-ai.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/google-ai/google-ai.list) |
+| [google-ai.list](./google-ai.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/google-ai/google-ai.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/google-ai/google-ai.list) |
 
 ## 使用
 

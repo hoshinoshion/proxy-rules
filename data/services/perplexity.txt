@@ -2,6 +2,7 @@
 @name: Perplexity
 @category: AI
 @desc: Perplexity 网页版、App、桌面版、Comet 浏览器的 Perplexity 功能、Perplexity Computer、Sonar API（api.perplexity.ai）与文件上传 / 图片 CDN
+@summary: Perplexity 网页版、App、Comet、Sonar API
 @url: https://www.perplexity.ai
 @explored: 2026-12-10
 @note: Perplexity 在中国大陆无法直连，请把本规则指向代理节点；Pro 订阅价格和部分功能按访问时的 IP 判断地区。

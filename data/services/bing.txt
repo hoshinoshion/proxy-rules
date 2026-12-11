@@ -2,6 +2,7 @@
 @name: 必应
 @category: 其他
 @desc: 必应国际版（Bing）：搜索、图片、视频、新闻、词典与翻译、必应地图、Bing Image Creator、必应接口，以及必应的图片和静态资源 CDN
+@summary: 必应国际版搜索与 CDN
 @url: https://www.bing.com
 @explored: 2026-12-11
 @note: **想用国际版就走代理**：必应国内版和国际版都在 `bing.com` 下。`www.bing.com` 按访问的 IP 判断，大陆 IP 会被跳到国内版 `cn.bing.com`，所以本规则要指向代理节点（选哪个地区，搜索结果就偏向哪个地区）。

@@ -2,6 +2,7 @@
 @name: Apple TV
 @category: 流媒体
 @desc: Apple TV App 与 tv.apple.com 网页版：Apple TV（2025-10 前叫 Apple TV+）原创剧集、F1、MLS Season Pass 等体育直播、频道订阅与影片购买租借的播放接口
+@summary: Apple TV App 与网页版的播放接口
 @url: https://tv.apple.com
 @explored: 2026-12-10
 @note: **需要代理**：Apple TV 在中国大陆没有上线，片库和能否播放按出口 IP 所在地区判断（还要求 Apple 账号是开通了 Apple TV 的地区），把本规则指向和你账号同地区的节点（如美区账号指美国节点）。F1 只在美国播出，MLS 等体育节目也有地区限制。

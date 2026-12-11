@@ -8,22 +8,16 @@ Apple Intelligence 的私有云计算（Private Cloud Compute）中继入口，�
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://www.apple.com/apple-intelligence/ |
+| 规则数 | 6（DOMAIN） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/apple-intelligence.txt`](../../../data/services/apple-intelligence.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN | 6 |
-| **合计** | **6** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [apple-intelligence.list](./apple-intelligence.list) | RULE-SET | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple-intelligence/apple-intelligence.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple-intelligence/apple-intelligence.list) |
+| [apple-intelligence.list](./apple-intelligence.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple-intelligence/apple-intelligence.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple-intelligence/apple-intelligence.list) |
 
 ## 使用
 

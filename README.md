@@ -7,20 +7,9 @@
 - [**mihomo (Clash Meta)**](rules/mihomo/)：classical / domain / ipcidr 规则集
 - [**Surge**](rules/surge/)：RULE-SET
 
-目前有：
+覆盖广告、流媒体、音乐、社交、AI、游戏、网盘等分类，大部分服务按产品细分，同时提供合集（如 Meta、Google、Apple、Microsoft）。完整列表、规则数和探索时间见上面两个总览页。
 
-- **广告**：精简广告拦截（配合 `REJECT` 使用）
-- **流媒体**：Netflix、Disney+、Hulu（美国）、Hulu（日本）、HBO Max、Prime Video、Apple TV、YouTube、DMM、ViuTV、Viu、巴哈姆特（动画疯）、哔哩哔哩、哔哩哔哩国际（BStation）、斗鱼、虎牙
-- **音乐**：Spotify、Apple Music、Apple Podcasts、Qobuz
-- **社交**：Meta（合集）、Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Quest、Telegram、Discord、X（Twitter）、TikTok、抖音
-- **AI**：OpenAI、Anthropic、Google AI、xAI（含 Grok Build，原 Cursor）、Perplexity、OpenRouter、GitHub Copilot、Apple Intelligence、Microsoft Copilot
-- **游戏**：蔚蓝档案 日服、蔚蓝档案 国际服、Xbox
-- **网盘**：115 网盘、PikPak、群晖 Synology、群晖 中国、群晖 DDNS
-- **其他**：Google（合集，含 YouTube、Google AI）、GitHub（合集，含 GitHub Copilot）、Apple（合集）、iCloud、App Store、Apple News、TestFlight、Apple 系统更新与下载、Apple 推送通知、Microsoft（合集）、必应（国际版）、微软中国（含必应国内版、世纪互联）、Microsoft 365、OneDrive、Windows 更新与微软下载、特斯拉（国际）、特斯拉 中国、PayPal、vivo
-
-完整列表按分类列在上面两个总览页里。
-
-每个规则目录里都有说明文档，列出规则统计、订阅链接（GitHub / jsDelivr）、配置示例、注意事项和数据来源。说明里的几个字段：
+每个规则目录里都有说明文档，列出规则数、订阅链接（GitHub / jsDelivr）、配置示例、注意事项和数据来源。说明里的几个字段：
 
 - **探索时间**：最近一次人工探索该规则（新增规则，或重新查找数据源、补查新产品与新域名）的日期。每周自动审计的改动和按审计报告做的零星增删不算，不会更新它；时间久了可以考虑重新探索。
 - **官方网页版**（「数据来源」里）：每周审计会读取的官方网页，从网页及其脚本里找出引用的新域名。
@@ -170,7 +159,8 @@ rules/                     # 生成产物（勿手改）
 | --- | --- |
 | `@name` | 显示名（必填），也是配置示例里的策略组名 |
 | `@category` | 分类，总览页按它分组 |
-| `@desc` | 一句话说明 |
+| `@desc` | 一句话说明，显示在规则 README 开头 |
+| `@summary` | 总览页用的简短说明（十几个字），不写时用 `@desc` |
 | `@url` | 官网 |
 | `@policy` | 配置示例里使用的策略（如 `REJECT`），默认用 `@name` 作策略组名 |
 | `@explored` | 探索时间（必填，`YYYY-MM-DD`，北京时间），何时更新见下方「维护流程」 |

@@ -2,6 +2,7 @@
 @name: Apple 系统更新与下载
 @category: 其他
 @desc: iOS / iPadOS / macOS 等系统更新、恢复与激活，App Store 的 App 下载，内容缓存、测试版、诊断与开发者下载
+@summary: 系统更新、App 下载与开发者下载
 @url: https://support.apple.com/en-us/101555
 @policy: DIRECT
 @explored: 2026-12-10

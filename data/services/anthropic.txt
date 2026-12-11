@@ -2,6 +2,7 @@
 @name: Anthropic
 @category: AI
 @desc: Claude（网页版、桌面版、App、Claude Code、Cowork、Artifacts 与 MCP 应用）、Claude API 与开发者平台、Anthropic 官网，以及 Anthropic 自有的 IP 段
+@summary: Claude、Claude Code、Claude API
 @url: https://www.anthropic.com
 @explored: 2026-12-10
 @note: **请把本规则指向 Claude 支持的地区的节点**（中国大陆、香港等地不提供服务）：Claude 和 Claude API 按访问时的 IP 判断地区，不支持的地区会提示「App unavailable」或 API 返回 `403`。网页和接口最好走同一个节点。

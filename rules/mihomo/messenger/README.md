@@ -8,19 +8,12 @@ Messenger 网页版、客户端与短链
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.messenger.com |
+| 规则数 | 6（DOMAIN-SUFFIX 4、PROCESS-NAME 2） |
 | 探索时间 | 2026-12-09 |
 | 被包含于 | [Facebook](../facebook/)、[Meta](../meta/) |
 | 源文件 | [`data/services/messenger.txt`](../../../data/services/messenger.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN-SUFFIX | 4 |
-| PROCESS-NAME | 2 |
-| **合计** | **6** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

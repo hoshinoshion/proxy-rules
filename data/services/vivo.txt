@@ -2,6 +2,7 @@
 @name: vivo
 @category: 其他
 @desc: vivo 与 iQOO：官网与商城、vivo 账号、云服务、应用商店、系统更新、推送、蓝心大模型 / BlueOS，以及海外版服务（vivoglobal.com）
+@summary: vivo / iQOO 官网、账号与系统服务（含海外）
 @url: https://www.vivo.com.cn
 @explored: 2026-12-11
 @note: 本规则同时包含中国大陆（`vivo.com.cn`）和海外（`vivoglobal.com`）的服务。vivo 手机的系统服务（云服务、应用商店、推送、系统更新等）后台连接很多，中国大陆的手机**一般设为直连**；海外版手机可以按需要指向所在地区的节点。

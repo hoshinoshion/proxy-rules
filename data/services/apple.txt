@@ -2,6 +2,7 @@
 @name: Apple
 @category: 其他
 @desc: Apple 全家合集：Apple 账号、官网与在线商店、iCloud、系统更新与 App 下载、推送通知、App Store、Apple Music、Apple TV、Apple Podcasts、Apple News、Apple Intelligence、TestFlight、地图、Siri、天气、证书验证、开发者服务、Shazam、Beats，以及 Apple 官方公布的自有 IP 段
+@summary: Apple 全家合集，建议直连
 @url: https://www.apple.com
 @policy: DIRECT
 @explored: 2026-12-10

@@ -8,26 +8,16 @@ X（原 Twitter）网页版、App、API、图片与视频 CDN、短链接 t.co�
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://x.com |
+| 规则数 | 43（DOMAIN 1、DOMAIN-SUFFIX 25、IP-CIDR 13、IP-CIDR6 3、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-10 |
 | ASN | AS13414、AS35995 |
 | 源文件 | [`data/services/x.txt`](../../../data/services/x.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN | 1 |
-| DOMAIN-SUFFIX | 25 |
-| IP-CIDR | 13 |
-| IP-CIDR6 | 3 |
-| PROCESS-NAME | 1 |
-| **合计** | **43** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [x.list](./x.list) | RULE-SET | 43 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/x/x.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/x/x.list) |
+| [x.list](./x.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/x/x.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/x/x.list) |
 
 ## 使用
 

@@ -2,6 +2,7 @@
 @name: ViuTV
 @category: 流媒体
 @desc: 香港电视台 ViuTV（香港电视娱乐 HKTVE，电讯盈科旗下）网页与 App 的直播、点播
+@summary: 香港 ViuTV 直播与点播
 @url: https://viu.tv
 @explored: 2026-12-10
 @note: **ViuTV 的网上直播和点播只允许香港 IP，请把本规则指向香港节点。**

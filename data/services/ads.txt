@@ -2,6 +2,7 @@
 @name: 广告
 @category: 广告
 @desc: 精简广告拦截：主流广告联盟、程序化广告交易平台、移动广告 SDK 与国内常见广告平台
+@summary: 精简广告拦截，配合 REJECT 使用
 @policy: REJECT
 @explored: 2026-12-09
 @note: 取舍原则：只收录「整个域名只用于投放广告」的广告平台，按域名整体拦截，共七十多条，对匹配性能几乎没有影响。不收录 Google Analytics、Google Tag Manager、Firebase、友盟、AppsFlyer、Adjust 等统计 / 归因服务，拦截它们容易导致网页白屏、App 登录或深度链接失效。

@@ -8,21 +8,15 @@ DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.dmm.com |
+| 规则数 | 6（DOMAIN-SUFFIX） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/dmm.txt`](../../../data/services/dmm.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN-SUFFIX | 6 |
-| **合计** | **6** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [dmm.list](./dmm.list) | RULE-SET | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/dmm/dmm.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/dmm/dmm.list) |
+| [dmm.list](./dmm.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/dmm/dmm.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/dmm/dmm.list) |
 
 ## 使用
 

@@ -8,20 +8,12 @@ App Store 的商店页面、搜索、购买与 apps.apple.com 网页版（不含
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://apps.apple.com |
+| 规则数 | 9（DOMAIN 4、DOMAIN-SUFFIX 4、DOMAIN-KEYWORD 1） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/app-store.txt`](../../../data/services/app-store.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN | 4 |
-| DOMAIN-SUFFIX | 4 |
-| DOMAIN-KEYWORD | 1 |
-| **合计** | **9** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

@@ -8,19 +8,12 @@ Xbox 网络（Xbox Live）：登录、好友与成就、多人联机服务、Xbo
 | --- | --- |
 | 分类 | 游戏 |
 | 官网 | https://www.xbox.com |
+| 规则数 | 12（DOMAIN 2、DOMAIN-SUFFIX 10） |
 | 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 源文件 | [`data/services/xbox.txt`](../../../data/services/xbox.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN | 2 |
-| DOMAIN-SUFFIX | 10 |
-| **合计** | **12** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

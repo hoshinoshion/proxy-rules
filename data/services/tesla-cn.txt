@@ -2,6 +2,7 @@
 @name: 特斯拉 中国
 @category: 其他
 @desc: 特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区
+@summary: 特斯拉中国站、账号与 App 接口
 @url: https://www.tesla.cn
 @explored: 2026-12-09
 @note: 中国大陆账号的 App、登录（`auth.tesla.cn`）和车辆接口（`*.vn.cloud.tesla.cn`）都在这里，**一般设为直连**。国际站见「特斯拉」规则，两个规则没有重叠的域名。

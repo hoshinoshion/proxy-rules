@@ -8,22 +8,13 @@ Microsoft 365（国际版，含个人版与家庭版）：Outlook / Hotmail 邮�
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.microsoft365.com |
+| 规则数 | 75（DOMAIN 3、DOMAIN-SUFFIX 43、IP-CIDR 9、IP-CIDR6 20） |
 | 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 官方 IP 列表 | [`data/ip/microsoft-365.txt`](../../../data/ip/microsoft-365.txt) |
 | 源文件 | [`data/services/microsoft-365.txt`](../../../data/services/microsoft-365.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN | 3 |
-| DOMAIN-SUFFIX | 43 |
-| IP-CIDR | 9 |
-| IP-CIDR6 | 20 |
-| **合计** | **75** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

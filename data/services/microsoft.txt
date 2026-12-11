@@ -2,6 +2,7 @@
 @name: Microsoft
 @category: 其他
 @desc: 微软全家合集：微软账号与 Entra ID 登录、微软官网与商店、Windows 系统服务（激活、时间、联网检测、小组件、聚焦）、Edge、MSN、Azure 门户与管理接口、开发者服务（Learn、Visual Studio、VS Code、.NET）、Power Platform 与 Dynamics 365、证书验证，含 Microsoft Copilot、必应、Microsoft 365、OneDrive、Xbox、Windows 更新与微软下载、微软中国
+@summary: 微软全家合集，建议直连
 @url: https://www.microsoft.com
 @policy: DIRECT
 @explored: 2026-12-11

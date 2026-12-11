@@ -8,18 +8,12 @@
 | --- | --- |
 | 分类 | 网盘 |
 | 官网 | https://kb.synology.com/en-global/DSM/help/DSM/AdminCenter/connection_ddns |
+| 规则数 | 13（DOMAIN-SUFFIX） |
 | 探索时间 | 2026-12-11 |
 | 建议策略 | `DIRECT` |
 | 源文件 | [`data/services/synology-ddns.txt`](../../../data/services/synology-ddns.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN-SUFFIX | 13 |
-| **合计** | **13** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

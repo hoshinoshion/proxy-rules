@@ -2,6 +2,7 @@
 @name: 群晖 Synology
 @category: 网盘
 @desc: 群晖国际站：官网与帮助中心、Synology 账户、套件与 DSM 系统更新下载、QuickConnect 中继、C2 云服务、文件分享链接
+@summary: 群晖国际站、账户、套件更新、QuickConnect
 @url: https://www.synology.com
 @explored: 2026-12-11
 @note: 中国大陆版（群晖中国，`synology.cn`、`quickconnect.cn`）见「群晖 中国」规则，两个规则没有重叠的域名。

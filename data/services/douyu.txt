@@ -2,6 +2,7 @@
 @name: 斗鱼
 @category: 流媒体
 @desc: 斗鱼直播（douyu.com）：网页、App 接口、直播流与视频 CDN、图片和静态资源
+@summary: 斗鱼直播
 @url: https://www.douyu.com
 @explored: 2026-12-10
 @note: 斗鱼是国内服务，**一般设为直连**；身在海外、看直播卡顿或遇到地区限制时，把本规则指向回国节点即可。

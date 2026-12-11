@@ -2,6 +2,7 @@
 @name: Apple News
 @category: 其他
 @desc: Apple News（含 Apple News+、apple.news 分享链接）的内容、搜索与统计接口，以及判断所在地区的定位接口
+@summary: Apple News 内容与地区定位接口
 @url: https://www.apple.com/apple-news/
 @explored: 2026-12-10
 @note: **需要代理**：Apple News 只在美国、英国、加拿大、澳大利亚开放，打开时会通过 `gspe1-ssl.ls.apple.com` 按 IP 判断所在地区，大陆 IP 直接显示不可用。把本规则指向这四个地区之一的节点，同时设备的「地区」也要设成这些国家。

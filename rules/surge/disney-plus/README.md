@@ -8,23 +8,15 @@ Disney+ 网页、App 接口与视频 CDN（Disney Streaming / BAMTech 基础设�
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.disneyplus.com |
+| 规则数 | 7（DOMAIN 1、DOMAIN-SUFFIX 5、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/disney-plus.txt`](../../../data/services/disney-plus.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN | 1 |
-| DOMAIN-SUFFIX | 5 |
-| PROCESS-NAME | 1 |
-| **合计** | **7** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [disney-plus.list](./disney-plus.list) | RULE-SET | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/disney-plus/disney-plus.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/disney-plus/disney-plus.list) |
+| [disney-plus.list](./disney-plus.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/disney-plus/disney-plus.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/disney-plus/disney-plus.list) |
 
 ## 使用
 

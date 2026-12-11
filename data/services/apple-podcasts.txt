@@ -2,6 +2,7 @@
 @name: Apple Podcasts
 @category: 音乐
 @desc: Apple 播客 App 与 podcasts.apple.com 网页版的目录、搜索与订阅接口
+@summary: Apple 播客目录与订阅
 @url: https://podcasts.apple.com
 @explored: 2026-12-10
 @note: **看情况选择直连或代理**：Apple 播客的目录按 Apple 账号地区显示，直连一般就能用；外区账号加载慢时再把本规则指向代理。

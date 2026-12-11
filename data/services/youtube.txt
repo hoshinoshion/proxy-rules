@@ -2,6 +2,7 @@
 @name: YouTube
 @category: 流媒体
 @desc: YouTube（含 YouTube Music、YouTube Kids、YouTube TV、YouTube Studio）网页、App 接口、图片与视频 CDN
+@summary: YouTube、YouTube Music 等，含视频 CDN
 @url: https://www.youtube.com
 @explored: 2026-12-10
 @note: YouTube Premium、YouTube Music 的可用地区和价格按访问 `www.youtube.com` / App 接口时的 IP 判断：把本规则指向你订阅地区的节点。视频流（`googlevideo.com`）也在本规则里，换节点后播放和页面始终走同一出口。

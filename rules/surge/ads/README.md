@@ -7,23 +7,16 @@
 | 项目 | 内容 |
 | --- | --- |
 | 分类 | 广告 |
+| 规则数 | 71（DOMAIN 9、DOMAIN-SUFFIX 62） |
 | 探索时间 | 2026-12-09 |
 | 建议策略 | `REJECT` |
 | 源文件 | [`data/services/ads.txt`](../../../data/services/ads.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN | 9 |
-| DOMAIN-SUFFIX | 62 |
-| **合计** | **71** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [ads.list](./ads.list) | RULE-SET | 71 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/ads/ads.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/ads/ads.list) |
+| [ads.list](./ads.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/ads/ads.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/ads/ads.list) |
 
 ## 使用
 

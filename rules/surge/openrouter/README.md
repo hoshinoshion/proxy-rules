@@ -8,21 +8,15 @@ OpenRouter 网页版、聊天室、模型 API（openrouter.ai/api）与登录
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://openrouter.ai |
+| 规则数 | 1（DOMAIN-SUFFIX） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/openrouter.txt`](../../../data/services/openrouter.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN-SUFFIX | 1 |
-| **合计** | **1** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [openrouter.list](./openrouter.list) | RULE-SET | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/openrouter/openrouter.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/openrouter/openrouter.list) |
+| [openrouter.list](./openrouter.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/openrouter/openrouter.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/openrouter/openrouter.list) |
 
 ## 使用
 

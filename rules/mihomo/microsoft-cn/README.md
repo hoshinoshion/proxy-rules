@@ -8,20 +8,13 @@
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://cn.bing.com |
+| 规则数 | 90（DOMAIN 5、DOMAIN-SUFFIX 85） |
 | 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 建议策略 | `DIRECT` |
 | 源文件 | [`data/services/microsoft-cn.txt`](../../../data/services/microsoft-cn.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN | 5 |
-| DOMAIN-SUFFIX | 85 |
-| **合计** | **90** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

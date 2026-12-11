@@ -2,6 +2,7 @@
 @name: Prime Video
 @category: 流媒体
 @desc: 亚马逊 Prime Video 网页版（primevideo.com）、App 接口与视频 CDN
+@summary: 亚马逊 Prime Video
 @url: https://www.primevideo.com
 @explored: 2026-12-10
 @note: **请把本规则指向你的 Prime Video 账号所属地区的节点**：Prime Video 按 IP 判断地区和片库，在账号所属地区以外可能无法播放或片库不同；中国大陆不提供服务。

@@ -24,7 +24,7 @@ RAW = "https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules"
 CDN = "https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules"
 
 RULE_TYPES = ("domain", "suffix", "keyword", "ip-cidr", "asn", "ip-list", "process", "include")
-META_KEYS = ("name", "category", "desc", "url", "policy", "explored", "note", "source")
+META_KEYS = ("name", "category", "desc", "summary", "url", "policy", "explored", "note", "source")
 CATEGORY_ORDER = ["广告", "流媒体", "音乐", "社交", "AI", "游戏", "网盘", "其他"]
 
 GENERATED = "<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->"
@@ -40,6 +40,7 @@ class Service:
     name: str = ""
     category: str = "其他"
     desc: str = ""
+    summary: str = ""  # 总览页用的简短说明，不写时用 desc
     url: str = ""
     policy: str = ""   # 配置示例里的策略，默认用 name 作策略组名
     explored: str = ""  # 最近一次人工探索（新增规则或重新探索来源 / 域名）的日期，YYYY-MM-DD，北京时间
@@ -279,7 +280,7 @@ class Target:
                 if is_collection(s):
                     name += "（合集）"
                 files = " · ".join(f"[{f.filename}](./{s.id}/{f.filename})" for f in built[s.id])
-                rows.append([name, s.desc, str(sum(counts(s).values())), s.explored, files])
+                rows.append([name, s.summary or s.desc, str(sum(counts(s).values())), s.explored, files])
             lines += md_table(rows) + [""]
         lines += ["## 说明", "",
                   "- 规则从上到下匹配，先匹配先生效：广告规则放在最前面；标注「合集」的规则包含其细分规则的全部内容，"
@@ -313,6 +314,9 @@ class Target:
         meta = [["项目", "内容"], ["分类", s.category]]
         if s.url:
             meta.append(["官网", s.url])
+        total = sum(c.values())
+        meta.append(["规则数", f"{total}（" + "、".join(f"{k} {v}" for k, v in c.items() if v) + "）"
+                     if len([v for v in c.values() if v]) > 1 else f"{total}（{next(k for k, v in c.items() if v)}）"])
         meta.append(["探索时间", s.explored])
         includes = self.closure(s, all_, "includes")
         included_by = self.closure(s, all_, "included_by")
@@ -329,15 +333,13 @@ class Target:
         meta.append(["源文件", f"[`data/services/{s.id}.txt`](../../../data/services/{s.id}.txt)"])
         lines += md_table(meta) + [""]
 
-        lines += ["## 规则统计", ""]
-        lines += md_table([["类型", "数量"]] + [[k, str(v)] for k, v in c.items() if v]
-                          + [["**合计**", f"**{sum(c.values())}**"]]) + [""]
-
-        lines += ["## 文件", ""]
-        rows = [["文件", "类型", "条数", "订阅链接"]]
+        lines += ["## 文件与订阅", ""]
+        multi = len(files) > 1  # 只有一个文件时，类型和条数与上表重复，不再列出
+        rows = [["文件", "类型", "条数", "订阅链接"] if multi else ["文件", "订阅链接"]]
         for f in files:
-            rows.append([f"[{f.filename}](./{f.filename})", f.kind, str(f.count),
-                         f"[GitHub]({self.link(s, f)}) · [jsDelivr]({self.link(s, f, CDN)})"])
+            sub = f"[GitHub]({self.link(s, f)}) · [jsDelivr]({self.link(s, f, CDN)})"
+            rows.append([f"[{f.filename}](./{f.filename})", f.kind, str(f.count), sub] if multi
+                        else [f"[{f.filename}](./{f.filename})", sub])
         lines += md_table(rows) + [""]
 
         lines += ["## 使用", "", *self.usage(s, files), ""]

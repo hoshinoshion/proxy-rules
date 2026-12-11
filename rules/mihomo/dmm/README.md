@@ -8,17 +8,11 @@ DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.dmm.com |
+| 规则数 | 6（DOMAIN-SUFFIX） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/dmm.txt`](../../../data/services/dmm.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN-SUFFIX | 6 |
-| **合计** | **6** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

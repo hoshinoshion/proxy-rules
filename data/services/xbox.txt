@@ -2,6 +2,7 @@
 @name: Xbox
 @category: 游戏
 @desc: Xbox 网络（Xbox Live）：登录、好友与成就、多人联机服务、Xbox 商店、Game Pass、Xbox 云游戏、Xbox App 与 Xbox 官网
+@summary: Xbox 网络、商店、Game Pass、云游戏
 @url: https://www.xbox.com
 @explored: 2026-12-11
 @note: **看情况**：Xbox 网络在中国大陆一般能直连，但登录、好友列表常常加载慢或失败，这时把本规则指向代理。**Xbox 云游戏不对中国大陆开放**，要用必须走代理（选延迟低的节点，如香港不开放时选日本）。国行 Xbox 的 `xboxlive.cn` 在 [微软中国](../microsoft-cn/) 规则里。

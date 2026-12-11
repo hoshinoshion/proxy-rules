@@ -8,19 +8,11 @@ Perplexity 网页版、App、桌面版、Comet 浏览器的 Perplexity 功能、
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://www.perplexity.ai |
+| 规则数 | 8（DOMAIN 2、DOMAIN-SUFFIX 3、PROCESS-NAME 3） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/perplexity.txt`](../../../data/services/perplexity.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN | 2 |
-| DOMAIN-SUFFIX | 3 |
-| PROCESS-NAME | 3 |
-| **合计** | **8** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

@@ -8,22 +8,16 @@
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.bing.com |
+| 规则数 | 11（DOMAIN-SUFFIX） |
 | 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 源文件 | [`data/services/bing.txt`](../../../data/services/bing.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN-SUFFIX | 11 |
-| **合计** | **11** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [bing.list](./bing.list) | RULE-SET | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/bing/bing.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/bing/bing.list) |
+| [bing.list](./bing.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/bing/bing.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/bing/bing.list) |
 
 ## 使用
 

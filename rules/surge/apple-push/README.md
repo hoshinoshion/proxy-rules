@@ -8,24 +8,17 @@ Apple 推送通知服务（APNs）：所有 App 的通知、iMessage / FaceTime 
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://support.apple.com/en-us/102266 |
+| 规则数 | 4（DOMAIN 1、DOMAIN-SUFFIX 3） |
 | 探索时间 | 2026-12-10 |
 | 被包含于 | [Apple](../apple/) |
 | 建议策略 | `DIRECT` |
 | 源文件 | [`data/services/apple-push.txt`](../../../data/services/apple-push.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN | 1 |
-| DOMAIN-SUFFIX | 3 |
-| **合计** | **4** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [apple-push.list](./apple-push.list) | RULE-SET | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple-push/apple-push.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple-push/apple-push.list) |
+| [apple-push.list](./apple-push.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple-push/apple-push.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple-push/apple-push.list) |
 
 ## 使用
 

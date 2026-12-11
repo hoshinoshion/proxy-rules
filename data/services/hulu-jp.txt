@@ -2,6 +2,7 @@
 @name: Hulu（日本）
 @category: 流媒体
 @desc: 日本 Hulu（日本电视台旗下 HJ Holdings 运营）网页、App 接口与视频平台
+@summary: 日本 Hulu
 @url: https://www.hulu.jp
 @explored: 2026-12-10
 @note: **Hulu 日本只允许日本 IP 观看，请把本规则指向日本节点。**

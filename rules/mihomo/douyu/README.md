@@ -8,18 +8,11 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.douyu.com |
+| 规则数 | 11（DOMAIN-SUFFIX 10、PROCESS-NAME 1） |
 | 探索时间 | 2026-12-10 |
 | 源文件 | [`data/services/douyu.txt`](../../../data/services/douyu.txt) |
 
-## 规则统计
-
-| 类型 | 数量 |
-| --- | --- |
-| DOMAIN-SUFFIX | 10 |
-| PROCESS-NAME | 1 |
-| **合计** | **11** |
-
-## 文件
+## 文件与订阅
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |

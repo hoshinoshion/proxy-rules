@@ -8,24 +8,17 @@ Windows 更新、驱动与 Defender 病毒库更新，传递优化（Delivery Op
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://learn.microsoft.com/windows/deployment/do/delivery-optimization-endpoints |
+| 规则数 | 25（DOMAIN 18、DOMAIN-SUFFIX 7） |
 | 探索时间 | 2026-12-11 |
 | 被包含于 | [Microsoft](../microsoft/) |
 | 建议策略 | `DIRECT` |
 | 源文件 | [`data/services/windows-update.txt`](../../../data/services/windows-update.txt) |
 
-## 规则统计
+## 文件与订阅
 
-| 类型 | 数量 |
+| 文件 | 订阅链接 |
 | --- | --- |
-| DOMAIN | 18 |
-| DOMAIN-SUFFIX | 7 |
-| **合计** | **25** |
-
-## 文件
-
-| 文件 | 类型 | 条数 | 订阅链接 |
-| --- | --- | --- | --- |
-| [windows-update.list](./windows-update.list) | RULE-SET | 25 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/windows-update/windows-update.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/windows-update/windows-update.list) |
+| [windows-update.list](./windows-update.list) | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/windows-update/windows-update.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/windows-update/windows-update.list) |
 
 ## 使用
 

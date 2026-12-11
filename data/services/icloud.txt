@@ -2,6 +2,7 @@
 @name: iCloud
 @category: 其他
 @desc: iCloud（含国区云上贵州运营的 iCloud）：同步、照片、云盘、备份、邮件、查找、CloudKit、iWork 协作与 iCloud 专用代理（Private Relay）
+@summary: iCloud 同步、照片、云盘、邮件、查找
 @url: https://www.icloud.com
 @explored: 2026-12-10
 @note: **建议直连**：国区 Apple 账号的 iCloud 由云上贵州运营，数据在国内（`icloud.com.cn`），必须直连。外区账号的 iCloud 国内直连一般也能正常使用，速度通常比走代理快。
