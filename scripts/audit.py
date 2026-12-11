@@ -798,6 +798,8 @@ def main() -> int:
             fam_rs = [rulesets[s] for s in related if s != sid]
             compare(sid, cfg, own[sid], rulesets[sid], others, ign, claimed, f, psl, fam_rs, reviewed)
         print(f"{sid}: +{len(f.add)} 单来源 {len(f.weak)} 错误 {len(f.errors)}", file=sys.stderr)
+        for e in f.errors:  # 日志里也列出来，dry_run 时不用翻运行摘要
+            print(f"  ! {e}", file=sys.stderr)
     t = lap("多来源对比", t)
 
     dns: dict[str, str] = {}

@@ -1,0 +1,20 @@
+# 蒸汽平台
+@name: 蒸汽平台
+@category: 游戏
+@desc: 蒸汽平台（Steam 中国版，完美世界运营）与完美世界运营的 CS2、Dota 2 国服：官网、商店、客户端与下载
+@summary: 蒸汽平台与 CS2 / Dota 2 国服
+@url: https://store.steamchina.com
+@policy: DIRECT
+@explored: 2026-12-11
+@note: **必须直连**：服务器都在中国大陆，走代理反而慢，国服还可能因为境外 IP 登录受限。
+@note: 和 [Steam](../steam/) 规则没有重叠，写在哪里都可以。国内下载节点 `content.steamchina.com` 同时在 [Steam 游戏下载](../steam-download/) 规则里（国际版 Steam 选国内下载地区时也会用到），两条规则都是直连，不冲突。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/steam)（带 `@cn` 的「完美」「蒸汽中国」部分）、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/SteamCN)（`SteamCN`）
+@source: 国内节点：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf)
+@source: 官方网页版：[store.steamchina.com](https://store.steamchina.com/)
+
+# 蒸汽平台（商店、社区、客户端、下载节点）
+suffix,steamchina.com
+# 完美世界：CS2、Dota 2 国服官网与蒸汽平台合作页
+suffix,wmsjsteam.com
+suffix,csgo.com.cn
+suffix,dota2.com.cn

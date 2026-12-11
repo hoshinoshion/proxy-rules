@@ -1,0 +1,36 @@
+# Steam 游戏下载
+@name: Steam 游戏下载
+@category: 游戏
+@desc: Steam 游戏与更新下载（SteamPipe 内容服务器，含阿里云、腾讯云、白山云等国内下载节点）、Steam 客户端更新、Steam Deck 系统更新
+@summary: Steam 游戏下载（国内有节点，建议直连）
+@url: https://partner.steamgames.com/doc/sdk/uploading
+@policy: DIRECT
+@explored: 2026-12-11
+@note: **建议直连**：Steam 按你的位置和「设置 → 下载 → 下载地区」分配下载节点，在国内会用到阿里云、腾讯云等国内节点，直连最快；走代理既慢又会消耗大量代理流量。[Steam](../steam/) 规则走代理后如果下载变慢（被分配到海外节点），到「下载地区」里选一个国内城市。
+@note: **要写在 [Steam](../steam/) 规则之前**：Steam 客户端更新 `client-update.akamai.steamstatic.com` 也在 Steam 规则的 `steamstatic.com` 下，写在前面才能在 Steam 走代理时仍然直连下载。
+@note: 创意工坊的模组下载大多也走 `steamcontent.com`，会随本规则直连；少数旧模组在 `steamusercontent.com`，跟 Steam 规则走。
+@note: 不收网宿、白山云等 CDN 的别名主机（`*.8686c.com` 等，客户端不会直接访问）和海外运营商自建的缓存节点（澳洲、新西兰、俄罗斯等，国内不会分配到）。
+@source: 国内节点：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf)、[v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/steam)（带 `@cn` 的下载节点）、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/SteamCN)（`SteamCN`）
+@source: 游戏下载缓存项目：[uklans/cache-domains](https://github.com/uklans/cache-domains/blob/master/steam.txt)（LanCache 用来识别 Steam 下载流量的域名）
+
+# SteamPipe 内容服务器（Valve 自有缓存节点、阿里云 alibaba.cdn.steampipe 等）
+suffix,steamcontent.com
+# Akamai 下载节点
+domain,steampipe.akamaized.net
+domain,steampipe-kr.akamaized.net
+domain,steampipe-partner.akamaized.net
+# 国内下载节点（白山云、新流云、腾讯云等）
+domain,dl.steam.clngaa.com
+domain,st.dl.bscstorage.net
+domain,st.dl.eccdnx.com
+domain,st.dl.pinyuncloud.com
+domain,xz.pphimalayanrt.com
+domain,lv.queniujq.cn
+domain,gstore.val.manlaxy.com
+suffix,steamcontent.tnkjmec.com
+suffix,content.steamchina.com
+# Steam 客户端更新
+domain,client-update.akamai.steamstatic.com
+domain,client-update.queniuqe.com
+# Steam Deck 系统更新（SteamOS）
+suffix,steamos.cloud

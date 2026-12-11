@@ -1,0 +1,34 @@
+# NAME: Steam
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# ASN: AS32590
+# DOMAIN: 10
+# DOMAIN-SUFFIX: 18
+# TOTAL: 28
+steamcdn-a.akamaihd.net
+steamcommunity-a.akamaihd.net
+steamstore-a.akamaihd.net
+steamusercontent-a.akamaihd.net
+steamuserimages-a.akamaihd.net
+steamvideo-a.akamaihd.net
+steambroadcast.akamaized.net
+steammobile.akamaized.net
+steamcloudsweden.blob.core.windows.net
+steamugcquincy.blob.core.windows.net
++.steampowered.com
++.steam-api.com
++.steamserver.net
++.steam-chat.com
++.steamcommunity.com
++.steamusercontent.com
++.steamstatic.com
++.s.team
++.steam.tv
++.steamgames.com
++.steamdeck.com
++.steamconnecttest.com
++.valvesoftware.com
++.valve.net
++.counter-strike.net
++.dota2.com
++.underlords.com
++.playartifact.com

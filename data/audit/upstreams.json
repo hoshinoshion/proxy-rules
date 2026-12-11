@@ -3059,6 +3059,251 @@
         "msn",
         "copilot"
       ]
+    },
+    "steam": {
+      "sources": {
+        "v2fly": "steam",
+        "metacubex": "steam",
+        "blackmatrix7": "Steam",
+        "acl4ssr": "Steam",
+        "ddg": "Valve Corp.",
+        "adguard-services": "steam"
+      },
+      "asn_owner": [
+        "valve"
+      ],
+      "brands": [
+        "steam",
+        "valve"
+      ],
+      "owner": [
+        "Valve"
+      ],
+      "extra": [
+        {
+          "title": "官方网页版（store.steampowered.com）",
+          "page": "https://store.steampowered.com/",
+          "url": "https://store.steampowered.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ]
+    },
+    "steam-download": {
+      "brands": [
+        "steam",
+        "valve"
+      ],
+      "owner": [
+        "Valve"
+      ],
+      "extra": [
+        {
+          "title": "uklans/cache-domains（steam）",
+          "page": "https://github.com/uklans/cache-domains/blob/master/steam.txt",
+          "url": "https://raw.githubusercontent.com/uklans/cache-domains/master/steam.txt",
+          "format": "text",
+          "family": "lancache",
+          "match": "(^|\\.)(steamcontent\\.com|steamos\\.cloud|steamcontent\\.tnkjmec\\.com|content\\.steamchina\\.com)$|^(steampipe(-kr|-partner)?\\.akamaized\\.net|client-update\\.[a-z0-9.-]+|dl\\.steam\\.[a-z0-9.-]+|st\\.dl\\.[a-z0-9.-]+|xz\\.pphimalayanrt\\.com|lv\\.queniujq\\.cn|gstore\\.val\\.manlaxy\\.com)$"
+        },
+        {
+          "title": "v2fly/domain-list-community（steam 下载节点）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/steam",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/steam",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(steamcontent\\.com|steamos\\.cloud|steamcontent\\.tnkjmec\\.com|content\\.steamchina\\.com)$|^(steampipe(-kr|-partner)?\\.akamaized\\.net|client-update\\.[a-z0-9.-]+|dl\\.steam\\.[a-z0-9.-]+|st\\.dl\\.[a-z0-9.-]+|xz\\.pphimalayanrt\\.com|lv\\.queniujq\\.cn|gstore\\.val\\.manlaxy\\.com)$"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（SteamCN 下载节点）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/SteamCN",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/SteamCN/SteamCN.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(steamcontent\\.com|steamos\\.cloud|steamcontent\\.tnkjmec\\.com|content\\.steamchina\\.com)$|^(steampipe(-kr|-partner)?\\.akamaized\\.net|client-update\\.[a-z0-9.-]+|dl\\.steam\\.[a-z0-9.-]+|st\\.dl\\.[a-z0-9.-]+|xz\\.pphimalayanrt\\.com|lv\\.queniujq\\.cn|gstore\\.val\\.manlaxy\\.com)$"
+        },
+        {
+          "title": "felixonmars/dnsmasq-china-list（Steam 下载）",
+          "page": "https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf",
+          "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
+          "format": "text",
+          "family": "felixonmars",
+          "match": "(^|\\.)(steamcontent\\.com|steamos\\.cloud|steamcontent\\.tnkjmec\\.com|content\\.steamchina\\.com)$|^(steampipe(-kr|-partner)?\\.akamaized\\.net|client-update\\.[a-z0-9.-]+|dl\\.steam\\.[a-z0-9.-]+|st\\.dl\\.[a-z0-9.-]+|xz\\.pphimalayanrt\\.com|lv\\.queniujq\\.cn|gstore\\.val\\.manlaxy\\.com)$"
+        }
+      ]
+    },
+    "steam-china": {
+      "brands": [
+        "steamchina",
+        "wmsj"
+      ],
+      "owner": [
+        "Perfect World",
+        "完美世界"
+      ],
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（steam 国内部分）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/steam",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/steam",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(steamchina\\.com|wmsjsteam\\.com|wmsj\\.cn|csgo\\.com\\.cn|dota2\\.com\\.cn|cs2\\.com\\.cn)$"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（SteamCN）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/SteamCN",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/SteamCN/SteamCN.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(steamchina\\.com|wmsjsteam\\.com|wmsj\\.cn|csgo\\.com\\.cn|dota2\\.com\\.cn|cs2\\.com\\.cn)$"
+        },
+        {
+          "title": "felixonmars/dnsmasq-china-list（蒸汽平台）",
+          "page": "https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf",
+          "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
+          "format": "text",
+          "family": "felixonmars",
+          "match": "(^|\\.)(steamchina\\.com|wmsjsteam\\.com|wmsj\\.cn|csgo\\.com\\.cn|dota2\\.com\\.cn|cs2\\.com\\.cn)$"
+        },
+        {
+          "title": "官方网页版（store.steamchina.com）",
+          "page": "https://store.steamchina.com/",
+          "url": "https://store.steamchina.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ]
+    },
+    "playstation": {
+      "sources": {
+        "v2fly": "playstation",
+        "metacubex": "playstation",
+        "blackmatrix7": "PlayStation",
+        "adguard-services": "playstation"
+      },
+      "brands": [
+        "playstation",
+        "sonyentertainmentnetwork",
+        "psn"
+      ],
+      "owner": [
+        "Sony Interactive Entertainment",
+        "Sony"
+      ],
+      "extra": [
+        {
+          "title": "官方网页版（www.playstation.com）",
+          "page": "https://www.playstation.com/en-us/",
+          "url": "https://www.playstation.com/en-us/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ]
+    },
+    "playstation-download": {
+      "brands": [
+        "playstation"
+      ],
+      "owner": [
+        "Sony Interactive Entertainment",
+        "Sony"
+      ],
+      "extra": [
+        {
+          "title": "uklans/cache-domains（sony）",
+          "page": "https://github.com/uklans/cache-domains/blob/master/sony.txt",
+          "url": "https://raw.githubusercontent.com/uklans/cache-domains/master/sony.txt",
+          "format": "text",
+          "family": "lancache",
+          "match": "\\.dl\\.playstation\\.net$|(^|\\.)update\\.playstation\\.net$"
+        },
+        {
+          "title": "felixonmars/dnsmasq-china-list（PlayStation 下载）",
+          "page": "https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf",
+          "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
+          "format": "text",
+          "family": "felixonmars",
+          "match": "\\.dl\\.playstation\\.net$|(^|\\.)update\\.playstation\\.net$"
+        }
+      ]
+    },
+    "nintendo": {
+      "sources": {
+        "acl4ssr": "Nintendo",
+        "ddg": "Nintendo Co., Ltd.",
+        "adguard-services": "nintendo"
+      },
+      "brands": [
+        "nintendo"
+      ],
+      "owner": [
+        "Nintendo"
+      ],
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（nintendo，只取任天堂官网与服务）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/nintendo",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/nintendo",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(nintendo(wifi|switch|nyc|-europe)?\\.[a-z.]+|smashbros\\.com|supermariorun\\.com|mariokarttour\\.com|fire-emblem-heroes\\.com|ac-pocketcamp\\.com)$|^(download-cdn-[a-z]+\\.akamaized\\.net|[a-z0-9-]+\\.s3\\.[a-z0-9-]+\\.amazonaws\\.com)$"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（Nintendo，只取任天堂官网与服务）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Nintendo",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Nintendo/Nintendo.list",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(nintendo(wifi|switch|nyc|-europe)?\\.[a-z.]+|smashbros\\.com|supermariorun\\.com|mariokarttour\\.com|fire-emblem-heroes\\.com|ac-pocketcamp\\.com)$|^(download-cdn-[a-z]+\\.akamaized\\.net|[a-z0-9-]+\\.s3\\.[a-z0-9-]+\\.amazonaws\\.com)$"
+        },
+        {
+          "title": "SwitchBrew：Domains",
+          "page": "https://switchbrew.org/wiki/Domains",
+          "url": "https://switchbrew.org/wiki/Domains",
+          "format": "text",
+          "family": "switchbrew",
+          "match": "(^|\\.)(nintendo(wifi|switch|nyc|-europe)?\\.[a-z.]+|smashbros\\.com|supermariorun\\.com|mariokarttour\\.com|fire-emblem-heroes\\.com|ac-pocketcamp\\.com)$|^(download-cdn-[a-z]+\\.akamaized\\.net|[a-z0-9-]+\\.s3\\.[a-z0-9-]+\\.amazonaws\\.com)$"
+        },
+        {
+          "title": "kinnay/NintendoClients 服务器列表",
+          "page": "https://github.com/kinnay/NintendoClients/wiki/Server-List",
+          "url": "https://raw.githubusercontent.com/wiki/kinnay/NintendoClients/Server-List.md",
+          "format": "text",
+          "family": "nintendoclients",
+          "match": "(^|\\.)(nintendo(wifi|switch|nyc|-europe)?\\.[a-z.]+|smashbros\\.com|supermariorun\\.com|mariokarttour\\.com|fire-emblem-heroes\\.com|ac-pocketcamp\\.com)$|^(download-cdn-[a-z]+\\.akamaized\\.net|[a-z0-9-]+\\.s3\\.[a-z0-9-]+\\.amazonaws\\.com)$"
+        },
+        {
+          "title": "kinnay/NintendoClients 游戏服务器列表",
+          "page": "https://github.com/kinnay/NintendoClients/wiki/Game-Server-List",
+          "url": "https://raw.githubusercontent.com/wiki/kinnay/NintendoClients/Game-Server-List.md",
+          "format": "text",
+          "family": "nintendoclients",
+          "match": "(^|\\.)(nintendo(wifi|switch|nyc|-europe)?\\.[a-z.]+|smashbros\\.com|supermariorun\\.com|mariokarttour\\.com|fire-emblem-heroes\\.com|ac-pocketcamp\\.com)$|^(download-cdn-[a-z]+\\.akamaized\\.net|[a-z0-9-]+\\.s3\\.[a-z0-9-]+\\.amazonaws\\.com)$"
+        },
+        {
+          "title": "uklans/cache-domains（nintendo）",
+          "page": "https://github.com/uklans/cache-domains/blob/master/nintendo.txt",
+          "url": "https://raw.githubusercontent.com/uklans/cache-domains/master/nintendo.txt",
+          "format": "text",
+          "family": "lancache",
+          "match": "(^|\\.)(nintendo(wifi|switch|nyc|-europe)?\\.[a-z.]+|smashbros\\.com|supermariorun\\.com|mariokarttour\\.com|fire-emblem-heroes\\.com|ac-pocketcamp\\.com)$|^(download-cdn-[a-z]+\\.akamaized\\.net|[a-z0-9-]+\\.s3\\.[a-z0-9-]+\\.amazonaws\\.com)$"
+        },
+        {
+          "title": "官方网页版（www.nintendo.com）",
+          "page": "https://www.nintendo.com/us/",
+          "url": "https://www.nintendo.com/us/",
+          "format": "web",
+          "family": "official-web"
+        },
+        {
+          "title": "官方网页版（www.nintendo.co.jp）",
+          "page": "https://www.nintendo.co.jp/",
+          "url": "https://www.nintendo.co.jp/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ]
     }
   }
 }
