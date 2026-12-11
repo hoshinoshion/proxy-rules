@@ -15,6 +15,9 @@
 # 主站 / 网页版 / 登录与文件接口 / 下载 / 缩略图
 suffix,mypikpak.com
 suffix,mypikpak.net
+# 备用接口域名（官方网页版脚本里引用：api-drive.pikpak.site、account / api.pikcloud.net，PikCloud 是 PikPak 的运营公司）
+suffix,pikpak.site
+suffix,pikcloud.net
 # 分享链接
 suffix,pikpak.me
 # 官网与其他官方域名

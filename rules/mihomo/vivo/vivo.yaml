@@ -1,7 +1,7 @@
 # NAME: vivo
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 9
-# TOTAL: 9
+# DOMAIN-SUFFIX: 11
+# TOTAL: 11
 payload:
   - DOMAIN-SUFFIX,vivo.com.cn
   - DOMAIN-SUFFIX,vivo.cn
@@ -12,3 +12,5 @@ payload:
   - DOMAIN-SUFFIX,funtouchos.com
   - DOMAIN-SUFFIX,vvstc.com
   - DOMAIN-SUFFIX,budingscan.com
+  - DOMAIN-SUFFIX,vivo.xyz
+  - DOMAIN-SUFFIX,vivotc.com

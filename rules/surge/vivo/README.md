@@ -15,14 +15,14 @@ vivo 与 iQOO：官网与商城、vivo 账号、云服务、应用商店、系�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 9 |
-| **合计** | **9** |
+| DOMAIN-SUFFIX | 11 |
+| **合计** | **11** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [vivo.list](./vivo.list) | RULE-SET | 9 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/vivo/vivo.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/vivo/vivo.list) |
+| [vivo.list](./vivo.list) | RULE-SET | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/vivo/vivo.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/vivo/vivo.list) |
 
 ## 使用
 

@@ -88,4 +88,3 @@ rules:
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/paypal)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PayPal)（人工筛选，大部分是品牌保护域名）
 - [SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/domestic.ts)（PayPal 部分，交叉核对）
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
-- 官方网页版：[www.paypal.com/](https://www.paypal.com/)（每周审计读取网页及其脚本里引用的域名）

@@ -27,3 +27,6 @@ suffix,funtouchos.com
 # 静态资源 / 布丁扫描
 suffix,vvstc.com
 suffix,budingscan.com
+# 其他 vivo 域名（证书含 vivo.com.cn，2026-12 实测在用）
+suffix,vivo.xyz
+suffix,vivotc.com

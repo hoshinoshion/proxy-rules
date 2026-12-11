@@ -15,16 +15,16 @@ PikPak 网盘：网页版、App 与客户端接口、分享链接、离线下载
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 6 |
+| DOMAIN-SUFFIX | 8 |
 | PROCESS-NAME | 1 |
-| **合计** | **7** |
+| **合计** | **9** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pikpak.yaml](./pikpak.yaml) | classical | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pikpak/pikpak.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pikpak/pikpak.yaml) |
-| [pikpak_domain.txt](./pikpak_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pikpak/pikpak_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pikpak/pikpak_domain.txt) |
+| [pikpak.yaml](./pikpak.yaml) | classical | 9 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pikpak/pikpak.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pikpak/pikpak.yaml) |
+| [pikpak_domain.txt](./pikpak_domain.txt) | domain | 8 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pikpak/pikpak_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pikpak/pikpak_domain.txt) |
 
 ## 使用
 

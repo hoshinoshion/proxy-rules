@@ -2248,13 +2248,6 @@
           "url": "https://www.vivo.com.cn/",
           "format": "web",
           "family": "official-web"
-        },
-        {
-          "title": "官方网页版（www.vivo.com）",
-          "page": "https://www.vivo.com/",
-          "url": "https://www.vivo.com/",
-          "format": "web",
-          "family": "official-web"
         }
       ],
       "brands": [
@@ -2449,13 +2442,6 @@
           "format": "text",
           "family": "sukka",
           "match": "(^|\\.)paypal(objects)?\\.com$"
-        },
-        {
-          "title": "官方网页版（www.paypal.com）",
-          "page": "https://www.paypal.com/",
-          "url": "https://www.paypal.com/",
-          "format": "web",
-          "family": "official-web"
         }
       ],
       "asn_owner": [

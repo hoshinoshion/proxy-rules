@@ -15,15 +15,15 @@ PikPak 网盘：网页版、App 与客户端接口、分享链接、离线下载
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 6 |
+| DOMAIN-SUFFIX | 8 |
 | PROCESS-NAME | 1 |
-| **合计** | **7** |
+| **合计** | **9** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pikpak.list](./pikpak.list) | RULE-SET | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pikpak/pikpak.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pikpak/pikpak.list) |
+| [pikpak.list](./pikpak.list) | RULE-SET | 9 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pikpak/pikpak.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pikpak/pikpak.list) |
 
 ## 使用
 

@@ -390,3 +390,7 @@ vivo,gdbbk.com  # 广东步步高电子（教育电子）；不复查
 
 # PikPak：迅雷自己的 P2P 索引服务，迅雷国内用户也在用
 pikpak,sandai.net  # 迅雷；不复查
+
+# PikPak：来源里的示例 / 占位主机名
+pikpak,test.com  # 示例域名；不复查
+pikpak,user.name  # 示例域名；不复查

@@ -1,9 +1,11 @@
 # NAME: PikPak
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 6
-# TOTAL: 6
+# DOMAIN-SUFFIX: 8
+# TOTAL: 8
 +.mypikpak.com
 +.mypikpak.net
++.pikpak.site
++.pikcloud.net
 +.pikpak.me
 +.pikpak.io
 +.pikpakdrive.com
