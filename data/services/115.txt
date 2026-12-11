@@ -1,0 +1,34 @@
+# 115 网盘
+@name: 115 网盘
+@category: 网盘
+@desc: 115 网盘（115 生活）：网页版、客户端接口、上传下载、云下载（离线下载）、视频转码播放与 115 开放平台
+@url: https://115.com
+@explored: 2026-12-11
+@note: 115 是中国大陆服务，**一般设为直连**；在海外使用时可指向中国大陆节点。
+@note: 上传走阿里云 OSS 上 115 自己的存储桶 `fhnfile.oss-cn-shenzhen.aliyuncs.com`，只收这个主机，不收 `aliyuncs.com`。
+@source: 社区工具：[ChenyangGao/p115client](https://github.com/ChenyangGao/p115client/blob/main/p115client/client.py)（目前最完整的 115 接口封装，`webapi`、`proapi`、`passportapi`、`uplb`、`clouddownload` 等接口主机都在 `115.com` 下）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/115)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/115)（上传用的 OSS 存储桶）
+@source: 官方网页版：[115.com/](https://115.com/)（每周审计读取网页及其脚本里引用的域名）
+
+# 主站 / 网页版 / 接口（webapi、proapi、passportapi、qrcodeapi、uplb、clouddownload 等）
+suffix,115.com
+# 下载 / 图片 / 视频 CDN
+suffix,115cdn.com
+suffix,115cdn.net
+suffix,115img.com
+suffix,115vod.com
+# 115 云 / 企业版
+suffix,115cloud.com
+suffix,115cloud.cn
+suffix,115cloud.net
+suffix,115meta.com
+# 115 旗下其他域名（安夏科技、116cd、sq.cc）
+suffix,anxia.com
+suffix,116cd.com
+suffix,116cd.cn
+suffix,116cd.net
+suffix,sq.cc
+
+# 上传（阿里云 OSS 上 115 自己的存储桶）
+domain,fhnfile.oss-cn-shenzhen.aliyuncs.com

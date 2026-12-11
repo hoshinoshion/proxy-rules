@@ -10,7 +10,7 @@
 | `<规则>_domain.txt` | `domain` | 仅域名，匹配最快，但不含关键词规则 |
 | `<规则>_ipcidr.txt` | `ipcidr` | 仅 IP 段，规则有 IP 时才提供 |
 
-共 56 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 62 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -52,13 +52,12 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Meta](./meta/)（合集） | Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Quest（Oculus）与 Meta 自有 IP 段 | 211 | 2026-12-09 | [meta.yaml](./meta/meta.yaml) · [meta_domain.txt](./meta/meta_domain.txt) · [meta_ipcidr.txt](./meta/meta_ipcidr.txt) |
+| [Meta](./meta/)（合集） | Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse 智能体）、Quest（Oculus）与 Meta 自有 IP 段 | 211 | 2026-12-09 | [meta.yaml](./meta/meta.yaml) · [meta_domain.txt](./meta/meta_domain.txt) · [meta_ipcidr.txt](./meta/meta_ipcidr.txt) |
 | [Discord](./discord/) | Discord 网页、客户端、API、Gateway、CDN、语音服务器与 Activities | 35 | 2026-12-09 | [discord.yaml](./discord/discord.yaml) · [discord_domain.txt](./discord/discord_domain.txt) · [discord_ipcidr.txt](./discord/discord_ipcidr.txt) |
 | [Facebook](./facebook/) | Facebook 网页、客户端、API 与图片视频 CDN（包含 Messenger） | 29 | 2026-12-09 | [facebook.yaml](./facebook/facebook.yaml) · [facebook_domain.txt](./facebook/facebook_domain.txt) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | 2026-12-09 | [instagram.yaml](./instagram/instagram.yaml) · [instagram_domain.txt](./instagram/instagram_domain.txt) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 6 | 2026-12-09 | [messenger.yaml](./messenger/messenger.yaml) · [messenger_domain.txt](./messenger/messenger_domain.txt) |
-| [Meta AI](./meta-ai/) | Meta AI 助手（含 Muse 智能体、Vibes AI 视频）、Meta AI 应用与 AI 眼镜、Llama 官网与模型下载、Muse Code / Meta Model API、AI 生成内容 CDN | 13 | 2026-12-09 | [meta-ai.yaml](./meta-ai/meta-ai.yaml) · [meta-ai_domain.txt](./meta-ai/meta-ai_domain.txt) |
-| [Muse](./muse/) | Meta 的个人 AI 智能体 Muse（Meta 超级智能实验室出品，Muse Spark 模型驱动）：muse.ai 网页、Muse 应用、智能体云端沙盒与 Muse 硬件接口 | 4 | 2026-12-09 | [muse.yaml](./muse/muse.yaml) · [muse_domain.txt](./muse/muse_domain.txt) |
+| [Meta AI](./meta-ai/) | Meta AI 助手、Muse 个人 AI 智能体（muse.ai、智能体云端沙盒、Muse 硬件接口）、Vibes AI 视频、Meta AI 应用与 AI 眼镜、Llama 官网与模型下载、Muse Code / Meta Model API、AI 生成内容 CDN | 13 | 2026-12-09 | [meta-ai.yaml](./meta-ai/meta-ai.yaml) · [meta-ai_domain.txt](./meta-ai/meta-ai_domain.txt) |
 | [Quest](./quest/) | Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载 | 7 | 2026-12-09 | [quest.yaml](./quest/quest.yaml) · [quest_domain.txt](./quest/quest_domain.txt) |
 | [Telegram](./telegram/) | Telegram 客户端、网页版、Telegraph、Fragment 等官方服务，以及 Telegram 官方公布的 IP 段 | 40 | 2026-12-09 | [telegram.yaml](./telegram/telegram.yaml) · [telegram_domain.txt](./telegram/telegram_domain.txt) · [telegram_ipcidr.txt](./telegram/telegram_ipcidr.txt) |
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | 2026-12-09 | [threads.yaml](./threads/threads.yaml) · [threads_domain.txt](./threads/threads_domain.txt) |
@@ -87,6 +86,16 @@
 | [蔚蓝档案 国际服](./blue-archive-global/) | Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 / 欧服等地区）：官网、游戏服务器、资源 CDN 与 Nexon 登录 / 反作弊 | 21 | 2026-12-09 | [blue-archive-global.yaml](./blue-archive-global/blue-archive-global.yaml) · [blue-archive-global_domain.txt](./blue-archive-global/blue-archive-global_domain.txt) |
 | [蔚蓝档案 日服](./blue-archive-jp/) | Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游戏服务器、资源下载、公告与 Yostar 登录 SDK | 4 | 2026-12-09 | [blue-archive-jp.yaml](./blue-archive-jp/blue-archive-jp.yaml) · [blue-archive-jp_domain.txt](./blue-archive-jp/blue-archive-jp_domain.txt) |
 
+## 网盘
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [115 网盘](./115/) | 115 网盘（115 生活）：网页版、客户端接口、上传下载、云下载（离线下载）、视频转码播放与 115 开放平台 | 15 | 2026-12-11 | [115.yaml](./115/115.yaml) · [115_domain.txt](./115/115_domain.txt) |
+| [PikPak](./pikpak/) | PikPak 网盘：网页版、App 与客户端接口、分享链接、离线下载与文件下载、缩略图和静态资源 | 9 | 2026-12-11 | [pikpak.yaml](./pikpak/pikpak.yaml) · [pikpak_domain.txt](./pikpak/pikpak_domain.txt) |
+| [群晖 DDNS](./synology-ddns/) | 群晖官方 DDNS 服务的域名（synology.me、myds.me、diskstation.me 等），用来访问你自己的群晖 NAS | 13 | 2026-12-11 | [synology-ddns.yaml](./synology-ddns/synology-ddns.yaml) · [synology-ddns_domain.txt](./synology-ddns/synology-ddns_domain.txt) |
+| [群晖 Synology](./synology/) | 群晖国际站：官网与帮助中心、Synology 账户、套件与 DSM 系统更新下载、QuickConnect 中继、C2 云服务、文件分享链接 | 5 | 2026-12-11 | [synology.yaml](./synology/synology.yaml) · [synology_domain.txt](./synology/synology_domain.txt) |
+| [群晖 中国](./synology-cn/) | 群晖中国（中国大陆版）：synology.cn 官网与群晖中国账户、中国区套件与系统更新、QuickConnect 中国区中继 | 2 | 2026-12-11 | [synology-cn.yaml](./synology-cn/synology-cn.yaml) · [synology-cn_domain.txt](./synology-cn/synology-cn_domain.txt) |
+
 ## 其他
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
@@ -99,7 +108,9 @@
 | [Apple 系统更新与下载](./apple-update/) | iOS / iPadOS / macOS 等系统更新、恢复与激活，App Store 的 App 下载，内容缓存、测试版、诊断与开发者下载 | 44 | 2026-12-10 | [apple-update.yaml](./apple-update/apple-update.yaml) · [apple-update_domain.txt](./apple-update/apple-update_domain.txt) |
 | [GitHub](./github/)（合集） | GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release 下载、GitHub Pages、Gist、Codespaces、Packages（ghcr.io）、Actions 日志与产物、GitHub Desktop、github.dev，含 GitHub Copilot 与 GitHub 官方公布的服务 IP 段 | 224 | 2026-12-10 | [github.yaml](./github/github.yaml) · [github_domain.txt](./github/github_domain.txt) · [github_ipcidr.txt](./github/github_ipcidr.txt) |
 | [iCloud](./icloud/) | iCloud（含国区云上贵州运营的 iCloud）：同步、照片、云盘、备份、邮件、查找、CloudKit、iWork 协作与 iCloud 专用代理（Private Relay） | 16 | 2026-12-10 | [icloud.yaml](./icloud/icloud.yaml) · [icloud_domain.txt](./icloud/icloud_domain.txt) |
+| [PayPal](./paypal/) | PayPal：网页版与 App、登录与付款、商户结账按钮与接口（含 Braintree）、PayPal.Me 收款链接、帮助与社区，以及 PayPal 自有 IP 段 | 33 | 2026-12-11 | [paypal.yaml](./paypal/paypal.yaml) · [paypal_domain.txt](./paypal/paypal_domain.txt) · [paypal_ipcidr.txt](./paypal/paypal_ipcidr.txt) |
 | [TestFlight](./testflight/) | TestFlight（App 测试版分发）的邀请页、测试版列表与反馈接口 | 2 | 2026-12-10 | [testflight.yaml](./testflight/testflight.yaml) · [testflight_domain.txt](./testflight/testflight_domain.txt) |
+| [vivo](./vivo/) | vivo 与 iQOO：官网与商城、vivo 账号、云服务、应用商店、系统更新、推送、蓝心大模型 / BlueOS，以及海外版服务（vivoglobal.com） | 11 | 2026-12-11 | [vivo.yaml](./vivo/vivo.yaml) · [vivo_domain.txt](./vivo/vivo_domain.txt) |
 | [特斯拉](./tesla/) | 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务 | 11 | 2026-12-09 | [tesla.yaml](./tesla/tesla.yaml) · [tesla_domain.txt](./tesla/tesla_domain.txt) |
 | [特斯拉 中国](./tesla-cn/) | 特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区 | 5 | 2026-12-09 | [tesla-cn.yaml](./tesla-cn/tesla-cn.yaml) · [tesla-cn_domain.txt](./tesla-cn/tesla-cn_domain.txt) |
 

@@ -36,7 +36,7 @@
 
 | 字段 | 含义 |
 | --- | --- |
-| `sources` | 来源名 → 该来源里的文件名 / 服务名。可用来源见 `scripts/sources.py` 的 `SOURCES`。通用列表没有该服务时可以省略，只用 `extra`（如 Muse） |
+| `sources` | 来源名 → 该来源里的文件名 / 服务名。可用来源见 `scripts/sources.py` 的 `SOURCES`。通用列表没有该服务时可以省略，只用 `extra` |
 | `extra` | 该服务专门的其他来源，任意 URL，每项含 `title`、`url`、`page`（给人看的页面）、`format`（`classical` / `mihomo-domain` / `hosts` / `plain-suffix` / `adblock` / `text` / `ip-list` / `web`）、`family`（来源组，默认用 `title`；同一批人维护或互相抄录的来源写同一个组）。`text` 格式从文档或代码里提取主机名，必须配 `match` 正则只保留相关的域名；`ip-list` 是每行一个 IP 段的列表（也可以是 Markdown 文档，不是 IP 段的行会被跳过）。任何格式都可以加 `section`：`["开始标记", "结束标记"]`，只取页面里两个标记之间的文本（如 Anthropic 文档里「入站 IP」一节，不要「出站 IP」）；找不到开始标记时这个来源报错，说明页面结构变了。服务官方发布的 IP 列表（如 Telegram 的 `cidr.txt`）加 `"official_ip": true`：其中本规则没覆盖的网段会写进审计 PR 的报告（其他来源的 IP 段只列在运行摘要里）。`web` 格式见下方「官方网页版」 |
 | `owner` | RDAP 注册人里应包含的公司名（如 `Meta Platforms`），用于验证单一来源域名的归属。要写得够具体：TikTok 与抖音、特斯拉国际与中国分开维护，不要写共同的母公司名。子规则与所属合集共用 |
 | `asn_owner` | ASN 登记信息里应包含的关键词，不含时提示 ASN 可能易主 |
@@ -142,7 +142,7 @@
 
 - 读取网页本身和它加载的脚本（同站脚本优先，最多 40 个，每个页面总共最多 2 分钟），只从字符串、URL 里提取主机名，并且顶级域必须真实存在（排除 `e.default` 这类代码里的属性名）。可选 `more`（再读几个页面）、`scripts`（正则，只读匹配的脚本）。
 - 网页里有大量第三方服务（统计、支付、字体、客服），所以这类来源是「安静」的：无法确认归属的只列在运行摘要的详细报告里；归属确认了的也不自动加入，列入「待你决定」，由人决定是否需要、放进哪个规则（比如 Meta 网页里的 `metacareers.com` 属于 Meta，但不是 Facebook 的流量）。
-- 用项目自己的 User-Agent 访问，不伪装浏览器；有机器人验证（Cloudflare 等质询页、403）的网页不配置，**不绕过**。2026-12 实测可以读取、已配置的：Netflix、Spotify、Facebook、Messenger、Instagram、WhatsApp、Threads、Quest、Telegram、Discord、TikTok、特斯拉中国、蔚蓝档案日服、Disney+、Hulu（美国 / 日本）、HBO Max、Prime Video、DMM、ViuTV、Viu（只有首页，没有脚本）、Qobuz、哔哩哔哩、BStation、斗鱼、Google、YouTube、Google AI、OpenAI、Anthropic、X、xAI、Perplexity、OpenRouter、GitHub、Apple、Apple TV、Apple Music、Apple Podcasts、App Store、iCloud；读取不了、没有配置的：Meta AI、抖音、特斯拉国际、巴哈姆特、蔚蓝档案国际服、虎牙（网页读到 0 个脚本）。没有独立网页、靠所属合集或专门来源覆盖的子规则（Muse、GitHub Copilot、Apple Intelligence、Apple News、TestFlight、Apple 系统更新、Apple 推送）也不配置。
+- 用项目自己的 User-Agent 访问，不伪装浏览器；有机器人验证（Cloudflare 等质询页、403）的网页不配置，**不绕过**。2026-12 实测可以读取、已配置的：Netflix、Spotify、Facebook、Messenger、Instagram、WhatsApp、Threads、Quest、Telegram、Discord、TikTok、特斯拉中国、蔚蓝档案日服、Disney+、Hulu（美国 / 日本）、HBO Max、Prime Video、DMM、ViuTV、Viu（只有首页，没有脚本）、Qobuz、哔哩哔哩、BStation、斗鱼、Google、YouTube、Google AI、OpenAI、Anthropic、X、xAI、Perplexity、OpenRouter、GitHub、Apple、Apple TV、Apple Music、Apple Podcasts、App Store、iCloud、115 网盘、PikPak、群晖（国际 / 中国）、vivo（www.vivo.com.cn）；读取不了、没有配置的：Meta AI、抖音、特斯拉国际、巴哈姆特、蔚蓝档案国际服、虎牙（网页读到 0 个脚本）、PayPal、vivo 海外站（www.vivo.com）。没有独立网页、靠所属合集或专门来源覆盖的子规则（GitHub Copilot、Apple Intelligence、Apple News、TestFlight、Apple 系统更新、Apple 推送）也不配置。
 - 网页版只能发现网页用到的域名，App 专用的接口仍要靠专门来源和请求日志（见下方「抓包补充」）。
 
 ### 为什么不用证书透明日志

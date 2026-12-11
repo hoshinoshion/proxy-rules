@@ -364,3 +364,33 @@ testflight,beta.apple.com  # Apple 系统测试版计划（Beta Software Program
 *,calendarserver.org  # Apple 开源项目官网
 *,foundationdb.org  # Apple 开源项目官网（下载在 GitHub）
 *,straightouttasomewhere.com  # 旧推广活动域名
+
+# 群晖：DDNS 域名在「群晖 DDNS」规则里，不放进群晖国际站规则
+synology,synology.me  # DDNS，在 synology-ddns 规则里；不复查
+synology,myds.me  # DDNS，在 synology-ddns 规则里；不复查
+synology,diskstation.me  # DDNS，在 synology-ddns 规则里；不复查
+synology,dscloud.biz  # DDNS，在 synology-ddns 规则里；不复查
+synology,dscloud.me  # DDNS，在 synology-ddns 规则里；不复查
+synology,dscloud.mobi  # DDNS，在 synology-ddns 规则里；不复查
+synology,dsmynas.com  # DDNS，在 synology-ddns 规则里；不复查
+synology,dsmynas.net  # DDNS，在 synology-ddns 规则里；不复查
+synology,dsmynas.org  # DDNS，在 synology-ddns 规则里；不复查
+*,dsmunas.com  # 只有 blackmatrix7 收录，疑似 dsmynas 的拼写错误，不在群晖 DDNS 可选域名里；不复查
+*,dsmunas.net  # 同上；不复查
+*,dsmunas.org  # 同上；不复查
+synology,familyds.com  # DDNS，在 synology-ddns 规则里；不复查
+synology,familyds.net  # DDNS，在 synology-ddns 规则里；不复查
+synology,familyds.org  # DDNS，在 synology-ddns 规则里；不复查
+synology,i234.me  # DDNS，在 synology-ddns 规则里；不复查
+
+# vivo：步步高（BBK）集团的其他公司，不是 vivo 的服务
+vivo,bbk.com  # 步步高集团；不复查
+vivo,bbktel.com.cn  # 步步高通信（旧）；不复查
+vivo,gdbbk.com  # 广东步步高电子（教育电子）；不复查
+
+# PikPak：迅雷自己的 P2P 索引服务，迅雷国内用户也在用
+pikpak,sandai.net  # 迅雷；不复查
+
+# PikPak：来源里的示例 / 占位主机名
+pikpak,test.com  # 示例域名；不复查
+pikpak,user.name  # 示例域名；不复查

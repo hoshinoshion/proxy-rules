@@ -1,0 +1,32 @@
+# vivo
+@name: vivo
+@category: 其他
+@desc: vivo 与 iQOO：官网与商城、vivo 账号、云服务、应用商店、系统更新、推送、蓝心大模型 / BlueOS，以及海外版服务（vivoglobal.com）
+@url: https://www.vivo.com.cn
+@explored: 2026-12-11
+@note: 本规则同时包含中国大陆（`vivo.com.cn`）和海外（`vivoglobal.com`）的服务。vivo 手机的系统服务（云服务、应用商店、推送、系统更新等）后台连接很多，中国大陆的手机**一般设为直连**；海外版手机可以按需要指向所在地区的节点。
+@note: 部分下载和图片走阿里云、腾讯云、Akamai 等第三方 CDN 的共用主机，无法单独区分，没有收录。
+@note: 不收 `bbk.com`、`gdbbk.com` 等步步高（BBK）集团域名：步步高教育电子等是独立公司，不是 vivo 的服务。
+@source: 公司域名：[Netify：vivo](https://www.netify.ai/resources/applications/vivo)（`vivo.com.cn`、`vivo.com`、`vivoglobal.com`，人工核对）；[vivo 开发者文档](https://swsdl.vivo.com.cn/appstore/developer/uploadfile/20191210/we5XL6/PUSH-UPS-API接口文档%20-%202.7.0版.pdf)（推送接口在 `vivo.com.cn` 下）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/vivo)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Vivo)（交叉核对，不收步步高集团域名）
+@source: 官方网页版：[www.vivo.com.cn/](https://www.vivo.com.cn/)（每周审计读取网页及其脚本里引用的域名）
+
+# 中国大陆：官网 / 账号 / 云服务 / 应用商店 / 推送 / 系统更新
+suffix,vivo.com.cn
+suffix,vivo.cn
+# 海外：官网 / 应用商店 / 账号与云服务
+suffix,vivo.com
+suffix,vivoglobal.com
+# iQOO 子品牌
+suffix,iqoo.com
+# BlueOS（蓝河操作系统）/ 蓝心大模型
+suffix,blueos.com.cn
+# Funtouch OS（海外版系统）
+suffix,funtouchos.com
+# 静态资源 / 布丁扫描
+suffix,vvstc.com
+suffix,budingscan.com
+# 其他 vivo 域名（证书含 vivo.com.cn，2026-12 实测在用）
+suffix,vivo.xyz
+suffix,vivotc.com

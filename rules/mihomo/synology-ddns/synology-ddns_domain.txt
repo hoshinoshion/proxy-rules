@@ -1,0 +1,17 @@
+# NAME: 群晖 DDNS
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 13
+# TOTAL: 13
++.synology.me
++.myds.me
++.diskstation.me
++.dscloud.biz
++.dscloud.me
++.dscloud.mobi
++.dsmynas.com
++.dsmynas.net
++.dsmynas.org
++.familyds.com
++.familyds.net
++.familyds.org
++.i234.me

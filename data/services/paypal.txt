@@ -1,0 +1,39 @@
+# PayPal
+@name: PayPal
+@category: 其他
+@desc: PayPal：网页版与 App、登录与付款、商户结账按钮与接口（含 Braintree）、PayPal.Me 收款链接、帮助与社区，以及 PayPal 自有 IP 段
+@url: https://www.paypal.com
+@explored: 2026-12-11
+@note: PayPal 会根据登录 IP 做风险判断，**建议固定指向账号所在国家 / 地区的同一个节点**，频繁换 IP 容易触发验证或风控。
+@note: 中国大陆账号（PayPal 中国站 `paypal.cn`）也收在本规则里；中国大陆账号登录和付款用的仍是 `www.paypal.com`。
+@note: IP 规则 = PayPal 的两个 ASN（AS17012、AS1449）。AS17012 的网段与 PayPal 官方公布的服务器 IP 段一致；ASN 前缀每周自动刷新。
+@note: 只收 PayPal 本身和商户结账用到的 Braintree；不收 Venmo、Xoom、Honey 等 PayPal 旗下的其他品牌，也不收 `paypal-login.com`、`paypa1.com` 这类防仿冒注册的品牌保护域名和拼写变体（只跳转到主站）。
+@source: 官方：[PayPal 帮助中心：PayPal 服务器的 IP 地址](https://www.paypal.com/us/cshelp/article/what-are-the-ip-addresses-for-paypal-nvpsoap-servers-ts1056)（接口主机名与 IP 段）
+@source: 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/PayPal%2C%20Inc..json)（只取 PayPal 与 Braintree）；[Netify：PayPal](https://www.netify.ai/resources/applications/paypal)（公司域名与 ASN，人工核对）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/paypal)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PayPal)（人工筛选，大部分是品牌保护域名）
+@source: [SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/domestic.ts)（PayPal 部分，交叉核对）
+@source: ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
+
+# 主站 / 网页版 / 登录与付款 / 接口（api-m、ipnpb 等）
+suffix,paypal.com
+# 静态资源
+suffix,paypalobjects.com
+# PayPal.Me 收款链接
+suffix,paypal.me
+# 中国站
+suffix,paypal.cn
+# 邮件与通知
+suffix,paypal-communication.com
+suffix,paypal-mktg.com
+# 社区 / 公司官网与新闻
+suffix,paypal-community.com
+suffix,paypal-corp.com
+suffix,paypalcorp.com
+# 商户结账（Braintree）
+suffix,braintreegateway.com
+suffix,braintree-api.com
+suffix,braintreepayments.com
+
+# IP（PayPal 自有 ASN）
+asn,17012
+asn,1449
