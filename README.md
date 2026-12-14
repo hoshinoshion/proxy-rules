@@ -203,7 +203,7 @@ rules/                     # 生成产物（勿手改）
 - **选数据源**：新增或复查规则时，针对该服务**广泛寻找最合适的数据源**，不局限于项目已经用过的来源：服务的官方文档（网络 / 防火墙要求、ISP 说明）、公司域名归属数据、专门维护该服务或游戏的社区列表和工具（抓包记录、资源下载器、私服的转发列表）等。合适的来源加进 [`data/audit/upstreams.json`](data/audit/upstreams.json) 参与每周审计，并在规则源文件的 `@source` 里写明（会出现在规则的 README 中）。做法见 [docs/audit.md#选择数据源](docs/audit.md#选择数据源)。
 - **做合集**：在合集源文件里写 `include,<规则>`，如 [`meta.txt`](data/services/meta.txt)。
 - **新增工具**：在 `scripts/build.py` 中写一个 `Target` 子类并加入 `TARGETS`。
-- **自动审计**：GitHub Actions 每周一 11:00（北京时间）刷新 ASN 前缀和官方 IP 列表，并做多来源对比（含各服务专门来源和官方网页版引用的域名）、单一来源归属验证和 DNS 存活检查，有变化就开 PR（分支 `auto/weekly-audit`）等你审核，不会自动合并。详见 [docs/audit.md](docs/audit.md)。
+- **自动审计**：GitHub Actions 每周一 11:17（北京时间）刷新 ASN 前缀和官方 IP 列表，并做多来源对比（含各服务专门来源和官方网页版引用的域名）、单一来源归属验证和 DNS 存活检查，有变化就开 PR（分支 `auto/weekly-audit`）等你审核，不会自动合并。详见 [docs/audit.md](docs/audit.md)。
 - **抓包补充**：用 `scripts/import_log.py` 从 Surge / mihomo 的请求日志里找出还没被规则覆盖的域名，见 [docs/audit.md#抓包补充](docs/audit.md#抓包补充)。
 - 每次推送 / PR 会运行 `build.py --check`，确保 `rules/` 与源文件一致。
 
