@@ -54,6 +54,51 @@ PROBE_PARALLEL = 4  # 同时探测几个域名的子域名（每个域名内部�
 TEMPLATE_MIN = 6  # 常见子域名里这么多个都「在用」，视为按模板批量配置
 UPSTREAM_HOSTS: set[str] = set()  # 所有来源里出现过的主机名，探测子域名时一并检查
 REVIEWED_RE = re.compile(r"子域名已复查[:：]\s*([a-z0-9.\-、,，\s]+)", re.I)
+# 单一来源候选的判定结果缓存（--cache）：同一批候选（多为官方网页版引用的第三方域名）每周都一样，
+# 记住结果、到期再重新验证，避免每次全部重查。只缓存「没加入规则」的判定（待审、品牌保护、解析不到、网页版第三方），
+# 已验证的会直接加入规则，不缓存。有效期随机 CACHE_DAYS 天，错开到期时间，免得同一周全部重查。
+CACHE_DAYS = (21, 35)
+CACHE_LOCK = threading.Lock()
+
+
+class VerdictCache:
+    def __init__(self, path: Path | None):
+        self.path = path
+        self.data: dict[str, dict] = {}
+        self.hits = 0
+        if path and path.exists():
+            try:
+                self.data = json.loads(path.read_text(encoding="utf-8"))
+            except ValueError:
+                self.data = {}
+        today = dt.date.today().isoformat()
+        self.data = {k: v for k, v in self.data.items() if v.get("until", "") > today}
+
+    @staticmethod
+    def key(sid: str, kind: str, host: str) -> str:
+        return f"{sid}|{kind},{host}"
+
+    def get(self, sid: str, kind: str, host: str, src: list[str]) -> dict | None:
+        v = self.data.get(self.key(sid, kind, host))
+        if v and v.get("src") == sorted(src):  # 来源变了（如被新来源收录）就重新验证
+            self.hits += 1
+            return v
+        return None
+
+    def put(self, sid: str, kind: str, host: str, src: list[str], cat: str, note: str = "", ev: str = "") -> None:
+        if not self.path:
+            return
+        until = dt.date.today() + dt.timedelta(days=random.randint(*CACHE_DAYS))
+        with CACHE_LOCK:
+            self.data[self.key(sid, kind, host)] = {"cat": cat, "note": note, "ev": ev, "src": sorted(src),
+                                                   "until": until.isoformat()}
+
+    def save(self) -> None:
+        if self.path:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = self.path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(self.data, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+            tmp.replace(self.path)
 
 
 @dataclass
@@ -350,7 +395,8 @@ _RDAP_MEMO: dict[str, str | None] = {}
 
 
 def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own_labels: set[str],
-                  owners: list[str] | None = None) -> None:
+                  owners: list[str] | None = None, cache: VerdictCache | None = None, sid: str = "",
+                  full: bool = False) -> None:
     """只有一个来源组收录的域名：自动验证是否确实属于该服务。
 
     归属证据（任一即可）：CNAME 指向本服务已收录的域名；解析到的 IP 在本服务（或所属合集）的 ASN 网段内；
@@ -358,8 +404,12 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
     RDAP 登记的注册人是本服务的公司（upstreams.json 的 owner）。
     排除：拼写变体（typo）一律排除；含品牌词的域名无法证明归属、或首页只是跳转到主站的，视为仿冒 / 品牌保护排除。
     其余：验证通过且不是单纯跳转的自动加入；解析得到但无法确认归属、或只做跳转的，列入待审。
+
+    只在官方网页版里出现、又不含品牌词的候选（多是统计、支付、嵌入内容等第三方域名，结果只进运行摘要）走简查：
+    只看 CNAME / IP / NS，不连证书、不查 RDAP，根域名没有地址也不探测子域名。这类候选占了验证耗时的大头。
+    full=True（--only，新增规则或重新探索时）不走简查、不用缓存，网页版里属于本公司的域名也能进「待你决定」。
     """
-    def evidence(h: str) -> tuple[str, str | None]:
+    def evidence(h: str, quick: bool = False) -> tuple[str, str | None]:
         r = doh(h, "A")
         if all(v == 3 for v in r["status"].values()) or not any(t in (1, 5, 28) for t, _ in r["records"]):
             r6 = doh(h, "AAAA")
@@ -380,6 +430,8 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
         reg = psl.registrable(h, icann_only=True) or h
         if ns := ns_owner(reg, related):
             return "ok", f"NS {ns}"
+        if quick:
+            return "unverified", None
         try:
             for san in tls_sans(h):
                 if san != h and not san.endswith("." + h) and related.matches(san):
@@ -390,30 +442,38 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
             return "ok", f"RDAP 注册人 {who}"
         return "unverified", None
 
+    ip_count = PARKING_IP_COUNT  # 跨规则累计：合集里的少量候选也能用子规则里发现的跳转服务器 IP 判断
     todo = []
     for kind, h, src in f.weak:
+        if cache and not full and (c := cache.get(sid, kind, h, src)):
+            if c["ev"].startswith("IP "):  # 缓存的候选也计入跳转服务器 IP 的统计，否则新候选凑不够数、被误加
+                ip_count[c["ev"].split()[1]] += 1
+            {"pending": lambda: f.pending.append((kind, h, src, c["note"])), "lookalike": lambda: f.lookalike.append(h),
+             "dead": lambda: f.weak_dead.append(h), "web": lambda: f.web_unverified.append(h)}[c["cat"]]()
+            continue
         lk = lookalike(h, brands, psl, own_labels)
         if lk == "typo":
             f.lookalike.append(h)
         else:
             todo.append((kind, h, src, lk))
+    quick = set() if full else {x[1] for x in todo if not x[3] and set(x[2]) <= f.quiet_families}
     with ThreadPoolExecutor(12) as ex:
-        results = list(ex.map(lambda x: evidence(x[1]), todo))
+        results = list(ex.map(lambda x: evidence(x[1], x[1] in quick), todo))
+    evs = {x[1]: ev or "" for x, (_, ev) in zip(todo, results)}
     # 大量候选解析到同一个 IP（如 Meta 的 57.144.x.141），按品牌保护的嫌疑处理。只是旁证：这个 IP 也是 Meta 主站入口，
     # 所以排除前还要用 live_subdomains 探测子域名
-    ip_count = PARKING_IP_COUNT  # 跨规则累计：合集里的少量候选也能用子规则里发现的跳转服务器 IP 判断
     for state, ev in results:
         if state == "ok" and ev.startswith("IP "):
             ip_count[ev.split()[1]] += 1
     parking = {ip for ip, n in ip_count.items() if n >= PARKING_IP_MIN}
+    probe = [x[1] for x, (st, _) in zip(todo, results) if st == "nodata" and x[1] not in quick]
     with ThreadPoolExecutor(PROBE_PARALLEL) as ex:
-        nodata_live = dict(zip(
-            [x[1] for x, (st, _) in zip(todo, results) if st == "nodata"],
-            ex.map(lambda h: live_subdomains(h, UPSTREAM_HOSTS),
-                   [x[1] for x, (st, _) in zip(todo, results) if st == "nodata"])))
+        nodata_live = dict(zip(probe, ex.map(lambda h: live_subdomains(h, UPSTREAM_HOSTS), probe)))
     redirect_todo = []
     for (kind, h, src, lk), (state, ev) in zip(todo, results):
-        if state == "nodata":
+        if state == "nodata" and h in quick:
+            f.web_unverified.append(h)
+        elif state == "nodata":
             live = nodata_live[h]
             if live:
                 f.pending.append((kind, h, src, f"根域名没有地址记录，但子域名在用：{'、'.join(live[:3])}"))
@@ -462,6 +522,14 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
             f.pending.append((kind, h, src, f"{ev}；只在官方网页版里出现，请确认是否需要、放进哪个规则"))
         else:
             f.verified.append((kind, h, src, ev))
+    if cache:
+        pend = {h: note for _, h, _, note in f.pending}
+        look, dead_, web = set(f.lookalike), set(f.weak_dead), set(f.web_unverified)
+        for kind, h, src, _ in todo:
+            cat = ("pending" if h in pend else "lookalike" if h in look else "dead" if h in dead_
+                   else "web" if h in web else None)
+            if cat:
+                cache.put(sid, kind, h, src, cat, pend.get(h, ""), evs.get(h, ""))
 
 
 def verify_ads(cfg: dict, own: build.Service, f: Finding) -> None:
@@ -747,6 +815,7 @@ def main() -> int:
     ap.add_argument("--no-dns", action="store_true")
     ap.add_argument("--report", type=Path, help="只含需要处理的发现（提交到仓库用）")
     ap.add_argument("--full-report", type=Path, help="完整报告，含参考信息")
+    ap.add_argument("--cache", type=Path, help="单一来源候选判定结果的缓存文件（JSON），有效期内不重新验证")
     args = ap.parse_args()
     t_start = time.time()
     timings: list[tuple[str, float]] = []
@@ -776,6 +845,7 @@ def main() -> int:
     rulesets = {s: ruleset_of(v) for s, v in resolved.items()}
     psl = PSL()
     findings: dict[str, Finding] = {sid: Finding() for sid in targets}
+    cache = VerdictCache(args.cache)
     ign_of = {sid: ignore.get(sid, set()) | ignore.get("*", set()) for sid in targets}
 
     t = time.time()
@@ -839,7 +909,9 @@ def main() -> int:
                 related.nets += rulesets[s].nets
             labels = {(psl.registrable(h, icann_only=True) or h).split(".")[0] for h in related.hosts()}
             owners = sorted({o for s in group for o in cfgs.get(s, {}).get("owner", [])})
-            verify_single(f, related, cfgs.get(sid, {}).get("brands", []), psl, labels, owners)
+            verify_single(f, related, cfgs.get(sid, {}).get("brands", []), psl, labels, owners, cache, sid,
+                          full=bool(only))  # 只审计部分规则：新增或重新探索，全部完整验证
+            cache.save()  # 每个规则验证完就存一次，任务超时被取消也能留下已完成的部分
             print(f"{sid}: 单来源 {len(f.weak)} → 已验证 {len(f.verified)}、待审 {len(f.pending)}、"
                   f"仿冒/品牌保护 {len(f.lookalike)}、解析不到 {len(f.weak_dead)}、网页版第三方 {len(f.web_unverified)}",
                   file=sys.stderr)
@@ -847,6 +919,8 @@ def main() -> int:
                 print(f"  + {k},{h}：{ev}", file=sys.stderr)
             for k, h, s, note in f.pending:
                 print(f"  ? {k},{h}：{note}", file=sys.stderr)
+        if cache.path:
+            print(f"缓存：{cache.hits} 个候选沿用上次结果，现有 {len(cache.data)} 条", file=sys.stderr)
         t = lap("单一来源归属验证", t)
 
     # 只审计部分规则（--only）时，只复查这些规则的忽略条目
