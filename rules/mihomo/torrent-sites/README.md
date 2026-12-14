@@ -65,7 +65,7 @@ rules:
 ## 注意事项
 
 - 只收网站本身；独立域名的公共 Tracker 在 [公共 Tracker](../public-tracker/)。
-- 动漫花园只收具体主机名，`u2.dmhy.org`（U2）在 [中文 PT 站](../pt-cn/)。
+- 动漫花园只收具体主机名，`u2.dmhy.org`（U2）在 [中文 PT 站](../pt-zh/)。
 
 ## 数据来源
 

@@ -10,7 +10,7 @@
 | 官网 | https://github.com/v2fly/domain-list-community/blob/master/data/category-pt |
 | 探索时间 | 2026-12-14 |
 | 建议策略 | `DIRECT` |
-| 源文件 | [`data/services/pt-cn.txt`](../../../data/services/pt-cn.txt) |
+| 源文件 | [`data/services/pt-zh.txt`](../../../data/services/pt-zh.txt) |
 
 ## 规则统计
 
@@ -23,8 +23,8 @@
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pt-cn.yaml](./pt-cn.yaml) | classical | 157 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-cn/pt-cn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-cn/pt-cn.yaml) |
-| [pt-cn_domain.txt](./pt-cn_domain.txt) | domain | 157 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-cn/pt-cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-cn/pt-cn_domain.txt) |
+| [pt-zh.yaml](./pt-zh.yaml) | classical | 157 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-zh/pt-zh.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-zh/pt-zh.yaml) |
+| [pt-zh_domain.txt](./pt-zh_domain.txt) | domain | 157 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-zh/pt-zh_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-zh/pt-zh_domain.txt) |
 
 ## 使用
 
@@ -32,32 +32,32 @@
 
 ```yaml
 rule-providers:
-  pt-cn:
+  pt-zh:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-cn/pt-cn.yaml
-    path: ./rules/pt-cn.yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-zh/pt-zh.yaml
+    path: ./rules/pt-zh.yaml
     interval: 86400
 
 rules:
-  - RULE-SET,pt-cn,DIRECT
+  - RULE-SET,pt-zh,DIRECT
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
 
 ```yaml
 rule-providers:
-  pt-cn-domain:
+  pt-zh-domain:
     type: http
     behavior: domain
     format: text
-    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-cn/pt-cn_domain.txt
-    path: ./rules/pt-cn_domain.txt
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-zh/pt-zh_domain.txt
+    path: ./rules/pt-zh_domain.txt
     interval: 86400
 
 rules:
-  - RULE-SET,pt-cn-domain,DIRECT
+  - RULE-SET,pt-zh-domain,DIRECT
 ```
 
 

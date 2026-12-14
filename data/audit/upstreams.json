@@ -3336,7 +3336,7 @@
         "v2fly": "category-anticensorship+category-vpnservices"
       }
     },
-    "news-zh": {
+    "news-zh-overseas": {
       "mode": "category",
       "sources": {
         "v2fly": "6park+appledaily+boxun+falungong+ftv+guo+hketgroup+icable+ltn+matters+mediachinesegroup+myradio+now+rthk+setn+singtaonewscorp+theinitium+tvb+udn+wantmedia+watchout+zaobao@-cn"
@@ -3520,7 +3520,7 @@
         "ptdepiler": "public"
       }
     },
-    "pt-cn": {
+    "pt-zh": {
       "mode": "category",
       "retired": true,
       "trusted": ["prowlarr", "pt-plugins"],

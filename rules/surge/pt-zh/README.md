@@ -10,7 +10,7 @@
 | 官网 | https://github.com/v2fly/domain-list-community/blob/master/data/category-pt |
 | 探索时间 | 2026-12-14 |
 | 建议策略 | `DIRECT` |
-| 源文件 | [`data/services/pt-cn.txt`](../../../data/services/pt-cn.txt) |
+| 源文件 | [`data/services/pt-zh.txt`](../../../data/services/pt-zh.txt) |
 
 ## 规则统计
 
@@ -23,13 +23,13 @@
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pt-cn.list](./pt-cn.list) | RULE-SET | 157 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-cn/pt-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pt-cn/pt-cn.list) |
+| [pt-zh.list](./pt-zh.list) | RULE-SET | 157 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-zh/pt-zh.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pt-zh/pt-zh.list) |
 
 ## 使用
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-cn/pt-cn.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-zh/pt-zh.list,DIRECT
 ```
 
 

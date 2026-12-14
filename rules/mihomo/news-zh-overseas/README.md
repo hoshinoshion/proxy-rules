@@ -9,7 +9,7 @@
 | 分类 | 新闻 |
 | 官网 | https://www.zaobao.com.sg |
 | 探索时间 | 2026-12-14 |
-| 源文件 | [`data/services/news-zh.txt`](../../../data/services/news-zh.txt) |
+| 源文件 | [`data/services/news-zh-overseas.txt`](../../../data/services/news-zh-overseas.txt) |
 
 ## 规则统计
 
@@ -23,13 +23,41 @@
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [news-zh.list](./news-zh.list) | RULE-SET | 355 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/news-zh/news-zh.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/news-zh/news-zh.list) |
+| [news-zh-overseas.yaml](./news-zh-overseas.yaml) | classical | 355 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-zh-overseas/news-zh-overseas.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-zh-overseas/news-zh-overseas.yaml) |
+| [news-zh-overseas_domain.txt](./news-zh-overseas_domain.txt) | domain | 355 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-zh-overseas/news-zh-overseas_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-zh-overseas/news-zh-overseas_domain.txt) |
 
 ## 使用
 
-```ini
-[Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/news-zh/news-zh.list,海外中文媒体
+推荐用 classical 规则集，一个文件包含全部规则：
+
+```yaml
+rule-providers:
+  news-zh-overseas:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-zh-overseas/news-zh-overseas.yaml
+    path: ./rules/news-zh-overseas.yaml
+    interval: 86400
+
+rules:
+  - RULE-SET,news-zh-overseas,海外中文媒体
+```
+
+追求匹配性能时，可改用分开的 domain 规则集：
+
+```yaml
+rule-providers:
+  news-zh-overseas-domain:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-zh-overseas/news-zh-overseas_domain.txt
+    path: ./rules/news-zh-overseas_domain.txt
+    interval: 86400
+
+rules:
+  - RULE-SET,news-zh-overseas-domain,海外中文媒体
 ```
 
 - 示例里的 `海外中文媒体` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。

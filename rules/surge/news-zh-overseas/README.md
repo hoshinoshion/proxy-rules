@@ -9,7 +9,7 @@
 | 分类 | 新闻 |
 | 官网 | https://www.zaobao.com.sg |
 | 探索时间 | 2026-12-14 |
-| 源文件 | [`data/services/news-zh.txt`](../../../data/services/news-zh.txt) |
+| 源文件 | [`data/services/news-zh-overseas.txt`](../../../data/services/news-zh-overseas.txt) |
 
 ## 规则统计
 
@@ -23,41 +23,13 @@
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [news-zh.yaml](./news-zh.yaml) | classical | 355 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-zh/news-zh.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-zh/news-zh.yaml) |
-| [news-zh_domain.txt](./news-zh_domain.txt) | domain | 355 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-zh/news-zh_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-zh/news-zh_domain.txt) |
+| [news-zh-overseas.list](./news-zh-overseas.list) | RULE-SET | 355 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/news-zh-overseas/news-zh-overseas.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/news-zh-overseas/news-zh-overseas.list) |
 
 ## 使用
 
-推荐用 classical 规则集，一个文件包含全部规则：
-
-```yaml
-rule-providers:
-  news-zh:
-    type: http
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-zh/news-zh.yaml
-    path: ./rules/news-zh.yaml
-    interval: 86400
-
-rules:
-  - RULE-SET,news-zh,海外中文媒体
-```
-
-追求匹配性能时，可改用分开的 domain 规则集：
-
-```yaml
-rule-providers:
-  news-zh-domain:
-    type: http
-    behavior: domain
-    format: text
-    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-zh/news-zh_domain.txt
-    path: ./rules/news-zh_domain.txt
-    interval: 86400
-
-rules:
-  - RULE-SET,news-zh-domain,海外中文媒体
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/news-zh-overseas/news-zh-overseas.list,海外中文媒体
 ```
 
 - 示例里的 `海外中文媒体` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。

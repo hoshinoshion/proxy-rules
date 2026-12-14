@@ -103,7 +103,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [中文 PT 站](./pt-cn/) | M-Team、HDSky 等中文 PT | 157 | 2026-12-14 | [pt-cn.list](./pt-cn/pt-cn.list) |
+| [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 157 | 2026-12-14 | [pt-zh.list](./pt-zh/pt-zh.list) |
 | [公共 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 291 | 2026-12-14 | [public-tracker.list](./public-tracker/public-tracker.list) |
 | [教育网 PT 站](./pt-edu/) | 北邮人、TJUPT 等教育网 PT | 10 | 2026-12-14 | [pt-edu.list](./pt-edu/pt-edu.list) |
 | [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 372 | 2026-12-14 | [pt-intl.list](./pt-intl/pt-intl.list) |
@@ -114,7 +114,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [国际媒体](./news-intl/) | NYT、BBC、路透、彭博等国际媒体 | 1189 | 2026-12-14 | [news-intl.list](./news-intl/news-intl.list) |
-| [海外中文媒体](./news-zh/) | 港澳台与海外中文新闻媒体 | 355 | 2026-12-14 | [news-zh.list](./news-zh/news-zh.list) |
+| [海外中文媒体](./news-zh-overseas/) | 港澳台与海外中文新闻媒体 | 355 | 2026-12-14 | [news-zh-overseas.list](./news-zh-overseas/news-zh-overseas.list) |
 
 ## 金融
 

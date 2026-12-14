@@ -109,7 +109,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [中文 PT 站](./pt-cn/) | M-Team、HDSky 等中文 PT | 157 | 2026-12-14 | [pt-cn.yaml](./pt-cn/pt-cn.yaml) · [pt-cn_domain.txt](./pt-cn/pt-cn_domain.txt) |
+| [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 157 | 2026-12-14 | [pt-zh.yaml](./pt-zh/pt-zh.yaml) · [pt-zh_domain.txt](./pt-zh/pt-zh_domain.txt) |
 | [公共 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 291 | 2026-12-14 | [public-tracker.yaml](./public-tracker/public-tracker.yaml) · [public-tracker_domain.txt](./public-tracker/public-tracker_domain.txt) |
 | [教育网 PT 站](./pt-edu/) | 北邮人、TJUPT 等教育网 PT | 10 | 2026-12-14 | [pt-edu.yaml](./pt-edu/pt-edu.yaml) · [pt-edu_domain.txt](./pt-edu/pt-edu_domain.txt) |
 | [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 372 | 2026-12-14 | [pt-intl.yaml](./pt-intl/pt-intl.yaml) · [pt-intl_domain.txt](./pt-intl/pt-intl_domain.txt) |
@@ -120,7 +120,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [国际媒体](./news-intl/) | NYT、BBC、路透、彭博等国际媒体 | 1189 | 2026-12-14 | [news-intl.yaml](./news-intl/news-intl.yaml) · [news-intl_domain.txt](./news-intl/news-intl_domain.txt) |
-| [海外中文媒体](./news-zh/) | 港澳台与海外中文新闻媒体 | 355 | 2026-12-14 | [news-zh.yaml](./news-zh/news-zh.yaml) · [news-zh_domain.txt](./news-zh/news-zh_domain.txt) |
+| [海外中文媒体](./news-zh-overseas/) | 港澳台与海外中文新闻媒体 | 355 | 2026-12-14 | [news-zh-overseas.yaml](./news-zh-overseas/news-zh-overseas.yaml) · [news-zh-overseas_domain.txt](./news-zh-overseas/news-zh-overseas_domain.txt) |
 
 ## 金融
 
