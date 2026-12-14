@@ -1,9 +1,9 @@
 # NAME: 测速（国外）
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 306
+# DOMAIN-SUFFIX: 304
 # DOMAIN-KEYWORD: 1
-# TOTAL: 309
+# TOTAL: 307
 DOMAIN,www.speedtest.net.cdn.cloudflare.net
 DOMAIN,hk-global-bgp.hkg.speedtest.yecaoyun.com
 DOMAIN-SUFFIX,cdnst.net
@@ -65,7 +65,6 @@ DOMAIN-SUFFIX,internet.yandex.com.tr
 DOMAIN-SUFFIX,internet.yandex.kz
 DOMAIN-SUFFIX,internet.yandex.ru
 DOMAIN-SUFFIX,internethealthtest.org
-DOMAIN-SUFFIX,internetspeed.in
 DOMAIN-SUFFIX,internetspeedtest.ae
 DOMAIN-SUFFIX,internetspeedtest.at
 DOMAIN-SUFFIX,internetspeedtest.au
@@ -229,7 +228,6 @@ DOMAIN-SUFFIX,speedtest.md
 DOMAIN-SUFFIX,speedtest.megaconexao.com.br
 DOMAIN-SUFFIX,speedtest.my
 DOMAIN-SUFFIX,speedtest.mybroadband.co.za
-DOMAIN-SUFFIX,speedtest.net.ar
 DOMAIN-SUFFIX,speedtest.net.in
 DOMAIN-SUFFIX,speedtest.net.pl
 DOMAIN-SUFFIX,speedtest.net.ua

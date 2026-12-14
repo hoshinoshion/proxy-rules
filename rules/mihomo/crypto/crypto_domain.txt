@@ -1,8 +1,8 @@
 # NAME: 加密货币交易所和钱包
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 8
-# DOMAIN-SUFFIX: 210
-# TOTAL: 218
+# DOMAIN-SUFFIX: 204
+# TOTAL: 212
 token-api.metaswap.codefi.network
 zftksc.cdn-settings.appsflyersdk.com
 zftksc.launches.appsflyersdk.com
@@ -22,9 +22,6 @@ straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com
 +.trustwalletapp.com
 +.reown.com
 +.upbit.com
-+.bnappzh.co
-+.bnappzh.com
-+.bnappzh.mobi
 +.bithumb.com
 +.coincheck.com
 +.korbit.co.kr
@@ -34,11 +31,9 @@ straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com
 +.sushi.com
 +.raydium.io
 +.asproex.com
-+.asproexapi.com
 +.bestchange.com
 +.bestchange.net
 +.bestchange.ru
-+.binance.cc
 +.binance.charity
 +.binance.cloud
 +.binance.co
@@ -50,7 +45,6 @@ straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com
 +.binance.us
 +.binance.vision
 +.binancecnt.com
-+.binancezh.be
 +.binancezh.biz
 +.binancezh.cc
 +.binancezh.co

@@ -28,7 +28,6 @@ suffix,c4rex.co
 suffix,crustwebsites.net
 suffix,dweb.link
 suffix,gateway.pinata.cloud
-suffix,ipfs-gateway.cloud
 suffix,ipfs.anonymize.com
 suffix,ipfs.best-practice.se
 suffix,ipfs.eternum.io
@@ -157,14 +156,10 @@ suffix,wireguard.com
 suffix,wiresock.net
 suffix,zeronet.io
 # v2fly：928plus
-suffix,928.plus
-suffix,zind.cloud
 # v2fly：boslife
-suffix,boslife.biz
 suffix,boslife.net
 # v2fly：cylink
 suffix,cylink.pro
-suffix,cylink0122.icu
 # v2fly：dlercloud
 suffix,dlercloud.com
 suffix,dlercloud.org
@@ -184,7 +179,6 @@ suffix,justmysocks4.net
 # v2fly：n3ro
 suffix,n3ro.lol
 suffix,n3ro.net
-suffix,n3ro.wtf
 # v2fly：nexitally
 suffix,nexitally.com
 suffix,nexitallysafe.com
@@ -194,51 +188,30 @@ suffix,nordcdn.com
 suffix,nordvpn.com
 # v2fly：paofuyun
 suffix,paofu.cloud
-suffix,paofuyun.me
 # v2fly：shadowsockscom
 suffix,shadowsocks.com
 suffix,shadowsocks.nl
 # v2fly：squirrelvpn
 suffix,squirrelvpn.com
-suffix,squirrelgroup.net
 # v2fly：ssrcloud
-suffix,airport-gov-cn.com
-suffix,cnix-gov-cn.com
 suffix,xn--d4ty0ojsqzfd.com
 # v2fly：surflite
-suffix,surflite.co
-suffix,surflite.net
 # v2fly：vilavpn
 suffix,vilavpn.com
-suffix,vilavpn.xyz
-suffix,vilavpn1.xyz
 suffix,vilavpn2.xyz
-suffix,vilavpn3.xyz
-suffix,vilavpn4.xyz
-suffix,vilavpn5.xyz
-suffix,vilavpn6.xyz
-suffix,vilavpn7.xyz
 # v2fly：category-vpnservices
 suffix,aaex.uk
 suffix,amytele.com
 suffix,ark.to
-suffix,baicaonetwork.com
-suffix,bighead.group
 suffix,blinkload.zone
 suffix,cloudn.me
-suffix,conair.me
 suffix,cordcloud.org
 suffix,ctyun.online
 suffix,dfvpn.com
 suffix,geph.io
-suffix,gfw.press
 suffix,maying.co
-suffix,mocloudplus.com
 suffix,mray.club
 suffix,mudfish.net
-suffix,muncloud.dog
 suffix,renzhe.cloud
-suffix,ssplive.pw
-suffix,ssrpass.pw
 suffix,stc-server.com
 suffix,hutao.cloud

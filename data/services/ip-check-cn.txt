@@ -44,7 +44,6 @@ suffix,ipchaxun.com.cn
 suffix,ipchaxun.net
 suffix,ipchk.cn
 suffix,ipify.cn
-suffix,ipip.top
 suffix,ipjiance.com
 suffix,iplark.com
 suffix,ipsearch.com.cn

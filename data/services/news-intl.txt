@@ -14,7 +14,6 @@
 # v2fly：9to5
 suffix,9to5google.com
 suffix,9to5mac.com
-suffix,9to5terminal.com
 suffix,9to5toys.com
 suffix,dronedj.com
 suffix,electrek.co
@@ -45,7 +44,6 @@ suffix,9cdn.net
 suffix,9nation.com.au
 suffix,9news.com.au
 suffix,9now.com.au
-suffix,freeviewplus.net.au
 suffix,mi9.com.au
 suffix,mi9cdn.com
 suffix,nine.com.au
@@ -65,7 +63,6 @@ suffix,aljazeera.net
 suffix,palestineremix.com
 suffix,sarajevopodopsadom.com
 suffix,srebrenica360.com
-suffix,syhacked.com
 # v2fly：ap
 suffix,ap.org
 suffix,apnews.com
@@ -276,7 +273,6 @@ suffix,fox46charlotte.com
 suffix,fox47.com
 suffix,fox49.tv
 suffix,fox4news.com
-suffix,fox51tns.net
 suffix,fox5atlanta.com
 suffix,fox5dc.com
 suffix,fox5ny.com
@@ -318,7 +314,6 @@ suffix,foxfiles.com
 suffix,foxinc.com
 suffix,foxkansas.com
 suffix,foxla.com
-suffix,foxla.tv
 suffix,foxlexington.com
 suffix,foxmediacloud.com
 suffix,foxnation.com
@@ -378,7 +373,6 @@ suffix,foxsports.com
 suffix,foxsports.com.ar
 suffix,foxsports.com.bo
 suffix,foxsports.com.br
-suffix,foxsports.com.co
 suffix,foxsports.com.ec
 suffix,foxsports.com.gt
 suffix,foxsports.com.mx
@@ -387,7 +381,6 @@ suffix,foxsports.com.py
 suffix,foxsports.com.uy
 suffix,foxsports.com.ve
 suffix,foxsports.gt
-suffix,foxsports.info
 suffix,foxsports.net
 suffix,foxsports.net.br
 suffix,foxsports.pe
@@ -452,11 +445,9 @@ suffix,myfoxny.com
 suffix,myfoxorlando.com
 suffix,myfoxphilly.com
 suffix,myfoxphoenix.com
-suffix,myfoxtampa.com
 suffix,myfoxtampabay.com
 suffix,myfoxtwincities.com
 suffix,myfoxzone.com
-suffix,myq2.com
 suffix,newsnowfox.com
 suffix,orlandohurricane.com
 suffix,paradisehotelquizfox.com
@@ -469,12 +460,9 @@ suffix,realamericanstories.org
 suffix,realamericanstories.tv
 suffix,realmilwaukeenow.com
 suffix,rprimelab.com
-suffix,shopspeedtv.com
 suffix,soccermatchpass.com
-suffix,speeddreamride.com
 suffix,speedfantasybid.com
 suffix,speedracegear.com
-suffix,speedxtra.com
 suffix,teenchoice.com
 suffix,testonfox.com
 suffix,theclasshroom.com
@@ -483,7 +471,6 @@ suffix,thegeorgiascene.com
 suffix,whatthefox.com
 suffix,whosthehost.com
 suffix,wofl.tv
-suffix,woflthenewsstation.com
 suffix,wogx.com
 domain,foxnewsplayer-a.akamaihd.net
 # v2fly：tubi
@@ -619,7 +606,6 @@ suffix,freedomplatform.tv
 suffix,londonreal.tv
 # v2fly：mainichi
 suffix,machigoto.jp
-suffix,mainichi-athletepartners.jp
 suffix,mainichi.jp
 suffix,mainichibooks.com
 suffix,meijinsen.jp
@@ -642,7 +628,6 @@ suffix,vanitaonline.com
 suffix,vanitha.in
 suffix,vanithaveedu.com
 # v2fly：manoto
-suffix,manoto1.tv
 suffix,manototv.com
 # v2fly：medium
 suffix,medium.com
@@ -686,7 +671,6 @@ suffix,neow.in
 suffix,neowin.net
 # v2fly：barrons
 suffix,barrons-advisor.com
-suffix,barrons-conferences.com
 suffix,barrons.com
 suffix,wsjbarrons.com
 # v2fly：dowjones
@@ -711,7 +695,6 @@ suffix,harpercollinsadvantage.com
 suffix,harpercollinschildrensbooks.co.uk
 suffix,harpercollinschristian.com
 suffix,harpercollinsspeakersbureau.com
-suffix,hcpdts.com
 suffix,librarylovefest.com
 suffix,natgeokidsbooks.co.uk
 suffix,shelfstuff.com
@@ -838,7 +821,6 @@ suffix,taste.com.au
 suffix,theaustralian.com.au
 suffix,thechronicle.com.au
 suffix,themercury.com.au
-suffix,themessengeradelaide.com.au
 suffix,townsvillebulletin.com.au
 suffix,weeklytimesnow.com.au
 suffix,whereilive.com.au
@@ -958,7 +940,6 @@ suffix,runewsrt.com
 suffix,rurtnews.com
 suffix,russiatoday.com
 suffix,russiatoday.net
-suffix,russiatoday.tv
 suffix,swentr.site
 suffix,watchingthehawks.com
 suffix,arabicrt.ru
@@ -970,7 +951,6 @@ suffix,rtenafrique.tv
 suffix,rtenfrancais.tv
 suffix,rtenfrance.tv
 suffix,rtfrance.tv
-suffix,russieactuelle.fr
 suffix,de-rt.com
 suffix,de-rt.org
 suffix,de-rtnews.com
@@ -983,7 +963,6 @@ suffix,freede.tech
 suffix,freedert.online
 suffix,rtde.agency
 suffix,rtde.expert
-suffix,rtde.express
 suffix,rtde.info
 suffix,rtde.life
 suffix,rtde.live
@@ -1069,7 +1048,6 @@ suffix,ironna.jp
 suffix,iza.ne.jp
 suffix,japan-forward.com
 suffix,keiba.net
-suffix,knowswho.co.jp
 suffix,metropolitana.tokyo
 suffix,mostly.jp
 suffix,sankei-ad-info.com
@@ -1249,7 +1227,6 @@ suffix,oncars.in
 suffix,prepsure.com
 suffix,thehealthsite.com
 suffix,wionews.com
-suffix,yo1health.com
 suffix,zee.com
 suffix,zeebiz.com
 suffix,zeeentertainment.com
@@ -1278,7 +1255,6 @@ suffix,rfi.fr
 suffix,rsf.org
 suffix,rtings.com
 suffix,sinoinsider.com
-suffix,socrec.org
 suffix,taipeitimes.com
 suffix,taiwannews.com.tw
 suffix,theaffairs.com

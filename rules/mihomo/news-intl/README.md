@@ -17,15 +17,15 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 23 |
-| DOMAIN-SUFFIX | 1190 |
-| **合计** | **1213** |
+| DOMAIN-SUFFIX | 1166 |
+| **合计** | **1189** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [news-intl.yaml](./news-intl.yaml) | classical | 1213 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl/news-intl.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl/news-intl.yaml) |
-| [news-intl_domain.txt](./news-intl_domain.txt) | domain | 1213 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl/news-intl_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl/news-intl_domain.txt) |
+| [news-intl.yaml](./news-intl.yaml) | classical | 1189 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl/news-intl.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl/news-intl.yaml) |
+| [news-intl_domain.txt](./news-intl_domain.txt) | domain | 1189 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl/news-intl_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl/news-intl_domain.txt) |
 
 ## 使用
 

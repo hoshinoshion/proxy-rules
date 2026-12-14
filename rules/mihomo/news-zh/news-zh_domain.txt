@@ -1,8 +1,8 @@
 # NAME: 海外中文媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 383
-# TOTAL: 386
+# DOMAIN-SUFFIX: 352
+# TOTAL: 355
 cn.nytimes.com
 cn.wsj.com
 himalaya-exchange.zendesk.com
@@ -27,34 +27,16 @@ himalaya-exchange.zendesk.com
 +.appledaily.com
 +.appledaily.com.hk
 +.appledaily.com.tw
-+.appledaily.hk
-+.applefruity.com
 +.applehealth.com.hk
 +.atnext.com
-+.bestmallawards.com
 +.deluxe.com.hk
 +.eracom.com.tw
-+.next.hk
 +.nextdigital.com.hk
 +.nextdigital.com.tw
-+.nextfilm.com.hk
-+.nextmag.com.tw
-+.nextmedia.com
 +.nextmedia.com.tw
 +.nextmgz.com
-+.nextplus.com.hk
 +.nexttv.com.tw
-+.nextwork.com.hk
-+.nextwork.com.tw
-+.nextwork.hk
-+.nextwork.tw
-+.nxtdig.com.hk
-+.nxtdig.com.tw
 +.omoplanet.com
-+.privilege.hk
-+.privilege.tw
-+.sharpdaily.tw
-+.tomonews.net
 +.twnextdigital.com
 +.boxun.com
 +.bowenpress.com
@@ -70,7 +52,6 @@ himalaya-exchange.zendesk.com
 +.epochmall.com
 +.epochmediagroup.com
 +.epochshop.com
-+.epochstories.com
 +.epochtime.com
 +.epochtimes-bg.com
 +.epochtimes-romania.com
@@ -96,7 +77,6 @@ himalaya-exchange.zendesk.com
 +.epochtimes.se
 +.epochtimeshk.org
 +.epochtimestr.com
-+.epochweek.com
 +.epochweekly.com
 +.erabaru.net
 +.etviet.com
@@ -105,8 +85,6 @@ himalaya-exchange.zendesk.com
 +.ntd.com
 +.ntd.tv
 +.ntdca.com
-+.ntdimg.com
-+.ntdtv-dc.com
 +.ntdtv.ca
 +.ntdtv.co.il
 +.ntdtv.co.kr
@@ -124,7 +102,6 @@ himalaya-exchange.zendesk.com
 +.persianepochtimes.com
 +.renminbao.com
 +.theepochtimes.com
-+.theepochtimessubscribe.com
 +.velkaepocha.cz
 +.es-visiontimes.com
 +.kannewyork.com
@@ -138,7 +115,6 @@ himalaya-exchange.zendesk.com
 +.visiontimes.de
 +.visiontimes.fr
 +.visiontimes.it
-+.visiontimes.net
 +.visiontimesjp.com
 +.vtvan.com
 +.watchinese.com
@@ -192,7 +168,6 @@ himalaya-exchange.zendesk.com
 +.ftvnews.com.tw
 +.rolfoundation.org
 +.rolsociety.org
-+.g-tvapp.com
 +.gclubs.com
 +.gettr.com
 +.gfashion.com
@@ -204,8 +179,6 @@ himalaya-exchange.zendesk.com
 +.gwiki.net
 +.gwins.org
 +.himalaya.exchange
-+.hpayshop.com
-+.nfsc.global
 +.nfscdict.com
 +.nfscofficial.com
 +.rexcha.com
@@ -261,13 +234,11 @@ himalaya-exchange.zendesk.com
 +.nowe.com
 +.nowe.hk
 +.now-tv.com
-+.now-ashare.com
 +.etvonline.hk
 +.rthk.hk
 +.setn.com
 +.settv.com.tw
 +.singtaonewscorp.com
-+.sing68.com
 +.singtao.com
 +.singtaobooks.com
 +.singtaola.com
@@ -328,7 +299,6 @@ himalaya-exchange.zendesk.com
 +.businessfocus.io
 +.businesstoday.com.tw
 +.businessweekly.com.tw
-+.caijinglengyan.com
 +.chinadigitaltimes.net
 +.cmmedia.com.tw
 +.cna.com.tw
@@ -375,7 +345,6 @@ himalaya-exchange.zendesk.com
 +.storm.mg
 +.thenewslens.com
 +.thestandnews.com
-+.tnntoday.com
 +.tvbs.com.tw
 +.tvmost.com.hk
 +.twgreatnews.com

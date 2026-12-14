@@ -17,14 +17,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 8 |
-| DOMAIN-SUFFIX | 210 |
-| **合计** | **218** |
+| DOMAIN-SUFFIX | 204 |
+| **合计** | **212** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [crypto.list](./crypto.list) | RULE-SET | 218 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/crypto/crypto.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/crypto/crypto.list) |
+| [crypto.list](./crypto.list) | RULE-SET | 212 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/crypto/crypto.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/crypto/crypto.list) |
 
 ## 使用
 

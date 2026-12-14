@@ -156,7 +156,6 @@ suffix,checkip.nu
 suffix,checkip.online
 suffix,checkip.org
 suffix,checkip.pt
-suffix,checkip.ru
 suffix,checkip.sh
 suffix,checkip.tools
 suffix,checkip.uk
@@ -173,7 +172,6 @@ suffix,checkmyip.now
 suffix,checkmyip.org
 suffix,checkmyip.site
 suffix,checkmyip.tools
-suffix,checkmyipaddress.info
 suffix,checkmyipaddress.net
 suffix,checkmyipaddress.xyz
 suffix,checkpublicip.com
@@ -240,7 +238,6 @@ suffix,findmyip.eu
 suffix,findmyip.fyi
 suffix,findmyip.in
 suffix,findmyip.info
-suffix,findmyip.live
 suffix,findmyip.online
 suffix,findmyip.org
 suffix,findmyip.site
@@ -450,7 +447,6 @@ suffix,ip-tracker.eu
 suffix,ip-tracker.net
 suffix,ip-tracker.org
 suffix,ip-trap.com
-suffix,ip.app
 suffix,ip.cc
 suffix,ip.ci
 suffix,ip.com.ro
@@ -664,14 +660,12 @@ suffix,ipconfig.pro
 suffix,ipconfig.pt
 suffix,ipconfig.ro
 suffix,ipconfig.sh
-suffix,ipcontext.info
 suffix,ipcontext.io
 suffix,ipcost.com
 suffix,ipdata.co
 suffix,ipdata.in
 suffix,ipdata.info
 suffix,ipdata.me
-suffix,ipdata.sh
 suffix,ipdata.site
 suffix,ipdata.top
 suffix,ipdetect.de
@@ -732,14 +726,12 @@ suffix,ipinfo.com
 suffix,ipinfo.dev
 suffix,ipinfo.fyi
 suffix,ipinfo.ge
-suffix,ipinfo.gr
 suffix,ipinfo.hu
 suffix,ipinfo.im
 suffix,ipinfo.in
 suffix,ipinfo.io
 suffix,ipinfo.ir
 suffix,ipinfo.live
-suffix,ipinfo.md
 suffix,ipinfo.me
 suffix,ipinfo.net
 suffix,ipinfo.nl
@@ -974,7 +966,6 @@ suffix,meuip.io
 suffix,meuip.me
 suffix,meuip.net.br
 suffix,meuip.org
-suffix,meuip.page
 suffix,meuip.pt
 suffix,meuip.top
 suffix,meuip.xyz
@@ -1065,7 +1056,6 @@ suffix,monip.click
 suffix,monip.cloud
 suffix,monip.co
 suffix,monip.io
-suffix,monip.net
 suffix,monip.online
 suffix,monip.org
 suffix,monip.xyz
@@ -1177,7 +1167,6 @@ suffix,myip.ws
 suffix,myip.wtf
 suffix,myip.xyz
 suffix,myip.yt
-suffix,myip.zone
 suffix,myip4.de
 suffix,myip4.ir
 suffix,myipaddress.app
@@ -1212,7 +1201,6 @@ suffix,myipinfo.tools
 suffix,myipis.sh
 suffix,myiplocation.online
 suffix,myiplocation.org
-suffix,myiplookup.com
 suffix,myiplookup.info
 suffix,myiplookup.io
 suffix,myiplookup.net
@@ -1400,7 +1388,6 @@ suffix,whatip.net
 suffix,whatip.org
 suffix,whatip.ru
 suffix,whatip.uk
-suffix,whatisip.net
 suffix,whatismijnip.nl
 suffix,whatismycountry.com
 suffix,whatismyid.net
@@ -1481,11 +1468,9 @@ suffix,whatsmyip.org
 suffix,whatsmyip.pro
 suffix,whatsmyip.se
 suffix,whatsmyip.to
-suffix,whatsmyip.tools
 suffix,whatsmyip.top
 suffix,whatsmyip.uk
 suffix,whatsmyipaddress.cc
-suffix,whatsmyipaddress.me
 suffix,whatsmyipaddress.net
 suffix,whatsmyipaddress.org
 suffix,whatsmyipaddress.site
@@ -1596,7 +1581,6 @@ domain,ip.lafibre.info
 domain,ip.liquidweb.com
 domain,ip.mail.ru
 domain,ip.mdosch.de
-domain,ip.mihana.me
 domain,ip.nc.gy
 domain,ip.net.coffee
 domain,ip.nic.ru
@@ -1647,7 +1631,6 @@ domain,myip.happ.su
 domain,myip.heltech.se
 domain,myip.knet.ca
 domain,myip.mudfish.net
-domain,myip.mysau.com.au
 domain,myip.omidx.org
 domain,myip.online.com.kz
 domain,myip.sdu.dk

@@ -17,14 +17,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 23 |
-| DOMAIN-SUFFIX | 1190 |
-| **合计** | **1213** |
+| DOMAIN-SUFFIX | 1166 |
+| **合计** | **1189** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [news-intl.list](./news-intl.list) | RULE-SET | 1213 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/news-intl/news-intl.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/news-intl/news-intl.list) |
+| [news-intl.list](./news-intl.list) | RULE-SET | 1189 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/news-intl/news-intl.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/news-intl/news-intl.list) |
 
 ## 使用
 

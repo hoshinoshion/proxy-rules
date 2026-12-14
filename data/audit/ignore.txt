@@ -578,3 +578,5 @@ reddit,reddituploads.com.cdn-cf.dropbox.com  # 旧条目，挂在 Dropbox 的 CD
 reddit,reddit.map.fastly.net  # Fastly 的 CNAME 目标，客户端不会直接访问
 wikipedia,wikipedia.de  # 德国维基媒体协会（分会）的网站，不是维基媒体基金会的服务
 wikipedia,wikileaks.org  # 维基解密，与维基媒体无关（翻墙与隐私工具规则已收录）
+anticensorship,nsloon.com  # Loon 官网：NS 是 NameSilo 默认的 dnsowl.com（审计把它当成停放服务），域名正常解析，不是停放
+anticensorship,ntc.party  # 反审查论坛：同上，NS 是 NameSilo 默认的 dnsowl.com，域名正常解析

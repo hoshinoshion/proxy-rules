@@ -1,8 +1,8 @@
 # NAME: IP 查询与检测（国内）
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 10
-# DOMAIN-SUFFIX: 45
-# TOTAL: 55
+# DOMAIN-SUFFIX: 44
+# TOTAL: 54
 ip.3322.net
 ip.gymcalc.cn
 ip.kutool.com
@@ -45,7 +45,6 @@ whois.pconline.com.cn
 +.ipchaxun.net
 +.ipchk.cn
 +.ipify.cn
-+.ipip.top
 +.ipjiance.com
 +.iplark.com
 +.ipsearch.com.cn

@@ -1,8 +1,8 @@
 # NAME: 翻墙与隐私工具
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 1
-# DOMAIN-SUFFIX: 194
-# TOTAL: 195
+# DOMAIN-SUFFIX: 167
+# TOTAL: 168
 payload:
   - DOMAIN,rabbit-hole-1.gitbook.io
   - DOMAIN-SUFFIX,dongtaiwang.com
@@ -16,7 +16,6 @@ payload:
   - DOMAIN-SUFFIX,crustwebsites.net
   - DOMAIN-SUFFIX,dweb.link
   - DOMAIN-SUFFIX,gateway.pinata.cloud
-  - DOMAIN-SUFFIX,ipfs-gateway.cloud
   - DOMAIN-SUFFIX,ipfs.anonymize.com
   - DOMAIN-SUFFIX,ipfs.best-practice.se
   - DOMAIN-SUFFIX,ipfs.eternum.io
@@ -130,12 +129,8 @@ payload:
   - DOMAIN-SUFFIX,wireguard.com
   - DOMAIN-SUFFIX,wiresock.net
   - DOMAIN-SUFFIX,zeronet.io
-  - DOMAIN-SUFFIX,928.plus
-  - DOMAIN-SUFFIX,zind.cloud
-  - DOMAIN-SUFFIX,boslife.biz
   - DOMAIN-SUFFIX,boslife.net
   - DOMAIN-SUFFIX,cylink.pro
-  - DOMAIN-SUFFIX,cylink0122.icu
   - DOMAIN-SUFFIX,dlercloud.com
   - DOMAIN-SUFFIX,dlercloud.org
   - DOMAIN-SUFFIX,dlercloud.me
@@ -150,52 +145,30 @@ payload:
   - DOMAIN-SUFFIX,justmysocks4.net
   - DOMAIN-SUFFIX,n3ro.lol
   - DOMAIN-SUFFIX,n3ro.net
-  - DOMAIN-SUFFIX,n3ro.wtf
   - DOMAIN-SUFFIX,nexitally.com
   - DOMAIN-SUFFIX,nexitallysafe.com
   - DOMAIN-SUFFIX,nexitcore.com
   - DOMAIN-SUFFIX,nordcdn.com
   - DOMAIN-SUFFIX,nordvpn.com
   - DOMAIN-SUFFIX,paofu.cloud
-  - DOMAIN-SUFFIX,paofuyun.me
   - DOMAIN-SUFFIX,shadowsocks.com
   - DOMAIN-SUFFIX,shadowsocks.nl
   - DOMAIN-SUFFIX,squirrelvpn.com
-  - DOMAIN-SUFFIX,squirrelgroup.net
-  - DOMAIN-SUFFIX,airport-gov-cn.com
-  - DOMAIN-SUFFIX,cnix-gov-cn.com
   - DOMAIN-SUFFIX,xn--d4ty0ojsqzfd.com
-  - DOMAIN-SUFFIX,surflite.co
-  - DOMAIN-SUFFIX,surflite.net
   - DOMAIN-SUFFIX,vilavpn.com
-  - DOMAIN-SUFFIX,vilavpn.xyz
-  - DOMAIN-SUFFIX,vilavpn1.xyz
   - DOMAIN-SUFFIX,vilavpn2.xyz
-  - DOMAIN-SUFFIX,vilavpn3.xyz
-  - DOMAIN-SUFFIX,vilavpn4.xyz
-  - DOMAIN-SUFFIX,vilavpn5.xyz
-  - DOMAIN-SUFFIX,vilavpn6.xyz
-  - DOMAIN-SUFFIX,vilavpn7.xyz
   - DOMAIN-SUFFIX,aaex.uk
   - DOMAIN-SUFFIX,amytele.com
   - DOMAIN-SUFFIX,ark.to
-  - DOMAIN-SUFFIX,baicaonetwork.com
-  - DOMAIN-SUFFIX,bighead.group
   - DOMAIN-SUFFIX,blinkload.zone
   - DOMAIN-SUFFIX,cloudn.me
-  - DOMAIN-SUFFIX,conair.me
   - DOMAIN-SUFFIX,cordcloud.org
   - DOMAIN-SUFFIX,ctyun.online
   - DOMAIN-SUFFIX,dfvpn.com
   - DOMAIN-SUFFIX,geph.io
-  - DOMAIN-SUFFIX,gfw.press
   - DOMAIN-SUFFIX,maying.co
-  - DOMAIN-SUFFIX,mocloudplus.com
   - DOMAIN-SUFFIX,mray.club
   - DOMAIN-SUFFIX,mudfish.net
-  - DOMAIN-SUFFIX,muncloud.dog
   - DOMAIN-SUFFIX,renzhe.cloud
-  - DOMAIN-SUFFIX,ssplive.pw
-  - DOMAIN-SUFFIX,ssrpass.pw
   - DOMAIN-SUFFIX,stc-server.com
   - DOMAIN-SUFFIX,hutao.cloud

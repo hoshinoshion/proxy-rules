@@ -1,8 +1,8 @@
 # NAME: 国际媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 23
-# DOMAIN-SUFFIX: 1190
-# TOTAL: 1213
+# DOMAIN-SUFFIX: 1166
+# TOTAL: 1189
 asahishimbun.sc.omtrdc.net
 aod-pod-uk-live.akamaized.net
 as-dash-uk-live.akamaized.net
@@ -28,7 +28,6 @@ foxnewsplayer-a.akamaihd.net
 zeenews-fonts.s3.amazonaws.com
 +.9to5google.com
 +.9to5mac.com
-+.9to5terminal.com
 +.9to5toys.com
 +.dronedj.com
 +.electrek.co
@@ -55,7 +54,6 @@ zeenews-fonts.s3.amazonaws.com
 +.9nation.com.au
 +.9news.com.au
 +.9now.com.au
-+.freeviewplus.net.au
 +.mi9.com.au
 +.mi9cdn.com
 +.nine.com.au
@@ -73,7 +71,6 @@ zeenews-fonts.s3.amazonaws.com
 +.palestineremix.com
 +.sarajevopodopsadom.com
 +.srebrenica360.com
-+.syhacked.com
 +.ap.org
 +.apnews.com
 +.aiasahi.jp
@@ -250,7 +247,6 @@ zeenews-fonts.s3.amazonaws.com
 +.fox47.com
 +.fox49.tv
 +.fox4news.com
-+.fox51tns.net
 +.fox5atlanta.com
 +.fox5dc.com
 +.fox5ny.com
@@ -292,7 +288,6 @@ zeenews-fonts.s3.amazonaws.com
 +.foxinc.com
 +.foxkansas.com
 +.foxla.com
-+.foxla.tv
 +.foxlexington.com
 +.foxmediacloud.com
 +.foxnation.com
@@ -352,7 +347,6 @@ zeenews-fonts.s3.amazonaws.com
 +.foxsports.com.ar
 +.foxsports.com.bo
 +.foxsports.com.br
-+.foxsports.com.co
 +.foxsports.com.ec
 +.foxsports.com.gt
 +.foxsports.com.mx
@@ -361,7 +355,6 @@ zeenews-fonts.s3.amazonaws.com
 +.foxsports.com.uy
 +.foxsports.com.ve
 +.foxsports.gt
-+.foxsports.info
 +.foxsports.net
 +.foxsports.net.br
 +.foxsports.pe
@@ -426,11 +419,9 @@ zeenews-fonts.s3.amazonaws.com
 +.myfoxorlando.com
 +.myfoxphilly.com
 +.myfoxphoenix.com
-+.myfoxtampa.com
 +.myfoxtampabay.com
 +.myfoxtwincities.com
 +.myfoxzone.com
-+.myq2.com
 +.newsnowfox.com
 +.orlandohurricane.com
 +.paradisehotelquizfox.com
@@ -443,12 +434,9 @@ zeenews-fonts.s3.amazonaws.com
 +.realamericanstories.tv
 +.realmilwaukeenow.com
 +.rprimelab.com
-+.shopspeedtv.com
 +.soccermatchpass.com
-+.speeddreamride.com
 +.speedfantasybid.com
 +.speedracegear.com
-+.speedxtra.com
 +.teenchoice.com
 +.testonfox.com
 +.theclasshroom.com
@@ -457,7 +445,6 @@ zeenews-fonts.s3.amazonaws.com
 +.whatthefox.com
 +.whosthehost.com
 +.wofl.tv
-+.woflthenewsstation.com
 +.wogx.com
 +.tubi.io
 +.tubi.tv
@@ -581,7 +568,6 @@ zeenews-fonts.s3.amazonaws.com
 +.freedomplatform.tv
 +.londonreal.tv
 +.machigoto.jp
-+.mainichi-athletepartners.jp
 +.mainichi.jp
 +.mainichibooks.com
 +.meijinsen.jp
@@ -602,7 +588,6 @@ zeenews-fonts.s3.amazonaws.com
 +.vanitaonline.com
 +.vanitha.in
 +.vanithaveedu.com
-+.manoto1.tv
 +.manototv.com
 +.medium.com
 +.medium.systems
@@ -642,7 +627,6 @@ zeenews-fonts.s3.amazonaws.com
 +.neow.in
 +.neowin.net
 +.barrons-advisor.com
-+.barrons-conferences.com
 +.barrons.com
 +.wsjbarrons.com
 +.djreprints.com
@@ -665,7 +649,6 @@ zeenews-fonts.s3.amazonaws.com
 +.harpercollinschildrensbooks.co.uk
 +.harpercollinschristian.com
 +.harpercollinsspeakersbureau.com
-+.hcpdts.com
 +.librarylovefest.com
 +.natgeokidsbooks.co.uk
 +.shelfstuff.com
@@ -786,7 +769,6 @@ zeenews-fonts.s3.amazonaws.com
 +.theaustralian.com.au
 +.thechronicle.com.au
 +.themercury.com.au
-+.themessengeradelaide.com.au
 +.townsvillebulletin.com.au
 +.weeklytimesnow.com.au
 +.whereilive.com.au
@@ -896,7 +878,6 @@ zeenews-fonts.s3.amazonaws.com
 +.rurtnews.com
 +.russiatoday.com
 +.russiatoday.net
-+.russiatoday.tv
 +.swentr.site
 +.watchingthehawks.com
 +.arabicrt.ru
@@ -908,7 +889,6 @@ zeenews-fonts.s3.amazonaws.com
 +.rtenfrancais.tv
 +.rtenfrance.tv
 +.rtfrance.tv
-+.russieactuelle.fr
 +.de-rt.com
 +.de-rt.org
 +.de-rtnews.com
@@ -921,7 +901,6 @@ zeenews-fonts.s3.amazonaws.com
 +.freedert.online
 +.rtde.agency
 +.rtde.expert
-+.rtde.express
 +.rtde.info
 +.rtde.life
 +.rtde.live
@@ -1006,7 +985,6 @@ zeenews-fonts.s3.amazonaws.com
 +.iza.ne.jp
 +.japan-forward.com
 +.keiba.net
-+.knowswho.co.jp
 +.metropolitana.tokyo
 +.mostly.jp
 +.sankei-ad-info.com
@@ -1176,7 +1154,6 @@ zeenews-fonts.s3.amazonaws.com
 +.prepsure.com
 +.thehealthsite.com
 +.wionews.com
-+.yo1health.com
 +.zee.com
 +.zeebiz.com
 +.zeeentertainment.com
@@ -1203,7 +1180,6 @@ zeenews-fonts.s3.amazonaws.com
 +.rsf.org
 +.rtings.com
 +.sinoinsider.com
-+.socrec.org
 +.taipeitimes.com
 +.taiwannews.com.tw
 +.theaffairs.com

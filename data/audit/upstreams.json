@@ -3481,15 +3481,6 @@
       ],
       "owner": [
         "Reddit"
-      ],
-      "extra": [
-        {
-          "title": "官方网页版（www.reddit.com）",
-          "page": "https://www.reddit.com/",
-          "url": "https://www.reddit.com/",
-          "format": "web",
-          "family": "official-web"
-        }
       ]
     },
     "wikipedia": {

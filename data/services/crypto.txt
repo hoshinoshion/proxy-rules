@@ -25,9 +25,6 @@ suffix,trustwalletapp.com
 domain,token-api.metaswap.codefi.network
 suffix,reown.com
 suffix,upbit.com
-suffix,bnappzh.co
-suffix,bnappzh.com
-suffix,bnappzh.mobi
 suffix,bithumb.com
 suffix,coincheck.com
 suffix,korbit.co.kr
@@ -39,13 +36,11 @@ suffix,raydium.io
 
 # v2fly：asproex
 suffix,asproex.com
-suffix,asproexapi.com
 # v2fly：bestchange
 suffix,bestchange.com
 suffix,bestchange.net
 suffix,bestchange.ru
 # v2fly：binance
-suffix,binance.cc
 suffix,binance.charity
 suffix,binance.cloud
 suffix,binance.co
@@ -57,7 +52,6 @@ suffix,binance.org
 suffix,binance.us
 suffix,binance.vision
 suffix,binancecnt.com
-suffix,binancezh.be
 suffix,binancezh.biz
 suffix,binancezh.cc
 suffix,binancezh.co

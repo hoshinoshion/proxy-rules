@@ -17,14 +17,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 1 |
-| DOMAIN-SUFFIX | 194 |
-| **合计** | **195** |
+| DOMAIN-SUFFIX | 167 |
+| **合计** | **168** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [anticensorship.list](./anticensorship.list) | RULE-SET | 195 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/anticensorship/anticensorship.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/anticensorship/anticensorship.list) |
+| [anticensorship.list](./anticensorship.list) | RULE-SET | 168 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/anticensorship/anticensorship.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/anticensorship/anticensorship.list) |
 
 ## 使用
 

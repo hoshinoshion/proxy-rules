@@ -17,15 +17,15 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 10 |
-| DOMAIN-SUFFIX | 45 |
-| **合计** | **55** |
+| DOMAIN-SUFFIX | 44 |
+| **合计** | **54** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [ip-check-cn.yaml](./ip-check-cn.yaml) | classical | 55 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check-cn/ip-check-cn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check-cn/ip-check-cn.yaml) |
-| [ip-check-cn_domain.txt](./ip-check-cn_domain.txt) | domain | 55 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check-cn/ip-check-cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check-cn/ip-check-cn_domain.txt) |
+| [ip-check-cn.yaml](./ip-check-cn.yaml) | classical | 54 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check-cn/ip-check-cn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check-cn/ip-check-cn.yaml) |
+| [ip-check-cn_domain.txt](./ip-check-cn_domain.txt) | domain | 54 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check-cn/ip-check-cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check-cn/ip-check-cn_domain.txt) |
 
 ## 使用
 

@@ -1,8 +1,8 @@
 # NAME: 国际媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 23
-# DOMAIN-SUFFIX: 1190
-# TOTAL: 1213
+# DOMAIN-SUFFIX: 1166
+# TOTAL: 1189
 DOMAIN,asahishimbun.sc.omtrdc.net
 DOMAIN,aod-pod-uk-live.akamaized.net
 DOMAIN,as-dash-uk-live.akamaized.net
@@ -28,7 +28,6 @@ DOMAIN,foxnewsplayer-a.akamaihd.net
 DOMAIN,zeenews-fonts.s3.amazonaws.com
 DOMAIN-SUFFIX,9to5google.com
 DOMAIN-SUFFIX,9to5mac.com
-DOMAIN-SUFFIX,9to5terminal.com
 DOMAIN-SUFFIX,9to5toys.com
 DOMAIN-SUFFIX,dronedj.com
 DOMAIN-SUFFIX,electrek.co
@@ -55,7 +54,6 @@ DOMAIN-SUFFIX,9cdn.net
 DOMAIN-SUFFIX,9nation.com.au
 DOMAIN-SUFFIX,9news.com.au
 DOMAIN-SUFFIX,9now.com.au
-DOMAIN-SUFFIX,freeviewplus.net.au
 DOMAIN-SUFFIX,mi9.com.au
 DOMAIN-SUFFIX,mi9cdn.com
 DOMAIN-SUFFIX,nine.com.au
@@ -73,7 +71,6 @@ DOMAIN-SUFFIX,aljazeera.net
 DOMAIN-SUFFIX,palestineremix.com
 DOMAIN-SUFFIX,sarajevopodopsadom.com
 DOMAIN-SUFFIX,srebrenica360.com
-DOMAIN-SUFFIX,syhacked.com
 DOMAIN-SUFFIX,ap.org
 DOMAIN-SUFFIX,apnews.com
 DOMAIN-SUFFIX,aiasahi.jp
@@ -250,7 +247,6 @@ DOMAIN-SUFFIX,fox46charlotte.com
 DOMAIN-SUFFIX,fox47.com
 DOMAIN-SUFFIX,fox49.tv
 DOMAIN-SUFFIX,fox4news.com
-DOMAIN-SUFFIX,fox51tns.net
 DOMAIN-SUFFIX,fox5atlanta.com
 DOMAIN-SUFFIX,fox5dc.com
 DOMAIN-SUFFIX,fox5ny.com
@@ -292,7 +288,6 @@ DOMAIN-SUFFIX,foxfiles.com
 DOMAIN-SUFFIX,foxinc.com
 DOMAIN-SUFFIX,foxkansas.com
 DOMAIN-SUFFIX,foxla.com
-DOMAIN-SUFFIX,foxla.tv
 DOMAIN-SUFFIX,foxlexington.com
 DOMAIN-SUFFIX,foxmediacloud.com
 DOMAIN-SUFFIX,foxnation.com
@@ -352,7 +347,6 @@ DOMAIN-SUFFIX,foxsports.com
 DOMAIN-SUFFIX,foxsports.com.ar
 DOMAIN-SUFFIX,foxsports.com.bo
 DOMAIN-SUFFIX,foxsports.com.br
-DOMAIN-SUFFIX,foxsports.com.co
 DOMAIN-SUFFIX,foxsports.com.ec
 DOMAIN-SUFFIX,foxsports.com.gt
 DOMAIN-SUFFIX,foxsports.com.mx
@@ -361,7 +355,6 @@ DOMAIN-SUFFIX,foxsports.com.py
 DOMAIN-SUFFIX,foxsports.com.uy
 DOMAIN-SUFFIX,foxsports.com.ve
 DOMAIN-SUFFIX,foxsports.gt
-DOMAIN-SUFFIX,foxsports.info
 DOMAIN-SUFFIX,foxsports.net
 DOMAIN-SUFFIX,foxsports.net.br
 DOMAIN-SUFFIX,foxsports.pe
@@ -426,11 +419,9 @@ DOMAIN-SUFFIX,myfoxny.com
 DOMAIN-SUFFIX,myfoxorlando.com
 DOMAIN-SUFFIX,myfoxphilly.com
 DOMAIN-SUFFIX,myfoxphoenix.com
-DOMAIN-SUFFIX,myfoxtampa.com
 DOMAIN-SUFFIX,myfoxtampabay.com
 DOMAIN-SUFFIX,myfoxtwincities.com
 DOMAIN-SUFFIX,myfoxzone.com
-DOMAIN-SUFFIX,myq2.com
 DOMAIN-SUFFIX,newsnowfox.com
 DOMAIN-SUFFIX,orlandohurricane.com
 DOMAIN-SUFFIX,paradisehotelquizfox.com
@@ -443,12 +434,9 @@ DOMAIN-SUFFIX,realamericanstories.org
 DOMAIN-SUFFIX,realamericanstories.tv
 DOMAIN-SUFFIX,realmilwaukeenow.com
 DOMAIN-SUFFIX,rprimelab.com
-DOMAIN-SUFFIX,shopspeedtv.com
 DOMAIN-SUFFIX,soccermatchpass.com
-DOMAIN-SUFFIX,speeddreamride.com
 DOMAIN-SUFFIX,speedfantasybid.com
 DOMAIN-SUFFIX,speedracegear.com
-DOMAIN-SUFFIX,speedxtra.com
 DOMAIN-SUFFIX,teenchoice.com
 DOMAIN-SUFFIX,testonfox.com
 DOMAIN-SUFFIX,theclasshroom.com
@@ -457,7 +445,6 @@ DOMAIN-SUFFIX,thegeorgiascene.com
 DOMAIN-SUFFIX,whatthefox.com
 DOMAIN-SUFFIX,whosthehost.com
 DOMAIN-SUFFIX,wofl.tv
-DOMAIN-SUFFIX,woflthenewsstation.com
 DOMAIN-SUFFIX,wogx.com
 DOMAIN-SUFFIX,tubi.io
 DOMAIN-SUFFIX,tubi.tv
@@ -581,7 +568,6 @@ DOMAIN-SUFFIX,nna.jp
 DOMAIN-SUFFIX,freedomplatform.tv
 DOMAIN-SUFFIX,londonreal.tv
 DOMAIN-SUFFIX,machigoto.jp
-DOMAIN-SUFFIX,mainichi-athletepartners.jp
 DOMAIN-SUFFIX,mainichi.jp
 DOMAIN-SUFFIX,mainichibooks.com
 DOMAIN-SUFFIX,meijinsen.jp
@@ -602,7 +588,6 @@ DOMAIN-SUFFIX,theweek.in
 DOMAIN-SUFFIX,vanitaonline.com
 DOMAIN-SUFFIX,vanitha.in
 DOMAIN-SUFFIX,vanithaveedu.com
-DOMAIN-SUFFIX,manoto1.tv
 DOMAIN-SUFFIX,manototv.com
 DOMAIN-SUFFIX,medium.com
 DOMAIN-SUFFIX,medium.systems
@@ -642,7 +627,6 @@ DOMAIN-SUFFIX,uphe.com
 DOMAIN-SUFFIX,neow.in
 DOMAIN-SUFFIX,neowin.net
 DOMAIN-SUFFIX,barrons-advisor.com
-DOMAIN-SUFFIX,barrons-conferences.com
 DOMAIN-SUFFIX,barrons.com
 DOMAIN-SUFFIX,wsjbarrons.com
 DOMAIN-SUFFIX,djreprints.com
@@ -665,7 +649,6 @@ DOMAIN-SUFFIX,harpercollinsadvantage.com
 DOMAIN-SUFFIX,harpercollinschildrensbooks.co.uk
 DOMAIN-SUFFIX,harpercollinschristian.com
 DOMAIN-SUFFIX,harpercollinsspeakersbureau.com
-DOMAIN-SUFFIX,hcpdts.com
 DOMAIN-SUFFIX,librarylovefest.com
 DOMAIN-SUFFIX,natgeokidsbooks.co.uk
 DOMAIN-SUFFIX,shelfstuff.com
@@ -786,7 +769,6 @@ DOMAIN-SUFFIX,taste.com.au
 DOMAIN-SUFFIX,theaustralian.com.au
 DOMAIN-SUFFIX,thechronicle.com.au
 DOMAIN-SUFFIX,themercury.com.au
-DOMAIN-SUFFIX,themessengeradelaide.com.au
 DOMAIN-SUFFIX,townsvillebulletin.com.au
 DOMAIN-SUFFIX,weeklytimesnow.com.au
 DOMAIN-SUFFIX,whereilive.com.au
@@ -896,7 +878,6 @@ DOMAIN-SUFFIX,runewsrt.com
 DOMAIN-SUFFIX,rurtnews.com
 DOMAIN-SUFFIX,russiatoday.com
 DOMAIN-SUFFIX,russiatoday.net
-DOMAIN-SUFFIX,russiatoday.tv
 DOMAIN-SUFFIX,swentr.site
 DOMAIN-SUFFIX,watchingthehawks.com
 DOMAIN-SUFFIX,arabicrt.ru
@@ -908,7 +889,6 @@ DOMAIN-SUFFIX,rtenafrique.tv
 DOMAIN-SUFFIX,rtenfrancais.tv
 DOMAIN-SUFFIX,rtenfrance.tv
 DOMAIN-SUFFIX,rtfrance.tv
-DOMAIN-SUFFIX,russieactuelle.fr
 DOMAIN-SUFFIX,de-rt.com
 DOMAIN-SUFFIX,de-rt.org
 DOMAIN-SUFFIX,de-rtnews.com
@@ -921,7 +901,6 @@ DOMAIN-SUFFIX,freede.tech
 DOMAIN-SUFFIX,freedert.online
 DOMAIN-SUFFIX,rtde.agency
 DOMAIN-SUFFIX,rtde.expert
-DOMAIN-SUFFIX,rtde.express
 DOMAIN-SUFFIX,rtde.info
 DOMAIN-SUFFIX,rtde.life
 DOMAIN-SUFFIX,rtde.live
@@ -1006,7 +985,6 @@ DOMAIN-SUFFIX,ironna.jp
 DOMAIN-SUFFIX,iza.ne.jp
 DOMAIN-SUFFIX,japan-forward.com
 DOMAIN-SUFFIX,keiba.net
-DOMAIN-SUFFIX,knowswho.co.jp
 DOMAIN-SUFFIX,metropolitana.tokyo
 DOMAIN-SUFFIX,mostly.jp
 DOMAIN-SUFFIX,sankei-ad-info.com
@@ -1176,7 +1154,6 @@ DOMAIN-SUFFIX,oncars.in
 DOMAIN-SUFFIX,prepsure.com
 DOMAIN-SUFFIX,thehealthsite.com
 DOMAIN-SUFFIX,wionews.com
-DOMAIN-SUFFIX,yo1health.com
 DOMAIN-SUFFIX,zee.com
 DOMAIN-SUFFIX,zeebiz.com
 DOMAIN-SUFFIX,zeeentertainment.com
@@ -1203,7 +1180,6 @@ DOMAIN-SUFFIX,rfi.fr
 DOMAIN-SUFFIX,rsf.org
 DOMAIN-SUFFIX,rtings.com
 DOMAIN-SUFFIX,sinoinsider.com
-DOMAIN-SUFFIX,socrec.org
 DOMAIN-SUFFIX,taipeitimes.com
 DOMAIN-SUFFIX,taiwannews.com.tw
 DOMAIN-SUFFIX,theaffairs.com

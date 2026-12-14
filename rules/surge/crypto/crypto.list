@@ -1,8 +1,8 @@
 # NAME: 加密货币交易所和钱包
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 8
-# DOMAIN-SUFFIX: 210
-# TOTAL: 218
+# DOMAIN-SUFFIX: 204
+# TOTAL: 212
 DOMAIN,token-api.metaswap.codefi.network
 DOMAIN,zftksc.cdn-settings.appsflyersdk.com
 DOMAIN,zftksc.launches.appsflyersdk.com
@@ -22,9 +22,6 @@ DOMAIN-SUFFIX,myetherwallet.com
 DOMAIN-SUFFIX,trustwalletapp.com
 DOMAIN-SUFFIX,reown.com
 DOMAIN-SUFFIX,upbit.com
-DOMAIN-SUFFIX,bnappzh.co
-DOMAIN-SUFFIX,bnappzh.com
-DOMAIN-SUFFIX,bnappzh.mobi
 DOMAIN-SUFFIX,bithumb.com
 DOMAIN-SUFFIX,coincheck.com
 DOMAIN-SUFFIX,korbit.co.kr
@@ -34,11 +31,9 @@ DOMAIN-SUFFIX,pancakeswap.com
 DOMAIN-SUFFIX,sushi.com
 DOMAIN-SUFFIX,raydium.io
 DOMAIN-SUFFIX,asproex.com
-DOMAIN-SUFFIX,asproexapi.com
 DOMAIN-SUFFIX,bestchange.com
 DOMAIN-SUFFIX,bestchange.net
 DOMAIN-SUFFIX,bestchange.ru
-DOMAIN-SUFFIX,binance.cc
 DOMAIN-SUFFIX,binance.charity
 DOMAIN-SUFFIX,binance.cloud
 DOMAIN-SUFFIX,binance.co
@@ -50,7 +45,6 @@ DOMAIN-SUFFIX,binance.org
 DOMAIN-SUFFIX,binance.us
 DOMAIN-SUFFIX,binance.vision
 DOMAIN-SUFFIX,binancecnt.com
-DOMAIN-SUFFIX,binancezh.be
 DOMAIN-SUFFIX,binancezh.biz
 DOMAIN-SUFFIX,binancezh.cc
 DOMAIN-SUFFIX,binancezh.co

@@ -1,8 +1,8 @@
 # NAME: IP 查询与检测（国外）
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 111
-# DOMAIN-SUFFIX: 1538
-# TOTAL: 1649
+# DOMAIN: 109
+# DOMAIN-SUFFIX: 1523
+# TOTAL: 1632
 2ip.kamensky-lab.ru
 2ip.telecom24.link
 am.i.mullvad.net
@@ -50,7 +50,6 @@ ip.lafibre.info
 ip.liquidweb.com
 ip.mail.ru
 ip.mdosch.de
-ip.mihana.me
 ip.nc.gy
 ip.net.coffee
 ip.nic.ru
@@ -101,7 +100,6 @@ myip.happ.su
 myip.heltech.se
 myip.knet.ca
 myip.mudfish.net
-myip.mysau.com.au
 myip.omidx.org
 myip.online.com.kz
 myip.sdu.dk
@@ -255,7 +253,6 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.checkip.online
 +.checkip.org
 +.checkip.pt
-+.checkip.ru
 +.checkip.sh
 +.checkip.tools
 +.checkip.uk
@@ -272,7 +269,6 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.checkmyip.org
 +.checkmyip.site
 +.checkmyip.tools
-+.checkmyipaddress.info
 +.checkmyipaddress.net
 +.checkmyipaddress.xyz
 +.checkpublicip.com
@@ -339,7 +335,6 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.findmyip.fyi
 +.findmyip.in
 +.findmyip.info
-+.findmyip.live
 +.findmyip.online
 +.findmyip.org
 +.findmyip.site
@@ -549,7 +544,6 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.ip-tracker.net
 +.ip-tracker.org
 +.ip-trap.com
-+.ip.app
 +.ip.cc
 +.ip.ci
 +.ip.com.ro
@@ -763,14 +757,12 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.ipconfig.pt
 +.ipconfig.ro
 +.ipconfig.sh
-+.ipcontext.info
 +.ipcontext.io
 +.ipcost.com
 +.ipdata.co
 +.ipdata.in
 +.ipdata.info
 +.ipdata.me
-+.ipdata.sh
 +.ipdata.site
 +.ipdata.top
 +.ipdetect.de
@@ -831,14 +823,12 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.ipinfo.dev
 +.ipinfo.fyi
 +.ipinfo.ge
-+.ipinfo.gr
 +.ipinfo.hu
 +.ipinfo.im
 +.ipinfo.in
 +.ipinfo.io
 +.ipinfo.ir
 +.ipinfo.live
-+.ipinfo.md
 +.ipinfo.me
 +.ipinfo.net
 +.ipinfo.nl
@@ -1073,7 +1063,6 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.meuip.me
 +.meuip.net.br
 +.meuip.org
-+.meuip.page
 +.meuip.pt
 +.meuip.top
 +.meuip.xyz
@@ -1164,7 +1153,6 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.monip.cloud
 +.monip.co
 +.monip.io
-+.monip.net
 +.monip.online
 +.monip.org
 +.monip.xyz
@@ -1276,7 +1264,6 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.myip.wtf
 +.myip.xyz
 +.myip.yt
-+.myip.zone
 +.myip4.de
 +.myip4.ir
 +.myipaddress.app
@@ -1311,7 +1298,6 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.myipis.sh
 +.myiplocation.online
 +.myiplocation.org
-+.myiplookup.com
 +.myiplookup.info
 +.myiplookup.io
 +.myiplookup.net
@@ -1499,7 +1485,6 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.whatip.org
 +.whatip.ru
 +.whatip.uk
-+.whatisip.net
 +.whatismijnip.nl
 +.whatismycountry.com
 +.whatismyid.net
@@ -1580,11 +1565,9 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.whatsmyip.pro
 +.whatsmyip.se
 +.whatsmyip.to
-+.whatsmyip.tools
 +.whatsmyip.top
 +.whatsmyip.uk
 +.whatsmyipaddress.cc
-+.whatsmyipaddress.me
 +.whatsmyipaddress.net
 +.whatsmyipaddress.org
 +.whatsmyipaddress.site

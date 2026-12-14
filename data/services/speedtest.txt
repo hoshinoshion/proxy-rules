@@ -79,7 +79,6 @@ suffix,internet.yandex.com.tr
 suffix,internet.yandex.kz
 suffix,internet.yandex.ru
 suffix,internethealthtest.org
-suffix,internetspeed.in
 suffix,internetspeedtest.ae
 suffix,internetspeedtest.at
 suffix,internetspeedtest.au
@@ -243,7 +242,6 @@ suffix,speedtest.md
 suffix,speedtest.megaconexao.com.br
 suffix,speedtest.my
 suffix,speedtest.mybroadband.co.za
-suffix,speedtest.net.ar
 suffix,speedtest.net.in
 suffix,speedtest.net.pl
 suffix,speedtest.net.ua

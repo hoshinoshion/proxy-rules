@@ -17,15 +17,15 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 8 |
-| DOMAIN-SUFFIX | 210 |
-| **合计** | **218** |
+| DOMAIN-SUFFIX | 204 |
+| **合计** | **212** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [crypto.yaml](./crypto.yaml) | classical | 218 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/crypto/crypto.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/crypto/crypto.yaml) |
-| [crypto_domain.txt](./crypto_domain.txt) | domain | 218 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/crypto/crypto_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/crypto/crypto_domain.txt) |
+| [crypto.yaml](./crypto.yaml) | classical | 212 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/crypto/crypto.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/crypto/crypto.yaml) |
+| [crypto_domain.txt](./crypto_domain.txt) | domain | 212 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/crypto/crypto_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/crypto/crypto_domain.txt) |
 
 ## 使用
 

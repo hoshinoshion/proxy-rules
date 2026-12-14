@@ -17,14 +17,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 10 |
-| DOMAIN-SUFFIX | 45 |
-| **合计** | **55** |
+| DOMAIN-SUFFIX | 44 |
+| **合计** | **54** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [ip-check-cn.list](./ip-check-cn.list) | RULE-SET | 55 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/ip-check-cn/ip-check-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/ip-check-cn/ip-check-cn.list) |
+| [ip-check-cn.list](./ip-check-cn.list) | RULE-SET | 54 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/ip-check-cn/ip-check-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/ip-check-cn/ip-check-cn.list) |
 
 ## 使用
 

@@ -103,24 +103,24 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [国际媒体](./news-intl/) | NYT、BBC、路透、彭博等国际媒体 | 1213 | 2026-12-14 | [news-intl.list](./news-intl/news-intl.list) |
-| [海外中文媒体](./news-zh/) | 港澳台与海外中文新闻媒体 | 386 | 2026-12-14 | [news-zh.list](./news-zh/news-zh.list) |
+| [国际媒体](./news-intl/) | NYT、BBC、路透、彭博等国际媒体 | 1189 | 2026-12-14 | [news-intl.list](./news-intl/news-intl.list) |
+| [海外中文媒体](./news-zh/) | 港澳台与海外中文新闻媒体 | 355 | 2026-12-14 | [news-zh.list](./news-zh/news-zh.list) |
 
 ## 金融
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 218 | 2026-12-14 | [crypto.list](./crypto/crypto.list) |
+| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 212 | 2026-12-14 | [crypto.list](./crypto/crypto.list) |
 
 ## 网络工具
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [IP 查询与检测（国内）](./ip-check-cn/) | ip138、ipw.cn 等国内 IP 查询，建议直连 | 55 | 2026-12-14 | [ip-check-cn.list](./ip-check-cn/ip-check-cn.list) |
-| [IP 查询与检测（国外）](./ip-check/) | ipinfo、ping0 等国外 IP 查询与检测 | 1649 | 2026-12-14 | [ip-check.list](./ip-check/ip-check.list) |
+| [IP 查询与检测（国内）](./ip-check-cn/) | ip138、ipw.cn 等国内 IP 查询，建议直连 | 54 | 2026-12-14 | [ip-check-cn.list](./ip-check-cn/ip-check-cn.list) |
+| [IP 查询与检测（国外）](./ip-check/) | ipinfo、ping0 等国外 IP 查询与检测 | 1632 | 2026-12-14 | [ip-check.list](./ip-check/ip-check.list) |
 | [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 21 | 2026-12-14 | [speedtest-cn.list](./speedtest-cn/speedtest-cn.list) |
-| [测速（国外）](./speedtest/) | Speedtest、Cloudflare 等国外测速 | 309 | 2026-12-14 | [speedtest.list](./speedtest/speedtest.list) |
-| [翻墙与隐私工具](./anticensorship/) | Tor、各类代理客户端与 VPN / 机场官网 | 195 | 2026-12-14 | [anticensorship.list](./anticensorship/anticensorship.list) |
+| [测速（国外）](./speedtest/) | Speedtest、Cloudflare 等国外测速 | 307 | 2026-12-14 | [speedtest.list](./speedtest/speedtest.list) |
+| [翻墙与隐私工具](./anticensorship/) | Tor、各类代理客户端与 VPN / 机场官网 | 168 | 2026-12-14 | [anticensorship.list](./anticensorship/anticensorship.list) |
 
 ## 其他
 

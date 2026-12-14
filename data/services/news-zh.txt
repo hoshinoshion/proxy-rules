@@ -43,34 +43,16 @@ suffix,xwbo.com
 suffix,appledaily.com
 suffix,appledaily.com.hk
 suffix,appledaily.com.tw
-suffix,appledaily.hk
-suffix,applefruity.com
 suffix,applehealth.com.hk
 suffix,atnext.com
-suffix,bestmallawards.com
 suffix,deluxe.com.hk
 suffix,eracom.com.tw
-suffix,next.hk
 suffix,nextdigital.com.hk
 suffix,nextdigital.com.tw
-suffix,nextfilm.com.hk
-suffix,nextmag.com.tw
-suffix,nextmedia.com
 suffix,nextmedia.com.tw
 suffix,nextmgz.com
-suffix,nextplus.com.hk
 suffix,nexttv.com.tw
-suffix,nextwork.com.hk
-suffix,nextwork.com.tw
-suffix,nextwork.hk
-suffix,nextwork.tw
-suffix,nxtdig.com.hk
-suffix,nxtdig.com.tw
 suffix,omoplanet.com
-suffix,privilege.hk
-suffix,privilege.tw
-suffix,sharpdaily.tw
-suffix,tomonews.net
 suffix,twnextdigital.com
 # v2fly：boxun
 suffix,boxun.com
@@ -88,7 +70,6 @@ suffix,epochhk.com
 suffix,epochmall.com
 suffix,epochmediagroup.com
 suffix,epochshop.com
-suffix,epochstories.com
 suffix,epochtime.com
 suffix,epochtimes-bg.com
 suffix,epochtimes-romania.com
@@ -114,7 +95,6 @@ suffix,epochtimes.ru
 suffix,epochtimes.se
 suffix,epochtimeshk.org
 suffix,epochtimestr.com
-suffix,epochweek.com
 suffix,epochweekly.com
 suffix,erabaru.net
 suffix,etviet.com
@@ -123,8 +103,6 @@ suffix,minghui.org
 suffix,ntd.com
 suffix,ntd.tv
 suffix,ntdca.com
-suffix,ntdimg.com
-suffix,ntdtv-dc.com
 suffix,ntdtv.ca
 suffix,ntdtv.co.il
 suffix,ntdtv.co.kr
@@ -142,7 +120,6 @@ suffix,ntdvn.com
 suffix,persianepochtimes.com
 suffix,renminbao.com
 suffix,theepochtimes.com
-suffix,theepochtimessubscribe.com
 suffix,velkaepocha.cz
 # v2fly：kanzhongguo
 suffix,es-visiontimes.com
@@ -157,7 +134,6 @@ suffix,visiontimes.com
 suffix,visiontimes.de
 suffix,visiontimes.fr
 suffix,visiontimes.it
-suffix,visiontimes.net
 suffix,visiontimesjp.com
 suffix,vtvan.com
 suffix,watchinese.com
@@ -216,7 +192,6 @@ suffix,ftvnews.com.tw
 suffix,rolfoundation.org
 suffix,rolsociety.org
 # v2fly：guo
-suffix,g-tvapp.com
 suffix,gclubs.com
 suffix,gettr.com
 suffix,gfashion.com
@@ -228,8 +203,6 @@ suffix,guo.media
 suffix,gwiki.net
 suffix,gwins.org
 suffix,himalaya.exchange
-suffix,hpayshop.com
-suffix,nfsc.global
 suffix,nfscdict.com
 suffix,nfscofficial.com
 suffix,rexcha.com
@@ -294,7 +267,6 @@ suffix,now.com.hk
 suffix,nowe.com
 suffix,nowe.hk
 suffix,now-tv.com
-suffix,now-ashare.com
 # v2fly：rthk
 suffix,etvonline.hk
 suffix,rthk.hk
@@ -303,7 +275,6 @@ suffix,setn.com
 suffix,settv.com.tw
 # v2fly：singtaonewscorp
 suffix,singtaonewscorp.com
-suffix,sing68.com
 suffix,singtao.com
 suffix,singtaobooks.com
 suffix,singtaola.com
@@ -373,7 +344,6 @@ suffix,bnext.com.tw
 suffix,businessfocus.io
 suffix,businesstoday.com.tw
 suffix,businessweekly.com.tw
-suffix,caijinglengyan.com
 suffix,chinadigitaltimes.net
 suffix,cmmedia.com.tw
 suffix,cna.com.tw
@@ -420,7 +390,6 @@ suffix,singpao.com.hk
 suffix,storm.mg
 suffix,thenewslens.com
 suffix,thestandnews.com
-suffix,tnntoday.com
 suffix,tvbs.com.tw
 suffix,tvmost.com.hk
 suffix,twgreatnews.com

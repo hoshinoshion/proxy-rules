@@ -1,8 +1,8 @@
 # NAME: IP 查询与检测（国外）
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 111
-# DOMAIN-SUFFIX: 1538
-# TOTAL: 1649
+# DOMAIN: 109
+# DOMAIN-SUFFIX: 1523
+# TOTAL: 1632
 payload:
   - DOMAIN,2ip.kamensky-lab.ru
   - DOMAIN,2ip.telecom24.link
@@ -51,7 +51,6 @@ payload:
   - DOMAIN,ip.liquidweb.com
   - DOMAIN,ip.mail.ru
   - DOMAIN,ip.mdosch.de
-  - DOMAIN,ip.mihana.me
   - DOMAIN,ip.nc.gy
   - DOMAIN,ip.net.coffee
   - DOMAIN,ip.nic.ru
@@ -102,7 +101,6 @@ payload:
   - DOMAIN,myip.heltech.se
   - DOMAIN,myip.knet.ca
   - DOMAIN,myip.mudfish.net
-  - DOMAIN,myip.mysau.com.au
   - DOMAIN,myip.omidx.org
   - DOMAIN,myip.online.com.kz
   - DOMAIN,myip.sdu.dk
@@ -256,7 +254,6 @@ payload:
   - DOMAIN-SUFFIX,checkip.online
   - DOMAIN-SUFFIX,checkip.org
   - DOMAIN-SUFFIX,checkip.pt
-  - DOMAIN-SUFFIX,checkip.ru
   - DOMAIN-SUFFIX,checkip.sh
   - DOMAIN-SUFFIX,checkip.tools
   - DOMAIN-SUFFIX,checkip.uk
@@ -273,7 +270,6 @@ payload:
   - DOMAIN-SUFFIX,checkmyip.org
   - DOMAIN-SUFFIX,checkmyip.site
   - DOMAIN-SUFFIX,checkmyip.tools
-  - DOMAIN-SUFFIX,checkmyipaddress.info
   - DOMAIN-SUFFIX,checkmyipaddress.net
   - DOMAIN-SUFFIX,checkmyipaddress.xyz
   - DOMAIN-SUFFIX,checkpublicip.com
@@ -340,7 +336,6 @@ payload:
   - DOMAIN-SUFFIX,findmyip.fyi
   - DOMAIN-SUFFIX,findmyip.in
   - DOMAIN-SUFFIX,findmyip.info
-  - DOMAIN-SUFFIX,findmyip.live
   - DOMAIN-SUFFIX,findmyip.online
   - DOMAIN-SUFFIX,findmyip.org
   - DOMAIN-SUFFIX,findmyip.site
@@ -550,7 +545,6 @@ payload:
   - DOMAIN-SUFFIX,ip-tracker.net
   - DOMAIN-SUFFIX,ip-tracker.org
   - DOMAIN-SUFFIX,ip-trap.com
-  - DOMAIN-SUFFIX,ip.app
   - DOMAIN-SUFFIX,ip.cc
   - DOMAIN-SUFFIX,ip.ci
   - DOMAIN-SUFFIX,ip.com.ro
@@ -764,14 +758,12 @@ payload:
   - DOMAIN-SUFFIX,ipconfig.pt
   - DOMAIN-SUFFIX,ipconfig.ro
   - DOMAIN-SUFFIX,ipconfig.sh
-  - DOMAIN-SUFFIX,ipcontext.info
   - DOMAIN-SUFFIX,ipcontext.io
   - DOMAIN-SUFFIX,ipcost.com
   - DOMAIN-SUFFIX,ipdata.co
   - DOMAIN-SUFFIX,ipdata.in
   - DOMAIN-SUFFIX,ipdata.info
   - DOMAIN-SUFFIX,ipdata.me
-  - DOMAIN-SUFFIX,ipdata.sh
   - DOMAIN-SUFFIX,ipdata.site
   - DOMAIN-SUFFIX,ipdata.top
   - DOMAIN-SUFFIX,ipdetect.de
@@ -832,14 +824,12 @@ payload:
   - DOMAIN-SUFFIX,ipinfo.dev
   - DOMAIN-SUFFIX,ipinfo.fyi
   - DOMAIN-SUFFIX,ipinfo.ge
-  - DOMAIN-SUFFIX,ipinfo.gr
   - DOMAIN-SUFFIX,ipinfo.hu
   - DOMAIN-SUFFIX,ipinfo.im
   - DOMAIN-SUFFIX,ipinfo.in
   - DOMAIN-SUFFIX,ipinfo.io
   - DOMAIN-SUFFIX,ipinfo.ir
   - DOMAIN-SUFFIX,ipinfo.live
-  - DOMAIN-SUFFIX,ipinfo.md
   - DOMAIN-SUFFIX,ipinfo.me
   - DOMAIN-SUFFIX,ipinfo.net
   - DOMAIN-SUFFIX,ipinfo.nl
@@ -1074,7 +1064,6 @@ payload:
   - DOMAIN-SUFFIX,meuip.me
   - DOMAIN-SUFFIX,meuip.net.br
   - DOMAIN-SUFFIX,meuip.org
-  - DOMAIN-SUFFIX,meuip.page
   - DOMAIN-SUFFIX,meuip.pt
   - DOMAIN-SUFFIX,meuip.top
   - DOMAIN-SUFFIX,meuip.xyz
@@ -1165,7 +1154,6 @@ payload:
   - DOMAIN-SUFFIX,monip.cloud
   - DOMAIN-SUFFIX,monip.co
   - DOMAIN-SUFFIX,monip.io
-  - DOMAIN-SUFFIX,monip.net
   - DOMAIN-SUFFIX,monip.online
   - DOMAIN-SUFFIX,monip.org
   - DOMAIN-SUFFIX,monip.xyz
@@ -1277,7 +1265,6 @@ payload:
   - DOMAIN-SUFFIX,myip.wtf
   - DOMAIN-SUFFIX,myip.xyz
   - DOMAIN-SUFFIX,myip.yt
-  - DOMAIN-SUFFIX,myip.zone
   - DOMAIN-SUFFIX,myip4.de
   - DOMAIN-SUFFIX,myip4.ir
   - DOMAIN-SUFFIX,myipaddress.app
@@ -1312,7 +1299,6 @@ payload:
   - DOMAIN-SUFFIX,myipis.sh
   - DOMAIN-SUFFIX,myiplocation.online
   - DOMAIN-SUFFIX,myiplocation.org
-  - DOMAIN-SUFFIX,myiplookup.com
   - DOMAIN-SUFFIX,myiplookup.info
   - DOMAIN-SUFFIX,myiplookup.io
   - DOMAIN-SUFFIX,myiplookup.net
@@ -1500,7 +1486,6 @@ payload:
   - DOMAIN-SUFFIX,whatip.org
   - DOMAIN-SUFFIX,whatip.ru
   - DOMAIN-SUFFIX,whatip.uk
-  - DOMAIN-SUFFIX,whatisip.net
   - DOMAIN-SUFFIX,whatismijnip.nl
   - DOMAIN-SUFFIX,whatismycountry.com
   - DOMAIN-SUFFIX,whatismyid.net
@@ -1581,11 +1566,9 @@ payload:
   - DOMAIN-SUFFIX,whatsmyip.pro
   - DOMAIN-SUFFIX,whatsmyip.se
   - DOMAIN-SUFFIX,whatsmyip.to
-  - DOMAIN-SUFFIX,whatsmyip.tools
   - DOMAIN-SUFFIX,whatsmyip.top
   - DOMAIN-SUFFIX,whatsmyip.uk
   - DOMAIN-SUFFIX,whatsmyipaddress.cc
-  - DOMAIN-SUFFIX,whatsmyipaddress.me
   - DOMAIN-SUFFIX,whatsmyipaddress.net
   - DOMAIN-SUFFIX,whatsmyipaddress.org
   - DOMAIN-SUFFIX,whatsmyipaddress.site

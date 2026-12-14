@@ -17,15 +17,15 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 1 |
-| DOMAIN-SUFFIX | 194 |
-| **合计** | **195** |
+| DOMAIN-SUFFIX | 167 |
+| **合计** | **168** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [anticensorship.yaml](./anticensorship.yaml) | classical | 195 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/anticensorship/anticensorship.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/anticensorship/anticensorship.yaml) |
-| [anticensorship_domain.txt](./anticensorship_domain.txt) | domain | 195 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/anticensorship/anticensorship_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/anticensorship/anticensorship_domain.txt) |
+| [anticensorship.yaml](./anticensorship.yaml) | classical | 168 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/anticensorship/anticensorship.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/anticensorship/anticensorship.yaml) |
+| [anticensorship_domain.txt](./anticensorship_domain.txt) | domain | 168 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/anticensorship/anticensorship_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/anticensorship/anticensorship_domain.txt) |
 
 ## 使用
 

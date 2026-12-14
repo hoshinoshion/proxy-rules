@@ -1,8 +1,8 @@
 # NAME: 翻墙与隐私工具
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 1
-# DOMAIN-SUFFIX: 194
-# TOTAL: 195
+# DOMAIN-SUFFIX: 167
+# TOTAL: 168
 rabbit-hole-1.gitbook.io
 +.dongtaiwang.com
 +.dongtaiwang.net
@@ -15,7 +15,6 @@ rabbit-hole-1.gitbook.io
 +.crustwebsites.net
 +.dweb.link
 +.gateway.pinata.cloud
-+.ipfs-gateway.cloud
 +.ipfs.anonymize.com
 +.ipfs.best-practice.se
 +.ipfs.eternum.io
@@ -129,12 +128,8 @@ rabbit-hole-1.gitbook.io
 +.wireguard.com
 +.wiresock.net
 +.zeronet.io
-+.928.plus
-+.zind.cloud
-+.boslife.biz
 +.boslife.net
 +.cylink.pro
-+.cylink0122.icu
 +.dlercloud.com
 +.dlercloud.org
 +.dlercloud.me
@@ -149,52 +144,30 @@ rabbit-hole-1.gitbook.io
 +.justmysocks4.net
 +.n3ro.lol
 +.n3ro.net
-+.n3ro.wtf
 +.nexitally.com
 +.nexitallysafe.com
 +.nexitcore.com
 +.nordcdn.com
 +.nordvpn.com
 +.paofu.cloud
-+.paofuyun.me
 +.shadowsocks.com
 +.shadowsocks.nl
 +.squirrelvpn.com
-+.squirrelgroup.net
-+.airport-gov-cn.com
-+.cnix-gov-cn.com
 +.xn--d4ty0ojsqzfd.com
-+.surflite.co
-+.surflite.net
 +.vilavpn.com
-+.vilavpn.xyz
-+.vilavpn1.xyz
 +.vilavpn2.xyz
-+.vilavpn3.xyz
-+.vilavpn4.xyz
-+.vilavpn5.xyz
-+.vilavpn6.xyz
-+.vilavpn7.xyz
 +.aaex.uk
 +.amytele.com
 +.ark.to
-+.baicaonetwork.com
-+.bighead.group
 +.blinkload.zone
 +.cloudn.me
-+.conair.me
 +.cordcloud.org
 +.ctyun.online
 +.dfvpn.com
 +.geph.io
-+.gfw.press
 +.maying.co
-+.mocloudplus.com
 +.mray.club
 +.mudfish.net
-+.muncloud.dog
 +.renzhe.cloud
-+.ssplive.pw
-+.ssrpass.pw
 +.stc-server.com
 +.hutao.cloud

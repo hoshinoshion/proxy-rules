@@ -1,8 +1,8 @@
 # NAME: 海外中文媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 383
-# TOTAL: 386
+# DOMAIN-SUFFIX: 352
+# TOTAL: 355
 DOMAIN,cn.nytimes.com
 DOMAIN,cn.wsj.com
 DOMAIN,himalaya-exchange.zendesk.com
@@ -27,34 +27,16 @@ DOMAIN-SUFFIX,xwbo.com
 DOMAIN-SUFFIX,appledaily.com
 DOMAIN-SUFFIX,appledaily.com.hk
 DOMAIN-SUFFIX,appledaily.com.tw
-DOMAIN-SUFFIX,appledaily.hk
-DOMAIN-SUFFIX,applefruity.com
 DOMAIN-SUFFIX,applehealth.com.hk
 DOMAIN-SUFFIX,atnext.com
-DOMAIN-SUFFIX,bestmallawards.com
 DOMAIN-SUFFIX,deluxe.com.hk
 DOMAIN-SUFFIX,eracom.com.tw
-DOMAIN-SUFFIX,next.hk
 DOMAIN-SUFFIX,nextdigital.com.hk
 DOMAIN-SUFFIX,nextdigital.com.tw
-DOMAIN-SUFFIX,nextfilm.com.hk
-DOMAIN-SUFFIX,nextmag.com.tw
-DOMAIN-SUFFIX,nextmedia.com
 DOMAIN-SUFFIX,nextmedia.com.tw
 DOMAIN-SUFFIX,nextmgz.com
-DOMAIN-SUFFIX,nextplus.com.hk
 DOMAIN-SUFFIX,nexttv.com.tw
-DOMAIN-SUFFIX,nextwork.com.hk
-DOMAIN-SUFFIX,nextwork.com.tw
-DOMAIN-SUFFIX,nextwork.hk
-DOMAIN-SUFFIX,nextwork.tw
-DOMAIN-SUFFIX,nxtdig.com.hk
-DOMAIN-SUFFIX,nxtdig.com.tw
 DOMAIN-SUFFIX,omoplanet.com
-DOMAIN-SUFFIX,privilege.hk
-DOMAIN-SUFFIX,privilege.tw
-DOMAIN-SUFFIX,sharpdaily.tw
-DOMAIN-SUFFIX,tomonews.net
 DOMAIN-SUFFIX,twnextdigital.com
 DOMAIN-SUFFIX,boxun.com
 DOMAIN-SUFFIX,bowenpress.com
@@ -70,7 +52,6 @@ DOMAIN-SUFFIX,epochhk.com
 DOMAIN-SUFFIX,epochmall.com
 DOMAIN-SUFFIX,epochmediagroup.com
 DOMAIN-SUFFIX,epochshop.com
-DOMAIN-SUFFIX,epochstories.com
 DOMAIN-SUFFIX,epochtime.com
 DOMAIN-SUFFIX,epochtimes-bg.com
 DOMAIN-SUFFIX,epochtimes-romania.com
@@ -96,7 +77,6 @@ DOMAIN-SUFFIX,epochtimes.ru
 DOMAIN-SUFFIX,epochtimes.se
 DOMAIN-SUFFIX,epochtimeshk.org
 DOMAIN-SUFFIX,epochtimestr.com
-DOMAIN-SUFFIX,epochweek.com
 DOMAIN-SUFFIX,epochweekly.com
 DOMAIN-SUFFIX,erabaru.net
 DOMAIN-SUFFIX,etviet.com
@@ -105,8 +85,6 @@ DOMAIN-SUFFIX,minghui.org
 DOMAIN-SUFFIX,ntd.com
 DOMAIN-SUFFIX,ntd.tv
 DOMAIN-SUFFIX,ntdca.com
-DOMAIN-SUFFIX,ntdimg.com
-DOMAIN-SUFFIX,ntdtv-dc.com
 DOMAIN-SUFFIX,ntdtv.ca
 DOMAIN-SUFFIX,ntdtv.co.il
 DOMAIN-SUFFIX,ntdtv.co.kr
@@ -124,7 +102,6 @@ DOMAIN-SUFFIX,ntdvn.com
 DOMAIN-SUFFIX,persianepochtimes.com
 DOMAIN-SUFFIX,renminbao.com
 DOMAIN-SUFFIX,theepochtimes.com
-DOMAIN-SUFFIX,theepochtimessubscribe.com
 DOMAIN-SUFFIX,velkaepocha.cz
 DOMAIN-SUFFIX,es-visiontimes.com
 DOMAIN-SUFFIX,kannewyork.com
@@ -138,7 +115,6 @@ DOMAIN-SUFFIX,visiontimes.com
 DOMAIN-SUFFIX,visiontimes.de
 DOMAIN-SUFFIX,visiontimes.fr
 DOMAIN-SUFFIX,visiontimes.it
-DOMAIN-SUFFIX,visiontimes.net
 DOMAIN-SUFFIX,visiontimesjp.com
 DOMAIN-SUFFIX,vtvan.com
 DOMAIN-SUFFIX,watchinese.com
@@ -192,7 +168,6 @@ DOMAIN-SUFFIX,ftv.com.tw
 DOMAIN-SUFFIX,ftvnews.com.tw
 DOMAIN-SUFFIX,rolfoundation.org
 DOMAIN-SUFFIX,rolsociety.org
-DOMAIN-SUFFIX,g-tvapp.com
 DOMAIN-SUFFIX,gclubs.com
 DOMAIN-SUFFIX,gettr.com
 DOMAIN-SUFFIX,gfashion.com
@@ -204,8 +179,6 @@ DOMAIN-SUFFIX,guo.media
 DOMAIN-SUFFIX,gwiki.net
 DOMAIN-SUFFIX,gwins.org
 DOMAIN-SUFFIX,himalaya.exchange
-DOMAIN-SUFFIX,hpayshop.com
-DOMAIN-SUFFIX,nfsc.global
 DOMAIN-SUFFIX,nfscdict.com
 DOMAIN-SUFFIX,nfscofficial.com
 DOMAIN-SUFFIX,rexcha.com
@@ -261,13 +234,11 @@ DOMAIN-SUFFIX,now.com.hk
 DOMAIN-SUFFIX,nowe.com
 DOMAIN-SUFFIX,nowe.hk
 DOMAIN-SUFFIX,now-tv.com
-DOMAIN-SUFFIX,now-ashare.com
 DOMAIN-SUFFIX,etvonline.hk
 DOMAIN-SUFFIX,rthk.hk
 DOMAIN-SUFFIX,setn.com
 DOMAIN-SUFFIX,settv.com.tw
 DOMAIN-SUFFIX,singtaonewscorp.com
-DOMAIN-SUFFIX,sing68.com
 DOMAIN-SUFFIX,singtao.com
 DOMAIN-SUFFIX,singtaobooks.com
 DOMAIN-SUFFIX,singtaola.com
@@ -328,7 +299,6 @@ DOMAIN-SUFFIX,bnext.com.tw
 DOMAIN-SUFFIX,businessfocus.io
 DOMAIN-SUFFIX,businesstoday.com.tw
 DOMAIN-SUFFIX,businessweekly.com.tw
-DOMAIN-SUFFIX,caijinglengyan.com
 DOMAIN-SUFFIX,chinadigitaltimes.net
 DOMAIN-SUFFIX,cmmedia.com.tw
 DOMAIN-SUFFIX,cna.com.tw
@@ -375,7 +345,6 @@ DOMAIN-SUFFIX,singpao.com.hk
 DOMAIN-SUFFIX,storm.mg
 DOMAIN-SUFFIX,thenewslens.com
 DOMAIN-SUFFIX,thestandnews.com
-DOMAIN-SUFFIX,tnntoday.com
 DOMAIN-SUFFIX,tvbs.com.tw
 DOMAIN-SUFFIX,tvmost.com.hk
 DOMAIN-SUFFIX,twgreatnews.com
