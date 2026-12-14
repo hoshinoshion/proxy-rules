@@ -1,10 +1,11 @@
-# 国际媒体
-@name: 国际媒体
+# 国际外文媒体
+@name: 国际外文媒体
 @category: 新闻
-@desc: 国际新闻与科技媒体：纽约时报、华尔街日报、华盛顿邮报、BBC、CNN、路透社、美联社、彭博、金融时报、经济学人、卫报、德国之声、法广、半岛电视台、NHK、日经、朝日、自由欧洲电台，以及 The Verge、Wired、Medium、Hacker News 等科技媒体
-@summary: NYT、BBC、路透、彭博等国际媒体
+@desc: 中文以外的国际新闻与科技媒体：纽约时报、华尔街日报、华盛顿邮报、BBC、CNN、路透社、美联社、彭博、金融时报、经济学人、卫报、德国之声、法广、半岛电视台、NHK、日经、朝日、自由欧洲电台，以及 The Verge、Wired、Medium、Hacker News 等科技媒体
+@summary: NYT、BBC、路透、彭博等外文媒体
 @url: https://www.nytimes.com
 @explored: 2026-12-14
+@note: 中文媒体在 [国际中文媒体](../news-intl-zh/)。
 @note: 按 v2fly 整组收录媒体集团的域名，包括旗下的流媒体等业务（如 Tubi、Peacock）。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-media)（`category-media` 去掉中文媒体与 `@cn` 条目，含 `category-tech-media`）
 

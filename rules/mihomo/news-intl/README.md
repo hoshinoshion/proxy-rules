@@ -1,8 +1,8 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# 国际媒体
+# 国际外文媒体
 
-国际新闻与科技媒体：纽约时报、华尔街日报、华盛顿邮报、BBC、CNN、路透社、美联社、彭博、金融时报、经济学人、卫报、德国之声、法广、半岛电视台、NHK、日经、朝日、自由欧洲电台，以及 The Verge、Wired、Medium、Hacker News 等科技媒体
+中文以外的国际新闻与科技媒体：纽约时报、华尔街日报、华盛顿邮报、BBC、CNN、路透社、美联社、彭博、金融时报、经济学人、卫报、德国之声、法广、半岛电视台、NHK、日经、朝日、自由欧洲电台，以及 The Verge、Wired、Medium、Hacker News 等科技媒体
 
 | 项目 | 内容 |
 | --- | --- |
@@ -41,7 +41,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,news-intl,国际媒体
+  - RULE-SET,news-intl,国际外文媒体
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -57,13 +57,14 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,news-intl-domain,国际媒体
+  - RULE-SET,news-intl-domain,国际外文媒体
 ```
 
-- 示例里的 `国际媒体` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `国际外文媒体` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
+- 中文媒体在 [国际中文媒体](../news-intl-zh/)。
 - 按 v2fly 整组收录媒体集团的域名，包括旗下的流媒体等业务（如 Tubi、Peacock）。
 
 ## 数据来源

@@ -119,8 +119,8 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [国际媒体](./news-intl/) | NYT、BBC、路透、彭博等国际媒体 | 1189 | 2026-12-14 | [news-intl.yaml](./news-intl/news-intl.yaml) · [news-intl_domain.txt](./news-intl/news-intl_domain.txt) |
-| [海外中文媒体](./news-zh-overseas/) | 港澳台与海外中文新闻媒体 | 355 | 2026-12-14 | [news-zh-overseas.yaml](./news-zh-overseas/news-zh-overseas.yaml) · [news-zh-overseas_domain.txt](./news-zh-overseas/news-zh-overseas_domain.txt) |
+| [国际中文媒体](./news-intl-zh/) | 港澳台与海外中文媒体 | 355 | 2026-12-14 | [news-intl-zh.yaml](./news-intl-zh/news-intl-zh.yaml) · [news-intl-zh_domain.txt](./news-intl-zh/news-intl-zh_domain.txt) |
+| [国际外文媒体](./news-intl/) | NYT、BBC、路透、彭博等外文媒体 | 1189 | 2026-12-14 | [news-intl.yaml](./news-intl/news-intl.yaml) · [news-intl_domain.txt](./news-intl/news-intl_domain.txt) |
 
 ## 金融
 

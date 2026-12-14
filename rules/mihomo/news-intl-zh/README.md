@@ -1,6 +1,6 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# 海外中文媒体
+# 国际中文媒体
 
 海外与港澳台的中文新闻媒体和论坛：香港（明报、星岛、香港01、东网、RTHK、TVB、端传媒等）、台湾（中央社、联合报、中时、自由时报、ETtoday、报导者等）、新加坡联合早报、马来西亚星洲，以及美国之音中文、自由亚洲电台、中国数字时代、多维、明镜、博讯、大纪元 / 新唐人 / 希望之声、品葱等
 
@@ -9,7 +9,7 @@
 | 分类 | 新闻 |
 | 官网 | https://www.zaobao.com.sg |
 | 探索时间 | 2026-12-14 |
-| 源文件 | [`data/services/news-zh-overseas.txt`](../../../data/services/news-zh-overseas.txt) |
+| 源文件 | [`data/services/news-intl-zh.txt`](../../../data/services/news-intl-zh.txt) |
 
 ## 规则统计
 
@@ -23,8 +23,8 @@
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [news-zh-overseas.yaml](./news-zh-overseas.yaml) | classical | 355 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-zh-overseas/news-zh-overseas.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-zh-overseas/news-zh-overseas.yaml) |
-| [news-zh-overseas_domain.txt](./news-zh-overseas_domain.txt) | domain | 355 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-zh-overseas/news-zh-overseas_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-zh-overseas/news-zh-overseas_domain.txt) |
+| [news-intl-zh.yaml](./news-intl-zh.yaml) | classical | 355 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl-zh/news-intl-zh.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl-zh/news-intl-zh.yaml) |
+| [news-intl-zh_domain.txt](./news-intl-zh_domain.txt) | domain | 355 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl-zh/news-intl-zh_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl-zh/news-intl-zh_domain.txt) |
 
 ## 使用
 
@@ -32,39 +32,39 @@
 
 ```yaml
 rule-providers:
-  news-zh-overseas:
+  news-intl-zh:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-zh-overseas/news-zh-overseas.yaml
-    path: ./rules/news-zh-overseas.yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl-zh/news-intl-zh.yaml
+    path: ./rules/news-intl-zh.yaml
     interval: 86400
 
 rules:
-  - RULE-SET,news-zh-overseas,海外中文媒体
+  - RULE-SET,news-intl-zh,国际中文媒体
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
 
 ```yaml
 rule-providers:
-  news-zh-overseas-domain:
+  news-intl-zh-domain:
     type: http
     behavior: domain
     format: text
-    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-zh-overseas/news-zh-overseas_domain.txt
-    path: ./rules/news-zh-overseas_domain.txt
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl-zh/news-intl-zh_domain.txt
+    path: ./rules/news-intl-zh_domain.txt
     interval: 86400
 
 rules:
-  - RULE-SET,news-zh-overseas-domain,海外中文媒体
+  - RULE-SET,news-intl-zh-domain,国际中文媒体
 ```
 
-- 示例里的 `海外中文媒体` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `国际中文媒体` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
-- 按语言划分：中文网站在本规则，其他语言在 [国际媒体](../news-intl/)。BBC、德国之声、法广的中文版与外文版同域名，收在国际媒体；纽约时报中文网、华尔街日报中文网、美国之音中文有单独域名，收在本规则。
+- 按语言划分：中文网站在本规则，其他语言在 [国际外文媒体](../news-intl/)。BBC、德国之声、法广的中文版与外文版同域名，收在国际外文媒体；纽约时报中文网、华尔街日报中文网、美国之音中文有单独域名，收在本规则。
 
 ## 数据来源
 
