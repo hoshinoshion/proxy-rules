@@ -395,7 +395,8 @@ _RDAP_MEMO: dict[str, str | None] = {}
 
 
 def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own_labels: set[str],
-                  owners: list[str] | None = None, cache: VerdictCache | None = None, sid: str = "") -> None:
+                  owners: list[str] | None = None, cache: VerdictCache | None = None, sid: str = "",
+                  full: bool = False) -> None:
     """只有一个来源组收录的域名：自动验证是否确实属于该服务。
 
     归属证据（任一即可）：CNAME 指向本服务已收录的域名；解析到的 IP 在本服务（或所属合集）的 ASN 网段内；
@@ -406,6 +407,7 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
 
     只在官方网页版里出现、又不含品牌词的候选（多是统计、支付、嵌入内容等第三方域名，结果只进运行摘要）走简查：
     只看 CNAME / IP / NS，不连证书、不查 RDAP，根域名没有地址也不探测子域名。这类候选占了验证耗时的大头。
+    full=True（--only，新增规则或重新探索时）不走简查、不用缓存，网页版里属于本公司的域名也能进「待你决定」。
     """
     def evidence(h: str, quick: bool = False) -> tuple[str, str | None]:
         r = doh(h, "A")
@@ -443,7 +445,7 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
     ip_count = PARKING_IP_COUNT  # 跨规则累计：合集里的少量候选也能用子规则里发现的跳转服务器 IP 判断
     todo = []
     for kind, h, src in f.weak:
-        if cache and (c := cache.get(sid, kind, h, src)):
+        if cache and not full and (c := cache.get(sid, kind, h, src)):
             if c["ev"].startswith("IP "):  # 缓存的候选也计入跳转服务器 IP 的统计，否则新候选凑不够数、被误加
                 ip_count[c["ev"].split()[1]] += 1
             {"pending": lambda: f.pending.append((kind, h, src, c["note"])), "lookalike": lambda: f.lookalike.append(h),
@@ -454,7 +456,7 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
             f.lookalike.append(h)
         else:
             todo.append((kind, h, src, lk))
-    quick = {x[1] for x in todo if not x[3] and set(x[2]) <= f.quiet_families}
+    quick = set() if full else {x[1] for x in todo if not x[3] and set(x[2]) <= f.quiet_families}
     with ThreadPoolExecutor(12) as ex:
         results = list(ex.map(lambda x: evidence(x[1], x[1] in quick), todo))
     evs = {x[1]: ev or "" for x, (_, ev) in zip(todo, results)}
@@ -907,7 +909,8 @@ def main() -> int:
                 related.nets += rulesets[s].nets
             labels = {(psl.registrable(h, icann_only=True) or h).split(".")[0] for h in related.hosts()}
             owners = sorted({o for s in group for o in cfgs.get(s, {}).get("owner", [])})
-            verify_single(f, related, cfgs.get(sid, {}).get("brands", []), psl, labels, owners, cache, sid)
+            verify_single(f, related, cfgs.get(sid, {}).get("brands", []), psl, labels, owners, cache, sid,
+                          full=bool(only))  # 只审计部分规则：新增或重新探索，全部完整验证
             cache.save()  # 每个规则验证完就存一次，任务超时被取消也能留下已完成的部分
             print(f"{sid}: 单来源 {len(f.weak)} → 已验证 {len(f.verified)}、待审 {len(f.pending)}、"
                   f"仿冒/品牌保护 {len(f.lookalike)}、解析不到 {len(f.weak_dead)}、网页版第三方 {len(f.web_unverified)}",
