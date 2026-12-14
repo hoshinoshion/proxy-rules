@@ -109,11 +109,11 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [中文 PT 站](./pt-cn/) | M-Team、HDSky 等中文 PT，直连 | 96 | 2026-12-14 | [pt-cn.yaml](./pt-cn/pt-cn.yaml) · [pt-cn_domain.txt](./pt-cn/pt-cn_domain.txt) |
-| [公共 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 312 | 2026-12-14 | [public-tracker.yaml](./public-tracker/public-tracker.yaml) · [public-tracker_domain.txt](./public-tracker/public-tracker_domain.txt) |
-| [教育网 PT 站](./pt-edu/) | 北邮人、TJUPT 等教育网 PT，建议直连 | 12 | 2026-12-14 | [pt-edu.yaml](./pt-edu/pt-edu.yaml) · [pt-edu_domain.txt](./pt-edu/pt-edu_domain.txt) |
-| [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 55 | 2026-12-14 | [pt-intl.yaml](./pt-intl/pt-intl.yaml) · [pt-intl_domain.txt](./pt-intl/pt-intl_domain.txt) |
-| [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 39 | 2026-12-14 | [torrent-sites.yaml](./torrent-sites/torrent-sites.yaml) · [torrent-sites_domain.txt](./torrent-sites/torrent-sites_domain.txt) |
+| [中文 PT 站](./pt-cn/) | M-Team、HDSky 等中文 PT，直连 | 84 | 2026-12-14 | [pt-cn.yaml](./pt-cn/pt-cn.yaml) · [pt-cn_domain.txt](./pt-cn/pt-cn_domain.txt) |
+| [公共 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 291 | 2026-12-14 | [public-tracker.yaml](./public-tracker/public-tracker.yaml) · [public-tracker_domain.txt](./public-tracker/public-tracker_domain.txt) |
+| [教育网 PT 站](./pt-edu/) | 北邮人、TJUPT 等教育网 PT，建议直连 | 11 | 2026-12-14 | [pt-edu.yaml](./pt-edu/pt-edu.yaml) · [pt-edu_domain.txt](./pt-edu/pt-edu_domain.txt) |
+| [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 54 | 2026-12-14 | [pt-intl.yaml](./pt-intl/pt-intl.yaml) · [pt-intl_domain.txt](./pt-intl/pt-intl_domain.txt) |
+| [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 34 | 2026-12-14 | [torrent-sites.yaml](./torrent-sites/torrent-sites.yaml) · [torrent-sites_domain.txt](./torrent-sites/torrent-sites_domain.txt) |
 
 ## 新闻
 

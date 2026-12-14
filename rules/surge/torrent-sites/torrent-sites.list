@@ -1,8 +1,8 @@
 # NAME: 种子与磁力搜索站
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 36
-# TOTAL: 39
+# DOMAIN-SUFFIX: 31
+# TOTAL: 34
 DOMAIN,dmhy.org
 DOMAIN,www.dmhy.org
 DOMAIN,share.dmhy.org
@@ -13,30 +13,25 @@ DOMAIN-SUFFIX,pirates-forum.org
 DOMAIN-SUFFIX,1337x.to
 DOMAIN-SUFFIX,1337x.st
 DOMAIN-SUFFIX,1337x.is
-DOMAIN-SUFFIX,1337x.gd
 DOMAIN-SUFFIX,1337x.tw
 DOMAIN-SUFFIX,x1337x.ws
 DOMAIN-SUFFIX,x1337x.eu
-DOMAIN-SUFFIX,x1337x.se
 DOMAIN-SUFFIX,1337xx.to
 DOMAIN-SUFFIX,1337xto.to
 DOMAIN-SUFFIX,rutracker.org
 DOMAIN-SUFFIX,rutracker.net
-DOMAIN-SUFFIX,rutracker.nl
 DOMAIN-SUFFIX,rutracker.cc
-DOMAIN-SUFFIX,rutracker.cr
 DOMAIN-SUFFIX,rutracker.me
 DOMAIN-SUFFIX,rutracker.wiki
 DOMAIN-SUFFIX,rutrk.org
-DOMAIN-SUFFIX,maintracker.org
 DOMAIN-SUFFIX,nyaa.si
 DOMAIN-SUFFIX,nyaa.net
 DOMAIN-SUFFIX,mikanani.me
 DOMAIN-SUFFIX,acg.rip
 DOMAIN-SUFFIX,bangumi.moe
-DOMAIN-SUFFIX,yts.mx
+DOMAIN-SUFFIX,yts.bz
+DOMAIN-SUFFIX,ext.to
 DOMAIN-SUFFIX,eztvx.to
-DOMAIN-SUFFIX,torrentgalaxy.to
 DOMAIN-SUFFIX,limetorrents.lol
 DOMAIN-SUFFIX,knaben.org
 DOMAIN-SUFFIX,knaben.eu

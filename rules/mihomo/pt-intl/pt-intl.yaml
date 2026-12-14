@@ -1,8 +1,8 @@
 # NAME: 海外 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 52
-# TOTAL: 55
+# DOMAIN-SUFFIX: 51
+# TOTAL: 54
 payload:
   - DOMAIN,routing.bgp.technology
   - DOMAIN,ssl.empirehost.me
@@ -49,7 +49,6 @@ payload:
   - DOMAIN-SUFFIX,hd-torrents.org
   - DOMAIN-SUFFIX,karagarga.in
   - DOMAIN-SUFFIX,lztr.me
-  - DOMAIN-SUFFIX,morethan.tv
   - DOMAIN-SUFFIX,ncore.cc
   - DOMAIN-SUFFIX,sdbits.org
   - DOMAIN-SUFFIX,torrentday.com

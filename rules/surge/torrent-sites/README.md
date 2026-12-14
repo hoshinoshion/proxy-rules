@@ -2,7 +2,7 @@
 
 # 种子与磁力搜索站
 
-公开的 BT 种子索引与磁力搜索网站：The Pirate Bay、1337x、RuTracker、Nyaa、动漫花园、蜜柑计划、ACG.RIP、萌番组、YTS、EZTV、TorrentGalaxy、LimeTorrents、Knaben、BTDigg 等
+公开的 BT 种子索引与磁力搜索网站：The Pirate Bay、1337x、RuTracker、Nyaa、动漫花园、蜜柑计划、ACG.RIP、萌番组、YTS、EXT、EZTV、LimeTorrents、Knaben、BTDigg 等
 
 | 项目 | 内容 |
 | --- | --- |
@@ -16,14 +16,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 3 |
-| DOMAIN-SUFFIX | 36 |
-| **合计** | **39** |
+| DOMAIN-SUFFIX | 31 |
+| **合计** | **34** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [torrent-sites.list](./torrent-sites.list) | RULE-SET | 39 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/torrent-sites/torrent-sites.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/torrent-sites/torrent-sites.list) |
+| [torrent-sites.list](./torrent-sites.list) | RULE-SET | 34 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/torrent-sites/torrent-sites.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/torrent-sites/torrent-sites.list) |
 
 ## 使用
 
@@ -43,4 +43,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 数据来源
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/master/data)（`piratebay`、`1337x`、`rutracker`、`nyaa`、`btdig`，以及 `category-entertainment` 里的 `mikanani.me`）
-- 各站官网与官方公告的域名（YTS、EZTV、TorrentGalaxy、LimeTorrents、Knaben、ACG.RIP、萌番组），人工整理
+- 各站官网与官方公告的域名（YTS、EXT、EZTV、LimeTorrents、Knaben、ACG.RIP、萌番组），人工整理，参考 [TorrentFreak 2026 年最受欢迎种子站](https://torrentfreak.com/top-torrent-sites/)

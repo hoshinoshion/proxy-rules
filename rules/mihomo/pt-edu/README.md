@@ -2,7 +2,7 @@
 
 # 教育网 PT 站
 
-高校教育网内的 PT 站：北邮人 BT、TJUPT（北洋园）、华科 HUDBT、六维空间（东北大学）、蒲公英（西工大）、葡萄（上海交大）、南洋 PT（西安交大）、BitPT（北京理工）等
+高校教育网内的 PT 站：北邮人 BT、TJUPT（北洋园）、华科 HUDBT、六维空间（东北大学）、葡萄（上海交大）、南洋 PT（西安交大）、BitPT（北京理工）等
 
 | 项目 | 内容 |
 | --- | --- |
@@ -16,15 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 12 |
-| **合计** | **12** |
+| DOMAIN-SUFFIX | 11 |
+| **合计** | **11** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pt-edu.yaml](./pt-edu.yaml) | classical | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-edu/pt-edu.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-edu/pt-edu.yaml) |
-| [pt-edu_domain.txt](./pt-edu_domain.txt) | domain | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-edu/pt-edu_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-edu/pt-edu_domain.txt) |
+| [pt-edu.yaml](./pt-edu.yaml) | classical | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-edu/pt-edu.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-edu/pt-edu.yaml) |
+| [pt-edu_domain.txt](./pt-edu_domain.txt) | domain | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-edu/pt-edu_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-edu/pt-edu_domain.txt) |
 
 ## 使用
 

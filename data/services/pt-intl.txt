@@ -56,7 +56,6 @@ suffix,hd-space.org
 suffix,hd-torrents.org
 suffix,karagarga.in
 suffix,lztr.me
-suffix,morethan.tv
 suffix,ncore.cc
 suffix,sdbits.org
 suffix,torrentday.com

@@ -1,8 +1,8 @@
 # NAME: 公共 Tracker
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 241
-# DOMAIN-SUFFIX: 71
-# TOTAL: 312
+# DOMAIN: 221
+# DOMAIN-SUFFIX: 70
+# TOTAL: 291
 DOMAIN,0d.kebhana.mx
 DOMAIN,1337.abcvg.info
 DOMAIN,60-fps.org
@@ -15,7 +15,6 @@ DOMAIN,bluebird-hd.org
 DOMAIN,bt.beatrice-raws.org
 DOMAIN,bt.edwardk.info
 DOMAIN,bt.poletracker.org
-DOMAIN,bt.svao-ix.ru
 DOMAIN,bt.zlofenix.org
 DOMAIN,bt1.archive.org
 DOMAIN,bt1.xxxxbt.cc
@@ -49,13 +48,8 @@ DOMAIN,retracker.akado-ural.ru
 DOMAIN,retracker.baikal-telecom.net
 DOMAIN,retracker.gorcomnet.ru
 DOMAIN,retracker.hotplug.ru
-DOMAIN,retracker.hq.ertelecom.ru
 DOMAIN,retracker.ip.ncnet.ru
 DOMAIN,retracker.joxnet.ru
-DOMAIN,retracker.lanta-net.ru
-DOMAIN,retracker.lanta.me
-DOMAIN,retracker.local
-DOMAIN,retracker.mgts.by
 DOMAIN,retracker.nts.su
 DOMAIN,retracker.seven-sky.net
 DOMAIN,retracker.sevstar.net
@@ -70,7 +64,6 @@ DOMAIN,t.btcland.xyz
 DOMAIN,t.overflow.biz
 DOMAIN,t1.hloli.org
 DOMAIN,tc.animereactor.ru
-DOMAIN,tehconnection.eu
 DOMAIN,tk.mabo.ltd
 DOMAIN,torrent.arjlover.net
 DOMAIN,torrent.fedoraproject.org
@@ -188,21 +181,16 @@ DOMAIN,ttk2.nbaonlineservice.com
 DOMAIN,udp-tracker.shittyurl.org
 DOMAIN,xtremewrestlingtorrents.net
 DOMAIN,021912.xyz
-DOMAIN,aboutbeautifulgallopinghorsesinthegreenpasture.online
 DOMAIN,anime-tracker.aruku.kro.kr
 DOMAIN,banananetwork.qzz.io
-DOMAIN,bt.okmp3.ru
 DOMAIN,bvarf.tracker.sh
 DOMAIN,cerf.cs.umd.edu
 DOMAIN,discover.curiousfacts.blog
 DOMAIN,edgev.duckdns.org
 DOMAIN,nyaa.tracker.wf
-DOMAIN,open.demonoid.ch
 DOMAIN,open.tracker.ink
-DOMAIN,opentor.org
 DOMAIN,orgtgju.org
 DOMAIN,p4p.arenabg.com
-DOMAIN,pybittrack.retiolus.net
 DOMAIN,rekcart.duckdns.org
 DOMAIN,shahidrazi.online
 DOMAIN,stairs.lat
@@ -211,39 +199,31 @@ DOMAIN,torrents.tmtime.dev
 DOMAIN,tr.abiir.top
 DOMAIN,tr.btube3.com
 DOMAIN,tr.burnabyhighstar.com
-DOMAIN,tr.kxmp.cf
 DOMAIN,tr.zukizuki.org
 DOMAIN,tracker.1h.is
 DOMAIN,tracker.aruku.ovh
-DOMAIN,tracker.bluefrog.pw
 DOMAIN,tracker.bt4g.com
-DOMAIN,tracker.ddunlimited.net
 DOMAIN,tracker.fastpeer.top
 DOMAIN,tracker.flatuslifir.is
 DOMAIN,tracker.fnix.net
 DOMAIN,tracker.gcrenwp.top
-DOMAIN,tracker.iperson.xyz
 DOMAIN,tracker.jdx3.org
 DOMAIN,tracker.kuroy.me
 DOMAIN,tracker.leechshield.link
 DOMAIN,tracker.linvk.com
 DOMAIN,tracker.manager.itislove.cz
-DOMAIN,tracker.manager.v6.navy
 DOMAIN,tracker.opentorrent.top
 DOMAIN,tracker.plx.im
-DOMAIN,tracker.publictracker.xyz
 DOMAIN,tracker.sharebro.in
 DOMAIN,tracker.skyts.net
 DOMAIN,tracker.t-1.org
 DOMAIN,tracker.tritan.gg
 DOMAIN,tracker.vectahosting.eu
 DOMAIN,tracker.willy.pro
-DOMAIN,tracker.yemekyedim.com
 DOMAIN,tracker1.520.jp
 DOMAIN,tycho.sytes.net
 DOMAIN,udp.tracker.linvk.com
 DOMAIN,v2.iperson.xyz
-DOMAIN,v6.vito-tracker.space
 DOMAIN-SUFFIX,004430.xyz
 DOMAIN-SUFFIX,0123456789nonexistent.com
 DOMAIN-SUFFIX,213891.xyz
@@ -273,7 +253,6 @@ DOMAIN-SUFFIX,genesis-sp.org
 DOMAIN-SUFFIX,itrus.su
 DOMAIN-SUFFIX,itzmx.com
 DOMAIN-SUFFIX,lain.moscow
-DOMAIN-SUFFIX,learnbits.me
 DOMAIN-SUFFIX,leet-tracker.moe
 DOMAIN-SUFFIX,legittorrents.info
 DOMAIN-SUFFIX,mvgroup.org

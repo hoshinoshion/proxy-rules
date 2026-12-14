@@ -1,8 +1,8 @@
 # NAME: 公共 Tracker
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 241
-# DOMAIN-SUFFIX: 71
-# TOTAL: 312
+# DOMAIN: 221
+# DOMAIN-SUFFIX: 70
+# TOTAL: 291
 0d.kebhana.mx
 1337.abcvg.info
 60-fps.org
@@ -15,7 +15,6 @@ bluebird-hd.org
 bt.beatrice-raws.org
 bt.edwardk.info
 bt.poletracker.org
-bt.svao-ix.ru
 bt.zlofenix.org
 bt1.archive.org
 bt1.xxxxbt.cc
@@ -49,13 +48,8 @@ retracker.akado-ural.ru
 retracker.baikal-telecom.net
 retracker.gorcomnet.ru
 retracker.hotplug.ru
-retracker.hq.ertelecom.ru
 retracker.ip.ncnet.ru
 retracker.joxnet.ru
-retracker.lanta-net.ru
-retracker.lanta.me
-retracker.local
-retracker.mgts.by
 retracker.nts.su
 retracker.seven-sky.net
 retracker.sevstar.net
@@ -70,7 +64,6 @@ t.btcland.xyz
 t.overflow.biz
 t1.hloli.org
 tc.animereactor.ru
-tehconnection.eu
 tk.mabo.ltd
 torrent.arjlover.net
 torrent.fedoraproject.org
@@ -188,21 +181,16 @@ ttk2.nbaonlineservice.com
 udp-tracker.shittyurl.org
 xtremewrestlingtorrents.net
 021912.xyz
-aboutbeautifulgallopinghorsesinthegreenpasture.online
 anime-tracker.aruku.kro.kr
 banananetwork.qzz.io
-bt.okmp3.ru
 bvarf.tracker.sh
 cerf.cs.umd.edu
 discover.curiousfacts.blog
 edgev.duckdns.org
 nyaa.tracker.wf
-open.demonoid.ch
 open.tracker.ink
-opentor.org
 orgtgju.org
 p4p.arenabg.com
-pybittrack.retiolus.net
 rekcart.duckdns.org
 shahidrazi.online
 stairs.lat
@@ -211,39 +199,31 @@ torrents.tmtime.dev
 tr.abiir.top
 tr.btube3.com
 tr.burnabyhighstar.com
-tr.kxmp.cf
 tr.zukizuki.org
 tracker.1h.is
 tracker.aruku.ovh
-tracker.bluefrog.pw
 tracker.bt4g.com
-tracker.ddunlimited.net
 tracker.fastpeer.top
 tracker.flatuslifir.is
 tracker.fnix.net
 tracker.gcrenwp.top
-tracker.iperson.xyz
 tracker.jdx3.org
 tracker.kuroy.me
 tracker.leechshield.link
 tracker.linvk.com
 tracker.manager.itislove.cz
-tracker.manager.v6.navy
 tracker.opentorrent.top
 tracker.plx.im
-tracker.publictracker.xyz
 tracker.sharebro.in
 tracker.skyts.net
 tracker.t-1.org
 tracker.tritan.gg
 tracker.vectahosting.eu
 tracker.willy.pro
-tracker.yemekyedim.com
 tracker1.520.jp
 tycho.sytes.net
 udp.tracker.linvk.com
 v2.iperson.xyz
-v6.vito-tracker.space
 +.004430.xyz
 +.0123456789nonexistent.com
 +.213891.xyz
@@ -273,7 +253,6 @@ v6.vito-tracker.space
 +.itrus.su
 +.itzmx.com
 +.lain.moscow
-+.learnbits.me
 +.leet-tracker.moe
 +.legittorrents.info
 +.mvgroup.org
