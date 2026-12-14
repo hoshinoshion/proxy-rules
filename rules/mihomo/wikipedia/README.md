@@ -75,8 +75,8 @@ rules:
 
 ## 注意事项
 
-- 只浏览不受节点影响；**编辑**时注意，维基媒体的[禁止开放代理政策](https://meta.wikimedia.org/wiki/No_open_proxies)会封禁公共代理、VPN 和机房 IP 的编辑权限，常用的代理节点很可能已被封，需要固定一个没被封的节点，或申请 IP 封禁豁免。
-- IP 规则 = 维基媒体基金会的 ASN（AS14907），维基媒体所有项目都在自有网络上，ASN 前缀每周自动刷新。
+- 维基媒体会封禁代理和机房 IP 的编辑权限（[禁止开放代理政策](https://meta.wikimedia.org/wiki/No_open_proxies)），编辑时需要用未被封的 IP。
+- IP 规则为维基媒体基金会的 AS14907。
 
 ## 数据来源
 

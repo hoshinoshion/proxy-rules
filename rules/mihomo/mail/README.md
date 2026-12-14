@@ -64,10 +64,8 @@ rules:
 
 ## 注意事项
 
-- 用途：让邮件客户端（Outlook、Apple 邮件、Thunderbird 等）的收发单独指定线路。有的代理服务禁止发邮件、封了 SMTP 端口（25、465、587），客户端发信失败时把本规则指向别的线路即可。
-- **要写在 [Google](../google/)、[Microsoft 365](../microsoft-365/)、[iCloud](../icloud/) 规则之前**：`smtp.gmail.com`、`outlook.office365.com`、`smtp.mail.me.com` 等分别在这些规则的 `gmail.com`、`office365.com`、`me.com` 下面。注意 `outlook.office365.com` 同时也是 Outlook 网页版和 Exchange 的入口，会随本规则走同一条线路。
-- 网页版邮箱（Gmail、Outlook 网页版、iCloud 网页版）跟随各自服务的规则，本规则只收客户端用的收发服务器；Proton Mail、Tuta、Fastmail 是纯邮件服务，整站收录（Proton 的 `proton.me` 也包括 Proton VPN、Drive、Pass）。
-- 国内邮箱（QQ 邮箱、网易邮箱等）应该直连，不收。
+- 要写在 [Google](../google/)、[Microsoft 365](../microsoft-365/)、[iCloud](../icloud/) 之前，`smtp.gmail.com` 等主机在这些规则的域名下。`outlook.office365.com` 也是 Outlook 网页版的入口。
+- 网页版邮箱跟随各自服务的规则；Proton、Tuta、Fastmail 整站收录。不收国内邮箱。
 
 ## 数据来源
 

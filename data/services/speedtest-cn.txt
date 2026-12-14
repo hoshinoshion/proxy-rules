@@ -6,8 +6,7 @@
 @url: https://www.speedtest.cn
 @policy: DIRECT
 @explored: 2026-12-14
-@note: **建议直连**：国内测速是为了测本地宽带，走代理测不出真实速度。
-@note: **要写在 [测速（国外）](../speedtest/) 之前**：国外测速规则含关键词 `speedtest`，会把 `speedtest.cn` 等也匹配进去。
+@note: 建议直连。要写在 [测速（国外）](../speedtest/) 之前。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-speedtest)（`category-speedtest` 中带 `@cn` 的条目）
 @source: 国内多节点网络测试工具（17CE、ITDOG、BOCE）：人工整理
 

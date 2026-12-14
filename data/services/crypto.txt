@@ -5,9 +5,8 @@
 @summary: 币安、OKX 等交易所与常用钱包
 @url: https://www.binance.com
 @explored: 2026-12-14
-@note: 交易所会按登录 IP 做风控和地区判断，**建议固定指向同一个节点**，并确认节点所在地区在交易所的服务范围内（如币安、OKX 不服务美国）；频繁换 IP 容易触发验证或冻结。
-@note: 只收交易和钱包要用到的域名；不收行情与数据网站（CoinGecko、CoinMarketCap 等）、新闻、区块浏览器、各公链基金会官网和借贷协议，这些不涉及账号风控。
-@note: 交易所 App 会访问几十个备用域名（如币安的 `binancezh.*`、Bybit 的 `byapis.com` 等），按 v2fly 整组收录；也收了少数挂在第三方服务下、但只属于该交易所的主机（如 Bybit 在 Zendesk 的帮助中心）。
+@note: 交易所按登录 IP 做风控和地区判断，建议固定一个节点，且节点所在地区在交易所的服务范围内。
+@note: 不收行情、新闻、区块浏览器和公链基金会网站。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-cryptocurrency)（`category-cryptocurrency`，人工去掉行情、新闻、浏览器与基金会网站）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Crypto)（`Crypto`，补充 v2fly 未收录的钱包与交易所）
 

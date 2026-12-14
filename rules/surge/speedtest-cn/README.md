@@ -35,8 +35,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 注意事项
 
-- **建议直连**：国内测速是为了测本地宽带，走代理测不出真实速度。
-- **要写在 [测速（国外）](../speedtest/) 之前**：国外测速规则含关键词 `speedtest`，会把 `speedtest.cn` 等也匹配进去。
+- 建议直连。要写在 [测速（国外）](../speedtest/) 之前。
 
 ## 数据来源
 

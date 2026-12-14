@@ -5,9 +5,7 @@
 @summary: 港澳台与海外中文新闻媒体
 @url: https://www.zaobao.com.sg
 @explored: 2026-12-14
-@note: 这些网站在国内大多被墙，需要走代理。
-@note: 按语言划分：中文网站收在本规则，英文等其他语言的媒体在 [国际媒体](../news-intl/)。同时有中文版的国际媒体（BBC、德国之声、法广等）中文版和英文版在同一个域名下无法拆开，收在国际媒体；单独有中文站点域名的（纽约时报中文网 `cn.nytimes.com`、华尔街日报中文网 `cn.wsj.com`、美国之音中文 `voachinese.com`、`voacantonese.com`）收在本规则。
-@note: 已停刊媒体（苹果日报、立场新闻等）的域名暂时保留，域名失效后每周审计会自动删除。
+@note: 按语言划分：中文网站在本规则，其他语言在 [国际媒体](../news-intl/)。BBC、德国之声、法广的中文版与外文版同域名，收在国际媒体；纽约时报中文网、华尔街日报中文网、美国之音中文有单独域名，收在本规则。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-media)（`category-media` 中的中文媒体：`6park`、`appledaily`、`boxun`、`falungong`、`ftv`、`guo`、`hketgroup`、`icable`、`ltn`、`matters`、`mediachinesegroup`、`myradio`、`now`、`rthk`、`setn`、`singtaonewscorp`、`theinitium`、`tvb`、`udn`、`wantmedia`、`watchout`、`zaobao` 及直接列出的港台媒体，不含 `@cn` 条目）
 @source: [gfwlist](https://github.com/gfwlist/gfwlist)（明镜、多维、万维读者网、争鸣、博谈网等 v2fly 未收录的网站，人工核对）
 

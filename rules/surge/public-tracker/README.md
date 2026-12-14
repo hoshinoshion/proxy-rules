@@ -36,8 +36,8 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 注意事项
 
-- BT 客户端向 Tracker 汇报时会带上出口 IP，走代理时 Tracker 记下的是代理 IP，其他用户按这个地址连不到你。所以一般直连；只有被墙的 Tracker 才需要代理（这类 Tracker 本来就连不上，走代理至少能拿到其他用户的地址）。P2P 下载流量直接连各个用户的 IP，域名规则管不到。
-- 公共 Tracker 大多是个人维护的域名，经常更换和失效。只收完整主机名（不把动态域名、主机商的反向解析域名整个收进来）；每周审计按上游列表增删。PT 站和种子站自己的 Tracker 分别在 [中文 PT 站](../pt-cn/)、[海外 PT 站](../pt-intl/)、[种子与磁力搜索站](../torrent-sites/)。
+- Tracker 按来源 IP 记录地址，一般建议直连。
+- 只收完整主机名；PT 站和种子站自己的 Tracker 在各自的规则里。
 
 ## 数据来源
 

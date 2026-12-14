@@ -35,8 +35,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 注意事项
 
-- **建议直连**：这些站点主要面向校园网和教育网 IPv6 用户，有的只对校园网开放，走代理打不开；按惯例直连使用。
-- 与 [中文 PT 站](../pt-cn/)、[海外 PT 站](../pt-intl/) 没有重复条目；如果你的配置里有更宽泛的规则（如按 `.edu.cn` 走代理），要把本规则写在前面。
+- 建议直连，部分站点只对校园网开放。
 
 ## 数据来源
 

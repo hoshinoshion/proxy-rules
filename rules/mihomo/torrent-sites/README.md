@@ -64,9 +64,8 @@ rules:
 
 ## 注意事项
 
-- 只收网站本身（网页、搜索接口、种子文件下载）。站内的 Tracker 服务器如果在独立域名上，收在 [公共 Tracker](../public-tracker/)；BT 下载的 P2P 流量直接连各个用户的 IP，域名规则管不到。
-- 这类网站经常被封、换域名，镜像和山寨站很多，只收官方域名与官方公布的备用域名；已经关闭的网站（RARBG 等）不收。
-- 动漫花园只收 `dmhy.org`、`share.dmhy.org` 等具体主机名，因为同域名下的 U2（`u2.dmhy.org`）是 PT 站，收在 [中文 PT 站](../pt-cn/)。
+- 只收网站本身；独立域名的公共 Tracker 在 [公共 Tracker](../public-tracker/)。
+- 动漫花园只收具体主机名，`u2.dmhy.org`（U2）在 [中文 PT 站](../pt-cn/)。
 
 ## 数据来源
 

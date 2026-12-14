@@ -36,9 +36,8 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 注意事项
 
-- **Tracker 也在本规则里**：除了站点域名下的 Tracker，也收了用单独域名的 Tracker（BTN 的 `landof.tv`、RED 的 `flacsfor.me`、Orpheus 的 `opsfet.ch`、TorrentLeech 的 `tleechreload.org`、IPTorrents 的几个 Tracker 主机）。
-- 汇报 Tracker 时用的是本规则所指线路的出口 IP。不少海外站对 VPN / 代理有明确规定（有的禁止用代理登录或做种、有的要求先在站内登记 IP），按各站规则选择直连或固定节点；网页打不开时可以只让浏览器走代理、BT 客户端直连。
-- 不收成人内容的 PT 站。
+- 含各站的 Tracker，包括独立域名的（如 BTN 的 `landof.tv`、RED 的 `flacsfor.me`）。
+- 不少站点对 VPN 和代理有限制，按各站规则选择直连或固定节点。
 
 ## 数据来源
 

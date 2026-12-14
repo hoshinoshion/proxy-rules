@@ -5,9 +5,8 @@
 @summary: Speedtest、Cloudflare 等国外测速
 @url: https://www.speedtest.net
 @explored: 2026-12-14
-@note: 测速时规则指向哪个节点，测出的就是哪条线路的速度；想测某个节点，临时把本规则的策略组切到那个节点即可。
-@note: **要写在 [测速（国内）](../speedtest-cn/) 之后**：本规则用关键词 `speedtest` 匹配 Ookla 分布在各地运营商的测速节点（主机名大多含 speedtest），国内的 `speedtest.cn` 等也含这个词，国内测速规则写在前面才能直连。
-@note: `fast.com` 是 Netflix 的测速网站，测速流量走 Netflix 的视频 CDN，已收在 [Netflix](../netflix/) 规则里，本规则不重复收录；Google Fiber 测速 `speed.googlefiber.net` 同理在 [Google](../google/) 规则里。
+@note: 要写在 [测速（国内）](../speedtest-cn/) 之后：本规则含关键词 `speedtest`（匹配 Ookla 各地的测速节点），也会匹配到国内的 `speedtest.cn`。
+@note: `fast.com` 在 [Netflix](../netflix/) 规则里，`speed.googlefiber.net` 在 [Google](../google/) 规则里。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-speedtest)（`category-speedtest` 中不带 `@cn` 的条目，含 `ookla-speedtest`、`openspeedtest`）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Speedtest)（`Speedtest`，含关键词 `speedtest`）
 

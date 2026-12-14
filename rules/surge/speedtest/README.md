@@ -37,9 +37,8 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 注意事项
 
-- 测速时规则指向哪个节点，测出的就是哪条线路的速度；想测某个节点，临时把本规则的策略组切到那个节点即可。
-- **要写在 [测速（国内）](../speedtest-cn/) 之后**：本规则用关键词 `speedtest` 匹配 Ookla 分布在各地运营商的测速节点（主机名大多含 speedtest），国内的 `speedtest.cn` 等也含这个词，国内测速规则写在前面才能直连。
-- `fast.com` 是 Netflix 的测速网站，测速流量走 Netflix 的视频 CDN，已收在 [Netflix](../netflix/) 规则里，本规则不重复收录；Google Fiber 测速 `speed.googlefiber.net` 同理在 [Google](../google/) 规则里。
+- 要写在 [测速（国内）](../speedtest-cn/) 之后：本规则含关键词 `speedtest`（匹配 Ookla 各地的测速节点），也会匹配到国内的 `speedtest.cn`。
+- `fast.com` 在 [Netflix](../netflix/) 规则里，`speed.googlefiber.net` 在 [Google](../google/) 规则里。
 
 ## 数据来源
 

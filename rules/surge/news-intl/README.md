@@ -36,9 +36,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 注意事项
 
-- 这些网站在国内大多被墙，需要走代理；付费订阅的媒体会按 IP 判断登录是否异常，固定用同一个节点更稳。
-- 按语言划分：中文媒体与国际媒体的中文网（`cn.nytimes.com`、`voachinese.com` 等）在 [海外中文媒体](../news-zh/)；BBC、德国之声、法广的中文版与英文版同域名，收在本规则。
-- 按 v2fly 整组收录媒体集团的域名，包括集团旗下的流媒体和其他业务（如 Fox 旗下的 Tubi、NBCUniversal 旗下的 Peacock、新闻集团旗下的 HarperCollins）。
+- 按 v2fly 整组收录媒体集团的域名，包括旗下的流媒体等业务（如 Tubi、Peacock）。
 
 ## 数据来源
 

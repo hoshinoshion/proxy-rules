@@ -5,9 +5,7 @@
 @summary: ipinfo、ping0 等国外 IP 查询与检测
 @url: https://ipinfo.io
 @explored: 2026-12-14
-@note: 查到的是本规则所指节点的出口 IP；想检查某个节点的 IP 归属和风险评分，临时把本规则的策略组切到那个节点即可。
-@note: 收录量较大（约 1600 个域名，绝大多数是各国小型 IP 查询站），整份照收 v2fly 的分类列表；规则只含域名，不影响匹配性能。
-@note: 浏览器指纹检测站（BrowserLeaks 等）同时属于隐私工具，收在本规则里，[翻墙与隐私工具](../anticensorship/) 不重复收录。
+@note: 浏览器指纹检测站（BrowserLeaks 等）也在本规则里。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-ip-geo-detect)（`category-ip-geo-detect` 中不带 `@cn` 的条目，含 `test-ipv6`）
 
 # v2fly：ipip

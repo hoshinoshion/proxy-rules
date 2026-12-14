@@ -36,8 +36,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 注意事项
 
-- Reddit 会拦截部分机房和公共代理的 IP（未登录时显示「You've been blocked by network security」），遇到时换一个节点，或固定用一个没被拦的节点。
-- Reddit 没有自有 IP 段（托管在 Fastly 与 AWS 上），只用域名规则。
+- Reddit 会拦截部分机房和代理 IP，被拦时换个节点。Reddit 没有自有 IP 段，只有域名规则。
 
 ## 数据来源
 

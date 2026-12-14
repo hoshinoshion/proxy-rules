@@ -64,9 +64,8 @@ rules:
 
 ## 注意事项
 
-- 这些网站在国内基本都被墙，需要走代理。
-- 本规则也收了各家 VPN 与代理服务商的官网（来自 v2fly `category-vpnservices`）。服务商官网通常也被墙，节点全部失效时可以用其他线路打开官网续费、更新订阅；订阅地址本身不在本规则里。
-- 托管在 GitHub Pages 上的项目文档（如 `xtls.github.io`、`metacubex.github.io`）跟随 [GitHub](../github/) 规则，本规则不重复收录；浏览器指纹与泄露检测站（BrowserLeaks 等）在 [IP 查询与检测（国外）](../ip-check/) 里。
+- 包括各家 VPN 与代理服务商的官网（v2fly `category-vpnservices`），不含订阅地址。
+- 托管在 GitHub Pages 上的项目文档在 [GitHub](../github/) 规则里。
 
 ## 数据来源
 
