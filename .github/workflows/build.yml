@@ -5,7 +5,8 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: "0 3 * * 1" # 每周一 03:00 UTC（北京时间 11:00）自动审计
+    # 错开整点：GitHub 在整点高负载时可能丢弃定时任务（2026-12-14 那次就没触发）
+    - cron: "17 3 * * 1" # 每周一 03:17 UTC（北京时间 11:17）自动审计
   workflow_dispatch:
     inputs:
       dry_run:
