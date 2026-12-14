@@ -9,6 +9,9 @@
 @note: 不少站点对 VPN 和代理有限制，按各站规则选择直连或固定节点。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-pt)（`category-pt` 中的海外站）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PrivateTracker)（`PrivateTracker` 中的海外站与独立 Tracker 域名）
+@source: [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers)（站点定义中的非中文站）
+@source: [PT-depiler](https://github.com/pt-plugins/PT-depiler)（站点定义中的非中文站，以及关站标记）
+@source: [pt-plugins/monitor](https://github.com/pt-plugins/monitor)（站点可用性监控）
 
 # v2fly：category-pt
 suffix,passthepopcorn.me
@@ -30,13 +33,10 @@ suffix,avistaz.to
 suffix,cinemaz.to
 suffix,exoticaz.to
 suffix,privatehd.to
-suffix,morethantv.me
 suffix,nebulance.io
-suffix,uhdbits.org
 suffix,superbits.org
 suffix,digitalcore.club
 suffix,jpopsuki.eu
-suffix,jptv.club
 suffix,sportscult.org
 
 # blackmatrix7 PrivateTracker 补充
@@ -46,7 +46,6 @@ suffix,animetorrents.me
 suffix,asiancinema.me
 suffix,bwtorrents.tv
 suffix,cgpeers.com
-suffix,gfxpeers.net
 suffix,cinemageddon.net
 suffix,cinematik.net
 suffix,classix-unlimited.co.uk
@@ -56,9 +55,7 @@ suffix,hd-torrents.org
 suffix,karagarga.in
 suffix,lztr.me
 suffix,ncore.cc
-suffix,sdbits.org
 suffix,torrentday.com
-suffix,torrentseeds.org
 suffix,aidoru-online.me
 
 # 独立域名的 Tracker
@@ -80,7 +77,6 @@ suffix,emparadise.rs
 suffix,empornium.sx
 suffix,empornium.is
 suffix,empornium.me
-suffix,pornbits.net
 suffix,pussytorrents.org
 # 德语站
 suffix,madsrevolution.net

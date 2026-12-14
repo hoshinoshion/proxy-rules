@@ -16,14 +16,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 3 |
-| DOMAIN-SUFFIX | 58 |
-| **合计** | **61** |
+| DOMAIN-SUFFIX | 51 |
+| **合计** | **54** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pt-intl.list](./pt-intl.list) | RULE-SET | 61 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-intl/pt-intl.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pt-intl/pt-intl.list) |
+| [pt-intl.list](./pt-intl.list) | RULE-SET | 54 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-intl/pt-intl.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pt-intl/pt-intl.list) |
 
 ## 使用
 
@@ -43,3 +43,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-pt)（`category-pt` 中的海外站）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PrivateTracker)（`PrivateTracker` 中的海外站与独立 Tracker 域名）
+- [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers)（站点定义中的非中文站）
+- [PT-depiler](https://github.com/pt-plugins/PT-depiler)（站点定义中的非中文站，以及关站标记）
+- [pt-plugins/monitor](https://github.com/pt-plugins/monitor)（站点可用性监控）

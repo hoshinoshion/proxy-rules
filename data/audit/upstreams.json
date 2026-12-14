@@ -3513,28 +3513,43 @@
     },
     "torrent-sites": {
       "mode": "category",
+      "retired": true,
       "sources": {
-        "v2fly": "piratebay+1337x+rutracker+nyaa+btdig"
+        "v2fly": "piratebay+1337x+rutracker+nyaa+btdig",
+        "prowlarr": "public",
+        "ptdepiler": "public"
       }
     },
     "pt-cn": {
       "mode": "category",
+      "retired": true,
+      "trusted": ["prowlarr", "pt-plugins"],
       "sources": {
         "v2fly": "category-pt",
-        "blackmatrix7": "PrivateTracker"
+        "blackmatrix7": "PrivateTracker",
+        "prowlarr": "private:zh",
+        "ptdepiler": "private:zh"
       }
     },
     "pt-intl": {
       "mode": "category",
+      "retired": true,
+      "trusted": ["prowlarr", "pt-plugins"],
       "sources": {
         "v2fly": "category-pt",
-        "blackmatrix7": "PrivateTracker"
+        "blackmatrix7": "PrivateTracker",
+        "prowlarr": "private:other",
+        "ptdepiler": "private:other"
       }
     },
     "pt-edu": {
       "mode": "category",
+      "retired": true,
+      "trusted": ["prowlarr", "pt-plugins"],
       "sources": {
-        "v2fly": "category-pt"
+        "v2fly": "category-pt",
+        "prowlarr": "private:edu",
+        "ptdepiler": "private:edu"
       }
     },
     "public-tracker": {

@@ -16,15 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 11 |
-| **合计** | **11** |
+| DOMAIN-SUFFIX | 9 |
+| **合计** | **9** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pt-edu.yaml](./pt-edu.yaml) | classical | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-edu/pt-edu.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-edu/pt-edu.yaml) |
-| [pt-edu_domain.txt](./pt-edu_domain.txt) | domain | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-edu/pt-edu_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-edu/pt-edu_domain.txt) |
+| [pt-edu.yaml](./pt-edu.yaml) | classical | 9 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-edu/pt-edu.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-edu/pt-edu.yaml) |
+| [pt-edu_domain.txt](./pt-edu_domain.txt) | domain | 9 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-edu/pt-edu_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-edu/pt-edu_domain.txt) |
 
 ## 使用
 
@@ -68,3 +68,6 @@ rules:
 ## 数据来源
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-pt)（`category-pt` 中的高校站点，人工挑出）
+- [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers)（站点定义中的教育网站点）
+- [PT-depiler](https://github.com/pt-plugins/PT-depiler)（站点定义中的教育网站点，以及关站标记）
+- [pt-plugins/monitor](https://github.com/pt-plugins/monitor)（站点可用性监控）

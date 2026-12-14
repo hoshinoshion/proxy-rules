@@ -1,8 +1,8 @@
 # NAME: 海外 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 58
-# TOTAL: 61
+# DOMAIN-SUFFIX: 51
+# TOTAL: 54
 routing.bgp.technology
 ssl.empirehost.me
 localhost.stackoverflow.tech
@@ -25,13 +25,10 @@ localhost.stackoverflow.tech
 +.cinemaz.to
 +.exoticaz.to
 +.privatehd.to
-+.morethantv.me
 +.nebulance.io
-+.uhdbits.org
 +.superbits.org
 +.digitalcore.club
 +.jpopsuki.eu
-+.jptv.club
 +.sportscult.org
 +.alpharatio.cc
 +.anthelion.me
@@ -39,7 +36,6 @@ localhost.stackoverflow.tech
 +.asiancinema.me
 +.bwtorrents.tv
 +.cgpeers.com
-+.gfxpeers.net
 +.cinemageddon.net
 +.cinematik.net
 +.classix-unlimited.co.uk
@@ -49,9 +45,7 @@ localhost.stackoverflow.tech
 +.karagarga.in
 +.lztr.me
 +.ncore.cc
-+.sdbits.org
 +.torrentday.com
-+.torrentseeds.org
 +.aidoru-online.me
 +.landof.tv
 +.flacsfor.me
@@ -61,6 +55,5 @@ localhost.stackoverflow.tech
 +.empornium.sx
 +.empornium.is
 +.empornium.me
-+.pornbits.net
 +.pussytorrents.org
 +.madsrevolution.net

@@ -43,3 +43,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/master/data)（`piratebay`、`1337x`、`rutracker`、`nyaa`、`btdig`，以及 `category-entertainment` 里的 `mikanani.me`）
 - 各站官网与官方公告的域名（YTS、EXT、EZTV、LimeTorrents、Knaben、ACG.RIP、萌番组），人工整理，参考 [TorrentFreak 2026 年最受欢迎种子站](https://torrentfreak.com/top-torrent-sites/)
+- [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers)（站点定义中的公开站）
+- [PT-depiler](https://github.com/pt-plugins/PT-depiler)（站点定义中的公开站，以及关站标记）
+- [pt-plugins/monitor](https://github.com/pt-plugins/monitor)（站点可用性监控）

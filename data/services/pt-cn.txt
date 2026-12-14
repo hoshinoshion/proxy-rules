@@ -1,7 +1,7 @@
 # 中文 PT 站
 @name: 中文 PT 站
 @category: 下载
-@desc: 中文私有 BT 站（PT 站）的网页与 Tracker：M-Team（馒头）、HDSky、CHDBits（彩虹岛）、OurBits、TTG、HDChina、春天、猫站、皇后、观众、海胆、朱雀、柠檬、U2、天雪、红叶、青蛙、BTSchool 等
+@desc: 中文私有 BT 站（PT 站）的网页与 Tracker：M-Team（馒头）、HDSky、CHDBits（彩虹岛）、OurBits、TTG、HDChina、春天、猫站、皇后、观众、海胆、朱雀、U2、天雪、红叶、青蛙、BTSchool 等
 @summary: M-Team、HDSky 等中文 PT
 @url: https://github.com/v2fly/domain-list-community/blob/master/data/category-pt
 @policy: DIRECT
@@ -10,13 +10,15 @@
 @note: 含各站的 Tracker，包括独立域名的（如观众的 `cinefiles.info`）。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-pt)（`category-pt` 中的中文站）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PrivateTracker)（`PrivateTracker` 中的中文站，补充 v2fly 未收录的站点）
+@source: [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers)（站点定义中的中文站）
+@source: [PT-depiler](https://github.com/pt-plugins/PT-depiler)（站点定义中的中文站，以及关站标记）
+@source: [pt-plugins/monitor](https://github.com/pt-plugins/monitor)（站点可用性监控）
 
 # v2fly：category-pt
 suffix,52dic.vip
 suffix,52pt.site
 suffix,audiences.me
 suffix,carpt.net
-suffix,ccfbits.org
 suffix,cinefiles.info
 suffix,dicmusic.com
 suffix,eastgame.org
@@ -24,29 +26,23 @@ suffix,et8.org
 suffix,greatposterwall.com
 suffix,haidan.video
 suffix,hdarea.club
-suffix,hdatmos.club
 suffix,hdcity.city
 suffix,hddolby.com
 suffix,hdfans.org
-suffix,hdmayi.com
-suffix,hdpt.xyz
 suffix,hdtime.org
 suffix,hdvideo.one
 suffix,hhan.club
 suffix,hhanclub.net
-suffix,ianon.app
 suffix,kufei.com
 suffix,kufei.org
 suffix,nicept.net
 suffix,open.cd
 suffix,piggo.me
 suffix,pt.0ff.cc
-suffix,ptchina.org
 suffix,pthome.net
 suffix,ptsbao.club
 suffix,pttime.org
 suffix,share.ilolicon.com
-suffix,sharkpt.net
 suffix,zhuque.in
 suffix,skyey2.com
 suffix,skyeysnow.com
@@ -69,9 +65,7 @@ suffix,wintersakura.net
 suffix,pandapt.net
 suffix,1ptba.com
 suffix,cyanbug.net
-suffix,lemonhd.club
 suffix,lemonhd.net
-suffix,beitai.pt
 suffix,nexushd.org
 suffix,hdchina.org
 suffix,hdcmct.org
@@ -87,18 +81,14 @@ suffix,totheglory.im
 # blackmatrix7 PrivateTracker 补充
 suffix,u2.dmhy.org
 suffix,qingwa.pro
-suffix,moecat.best
 suffix,kamept.com
 suffix,hdupt.com
-suffix,joyhd.net
 suffix,discfan.net
 suffix,hdarea.co
 suffix,hdroute.org
 suffix,13city.org
-suffix,2xfree.org
 suffix,dicmusic.club
 suffix,btschool.club
 suffix,soulvoice.club
-suffix,hd4fans.org
 # 独立域名的 Tracker
 domain,tracker.qingwapt.org

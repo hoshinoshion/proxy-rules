@@ -1,14 +1,13 @@
 # NAME: 中文 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 1
-# DOMAIN-SUFFIX: 86
-# TOTAL: 87
+# DOMAIN-SUFFIX: 73
+# TOTAL: 74
 tracker.qingwapt.org
 +.52dic.vip
 +.52pt.site
 +.audiences.me
 +.carpt.net
-+.ccfbits.org
 +.cinefiles.info
 +.dicmusic.com
 +.eastgame.org
@@ -16,29 +15,23 @@ tracker.qingwapt.org
 +.greatposterwall.com
 +.haidan.video
 +.hdarea.club
-+.hdatmos.club
 +.hdcity.city
 +.hddolby.com
 +.hdfans.org
-+.hdmayi.com
-+.hdpt.xyz
 +.hdtime.org
 +.hdvideo.one
 +.hhan.club
 +.hhanclub.net
-+.ianon.app
 +.kufei.com
 +.kufei.org
 +.nicept.net
 +.open.cd
 +.piggo.me
 +.pt.0ff.cc
-+.ptchina.org
 +.pthome.net
 +.ptsbao.club
 +.pttime.org
 +.share.ilolicon.com
-+.sharkpt.net
 +.zhuque.in
 +.skyey2.com
 +.skyeysnow.com
@@ -61,9 +54,7 @@ tracker.qingwapt.org
 +.pandapt.net
 +.1ptba.com
 +.cyanbug.net
-+.lemonhd.club
 +.lemonhd.net
-+.beitai.pt
 +.nexushd.org
 +.hdchina.org
 +.hdcmct.org
@@ -77,16 +68,12 @@ tracker.qingwapt.org
 +.totheglory.im
 +.u2.dmhy.org
 +.qingwa.pro
-+.moecat.best
 +.kamept.com
 +.hdupt.com
-+.joyhd.net
 +.discfan.net
 +.hdarea.co
 +.hdroute.org
 +.13city.org
-+.2xfree.org
 +.dicmusic.club
 +.btschool.club
 +.soulvoice.club
-+.hd4fans.org

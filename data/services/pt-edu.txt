@@ -8,14 +8,15 @@
 @explored: 2026-12-14
 @note: 建议直连，部分站点只对校园网开放。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-pt)（`category-pt` 中的高校站点，人工挑出）
+@source: [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers)（站点定义中的教育网站点）
+@source: [PT-depiler](https://github.com/pt-plugins/PT-depiler)（站点定义中的教育网站点，以及关站标记）
+@source: [pt-plugins/monitor](https://github.com/pt-plugins/monitor)（站点可用性监控）
 
 suffix,bt.byr.cn
 suffix,byr.pt
 suffix,tju.pt
 suffix,tjupt.org
 suffix,hudbt.hust.edu.cn
-suffix,neu6.edu.cn
-suffix,pt.nwsuaf6.edu.cn
 suffix,pt.sjtu.edu.cn
 suffix,pt.xauat.edu.cn
 suffix,nanyangpt.com

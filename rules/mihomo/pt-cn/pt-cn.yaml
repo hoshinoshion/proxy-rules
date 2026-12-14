@@ -1,15 +1,14 @@
 # NAME: 中文 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 1
-# DOMAIN-SUFFIX: 86
-# TOTAL: 87
+# DOMAIN-SUFFIX: 73
+# TOTAL: 74
 payload:
   - DOMAIN,tracker.qingwapt.org
   - DOMAIN-SUFFIX,52dic.vip
   - DOMAIN-SUFFIX,52pt.site
   - DOMAIN-SUFFIX,audiences.me
   - DOMAIN-SUFFIX,carpt.net
-  - DOMAIN-SUFFIX,ccfbits.org
   - DOMAIN-SUFFIX,cinefiles.info
   - DOMAIN-SUFFIX,dicmusic.com
   - DOMAIN-SUFFIX,eastgame.org
@@ -17,29 +16,23 @@ payload:
   - DOMAIN-SUFFIX,greatposterwall.com
   - DOMAIN-SUFFIX,haidan.video
   - DOMAIN-SUFFIX,hdarea.club
-  - DOMAIN-SUFFIX,hdatmos.club
   - DOMAIN-SUFFIX,hdcity.city
   - DOMAIN-SUFFIX,hddolby.com
   - DOMAIN-SUFFIX,hdfans.org
-  - DOMAIN-SUFFIX,hdmayi.com
-  - DOMAIN-SUFFIX,hdpt.xyz
   - DOMAIN-SUFFIX,hdtime.org
   - DOMAIN-SUFFIX,hdvideo.one
   - DOMAIN-SUFFIX,hhan.club
   - DOMAIN-SUFFIX,hhanclub.net
-  - DOMAIN-SUFFIX,ianon.app
   - DOMAIN-SUFFIX,kufei.com
   - DOMAIN-SUFFIX,kufei.org
   - DOMAIN-SUFFIX,nicept.net
   - DOMAIN-SUFFIX,open.cd
   - DOMAIN-SUFFIX,piggo.me
   - DOMAIN-SUFFIX,pt.0ff.cc
-  - DOMAIN-SUFFIX,ptchina.org
   - DOMAIN-SUFFIX,pthome.net
   - DOMAIN-SUFFIX,ptsbao.club
   - DOMAIN-SUFFIX,pttime.org
   - DOMAIN-SUFFIX,share.ilolicon.com
-  - DOMAIN-SUFFIX,sharkpt.net
   - DOMAIN-SUFFIX,zhuque.in
   - DOMAIN-SUFFIX,skyey2.com
   - DOMAIN-SUFFIX,skyeysnow.com
@@ -62,9 +55,7 @@ payload:
   - DOMAIN-SUFFIX,pandapt.net
   - DOMAIN-SUFFIX,1ptba.com
   - DOMAIN-SUFFIX,cyanbug.net
-  - DOMAIN-SUFFIX,lemonhd.club
   - DOMAIN-SUFFIX,lemonhd.net
-  - DOMAIN-SUFFIX,beitai.pt
   - DOMAIN-SUFFIX,nexushd.org
   - DOMAIN-SUFFIX,hdchina.org
   - DOMAIN-SUFFIX,hdcmct.org
@@ -78,16 +69,12 @@ payload:
   - DOMAIN-SUFFIX,totheglory.im
   - DOMAIN-SUFFIX,u2.dmhy.org
   - DOMAIN-SUFFIX,qingwa.pro
-  - DOMAIN-SUFFIX,moecat.best
   - DOMAIN-SUFFIX,kamept.com
   - DOMAIN-SUFFIX,hdupt.com
-  - DOMAIN-SUFFIX,joyhd.net
   - DOMAIN-SUFFIX,discfan.net
   - DOMAIN-SUFFIX,hdarea.co
   - DOMAIN-SUFFIX,hdroute.org
   - DOMAIN-SUFFIX,13city.org
-  - DOMAIN-SUFFIX,2xfree.org
   - DOMAIN-SUFFIX,dicmusic.club
   - DOMAIN-SUFFIX,btschool.club
   - DOMAIN-SUFFIX,soulvoice.club
-  - DOMAIN-SUFFIX,hd4fans.org
