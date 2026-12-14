@@ -4,10 +4,9 @@
 @desc: 海外邮箱的客户端收发服务器（SMTP / IMAP / POP）：Gmail、Outlook / Microsoft 365、iCloud 邮件、Yahoo（含日本）、AOL、Yandex、Zoho、GMX、WEB.DE、mail.com、Mail.ru，以及只做邮件的 Proton Mail、Tuta、Fastmail 全站
 @summary: Gmail、Outlook 等邮箱的客户端收发
 @url: https://support.google.com/mail/answer/7126229
-@policy: 自建
 @explored: 2026-12-14
-@note: **为什么单独做**：机场几乎都在使用条款里禁止发邮件，常见做法是直接封掉 SMTP 端口（25、465、587），用 Outlook、Apple 邮件、Thunderbird 等客户端通过机场节点发信会失败；IMAP 收信也偶有被限。用自建代理收发即可（多数 VPS 商家只封 25 端口，客户端用的 465 / 587 一般没问题）。示例里的策略组 `自建` 换成你自己指向自建服务器的策略组。
-@note: **要写在 [Google](../google/)、[Microsoft 365](../microsoft-365/)、[iCloud](../icloud/) 规则之前**：`smtp.gmail.com`、`outlook.office365.com`、`smtp.mail.me.com` 等分别在这些规则的 `gmail.com`、`office365.com`、`me.com` 下面。注意 `outlook.office365.com` 同时也是 Outlook 网页版和 Exchange 的入口，会随本规则一起走自建。
+@note: 用途：让邮件客户端（Outlook、Apple 邮件、Thunderbird 等）的收发单独指定线路。有的代理服务禁止发邮件、封了 SMTP 端口（25、465、587），客户端发信失败时把本规则指向别的线路即可。
+@note: **要写在 [Google](../google/)、[Microsoft 365](../microsoft-365/)、[iCloud](../icloud/) 规则之前**：`smtp.gmail.com`、`outlook.office365.com`、`smtp.mail.me.com` 等分别在这些规则的 `gmail.com`、`office365.com`、`me.com` 下面。注意 `outlook.office365.com` 同时也是 Outlook 网页版和 Exchange 的入口，会随本规则走同一条线路。
 @note: 网页版邮箱（Gmail、Outlook 网页版、iCloud 网页版）跟随各自服务的规则，本规则只收客户端用的收发服务器；Proton Mail、Tuta、Fastmail 是纯邮件服务，整站收录（Proton 的 `proton.me` 也包括 Proton VPN、Drive、Pass）。
 @note: 国内邮箱（QQ 邮箱、网易邮箱等）应该直连，不收。
 @source: 各邮箱官方的客户端设置说明：[Gmail](https://support.google.com/mail/answer/7126229)、[Outlook.com](https://support.microsoft.com/office/pop-imap-and-smtp-settings-for-outlook-com-d088b986-291d-42b8-9564-9c414e2aa040)、[iCloud 邮件](https://support.apple.com/102525)、[Fastmail](https://www.fastmail.help/hc/en-us/articles/1500000278342)

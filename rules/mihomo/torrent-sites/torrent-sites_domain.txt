@@ -1,0 +1,44 @@
+# NAME: 种子与磁力搜索站
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 3
+# DOMAIN-SUFFIX: 36
+# TOTAL: 39
+dmhy.org
+www.dmhy.org
+share.dmhy.org
++.thepiratebay.org
++.apibay.org
++.torrindex.net
++.pirates-forum.org
++.1337x.to
++.1337x.st
++.1337x.is
++.1337x.gd
++.1337x.tw
++.x1337x.ws
++.x1337x.eu
++.x1337x.se
++.1337xx.to
++.1337xto.to
++.rutracker.org
++.rutracker.net
++.rutracker.nl
++.rutracker.cc
++.rutracker.cr
++.rutracker.me
++.rutracker.wiki
++.rutrk.org
++.maintracker.org
++.nyaa.si
++.nyaa.net
++.mikanani.me
++.acg.rip
++.bangumi.moe
++.yts.mx
++.eztvx.to
++.torrentgalaxy.to
++.limetorrents.lol
++.knaben.org
++.knaben.eu
++.btdig.com
++.bitsearch.to

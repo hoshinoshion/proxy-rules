@@ -4,16 +4,14 @@
 @desc: 国外测速网站与测速服务器：Ookla Speedtest（含各地测速节点）、Cloudflare 测速、nPerf、LibreSpeed、M-Lab、Hetzner 等主机商测速点，以及各国运营商、监管机构的测速网站
 @summary: Speedtest、Cloudflare 等国外测速
 @url: https://www.speedtest.net
-@policy: 自建
 @explored: 2026-12-14
-@note: **为什么单独做**：不少机场会屏蔽测速网站。常见的 V2bX 节点安装脚本（InazumaV 版）默认按正则屏蔽域名里含 `speedtest`、`fast` 的网站；测速流量大，也有机场在使用条款里禁止。用自建代理测速可以测出自建线路的真实速度。示例里的策略组 `自建` 换成你自己指向自建服务器的策略组。
+@note: 测速时规则指向哪个节点，测出的就是哪条线路的速度；想测某个节点，临时把本规则的策略组切到那个节点即可。
 @note: **要写在 [测速（国内）](../speedtest-cn/) 之后**：本规则用关键词 `speedtest` 匹配 Ookla 分布在各地运营商的测速节点（主机名大多含 speedtest），国内的 `speedtest.cn` 等也含这个词，国内测速规则写在前面才能直连。
 @note: `fast.com` 是 Netflix 的测速网站，测速流量走 Netflix 的视频 CDN，已收在 [Netflix](../netflix/) 规则里，本规则不重复收录；Google Fiber 测速 `speed.googlefiber.net` 同理在 [Google](../google/) 规则里。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-speedtest)（`category-speedtest` 中不带 `@cn` 的条目，含 `ookla-speedtest`、`openspeedtest`）
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Speedtest)（`Speedtest`，含关键词 `speedtest`）
-@source: 机场屏蔽依据：[V2bX-script（InazumaV）](https://github.com/InazumaV/V2bX-script/blob/master/initconfig.sh) 与 [V2bX-script（wyx2685）](https://github.com/wyx2685/V2bX-script/blob/master/initconfig.sh) 生成的默认路由屏蔽规则；[DuyaoSS：部分机场的 TOS 或审计规则](https://www.duyaoss.com/archives/2706/)
 
-# 关键词：Ookla 各地运营商的测速节点（如 speedtest.xxx.net:8080），与机场的屏蔽正则一致
+# 关键词：Ookla 分布在各地运营商的测速节点（主机名大多含 speedtest，如 speedtest.xxx.net:8080）
 keyword,speedtest
 
 # v2fly：ookla-speedtest

@@ -9,7 +9,6 @@
 | 分类 | 其他 |
 | 官网 | https://www.wikipedia.org |
 | 探索时间 | 2026-12-14 |
-| 建议策略 | `自建` |
 | ASN | AS14907 |
 | 源文件 | [`data/services/wikipedia.txt`](../../../data/services/wikipedia.txt) |
 
@@ -45,7 +44,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,wikipedia,自建
+  - RULE-SET,wikipedia,Wikipedia
 ```
 
 追求匹配性能时，可改用分开的 domain + ipcidr 规则集：
@@ -68,14 +67,15 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,wikipedia-domain,自建
-  - RULE-SET,wikipedia-ipcidr,自建,no-resolve
+  - RULE-SET,wikipedia-domain,Wikipedia
+  - RULE-SET,wikipedia-ipcidr,Wikipedia,no-resolve
 ```
 
+- 示例里的 `Wikipedia` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
-- **为什么单独做**：维基媒体的[禁止开放代理政策](https://meta.wikimedia.org/wiki/No_open_proxies)会长期封禁公共代理、VPN 和机房 IP 的编辑权限，机场节点的 IP 大多已被封，登录后也无法编辑；固定用自建代理（并按需申请 IP 封禁豁免）更稳。只浏览不编辑的话哪个节点都行。示例里的策略组 `自建` 换成你自己指向自建服务器的策略组。
+- 只浏览不受节点影响；**编辑**时注意，维基媒体的[禁止开放代理政策](https://meta.wikimedia.org/wiki/No_open_proxies)会封禁公共代理、VPN 和机房 IP 的编辑权限，常用的代理节点很可能已被封，需要固定一个没被封的节点，或申请 IP 封禁豁免。
 - IP 规则 = 维基媒体基金会的 ASN（AS14907），维基媒体所有项目都在自有网络上，ASN 前缀每周自动刷新。
 
 ## 数据来源

@@ -9,7 +9,6 @@
 | 分类 | 金融 |
 | 官网 | https://www.binance.com |
 | 探索时间 | 2026-12-14 |
-| 建议策略 | `自建` |
 | 源文件 | [`data/services/crypto.txt`](../../../data/services/crypto.txt) |
 
 ## 规则统计
@@ -42,7 +41,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,crypto,自建
+  - RULE-SET,crypto,加密货币交易所和钱包
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -58,13 +57,14 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,crypto-domain,自建
+  - RULE-SET,crypto-domain,加密货币交易所和钱包
 ```
 
+- 示例里的 `加密货币交易所和钱包` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
-- **为什么单独做**：交易所会按登录 IP 做风控和地区判断，机场的共享 IP 容易被判为高风险、触发验证或冻结；部分机场的使用条款也禁止访问交易所。**建议固定用同一个自建节点**，并确认节点所在地区在交易所的服务范围内（如币安不服务美国、OKX 不服务美国等地区）。示例里的策略组 `自建` 换成你自己指向自建服务器的策略组。
+- 交易所会按登录 IP 做风控和地区判断，**建议固定指向同一个节点**，并确认节点所在地区在交易所的服务范围内（如币安、OKX 不服务美国）；频繁换 IP 容易触发验证或冻结。
 - 只收交易和钱包要用到的域名；不收行情与数据网站（CoinGecko、CoinMarketCap 等）、新闻、区块浏览器、各公链基金会官网和借贷协议，这些不涉及账号风控。
 - 交易所 App 会访问几十个备用域名（如币安的 `binancezh.*`、Bybit 的 `byapis.com` 等），按 v2fly 整组收录；也收了少数挂在第三方服务下、但只属于该交易所的主机（如 Bybit 在 Zendesk 的帮助中心）。
 

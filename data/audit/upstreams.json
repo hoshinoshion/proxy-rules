@@ -3510,6 +3510,56 @@
           "family": "official-web"
         }
       ]
+    },
+    "torrent-sites": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "piratebay+1337x+rutracker+nyaa+btdig"
+      }
+    },
+    "pt-cn": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "category-pt",
+        "blackmatrix7": "PrivateTracker"
+      }
+    },
+    "pt-intl": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "category-pt",
+        "blackmatrix7": "PrivateTracker"
+      }
+    },
+    "pt-edu": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "category-pt"
+      }
+    },
+    "public-tracker": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "category-public-tracker"
+      },
+      "extra": [
+        {
+          "title": "ngosang/trackerslist",
+          "page": "https://github.com/ngosang/trackerslist",
+          "url": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt",
+          "format": "text",
+          "match": "\\.[a-z]{2,}$",
+          "family": "trackerslist"
+        },
+        {
+          "title": "XIU2/TrackersListCollection",
+          "page": "https://github.com/XIU2/TrackersListCollection",
+          "url": "https://raw.githubusercontent.com/XIU2/TrackersListCollection/master/all.txt",
+          "format": "text",
+          "match": "\\.[a-z]{2,}$",
+          "family": "trackerslist"
+        }
+      ]
     }
   }
 }

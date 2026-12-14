@@ -4,9 +4,8 @@
 @desc: 加密货币交易所（币安、OKX、Bybit、Coinbase、Kraken、Gate、HTX、KuCoin、Bitget、MEXC 等）、去中心化交易所（Uniswap、PancakeSwap、Hyperliquid、dYdX 等）、OpenSea、Polymarket、钱包（MetaMask、Trust Wallet、Phantom、OKX / Bitget 钱包、imToken、TokenPocket、Ledger、Trezor、OneKey、SafePal 等）、钱包连接与节点服务（WalletConnect / Reown、Infura 等），以及 RedotPay 等加密货币卡
 @summary: 币安、OKX 等交易所与常用钱包
 @url: https://www.binance.com
-@policy: 自建
 @explored: 2026-12-14
-@note: **为什么单独做**：交易所会按登录 IP 做风控和地区判断，机场的共享 IP 容易被判为高风险、触发验证或冻结；部分机场的使用条款也禁止访问交易所。**建议固定用同一个自建节点**，并确认节点所在地区在交易所的服务范围内（如币安不服务美国、OKX 不服务美国等地区）。示例里的策略组 `自建` 换成你自己指向自建服务器的策略组。
+@note: 交易所会按登录 IP 做风控和地区判断，**建议固定指向同一个节点**，并确认节点所在地区在交易所的服务范围内（如币安、OKX 不服务美国）；频繁换 IP 容易触发验证或冻结。
 @note: 只收交易和钱包要用到的域名；不收行情与数据网站（CoinGecko、CoinMarketCap 等）、新闻、区块浏览器、各公链基金会官网和借贷协议，这些不涉及账号风控。
 @note: 交易所 App 会访问几十个备用域名（如币安的 `binancezh.*`、Bybit 的 `byapis.com` 等），按 v2fly 整组收录；也收了少数挂在第三方服务下、但只属于该交易所的主机（如 Bybit 在 Zendesk 的帮助中心）。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-cryptocurrency)（`category-cryptocurrency`，人工去掉行情、新闻、浏览器与基金会网站）

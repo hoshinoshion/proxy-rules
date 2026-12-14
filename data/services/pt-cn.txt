@@ -1,0 +1,114 @@
+# 中文 PT 站
+@name: 中文 PT 站
+@category: 下载
+@desc: 中文私有 BT 站（PT 站）的网页与 Tracker：M-Team（馒头）、HDSky、CHDBits（彩虹岛）、OurBits、TTG、HDChina、春天、猫站、皇后、观众、海胆、朱雀、柠檬、U2、天雪、红叶、青蛙、学校等
+@summary: M-Team、HDSky 等中文 PT，直连
+@url: https://github.com/v2fly/domain-list-community/blob/master/data/category-pt
+@policy: DIRECT
+@explored: 2026-12-14
+@note: **建议直连**：按 PT 圈惯例，中文 PT 站即使服务器在海外，也是直连使用：Tracker 按汇报请求的来源 IP 记录你的地址，走代理时记下的是代理 IP，其他用户连不进来（显示「不可连接」），而且多数站点规定只能用自己的 IP 汇报、禁止通过代理做种，违者可能封号。
+@note: **Tracker 也在本规则里**：大多数站点的 Tracker 在本站域名下（如 `tracker.m-team.cc`），少数站点的 Tracker 用单独的域名（如观众的 `cinefiles.info`），一并收录。
+@note: U2（`u2.dmhy.org`）挂在动漫花园的域名下，[种子与磁力搜索站](../torrent-sites/) 只收动漫花园的具体主机名，不会把 U2 带走；教育网 PT 站单独收在 [教育网 PT 站](../pt-edu/)，海外站在 [海外 PT 站](../pt-intl/)。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-pt)（`category-pt` 中的中文站）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PrivateTracker)（`PrivateTracker` 中的中文站，补充 v2fly 未收录的站点）
+
+# v2fly：category-pt
+suffix,52dic.vip
+suffix,52pt.site
+suffix,audiences.me
+suffix,carpt.net
+suffix,ccfbits.org
+suffix,cinefiles.info
+suffix,dicmusic.com
+suffix,eastgame.org
+suffix,et8.org
+suffix,greatposterwall.com
+suffix,haidan.video
+suffix,hdarea.club
+suffix,hdatmos.club
+suffix,hdcity.city
+suffix,hddolby.com
+suffix,hdfans.org
+suffix,hdmayi.com
+suffix,hdpt.xyz
+suffix,hdtime.org
+suffix,hdvideo.one
+suffix,hhan.club
+suffix,hhanclub.top
+suffix,hhanclub.net
+suffix,ianon.app
+suffix,kufei.com
+suffix,kufei.org
+suffix,leaves.red
+suffix,nicept.net
+suffix,open.cd
+suffix,piggo.me
+suffix,pt.0ff.cc
+suffix,ptchina.org
+suffix,pthome.net
+suffix,ptsbao.club
+suffix,pttime.org
+suffix,pttime.top
+suffix,rousi.zip
+suffix,share.ilolicon.com
+suffix,sharkpt.net
+suffix,zhuque.in
+suffix,skyey2.com
+suffix,skyeysnow.com
+suffix,m-team.cc
+suffix,m-team.io
+suffix,mt.cc
+suffix,dmhy.best
+suffix,chdbits.co
+suffix,chdbits.xyz
+suffix,chddiy.xyz
+suffix,ptchdbits.co
+suffix,rainbowisland.co
+suffix,hdkyl.in
+suffix,hdkylin.top
+suffix,hdkylin.work
+suffix,pt.upxin.net
+suffix,ubits.club
+suffix,ultrahd.net
+suffix,ptcafe.club
+suffix,zmpt.cc
+suffix,wintersakura.net
+suffix,pandapt.net
+suffix,1ptba.com
+suffix,icc2022.com
+suffix,cyanbug.net
+suffix,ilovelemonhd.me
+suffix,lemonhd.club
+suffix,lemonhd.net
+suffix,lemonhd.org
+suffix,beitai.pt
+suffix,nexushd.org
+suffix,hdchina.org
+suffix,hdcmct.org
+suffix,hdhome.org
+suffix,hdsky.me
+suffix,hdzone.me
+suffix,hitpt.com
+suffix,keepfrds.com
+suffix,ourbits.club
+suffix,pterclub.com
+suffix,pterclub.net
+suffix,springsunday.net
+suffix,totheglory.im
+
+# blackmatrix7 PrivateTracker 补充
+suffix,u2.dmhy.org
+suffix,qingwa.pro
+suffix,moecat.best
+suffix,kamept.com
+suffix,hdupt.com
+suffix,joyhd.net
+suffix,discfan.net
+suffix,hdarea.co
+suffix,dicmusic.club
+suffix,hitpt.org
+suffix,btschool.club
+suffix,soulvoice.club
+suffix,hd4fans.org
+# 独立域名的 Tracker
+domain,tracker.qingwapt.org

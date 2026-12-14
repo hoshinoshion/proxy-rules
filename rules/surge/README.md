@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。
 
-共 87 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 92 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -99,6 +99,16 @@
 | [群晖 Synology](./synology/) | 群晖国际站、账户、套件更新、QuickConnect | 5 | 2026-12-11 | [synology.list](./synology/synology.list) |
 | [群晖 中国](./synology-cn/) | 群晖中国站、账户与 QuickConnect 中国区 | 2 | 2026-12-11 | [synology-cn.list](./synology-cn/synology-cn.list) |
 
+## 下载
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [中文 PT 站](./pt-cn/) | M-Team、HDSky 等中文 PT，直连 | 96 | 2026-12-14 | [pt-cn.list](./pt-cn/pt-cn.list) |
+| [公共 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 312 | 2026-12-14 | [public-tracker.list](./public-tracker/public-tracker.list) |
+| [教育网 PT 站](./pt-edu/) | 北邮人、TJUPT 等教育网 PT，建议直连 | 12 | 2026-12-14 | [pt-edu.list](./pt-edu/pt-edu.list) |
+| [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 55 | 2026-12-14 | [pt-intl.list](./pt-intl/pt-intl.list) |
+| [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 39 | 2026-12-14 | [torrent-sites.list](./torrent-sites/torrent-sites.list) |
+
 ## 新闻
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
@@ -120,7 +130,7 @@
 | [IP 查询与检测（国外）](./ip-check/) | ipinfo、ping0 等国外 IP 查询与检测 | 1632 | 2026-12-14 | [ip-check.list](./ip-check/ip-check.list) |
 | [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 21 | 2026-12-14 | [speedtest-cn.list](./speedtest-cn/speedtest-cn.list) |
 | [测速（国外）](./speedtest/) | Speedtest、Cloudflare 等国外测速 | 307 | 2026-12-14 | [speedtest.list](./speedtest/speedtest.list) |
-| [翻墙与隐私工具](./anticensorship/) | Tor、各类代理客户端与 VPN / 机场官网 | 168 | 2026-12-14 | [anticensorship.list](./anticensorship/anticensorship.list) |
+| [翻墙与隐私工具](./anticensorship/) | Tor、各类代理客户端与 VPN 服务商官网 | 168 | 2026-12-14 | [anticensorship.list](./anticensorship/anticensorship.list) |
 
 ## 其他
 

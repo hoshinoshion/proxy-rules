@@ -9,7 +9,6 @@ Reddit 网页版与 App：主站、图片与视频（redd.it）、静态资源�
 | 分类 | 社交 |
 | 官网 | https://www.reddit.com |
 | 探索时间 | 2026-12-14 |
-| 建议策略 | `自建` |
 | 源文件 | [`data/services/reddit.txt`](../../../data/services/reddit.txt) |
 
 ## 规则统计
@@ -42,7 +41,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,reddit,自建
+  - RULE-SET,reddit,Reddit
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -58,13 +57,14 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,reddit-domain,自建
+  - RULE-SET,reddit-domain,Reddit
 ```
 
+- 示例里的 `Reddit` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
-- **为什么单独做**：Reddit 会拦截大量机房和公共代理 IP（未登录时常见「You've been blocked by network security」），机场节点经常打不开或要求登录；用自建代理的干净 IP 访问更稳定。示例里的策略组 `自建` 换成你自己指向自建服务器的策略组。
+- Reddit 会拦截部分机房和公共代理的 IP（未登录时显示「You've been blocked by network security」），遇到时换一个节点，或固定用一个没被拦的节点。
 - Reddit 没有自有 IP 段（托管在 Fastly 与 AWS 上），只用域名规则。
 
 ## 数据来源

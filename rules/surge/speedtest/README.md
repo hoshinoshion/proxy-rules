@@ -9,7 +9,6 @@
 | 分类 | 网络工具 |
 | 官网 | https://www.speedtest.net |
 | 探索时间 | 2026-12-14 |
-| 建议策略 | `自建` |
 | 源文件 | [`data/services/speedtest.txt`](../../../data/services/speedtest.txt) |
 
 ## 规则统计
@@ -31,13 +30,14 @@
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/speedtest/speedtest.list,自建
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/speedtest/speedtest.list,测速（国外）
 ```
 
+- 示例里的 `测速（国外）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
-- **为什么单独做**：不少机场会屏蔽测速网站。常见的 V2bX 节点安装脚本（InazumaV 版）默认按正则屏蔽域名里含 `speedtest`、`fast` 的网站；测速流量大，也有机场在使用条款里禁止。用自建代理测速可以测出自建线路的真实速度。示例里的策略组 `自建` 换成你自己指向自建服务器的策略组。
+- 测速时规则指向哪个节点，测出的就是哪条线路的速度；想测某个节点，临时把本规则的策略组切到那个节点即可。
 - **要写在 [测速（国内）](../speedtest-cn/) 之后**：本规则用关键词 `speedtest` 匹配 Ookla 分布在各地运营商的测速节点（主机名大多含 speedtest），国内的 `speedtest.cn` 等也含这个词，国内测速规则写在前面才能直连。
 - `fast.com` 是 Netflix 的测速网站，测速流量走 Netflix 的视频 CDN，已收在 [Netflix](../netflix/) 规则里，本规则不重复收录；Google Fiber 测速 `speed.googlefiber.net` 同理在 [Google](../google/) 规则里。
 
@@ -45,4 +45,3 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-speedtest)（`category-speedtest` 中不带 `@cn` 的条目，含 `ookla-speedtest`、`openspeedtest`）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Speedtest)（`Speedtest`，含关键词 `speedtest`）
-- 机场屏蔽依据：[V2bX-script（InazumaV）](https://github.com/InazumaV/V2bX-script/blob/master/initconfig.sh) 与 [V2bX-script（wyx2685）](https://github.com/wyx2685/V2bX-script/blob/master/initconfig.sh) 生成的默认路由屏蔽规则；[DuyaoSS：部分机场的 TOS 或审计规则](https://www.duyaoss.com/archives/2706/)
