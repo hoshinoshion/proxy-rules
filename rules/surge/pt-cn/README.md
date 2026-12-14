@@ -16,15 +16,14 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 1 |
-| DOMAIN-SUFFIX | 73 |
-| **合计** | **74** |
+| DOMAIN-SUFFIX | 157 |
+| **合计** | **157** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pt-cn.list](./pt-cn.list) | RULE-SET | 74 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-cn/pt-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pt-cn/pt-cn.list) |
+| [pt-cn.list](./pt-cn.list) | RULE-SET | 157 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-cn/pt-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pt-cn/pt-cn.list) |
 
 ## 使用
 

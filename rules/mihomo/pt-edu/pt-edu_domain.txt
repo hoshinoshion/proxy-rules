@@ -1,7 +1,7 @@
 # NAME: 教育网 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 9
-# TOTAL: 9
+# DOMAIN-SUFFIX: 10
+# TOTAL: 10
 +.bt.byr.cn
 +.byr.pt
 +.tju.pt
@@ -11,3 +11,4 @@
 +.pt.xauat.edu.cn
 +.nanyangpt.com
 +.bitpt.cn
++.pt.zhixing.bjtu.edu.cn

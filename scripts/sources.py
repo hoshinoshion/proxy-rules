@@ -447,6 +447,8 @@ def prowlarr_sites() -> list[PTSite]:
 
 
 _ptd: list[PTSite] | None = None
+# PT-depiler 定义里写了 +0800 时区或用 NexusPHP、但不是中文站的（2026-12 人工核对）
+PTD_NOT_ZH = {"ceskeforum", "gtnet", "gtru", "hqmusic", "latteam", "lpbits", "trancetraffic"}
 
 
 def ptdepiler_sites() -> list[PTSite]:
@@ -471,17 +473,30 @@ def ptdepiler_sites() -> list[PTSite]:
             name = re.search(r'^\s*name:\s*"([^"]+)"', text, re.M)
             zh = (tz and tz.group(1) == "+0800") or (not tz and schema and schema.group(1) == "NexusPHP") \
                 or bool(name and re.search(r"[\u3400-\u9fff]", name.group(1)))
-            _ptd.append(PTSite(Path(p).stem, typ.group(1), _pt_lang(urls, bool(zh)), urls, arr("legacyUrls"),
+            sid = Path(p).stem
+            if sid in PTD_NOT_ZH:
+                zh = False
+            _ptd.append(PTSite(sid, typ.group(1), _pt_lang(urls, bool(zh)), urls, arr("legacyUrls"),
                                bool(re.search(r"^\s*isDead:\s*true", text, re.M))))
+        # Prowlarr 有同一站点（域名相同）时以它的 language 为准
+        try:
+            lang = {h: s.lang for s in prowlarr_sites() for h in s.urls}
+        except Exception:  # Prowlarr 获取失败时只用上面的判断
+            lang = {}
+        for s in _ptd:
+            known = [lang[h] for h in s.urls if h in lang]
+            if known and s.lang != "edu":
+                s.lang = known[0]
     return _ptd
 
 
 def _load_pt(sites: list[PTSite], spec: str) -> RuleSet:
-    """`private:zh` 中文私有站（含半私有，不含教育网）、`private:other` 其他语言私有站、`private:edu` 教育网站、`public` 公开站。
+    """`private:zh` 中文私有站（不含教育网）、`private:other` 其他语言私有站、`private:edu` 教育网站、`public` 公开站（含半私有）。
 
     只取现用域名（去掉 www.，按后缀处理），已关站的不取。"""
     kind, _, lang = spec.partition(":")
-    types = {"private", "semi-private"} if kind == "private" else {kind}
+    # 半私有（semi-private，开放注册的论坛式 BT 站，如 Kinozal、漫猫）按惯例与 RuTracker 一样算公开站
+    types = {"private"} if kind == "private" else {"public", "semi-private"}
     rs = RuleSet()
     for s in sites:
         if s.dead or s.type not in types or (lang and s.lang != lang):

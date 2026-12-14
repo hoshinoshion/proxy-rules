@@ -921,6 +921,8 @@ def main() -> int:
             claimed.update(h for _, h, _ in take)
             f.add += take
             f.weak = [w for w in f.weak if w not in take]
+            sfx = {h for k, h, _ in f.add if k == "suffix"}
+            f.add = [a for a in f.add if not any(a[1].endswith("." + x) for x in sfx)]  # 去掉被上级后缀覆盖的
         print(f"{sid}: +{len(f.add)} 单来源 {len(f.weak)} 错误 {len(f.errors)}", file=sys.stderr)
         for e in f.errors:  # 日志里也列出来，dry_run 时不用翻运行摘要
             print(f"  ! {e}", file=sys.stderr)

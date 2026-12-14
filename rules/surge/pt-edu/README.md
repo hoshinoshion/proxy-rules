@@ -2,7 +2,7 @@
 
 # 教育网 PT 站
 
-高校教育网内的 PT 站：北邮人 BT、TJUPT（北洋园）、华科 HUDBT、六维空间（东北大学）、葡萄（上海交大）、南洋 PT（西安交大）、BitPT（北京理工）等
+高校教育网内的 PT 站：北邮人 BT、TJUPT（北洋园）、华科 HUDBT、葡萄（上海交大）、南洋 PT（西安交大）、BitPT（北京理工）等
 
 | 项目 | 内容 |
 | --- | --- |
@@ -16,14 +16,14 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 9 |
-| **合计** | **9** |
+| DOMAIN-SUFFIX | 10 |
+| **合计** | **10** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pt-edu.list](./pt-edu.list) | RULE-SET | 9 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-edu/pt-edu.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pt-edu/pt-edu.list) |
+| [pt-edu.list](./pt-edu.list) | RULE-SET | 10 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-edu/pt-edu.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pt-edu/pt-edu.list) |
 
 ## 使用
 
