@@ -1,0 +1,401 @@
+# 国际中文媒体
+@name: 国际中文媒体
+@category: 新闻
+@desc: 海外与港澳台的中文新闻媒体和论坛：香港（明报、星岛、香港01、东网、RTHK、TVB、端传媒等）、台湾（中央社、联合报、中时、自由时报、ETtoday、报导者等）、新加坡联合早报、马来西亚星洲，以及美国之音中文、自由亚洲电台、中国数字时代、多维、明镜、博讯、大纪元 / 新唐人 / 希望之声、品葱等
+@summary: 港澳台与海外中文媒体
+@url: https://www.zaobao.com.sg
+@explored: 2026-12-14
+@note: 按语言划分：中文网站在本规则，其他语言在 [国际外文媒体](../news-intl/)。BBC、德国之声、法广的中文版与外文版同域名，收在国际外文媒体；纽约时报中文网、华尔街日报中文网、美国之音中文有单独域名，收在本规则。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-media)（`category-media` 中的中文媒体：`6park`、`appledaily`、`boxun`、`falungong`、`ftv`、`guo`、`hketgroup`、`icable`、`ltn`、`matters`、`mediachinesegroup`、`myradio`、`now`、`rthk`、`setn`、`singtaonewscorp`、`theinitium`、`tvb`、`udn`、`wantmedia`、`watchout`、`zaobao` 及直接列出的港台媒体，不含 `@cn` 条目）
+@source: [gfwlist](https://github.com/gfwlist/gfwlist)（明镜、多维、万维读者网、争鸣、博谈网等 v2fly 未收录的网站，人工核对）
+
+# 单独的中文站点（国际媒体的中文网）
+domain,cn.nytimes.com
+domain,cn.wsj.com
+suffix,voachinese.com
+suffix,voacantonese.com
+
+# v2fly 未收录（取自 gfwlist）
+suffix,mingjingnews.com
+suffix,creaders.net
+suffix,dwnews.com
+suffix,dwnews.net
+suffix,chengmingmag.com
+suffix,huaglad.com
+suffix,botanwang.com
+suffix,qi-gong.me
+# 品葱（中文论坛，v2fly 在 category-forums）
+suffix,pincong.rocks
+
+# v2fly：6park
+suffix,6park.com
+suffix,6parkbbs.com
+suffix,6parknews.com
+suffix,cool18.com
+suffix,popo8.com
+suffix,parkvv.com
+suffix,xwbo.com
+# v2fly：appledaily
+suffix,appledaily.com
+suffix,appledaily.com.hk
+suffix,appledaily.com.tw
+suffix,applehealth.com.hk
+suffix,atnext.com
+suffix,deluxe.com.hk
+suffix,eracom.com.tw
+suffix,nextdigital.com.hk
+suffix,nextdigital.com.tw
+suffix,nextmedia.com.tw
+suffix,nextmgz.com
+suffix,nexttv.com.tw
+suffix,omoplanet.com
+suffix,twnextdigital.com
+# v2fly：boxun
+suffix,boxun.com
+suffix,bowenpress.com
+# v2fly：epochmediagroup
+suffix,dajiyuan.com
+suffix,dajiyuan.eu
+suffix,edninfo.com
+suffix,epoch.cloud
+suffix,epoch.org.il
+suffix,epochbase.com
+suffix,epochbuy.com
+suffix,epochcar.com
+suffix,epochhk.com
+suffix,epochmall.com
+suffix,epochmediagroup.com
+suffix,epochshop.com
+suffix,epochtime.com
+suffix,epochtimes-bg.com
+suffix,epochtimes-romania.com
+suffix,epochtimes.bg
+suffix,epochtimes.co.il
+suffix,epochtimes.co.kr
+suffix,epochtimes.co.uk
+suffix,epochtimes.com
+suffix,epochtimes.com.au
+suffix,epochtimes.com.br
+suffix,epochtimes.com.sg
+suffix,epochtimes.com.tw
+suffix,epochtimes.com.ua
+suffix,epochtimes.cz
+suffix,epochtimes.de
+suffix,epochtimes.eu
+suffix,epochtimes.fr
+suffix,epochtimes.it
+suffix,epochtimes.jp
+suffix,epochtimes.nl
+suffix,epochtimes.pl
+suffix,epochtimes.ru
+suffix,epochtimes.se
+suffix,epochtimeshk.org
+suffix,epochtimestr.com
+suffix,epochweekly.com
+suffix,erabaru.net
+suffix,etviet.com
+suffix,lagranepoca.com
+suffix,minghui.org
+suffix,ntd.com
+suffix,ntd.tv
+suffix,ntdca.com
+suffix,ntdtv.ca
+suffix,ntdtv.co.il
+suffix,ntdtv.co.kr
+suffix,ntdtv.com
+suffix,ntdtv.com.tw
+suffix,ntdtv.fr
+suffix,ntdtv.jp
+suffix,ntdtv.kr
+suffix,ntdtv.org
+suffix,ntdtv.ru
+suffix,ntdtv.se
+suffix,ntdtvla.com
+suffix,ntdvideo.tw
+suffix,ntdvn.com
+suffix,persianepochtimes.com
+suffix,renminbao.com
+suffix,theepochtimes.com
+suffix,velkaepocha.cz
+# v2fly：kanzhongguo
+suffix,es-visiontimes.com
+suffix,kannewyork.com
+suffix,kanzhongguo.com
+suffix,kanzhongguo.eu
+suffix,secretchina.com
+suffix,trithucvn.net
+suffix,trithucvn.org
+suffix,vct.news
+suffix,visiontimes.com
+suffix,visiontimes.de
+suffix,visiontimes.fr
+suffix,visiontimes.it
+suffix,visiontimesjp.com
+suffix,vtvan.com
+suffix,watchinese.com
+# v2fly：soundofhope
+suffix,bayvoice.net
+suffix,ozvoice.org
+suffix,sohcradio.com
+suffix,sohfrance.org
+suffix,soundofhope.eu
+suffix,soundofhope.kr
+suffix,soundofhope.org
+suffix,wanokokorosoh.com
+# v2fly：falungong
+suffix,aboluowang.com
+suffix,bannedbook.net
+suffix,bannedbook.org
+suffix,broadpressinc.com
+suffix,chinaaffairs.org
+suffix,dafahao.com
+suffix,donatecarsoh.org
+suffix,falundafa.org
+suffix,falundafa.org.tw
+suffix,falundafamuseum.org
+suffix,falungong.club
+suffix,faluninfo.net
+suffix,fawanghuihui.org
+suffix,fayuanbooks.com
+suffix,fgmtv.org
+suffix,ganjing.com
+suffix,ganjing.world
+suffix,ganjingworld.com
+suffix,guangming.org
+suffix,mhradio.org
+suffix,ninecommentaries.com
+suffix,starp2p.com
+suffix,tiandixing.org
+suffix,tiantibooks.org
+suffix,tuidang.org
+suffix,upholdjustice.org
+suffix,xinsheng.net
+suffix,yuanming.net
+suffix,yuming.qxbbs.org
+suffix,zhengjian.org
+suffix,zhengwunet.org
+suffix,zhenxiang.biz
+suffix,zhuichaguoji.org
+suffix,shenyun.com
+suffix,shenyun.org
+suffix,shenyuncreations.com
+suffix,shenyunperformingarts.org
+# v2fly：ftv
+suffix,4gtv.tv
+suffix,ftv.com.tw
+suffix,ftvnews.com.tw
+# v2fly：ruleoflaw
+suffix,rolfoundation.org
+suffix,rolsociety.org
+# v2fly：guo
+suffix,gclubs.com
+suffix,gettr.com
+suffix,gfashion.com
+suffix,gnews.org
+suffix,gtv.org
+suffix,gtv1.org
+suffix,gtvmediagroupfairfund.com
+suffix,guo.media
+suffix,gwiki.net
+suffix,gwins.org
+suffix,himalaya.exchange
+suffix,nfscdict.com
+suffix,nfscofficial.com
+suffix,rexcha.com
+suffix,yiqiedoushiganggangkaishi.org
+domain,himalaya-exchange.zendesk.com
+# v2fly：hketgroup
+suffix,apexprint.com.hk
+suffix,eprc.com.hk
+suffix,etbc.com.hk
+suffix,etnet.com.hk
+suffix,etpress.com.hk
+suffix,ettrade.com.hk
+suffix,etwealth.com
+suffix,hket.com
+suffix,hketgroup.com
+suffix,ulifestyle.com.hk
+suffix,umagazine.com.hk
+# v2fly：cabletv
+suffix,cabletv.com.hk
+suffix,fantv.hk
+suffix,hkopentv.com
+suffix,hoy.tv
+suffix,i-cable.com
+# v2fly：icable
+suffix,i-cablecomm.com
+# v2fly：ltn
+suffix,ltn.com.tw
+suffix,yes123.com.tw
+# v2fly：matters
+suffix,matters.news
+suffix,matters.one
+suffix,matters.town
+suffix,mattersprotocol.io
+# v2fly：mediachinesegroup
+suffix,mediachinese.com
+suffix,mysinchew.com
+suffix,sinchew.com.my
+suffix,sinchew.my
+suffix,soccerfanz.com.my
+suffix,enanyang.my
+suffix,chinapress.com.my
+suffix,guangming.com.my
+suffix,mingpao.com
+suffix,mingpaocanada.com
+suffix,mingpaomonthly.com
+suffix,mingpaotor.com
+suffix,mingpaovan.com
+suffix,mingshengbao.com
+suffix,mingwatch.com
+suffix,mpfinance.com
+suffix,mpweekly.com
+suffix,yzzk.com
+suffix,omghk.com
+suffix,mings.hk
+suffix,mings-fashion.com
+# v2fly：myradio
+suffix,myradio.hk
+suffix,myradio.com.hk
+# v2fly：now
+suffix,now.com
+suffix,now.com.hk
+suffix,nowe.com
+suffix,nowe.hk
+suffix,now-tv.com
+# v2fly：rthk
+suffix,etvonline.hk
+suffix,rthk.hk
+# v2fly：setn
+suffix,setn.com
+suffix,settv.com.tw
+# v2fly：singtaonewscorp
+suffix,singtaonewscorp.com
+suffix,singtao.com
+suffix,singtaobooks.com
+suffix,singtaola.com
+suffix,singtaousa.com
+suffix,stheadline.com
+suffix,singtaoopo.com
+suffix,hkheadline.com
+suffix,thestandard.com.hk
+suffix,eastweek.com.hk
+suffix,easttouch.com.hk
+suffix,bastillepost.com
+suffix,eduplus.hk
+suffix,headlinejobs.hk
+suffix,jobmarket.com.hk
+suffix,my-magazine.me
+suffix,pcmarket.com.hk
+# v2fly：theinitium
+suffix,theinitium.com
+suffix,init.shop
+# v2fly：mytvsuper
+suffix,mytvsuper.com
+# v2fly：tvb
+suffix,bigbigchannel.com.hk
+suffix,bigbigshop.com
+suffix,encoretvb.com
+suffix,neigbuy.com
+suffix,tvb.com
+suffix,tvb.com.au
+suffix,tvbanywhere.com
+suffix,tvbanywhere.com.sg
+suffix,tvbeventpower.com.hk
+suffix,tvbusa.com
+suffix,tvbweekly.com
+suffix,tvmedia.net.au
+# v2fly：udn
+suffix,udn.com
+suffix,udn.com.tw
+suffix,udndata.com
+suffix,udnfunlife.com
+# v2fly：wantmedia
+suffix,want-media.com
+suffix,chinatimes.com
+suffix,chinatimes.com.tw
+suffix,infotimes.com.tw
+suffix,ctwant.com
+suffix,ctee.com.tw
+suffix,ctv.com.tw
+suffix,ctitv.com.tw
+suffix,wantblogger.com
+suffix,zwtvusa.com
+suffix,benliton.com
+suffix,lecoin.cc
+suffix,loveparents.org
+suffix,superstation.com.tw
+# v2fly：watchout
+suffix,watchout.tw
+suffix,waa.tw
+# v2fly：zaobao
+suffix,zaobao.com
+suffix,zaobao.com.sg
+suffix,zaobao.sg
+
+# v2fly：category-media 直接列出的港澳台与海外中文媒体
+suffix,881903.com
+suffix,am730.com.hk
+suffix,bnext.com.tw
+suffix,businessfocus.io
+suffix,businesstoday.com.tw
+suffix,businessweekly.com.tw
+suffix,chinadigitaltimes.net
+suffix,cmmedia.com.tw
+suffix,cna.com.tw
+suffix,cnyes.com
+suffix,cool3c.com
+suffix,coolloud.org.tw
+suffix,cup.com.hk
+suffix,cw.com.tw
+suffix,d100.net
+suffix,ebc.net.tw
+suffix,ettoday.net
+suffix,eventsinfocus.org
+suffix,factwire.org
+suffix,fortuneinsight.com
+suffix,hk01.com
+suffix,hkcitizenmedia.com
+suffix,hkcnews.com
+suffix,hkej.com
+suffix,hkgpao.com
+suffix,inmediahk.net
+suffix,inside.com.tw
+suffix,jfengtime.com
+suffix,landofhope.tv
+suffix,limedia.tw
+suffix,localpresshk.com
+suffix,ltsports.com.tw
+suffix,macaodaily.com
+suffix,mdnkids.com
+suffix,mirrormedia.com.tw
+suffix,mirrormedia.mg
+suffix,money-link.com.tw
+suffix,my-formosa.com
+suffix,newtalk.tw
+suffix,nextapple.com
+suffix,nownews.com
+suffix,on.cc
+suffix,passiontimes.hk
+suffix,peoplenews.tw
+suffix,post852.com
+suffix,qmap.pub
+suffix,rfa.org
+suffix,shuziyimin.org
+suffix,singpao.com.hk
+suffix,storm.mg
+suffix,thenewslens.com
+suffix,thestandnews.com
+suffix,tvbs.com.tw
+suffix,tvmost.com.hk
+suffix,twgreatnews.com
+suffix,twreporter.org
+suffix,unwire.hk
+suffix,upmedia.mg
+suffix,vjmedia.com.hk
+suffix,wealth.com.tw
+suffix,weiyuksj.com
+suffix,wenzhao.ca
+suffix,yibaochina.com
+suffix,youlucky.com
+suffix,zoomingin.tv

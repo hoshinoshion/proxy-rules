@@ -3304,6 +3304,277 @@
           "family": "official-web"
         }
       ]
+    },
+    "speedtest": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "category-speedtest@-cn",
+        "blackmatrix7": "Speedtest"
+      }
+    },
+    "speedtest-cn": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "category-speedtest@cn"
+      }
+    },
+    "ip-check": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "category-ip-geo-detect@-cn"
+      }
+    },
+    "ip-check-cn": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "category-ip-geo-detect@cn"
+      }
+    },
+    "anticensorship": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "category-anticensorship+category-vpnservices"
+      }
+    },
+    "news-intl-zh": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "6park+appledaily+boxun+falungong+ftv+guo+hketgroup+icable+ltn+matters+mediachinesegroup+myradio+now+rthk+setn+singtaonewscorp+theinitium+tvb+udn+wantmedia+watchout+zaobao@-cn"
+      }
+    },
+    "news-intl": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "category-media@-cn"
+      }
+    },
+    "crypto": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "category-cryptocurrency@-cn",
+        "blackmatrix7": "Crypto"
+      }
+    },
+    "mail": {
+      "mode": "category",
+      "sources": {
+        "blackmatrix7": "Mail"
+      },
+      "extra": [
+        {
+          "title": "Thunderbird ISPDB（googlemail.com）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/googlemail.com.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/googlemail.com.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        },
+        {
+          "title": "Thunderbird ISPDB（hotmail.com）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/hotmail.com.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/hotmail.com.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        },
+        {
+          "title": "Thunderbird ISPDB（me.com）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/me.com.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/me.com.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        },
+        {
+          "title": "Thunderbird ISPDB（yahoo.com）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/yahoo.com.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/yahoo.com.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        },
+        {
+          "title": "Thunderbird ISPDB（yahoo.co.jp）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/yahoo.co.jp.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/yahoo.co.jp.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        },
+        {
+          "title": "Thunderbird ISPDB（aol.com）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/aol.com.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/aol.com.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        },
+        {
+          "title": "Thunderbird ISPDB（yandex.ru）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/yandex.ru.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/yandex.ru.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        },
+        {
+          "title": "Thunderbird ISPDB（zoho.com）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/zoho.com.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/zoho.com.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        },
+        {
+          "title": "Thunderbird ISPDB（gmx.com）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/gmx.com.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/gmx.com.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        },
+        {
+          "title": "Thunderbird ISPDB（gmx.net）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/gmx.net.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/gmx.net.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        },
+        {
+          "title": "Thunderbird ISPDB（web.de）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/web.de.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/web.de.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        },
+        {
+          "title": "Thunderbird ISPDB（mail.com）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/mail.com.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/mail.com.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        },
+        {
+          "title": "Thunderbird ISPDB（mail.ru）",
+          "page": "https://github.com/thunderbird/autoconfig/blob/master/ispdb/mail.ru.xml",
+          "url": "https://raw.githubusercontent.com/thunderbird/autoconfig/master/ispdb/mail.ru.xml",
+          "format": "text",
+          "match": "^(?!.*\\.html$)((smtp|imap|pop3?|export\\.imap|apple\\.(smtp|imap))\\.|mail\\.gmx\\.|outlook\\.office365\\.com$)",
+          "family": "thunderbird-ispdb"
+        }
+      ]
+    },
+    "reddit": {
+      "sources": {
+        "v2fly": "reddit",
+        "metacubex": "reddit",
+        "blackmatrix7": "Reddit",
+        "acl4ssr": "Reddit",
+        "ddg": "Reddit Inc."
+      },
+      "brands": [
+        "reddit",
+        "redd"
+      ],
+      "owner": [
+        "Reddit"
+      ]
+    },
+    "wikipedia": {
+      "sources": {
+        "v2fly": "wikimedia",
+        "metacubex": "wikimedia",
+        "blackmatrix7": "Wikimedia",
+        "acl4ssr": "Wikipedia",
+        "ddg": "Wikimedia Foundation, Inc."
+      },
+      "brands": [
+        "wikipedia",
+        "wikimedia"
+      ],
+      "owner": [
+        "Wikimedia Foundation"
+      ],
+      "asn_owner": [
+        "wikimedia"
+      ],
+      "extra": [
+        {
+          "title": "官方网页版（www.wikipedia.org）",
+          "page": "https://www.wikipedia.org/",
+          "url": "https://www.wikipedia.org/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ]
+    },
+    "torrent-sites": {
+      "mode": "category",
+      "retired": true,
+      "sources": {
+        "v2fly": "piratebay+1337x+rutracker+nyaa+btdig",
+        "prowlarr": "public",
+        "ptdepiler": "public"
+      }
+    },
+    "pt-zh": {
+      "mode": "category",
+      "retired": true,
+      "trusted": ["prowlarr", "pt-plugins"],
+      "sources": {
+        "v2fly": "category-pt",
+        "blackmatrix7": "PrivateTracker",
+        "prowlarr": "private:zh",
+        "ptdepiler": "private:zh"
+      }
+    },
+    "pt-intl": {
+      "mode": "category",
+      "retired": true,
+      "trusted": ["prowlarr", "pt-plugins"],
+      "sources": {
+        "v2fly": "category-pt",
+        "blackmatrix7": "PrivateTracker",
+        "prowlarr": "private:other",
+        "ptdepiler": "private:other"
+      }
+    },
+    "pt-edu": {
+      "mode": "category",
+      "retired": true,
+      "trusted": ["prowlarr", "pt-plugins"],
+      "sources": {
+        "v2fly": "category-pt",
+        "prowlarr": "private:edu",
+        "ptdepiler": "private:edu"
+      }
+    },
+    "public-tracker": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "category-public-tracker"
+      },
+      "extra": [
+        {
+          "title": "ngosang/trackerslist",
+          "page": "https://github.com/ngosang/trackerslist",
+          "url": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt",
+          "format": "text",
+          "match": "\\.[a-z]{2,}$",
+          "family": "trackerslist"
+        },
+        {
+          "title": "XIU2/TrackersListCollection",
+          "page": "https://github.com/XIU2/TrackersListCollection",
+          "url": "https://raw.githubusercontent.com/XIU2/TrackersListCollection/master/all.txt",
+          "format": "text",
+          "match": "\\.[a-z]{2,}$",
+          "family": "trackerslist"
+        }
+      ]
     }
   }
 }

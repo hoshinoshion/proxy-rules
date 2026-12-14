@@ -567,3 +567,18 @@ nintendo,nintendo.ru  # 任天堂已退出俄罗斯市场
 # PlayStation：旧品牌
 playstation,scea.com  # 旧 SCEA（索尼电脑娱乐美国）官网
 playstation,station.sony.com  # 旧 Sony Online Entertainment 平台
+
+# 分类规则（测速、媒体、加密货币、BT/PT 等，2026-12-14）
+news-intl,cnbeta.com  # 中国大陆科技媒体，国内直连即可，不属于国际媒体
+news-intl,cnbeta.com.tw  # 同上
+news-intl,cnbetacdn.com  # 同上
+reddit,dubsmash.com  # Reddit 收购后已关闭的短视频 App，不是 Reddit 本身的流量
+reddit,reddituploads.com.cdn-cf.behance.net  # 旧条目，挂在 Behance 的 CDN 下，已不使用
+reddit,reddituploads.com.cdn-cf.dropbox.com  # 旧条目，挂在 Dropbox 的 CDN 下，已不使用
+reddit,reddit.map.fastly.net  # Fastly 的 CNAME 目标，客户端不会直接访问
+wikipedia,wikileaks.org  # 维基解密，与维基媒体无关（翻墙与隐私工具规则已收录）
+anticensorship,nsloon.com  # Loon 官网：NS 是 NameSilo 默认的 dnsowl.com（审计把它当成停放服务），域名正常解析，不是停放
+anticensorship,ntc.party  # 反审查论坛：同上，NS 是 NameSilo 默认的 dnsowl.com，域名正常解析
+pt-intl,rocket-hd.cc  # RocketHD：NS 是 NameSilo 默认的 dnsowl.com，Prowlarr 与 PT-depiler 都收录，不是停放
+pt-intl,cyclingarchive.club  # Cycling Archive：同上，NS 是 dnsowl.com
+public-tracker,worldboxingvideoarchive.com  # NS 是 NameSilo 默认的 dnsowl.com（审计把它当成停放服务），域名正常解析

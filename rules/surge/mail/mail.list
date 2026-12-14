@@ -1,0 +1,54 @@
+# NAME: 邮件收发
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 43
+# DOMAIN-SUFFIX: 6
+# TOTAL: 49
+DOMAIN,smtp.gmail.com
+DOMAIN,imap.gmail.com
+DOMAIN,pop.gmail.com
+DOMAIN,outlook.office365.com
+DOMAIN,smtp.office365.com
+DOMAIN,smtp-mail.outlook.com
+DOMAIN,imap-mail.outlook.com
+DOMAIN,pop-mail.outlook.com
+DOMAIN,smtp.mail.me.com
+DOMAIN,imap.mail.me.com
+DOMAIN,smtp.mail.yahoo.com
+DOMAIN,imap.mail.yahoo.com
+DOMAIN,pop.mail.yahoo.com
+DOMAIN,export.imap.mail.yahoo.com
+DOMAIN,apple.smtp.mail.yahoo.com
+DOMAIN,apple.imap.mail.yahoo.com
+DOMAIN,smtp.mail.yahoo.co.jp
+DOMAIN,imap.mail.yahoo.co.jp
+DOMAIN,pop.mail.yahoo.co.jp
+DOMAIN,smtp.aol.com
+DOMAIN,imap.aol.com
+DOMAIN,pop.aol.com
+DOMAIN,smtp.yandex.com
+DOMAIN,imap.yandex.com
+DOMAIN,pop.yandex.com
+DOMAIN,smtp.zoho.com
+DOMAIN,imap.zoho.com
+DOMAIN,pop.zoho.com
+DOMAIN,mail.gmx.com
+DOMAIN,imap.gmx.com
+DOMAIN,pop.gmx.com
+DOMAIN,mail.gmx.net
+DOMAIN,imap.gmx.net
+DOMAIN,pop.gmx.net
+DOMAIN,smtp.web.de
+DOMAIN,imap.web.de
+DOMAIN,pop3.web.de
+DOMAIN,smtp.mail.com
+DOMAIN,imap.mail.com
+DOMAIN,pop.mail.com
+DOMAIN,smtp.mail.ru
+DOMAIN,imap.mail.ru
+DOMAIN,pop.mail.ru
+DOMAIN-SUFFIX,proton.me
+DOMAIN-SUFFIX,protonmail.com
+DOMAIN-SUFFIX,protonmail.ch
+DOMAIN-SUFFIX,tuta.com
+DOMAIN-SUFFIX,tutanota.com
+DOMAIN-SUFFIX,fastmail.com

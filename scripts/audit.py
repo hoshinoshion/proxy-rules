@@ -34,7 +34,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
-from sources import (PSL, SOURCES, FetchError, RuleSet, doh, doh_cn, edit_distance, fetch,  # noqa: E402
+from sources import (PSL, SOURCES, FetchError, RuleSet, pt_retired, doh, doh_cn, edit_distance, fetch,  # noqa: E402
                      load_extra, redirect_target, resolve1, tls_sans)
 
 ROOT = build.ROOT
@@ -120,6 +120,8 @@ class Finding:
     errors: list[str] = field(default_factory=list)
     quiet_families: set[str] = field(default_factory=set)                    # 只用来发现候选的来源组（官方网页版）
     web_unverified: list[str] = field(default_factory=list)                   # 只有这类来源、又确认不了归属的域名
+    retired: list[tuple[str, str]] = field(default_factory=list)              # BT/PT：上游标记已关站或旧域名 (条目, 原因)
+    unreachable: list[tuple[str, str]] = field(default_factory=list)          # BT/PT：监控长期无法访问，只进运行摘要
 
 
 def load_ignore() -> dict[str, set[str]]:
@@ -311,7 +313,8 @@ def compare(sid: str, cfg: dict, own: build.Service, ours: RuleSet, others: list
         if set(support) <= f.quiet_families and any(r.matches(h) for r in family_rs):
             f.elsewhere += 1
             continue
-        claimed.add(h)
+        if cfg.get("mode") != "category" or len(support) >= min_votes:
+            claimed.add(h)  # 分类规则的单一来源候选不占位：同一来源（如 v2fly category-pt）可能同时供中文站和海外站规则
         as_suffix = sum(1 for k in support if fams[k].match_suffix(h))
         kind = "suffix" if as_suffix * 2 >= len(support) else "domain"
         # 拼写变体即使多个来源都收录也不直接加入（上游常互相抄录品牌保护域名），交给单一来源验证排除
@@ -692,6 +695,41 @@ def details(title: str, items: list[str]) -> list[str]:
     return ["<details>", f"<summary>{title}（{len(items)}）</summary>", "", *cap(items), "", "</details>", ""]
 
 
+_retired: tuple[dict[str, str], set[str]] | None = None
+
+
+def check_retired(sid: str, own: build.Service, f: Finding, psl: PSL) -> None:
+    """BT/PT 规则：对照 PT-depiler 的关站标记、旧域名和 pt-plugins/monitor 的可用性监控。
+
+    规则里的条目与这些域名属于同一个注册域名、且该注册域名下没有任何站点仍在使用时：已关站的列入「待你决定」；
+    旧域名和监控长期无法访问的只进运行摘要（旧种子的 Tracker 可能还在用旧域名；很多站屏蔽海外或 GitHub 的 IP，
+    监控显示不可用不代表关站）。同时把这些域名从加入候选里去掉。"""
+    global _retired
+    if _retired is None:
+        try:
+            _retired = pt_retired()
+        except (FetchError, Exception) as e:
+            f.errors.append(f"PT-depiler / monitor 关站数据获取失败：{e}")
+            _retired = ({}, set())
+    retired, live = _retired
+    reg = lambda h: psl.registrable(h, icann_only=True) or h  # noqa: E731
+    live_regs = {reg(h) for h in live}
+    by_reg: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for h, why in retired.items():
+        by_reg[reg(h)].append((h, why))
+    for kind in ("domain", "suffix"):
+        for h in getattr(own, kind):
+            r = reg(h)
+            if r in live_regs or r not in by_reg or h in KEEP.get(sid, set()):  # ignore.txt 里写了＝人工确认仍在用
+                continue
+            why = "；".join(sorted({w for x, w in by_reg[r] if x == h or x.endswith("." + h) or h.endswith("." + x)}
+                                  or {w for _, w in by_reg[r]}))
+            (f.retired if "已关站" in why else f.unreachable).append((f"{kind},{h}", why))
+    dead_regs = {r for r in by_reg if r not in live_regs}
+    f.add = [a for a in f.add if reg(a[1]) not in dead_regs]
+    f.weak = [w for w in f.weak if reg(w[1]) not in dead_regs]
+
+
 def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, list[str]],
            dns: dict[str, str], dns_errors: list[str], asn_issues: list[str], applied: bool,
            full: bool, rechecked: list | None = None) -> tuple[str, bool]:
@@ -722,7 +760,7 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
         f = findings[sid]
         body: list[str] = []
         if f.add:
-            body += [f"**{add_v}**（多个独立来源一致收录，括号内为来源）：", ""]
+            body += [f"**{add_v}**（多个独立来源一致收录，或来自规则指定的逐站维护的站点库，括号内为来源）：", ""]
             body += [f"- `{k},{h}`（{'、'.join(s)}）" for k, h, s in f.add] + [""]
         if f.verified:
             body += [f"**{add_v}**（只有一个来源收录，但已自动验证属于该服务）：", ""]
@@ -735,7 +773,7 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
             body += [f"**{del_v}**（海外 Cloudflare、Google 与国内阿里、DNSPod 解析器复查均确认不存在）：", ""]
             body += [f"- `{x}`" for x in dead[sid]] + [""]
         if f.add_nxdomain:
-            body += ["多来源收录但域名已不存在，未加入：" + "、".join(f"`{h}`" for h, _ in f.add_nxdomain), ""]
+            body += ["多来源收录但域名已不存在或已停放，未加入：" + "、".join(f"`{h}`" for h, _ in f.add_nxdomain), ""]
         why = {"nxdomain?": "NXDOMAIN（本次 NXDOMAIN 数量异常，未删除）",
                "nxdomain-cn?": "海外解析器返回 NXDOMAIN，但国内解析器无响应，无法交叉确认，未删除",
                "nxdomain-sub": "本身解析不到（NXDOMAIN），但它是子域名后缀，下级域名可能仍在使用，未删除"}
@@ -751,6 +789,10 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
             body += ["**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；"
                      "无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：", ""]
             body += cap([f"- `{h}`（忽略的是 `{p}`；来源：{'、'.join(s)}）" for h, p, s in f.ignored_subs]) + [""]
+        if f.retired:
+            body += ["**上游显示已关站**（PT-depiler 标记关站，且同一注册域名下已没有站点在用）："
+                     "确认后从源文件删除；仍在用就把它加进 `data/audit/ignore.txt`", ""]
+            body += [f"- `{x}`：{why}" for x, why in f.retired] + [""]
         if f.unlisted:
             body += ["**以下广告条目已不在任何上游广告列表中**，请复核是否仍是广告域名：", ""]
             body += [f"- `{x}`" for x in f.unlisted] + [""]
@@ -762,9 +804,12 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
             body += details("单一来源、已解析不到的域名（未加入）", [f"- `{h}`" for h in sorted(f.weak_dead)])
             body += details("只在官方网页版里出现、无法确认归属的域名（多是第三方服务，不列入待你决定）",
                             [f"- `{h}`" for h in sorted(f.web_unverified)])
-            if not (f.verified or f.pending or f.lookalike or f.weak_dead):  # 跳过 DNS 时未做验证
-                body += details("只有一个来源收录的域名（未验证）",
+            if not (f.verified or f.pending or f.lookalike or f.weak_dead):  # 跳过 DNS 时、或分类规则不做验证
+                body += details("只有一个来源收录的域名（未验证；分类规则需要的话手动加入）",
                                 [f"- `{k},{h}`（{'、'.join(s)}）" for k, h, s in f.weak])
+            body += details("旧域名与可用性监控长期无法访问的站点（不删除：旧种子的 Tracker 可能还在用旧域名；"
+                            "监控不可用多是站点屏蔽海外或 GitHub 的 IP）",
+                            [f"- `{x}`：{why}" for x, why in f.unreachable])
             body += details("上游有、本仓库没有的关键词规则（关键词容易误伤，不自动加入）",
                             [f"- `keyword,{k}`（{'、'.join(s)}）" for k, s in f.keywords])
             multi = [(n, s) for n, s in f.nets if len(s) > 1]
@@ -867,6 +912,17 @@ def main() -> int:
             others = [r for s, r in rulesets.items() if s not in related and s != "ads"]
             fam_rs = [rulesets[s] for s in related if s != sid]
             compare(sid, cfg, own[sid], rulesets[sid], others, ign, claimed, f, psl, fam_rs, reviewed)
+        if cfg.get("retired"):
+            check_retired(sid, own[sid], f, psl)
+        if cfg.get("trusted"):
+            # 逐站维护的站点库（Prowlarr、PT-depiler）：只有它们一家收录的站点也直接加入，解析不到的随后由 DNS 检查剔除
+            trusted = set(cfg["trusted"])
+            take = [w for w in f.weak if set(w[2]) & trusted and w[1] not in claimed]
+            claimed.update(h for _, h, _ in take)
+            f.add += take
+            f.weak = [w for w in f.weak if w not in take]
+            sfx = {h for k, h, _ in f.add if k == "suffix"}
+            f.add = [a for a in f.add if not any(a[1].endswith("." + x) for x in sfx)]  # 去掉被上级后缀覆盖的
         print(f"{sid}: +{len(f.add)} 单来源 {len(f.weak)} 错误 {len(f.errors)}", file=sys.stderr)
         for e in f.errors:  # 日志里也列出来，dry_run 时不用翻运行摘要
             print(f"  ! {e}", file=sys.stderr)
@@ -882,7 +938,7 @@ def main() -> int:
         for sid, f in findings.items():
             keep = []
             for k, h, s in f.add:
-                (f.add_nxdomain.append((h, s)) if dns.get(h, "").startswith("nxdomain") else keep.append((k, h, s)))
+                (f.add_nxdomain.append((h, s)) if dns.get(h, "").startswith(("nxdomain", "parked")) else keep.append((k, h, s)))
             f.add = keep
             # 只删除两种可靠的情况：完整域名不存在；在注册局登记的域名（如 example.com）查不到。
             # 后缀规则若是 CDN / 大公司的子域（如 ad.xiaomi.com），不少权威 DNS 对「只有下级记录」的名字也回 NXDOMAIN，只报告不删除。
@@ -896,7 +952,9 @@ def main() -> int:
             print(f"  {h}: {s}", file=sys.stderr)
 
         for sid, f in findings.items():
-            if not f.weak:
+            # 分类规则（测速、媒体、加密货币等，mode: category）收录的是许多不相关公司的域名，无法按公司验证归属：
+            # 单一来源的候选只列在运行摘要里，不进「待你决定」，否则每周都会冒出几百条
+            if not f.weak or cfgs.get(sid, {}).get("mode") == "category":
                 continue
             group = {sid, *resolved[sid].includes, *resolved[sid].included_by}
             for s in list(group):  # 合集的子规则也算同一家（如 Facebook ↔ Meta ↔ Messenger）

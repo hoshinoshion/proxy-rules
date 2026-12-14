@@ -1,0 +1,402 @@
+# 海外 PT 站
+@name: 海外 PT 站
+@category: 下载
+@desc: 海外私有 BT 站（PT 站）的网页与 Tracker：PTP、BTN、HDBits、RED、Orpheus、AnimeBytes、GazelleGames、MyAnonamouse、Bibliotik、TorrentLeech、IPTorrents、FileList、Beyond-HD、Blutopia、AvistaZ 系、nCore、Karagarga 等
+@summary: PTP、BTN、RED 等海外 PT
+@url: https://github.com/v2fly/domain-list-community/blob/master/data/category-pt
+@explored: 2026-12-14
+@note: 含各站的 Tracker，包括独立域名的（如 BTN 的 `landof.tv`、RED 的 `flacsfor.me`）。
+@note: 不少站点对 VPN 和代理有限制，按各站规则选择直连或固定节点。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-pt)（`category-pt` 中的海外站）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PrivateTracker)（`PrivateTracker` 中的海外站与独立 Tracker 域名）
+@source: [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers)（站点定义中的非中文站）
+@source: [PT-depiler](https://github.com/pt-plugins/PT-depiler)（站点定义中的非中文站，以及关站标记）
+@source: [pt-plugins/monitor](https://github.com/pt-plugins/monitor)（站点可用性监控）
+
+# v2fly：category-pt
+suffix,passthepopcorn.me
+suffix,broadcasthe.net
+suffix,hdbits.org
+suffix,redacted.sh
+suffix,orpheus.network
+suffix,animebytes.tv
+suffix,gazellegames.net
+suffix,myanonamouse.net
+suffix,bibliotik.me
+suffix,torrentleech.org
+suffix,torrentleech.cc
+suffix,iptorrents.com
+suffix,filelist.io
+suffix,beyond-hd.me
+suffix,blutopia.cc
+suffix,avistaz.to
+suffix,cinemaz.to
+suffix,exoticaz.to
+suffix,privatehd.to
+suffix,nebulance.io
+suffix,superbits.org
+suffix,digitalcore.club
+suffix,jpopsuki.eu
+suffix,sportscult.org
+
+# blackmatrix7 PrivateTracker 补充
+suffix,alpharatio.cc
+suffix,anthelion.me
+suffix,animetorrents.me
+suffix,asiancinema.me
+suffix,bwtorrents.tv
+suffix,cgpeers.com
+suffix,cinemageddon.net
+suffix,cinematik.net
+suffix,classix-unlimited.co.uk
+suffix,concertos.live
+suffix,hd-space.org
+suffix,hd-torrents.org
+suffix,karagarga.in
+suffix,lztr.me
+suffix,ncore.cc
+suffix,torrentday.com
+suffix,aidoru-online.me
+
+# 独立域名的 Tracker
+# BTN
+suffix,landof.tv
+# RED
+suffix,flacsfor.me
+# Orpheus
+suffix,opsfet.ch
+# TorrentLeech
+suffix,tleechreload.org
+# IPTorrents
+domain,routing.bgp.technology
+domain,ssl.empirehost.me
+domain,localhost.stackoverflow.tech
+
+# 成人内容 PT 站（Empornium 现用 emparadise.rs、empornium.sx）
+suffix,emparadise.rs
+suffix,empornium.sx
+suffix,empornium.is
+suffix,empornium.me
+suffix,pussytorrents.org
+# 德语站
+suffix,madsrevolution.net
+
+# Prowlarr、PT-depiler 站点库收录的站点（2026-12-14）
+suffix,0dayfiles.net  # prowlarr, pt-plugins
+suffix,aither.cc  # prowlarr, pt-plugins
+suffix,audionews.org  # prowlarr, pt-plugins
+suffix,bitporn.eu  # prowlarr, pt-plugins
+suffix,bwtorrents.cc  # prowlarr, pt-plugins
+suffix,bwtorrents.us  # prowlarr, pt-plugins
+suffix,bwtorrents.xyz  # prowlarr, pt-plugins
+suffix,c411.org  # prowlarr, pt-plugins
+suffix,capybarabr.com  # prowlarr, pt-plugins
+suffix,cathode-ray.tube  # prowlarr, pt-plugins
+suffix,cgpeers.to  # prowlarr, pt-plugins
+suffix,clearjav.com  # prowlarr, pt-plugins
+suffix,darkpeers.org  # prowlarr, pt-plugins
+suffix,datascene.xyz  # prowlarr, pt-plugins
+suffix,desitorrents.rocks  # prowlarr, pt-plugins
+suffix,desitorrents.tv  # prowlarr, pt-plugins
+suffix,dirtybytes.net  # prowlarr, pt-plugins
+suffix,dreadvault.org  # prowlarr, pt-plugins
+suffix,eiga.moi  # prowlarr, pt-plugins
+suffix,emu-warez.com  # prowlarr, pt-plugins
+suffix,extremlymtorrents.ws  # pt-plugins, v2fly
+suffix,fappaizuri.me  # prowlarr, pt-plugins
+suffix,femdomcult.org  # prowlarr, pt-plugins
+suffix,gaytor.rent  # prowlarr, pt-plugins
+suffix,gemini-tracker.org  # prowlarr, pt-plugins
+suffix,generation-free.org  # prowlarr, pt-plugins
+suffix,happyfappy.net  # prowlarr, pt-plugins
+suffix,hawke.uno  # prowlarr, pt-plugins
+suffix,hd-torrents.me  # prowlarr, pt-plugins
+suffix,hd-torrents.net  # prowlarr, pt-plugins
+suffix,hd-united.vn  # prowlarr, pt-plugins
+suffix,hdf.world  # prowlarr, pt-plugins
+suffix,hdts.ru  # prowlarr, pt-plugins
+suffix,hellenic-hd.cc  # prowlarr, pt-plugins
+suffix,homiehelpdesk.net  # prowlarr, pt-plugins
+suffix,infinityhd.net  # prowlarr, pt-plugins
+suffix,jptv4.us  # prowlarr, pt-plugins
+suffix,kufirc.com  # prowlarr, pt-plugins
+suffix,lat-team.com  # prowlarr, pt-plugins
+suffix,learnflakes.net  # prowlarr, pt-plugins
+suffix,losslessclub.com  # prowlarr, pt-plugins
+suffix,lp-bits.com  # prowlarr, pt-plugins
+suffix,lst.gg  # prowlarr, pt-plugins
+suffix,luminarr.me  # prowlarr, pt-plugins
+suffix,midnightscene.cc  # prowlarr, pt-plugins
+suffix,milkie.cc  # prowlarr, pt-plugins
+suffix,myspleen.org  # prowlarr, pt-plugins
+suffix,ncore.pro  # prowlarr, pt-plugins
+suffix,nightbloom.cx  # prowlarr, pt-plugins
+suffix,nordicbytes.org  # prowlarr, pt-plugins
+suffix,nordicq.org  # prowlarr, pt-plugins
+suffix,oldtoons.world  # prowlarr, pt-plugins
+suffix,onlyencodes.cc  # prowlarr, pt-plugins
+suffix,peergarden.org  # prowlarr, pt-plugins
+suffix,phoenixproject.app  # prowlarr, pt-plugins
+suffix,pixelcove.me  # prowlarr, pt-plugins
+suffix,polishtorrent.top  # prowlarr, pt-plugins
+suffix,portugas.org  # prowlarr, pt-plugins
+suffix,racing4everyone.eu  # prowlarr, pt-plugins
+suffix,rastastugan.org  # prowlarr, pt-plugins
+suffix,reelflix.cc  # prowlarr, pt-plugins
+suffix,retro-movies.club  # prowlarr, pt-plugins
+suffix,retrotoon.world  # prowlarr, pt-plugins
+suffix,seedcore.net  # prowlarr, pt-plugins
+suffix,seedpool.org  # prowlarr, pt-plugins
+suffix,shareisland.org  # prowlarr, pt-plugins
+suffix,skipthecommercials.xyz  # prowlarr, pt-plugins
+suffix,teamhd.org  # prowlarr, pt-plugins
+suffix,thegeeks.click  # prowlarr, pt-plugins
+suffix,theshow.click  # prowlarr, pt-plugins
+suffix,thevault.click  # prowlarr, pt-plugins
+suffix,tlgetin.cc  # prowlarr, pt-plugins
+suffix,tlzdigital.com  # prowlarr, pt-plugins
+suffix,torrent.desi  # prowlarr, pt-plugins
+suffix,torrenting.com  # prowlarr, pt-plugins
+suffix,torrentleech.me  # prowlarr, pt-plugins
+suffix,trancetraffic.com  # prowlarr, pt-plugins
+suffix,turkseed.com  # prowlarr, pt-plugins
+suffix,upload.cx  # prowlarr, pt-plugins
+suffix,usefultrash.net  # prowlarr, pt-plugins
+suffix,world-in-hd.net  # prowlarr, pt-plugins
+suffix,yu-scene.net  # prowlarr, pt-plugins
+suffix,znth.cx  # prowlarr, pt-plugins
+suffix,t.ceskeforum.com  # prowlarr, pt-plugins
+suffix,tracker.hqmusic.info  # prowlarr, pt-plugins
+suffix,3dtorrents.org  # prowlarr
+suffix,3dvault.org  # prowlarr
+suffix,4thd.xyz  # prowlarr
+suffix,720pier.ru  # prowlarr
+suffix,abn.lol  # prowlarr
+suffix,acrossthetasman.com  # prowlarr
+suffix,aftershock.hu  # prowlarr
+suffix,alabala.net  # prowlarr
+suffix,amigos-share.club  # prowlarr
+suffix,angel-of-liberty.com  # prowlarr
+suffix,animetorrents.io  # prowlarr
+suffix,animeworld.cx  # prowlarr
+suffix,animez.to  # pt-plugins
+suffix,arab-torrents.net  # prowlarr
+suffix,arabafenice.me  # prowlarr
+suffix,arabicsource.net  # prowlarr
+suffix,arabscene.me  # prowlarr
+suffix,asiandvdclub.org  # prowlarr
+suffix,astratorrent.la  # prowlarr
+suffix,aussierul.es  # prowlarr
+suffix,back-ups.me  # prowlarr
+suffix,bakabt.me  # pt-plugins
+suffix,bearbit.org  # prowlarr
+suffix,beload.pro  # prowlarr
+suffix,bemaniso.ws  # pt-plugins
+suffix,best-core.info  # prowlarr
+suffix,bigcore.eu  # prowlarr
+suffix,binarybay.cc  # prowlarr
+suffix,bit-agent.org  # prowlarr
+suffix,bitbazis.net  # prowlarr
+suffix,bitgamer.ch  # prowlarr
+suffix,bithumen.be  # prowlarr
+suffix,bittorrentfiles.me  # prowlarr
+suffix,bitturk.net  # prowlarr
+suffix,bj-share.info  # prowlarr
+suffix,bluetorrents.com  # prowlarr
+suffix,bluraytracker.cz  # prowlarr
+suffix,brasiltracker.org  # prowlarr
+suffix,brokenstones.is  # pt-plugins
+suffix,cinemamovies.pl  # prowlarr
+suffix,crazyspirits.com  # prowlarr
+suffix,crnaberza.com  # prowlarr
+suffix,czteam.me  # prowlarr
+suffix,danishbits.me  # prowlarr
+suffix,danishbytes.club  # pt-plugins
+suffix,darkland.top  # pt-plugins
+suffix,dasunerwartete.biz  # prowlarr
+suffix,dedbit.com  # prowlarr
+suffix,deep-water.info  # prowlarr
+suffix,desigaane.rocks  # pt-plugins
+suffix,diablotorrent.net  # prowlarr
+suffix,dimeadozen.org  # prowlarr
+suffix,docspedia.world  # prowlarr
+suffix,drugari.org  # prowlarr
+suffix,ds-reloaded.com  # prowlarr
+suffix,estone.cc  # prowlarr
+suffix,executeorder66.info  # prowlarr
+suffix,exitorrent.org  # prowlarr
+suffix,explosiv-world.biz  # prowlarr
+suffix,extremebits.net  # prowlarr
+suffix,f1carreras.xyz  # prowlarr
+suffix,fano.in  # prowlarr
+suffix,filbi1976.org  # prowlarr
+suffix,fileiplay.org  # prowlarr
+suffix,finelite.org  # prowlarr
+suffix,flood.st  # prowlarr
+suffix,futuretorrent.org  # prowlarr
+suffix,fuzer.xyz  # prowlarr
+suffix,gay-torrents.net  # pt-plugins
+suffix,gigatorrents.ws  # prowlarr
+suffix,girotorrent.org  # prowlarr
+suffix,greekseeders.site  # prowlarr
+suffix,h-o-d.org  # prowlarr
+suffix,hd-czech.eu  # prowlarr
+suffix,hd-olimpo.club  # prowlarr
+suffix,hd-only.org  # prowlarr
+suffix,hdtorrents.eu  # prowlarr
+suffix,hdturk.club  # prowlarr
+suffix,hdzero.org  # prowlarr
+suffix,hebits.net  # prowlarr
+suffix,hellashut.net  # prowlarr
+suffix,herobit.info  # prowlarr
+suffix,immortuos.life  # prowlarr
+suffix,indietorrents.com  # prowlarr
+suffix,infire.si  # prowlarr
+suffix,itatorrents.xyz  # prowlarr
+suffix,jme-reunit3d.de  # prowlarr
+suffix,krazyzone.net  # prowlarr
+suffix,last-torrents.org  # prowlarr
+suffix,lastfiles.ro  # prowlarr
+suffix,leech24.net  # prowlarr
+suffix,leo-test.store  # prowlarr
+suffix,lesaloonv2-0.lol  # prowlarr
+suffix,lesaloonv2-0.net  # prowlarr
+suffix,letseed.org  # prowlarr
+suffix,libranet.org  # prowlarr
+suffix,linkomanija.net  # prowlarr
+suffix,locadora.cc  # prowlarr
+suffix,majomparade.eu  # prowlarr
+suffix,majomparade.net  # prowlarr
+suffix,malayabits.cc  # prowlarr
+suffix,matrixworld.info  # prowlarr
+suffix,mese-vilag.net  # prowlarr
+suffix,metalguru.me  # prowlarr
+suffix,mma-torrents.com  # prowlarr
+suffix,mnvv2.info  # prowlarr
+suffix,mojblink.si  # prowlarr
+suffix,mousebits.com  # prowlarr
+suffix,mpellas.me  # prowlarr
+suffix,mycarpathians.net  # prowlarr
+suffix,myfunzone.org  # prowlarr
+suffix,new-retro.eu  # prowlarr
+suffix,newheaven.nl  # prowlarr
+suffix,newinsane.info  # prowlarr
+suffix,nirvana.li  # prowlarr
+suffix,nostradamus.foo  # prowlarr
+suffix,p2pbg.com  # prowlarr
+suffix,parabellumhd.cx  # prowlarr
+suffix,party-tracker.info  # prowlarr
+suffix,peeratiko.org  # prowlarr
+suffix,peers.fm  # prowlarr
+suffix,podzemlje.net  # prowlarr
+suffix,pornolab.net  # pt-plugins
+suffix,pornorip.si  # prowlarr
+suffix,proaudiotorrents.org  # prowlarr
+suffix,pte.nu  # prowlarr
+suffix,ptfiles.net  # prowlarr
+suffix,punck-tracker.net  # prowlarr
+suffix,pwtorrents.net  # prowlarr
+suffix,r3vuk.wtf  # prowlarr
+suffix,racing4us.site  # prowlarr
+suffix,racingfor.me  # prowlarr
+suffix,red-angel.net  # prowlarr
+suffix,reelflix.xyz  # pt-plugins
+suffix,retroflix.club  # pt-plugins
+suffix,retroflix.net  # pt-plugins
+suffix,sagmire.org  # prowlarr
+suffix,samaritano.cc  # prowlarr
+suffix,sapibr.com  # prowlarr
+suffix,scene-rush.com  # prowlarr
+suffix,scene-rush.pt  # prowlarr
+suffix,scenetime.com  # prowlarr
+suffix,secret-cinema.pw  # pt-plugins
+suffix,seedfile.io  # prowlarr
+suffix,shadowbit.cc  # prowlarr
+suffix,simurg.world  # pt-plugins
+suffix,sor-next.org  # prowlarr
+suffix,speedapp.io  # pt-plugins
+suffix,speedmaster-hd.net  # prowlarr
+suffix,sportscora.com  # prowlarr
+suffix,sportshd.online  # prowlarr
+suffix,stellarwinds.me  # prowlarr
+suffix,superbits.cc  # prowlarr
+suffix,swarmazon.club  # prowlarr
+suffix,tapochek.net  # prowlarr
+suffix,tasmanit.es  # prowlarr
+suffix,tc-boxing.com  # prowlarr
+suffix,tctg.pm  # prowlarr
+suffix,tday.love  # pt-plugins
+suffix,teamos.xyz  # prowlarr
+suffix,tfa.tf  # prowlarr
+suffix,the-new-fun.com  # prowlarr
+suffix,the-torrent-trader.com  # prowlarr
+suffix,theempire.click  # prowlarr
+suffix,thekitchen.click  # prowlarr
+suffix,theldu.to  # prowlarr
+suffix,theoccult.click  # prowlarr
+suffix,theoldschool.cc  # prowlarr
+suffix,theplace.click  # prowlarr
+suffix,thewordmusic.org  # prowlarr
+suffix,thorhub.eu  # prowlarr
+suffix,tmghub.org  # prowlarr
+suffix,tormac.org  # prowlarr
+suffix,tornado.si  # prowlarr
+suffix,torrent-turk.de  # prowlarr
+suffix,torrent.ai  # prowlarr
+suffix,torrentbd.net  # prowlarr
+suffix,torrentbd.org  # prowlarr
+suffix,torrentclaw.com  # prowlarr
+suffix,torrentclaw.to  # prowlarr
+suffix,torrentday.cool  # pt-plugins
+suffix,torrentday.it  # pt-plugins
+suffix,torrentday.me  # pt-plugins
+suffix,torrentdd.com  # prowlarr
+suffix,torrenteros.org  # prowlarr
+suffix,torrentheaven.org  # prowlarr
+suffix,torrenthr.org  # prowlarr
+suffix,torrenting.me  # pt-plugins
+suffix,trackerformers.org  # prowlarr
+suffix,trackermk.com  # prowlarr
+suffix,trackerzero.it  # prowlarr
+suffix,turktorrent.us  # prowlarr
+suffix,tv-vault.me  # pt-plugins
+suffix,ultrabits.org  # prowlarr
+suffix,unbreakable5.eu  # prowlarr
+suffix,unlimitz.biz  # prowlarr
+suffix,unwalled.me  # pt-plugins
+suffix,upscalevault.com  # prowlarr
+suffix,utp.to  # prowlarr
+suffix,v3x.club  # prowlarr
+suffix,v3x.tw  # prowlarr
+suffix,vault-network.net  # prowlarr
+suffix,w-o-t.pro  # prowlarr
+suffix,white-angel.hu  # prowlarr
+suffix,xtremebytes.net  # prowlarr
+suffix,yggreborn.org  # prowlarr
+suffix,zappateers.com  # prowlarr
+suffix,zootoons.org  # prowlarr
+suffix,zxxclub.com  # prowlarr
+suffix,bt.mdan.org  # prowlarr
+suffix,btarg.com.ar  # prowlarr
+suffix,coastal-crew.bounceme.net  # prowlarr
+suffix,metal.iplay.ro  # prowlarr
+suffix,nobs.rawsmoke.net  # prowlarr
+suffix,rstorrent.org.pl  # prowlarr
+suffix,shadow.vip3ra.org  # prowlarr
+suffix,td.findnemo.net  # pt-plugins
+suffix,td.getcrazy.me  # pt-plugins
+suffix,td.workisboring.net  # pt-plugins
+suffix,tday.findnemo.net  # pt-plugins
+suffix,tday.getcrazy.me  # pt-plugins
+suffix,tday.workisboring.net  # pt-plugins
+suffix,thecrazyones.hopto.org  # prowlarr
+suffix,tracker.0day.community  # prowlarr
+suffix,tracker.btnext.com  # prowlarr
+suffix,tracker.czech-server.com  # prowlarr
+suffix,tracker.milnueve.cc  # prowlarr
+suffix,tracker.teamflix.cc  # prowlarr
+suffix,tracker.vietmediaf.store  # prowlarr
+suffix,xbt.puntotorrent.com  # prowlarr
+suffix,tracker.shakaw.com.br  # prowlarr
+suffix,rocket-hd.cc  # prowlarr, pt-plugins
+suffix,cyclingarchive.club  # prowlarr

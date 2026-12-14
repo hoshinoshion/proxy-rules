@@ -1,0 +1,45 @@
+<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
+
+# 加密货币交易所和钱包
+
+加密货币交易所（币安、OKX、Bybit、Coinbase、Kraken、Gate、HTX、KuCoin、Bitget、MEXC 等）、去中心化交易所（Uniswap、PancakeSwap、Hyperliquid、dYdX 等）、OpenSea、Polymarket、钱包（MetaMask、Trust Wallet、Phantom、OKX / Bitget 钱包、imToken、TokenPocket、Ledger、Trezor、OneKey、SafePal 等）、钱包连接与节点服务（WalletConnect / Reown、Infura 等），以及 RedotPay 等加密货币卡
+
+| 项目 | 内容 |
+| --- | --- |
+| 分类 | 金融 |
+| 官网 | https://www.binance.com |
+| 探索时间 | 2026-12-14 |
+| 源文件 | [`data/services/crypto.txt`](../../../data/services/crypto.txt) |
+
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN | 8 |
+| DOMAIN-SUFFIX | 204 |
+| **合计** | **212** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [crypto.list](./crypto.list) | RULE-SET | 212 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/crypto/crypto.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/crypto/crypto.list) |
+
+## 使用
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/crypto/crypto.list,加密货币交易所和钱包
+```
+
+- 示例里的 `加密货币交易所和钱包` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+
+## 注意事项
+
+- 交易所按登录 IP 做风控和地区判断，建议固定一个节点，且节点所在地区在交易所的服务范围内。
+- 不收行情、新闻、区块浏览器和公链基金会网站。
+
+## 数据来源
+
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-cryptocurrency)（`category-cryptocurrency`，人工去掉行情、新闻、浏览器与基金会网站）
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Crypto)（`Crypto`，补充 v2fly 未收录的钱包与交易所）

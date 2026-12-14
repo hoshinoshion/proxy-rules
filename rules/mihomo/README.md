@@ -10,7 +10,7 @@
 | `<规则>_domain.txt` | `domain` | 仅域名，匹配最快，但不含关键词规则 |
 | `<规则>_ipcidr.txt` | `ipcidr` | 仅 IP 段，规则有 IP 时才提供 |
 
-共 76 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 92 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -59,6 +59,7 @@
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 6 | 2026-12-09 | [messenger.yaml](./messenger/messenger.yaml) · [messenger_domain.txt](./messenger/messenger_domain.txt) |
 | [Meta AI](./meta-ai/) | Meta AI 助手、Muse 智能体、Vibes、Llama | 13 | 2026-12-09 | [meta-ai.yaml](./meta-ai/meta-ai.yaml) · [meta-ai_domain.txt](./meta-ai/meta-ai_domain.txt) |
 | [Quest](./quest/) | Meta Quest 头显、商店与下载 | 7 | 2026-12-09 | [quest.yaml](./quest/quest.yaml) · [quest_domain.txt](./quest/quest_domain.txt) |
+| [Reddit](./reddit/) | Reddit 网页与 App | 12 | 2026-12-14 | [reddit.yaml](./reddit/reddit.yaml) · [reddit_domain.txt](./reddit/reddit_domain.txt) |
 | [Telegram](./telegram/) | Telegram 客户端、网页版与官方 IP 段 | 40 | 2026-12-09 | [telegram.yaml](./telegram/telegram.yaml) · [telegram_domain.txt](./telegram/telegram_domain.txt) · [telegram_ipcidr.txt](./telegram/telegram_ipcidr.txt) |
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | 2026-12-09 | [threads.yaml](./threads/threads.yaml) · [threads_domain.txt](./threads/threads_domain.txt) |
 | [TikTok](./tiktok/) | TikTok 国际版与字节海外基础设施 | 57 | 2026-12-09 | [tiktok.yaml](./tiktok/tiktok.yaml) · [tiktok_domain.txt](./tiktok/tiktok_domain.txt) |
@@ -104,6 +105,39 @@
 | [群晖 Synology](./synology/) | 群晖国际站、账户、套件更新、QuickConnect | 5 | 2026-12-11 | [synology.yaml](./synology/synology.yaml) · [synology_domain.txt](./synology/synology_domain.txt) |
 | [群晖 中国](./synology-cn/) | 群晖中国站、账户与 QuickConnect 中国区 | 2 | 2026-12-11 | [synology-cn.yaml](./synology-cn/synology-cn.yaml) · [synology-cn_domain.txt](./synology-cn/synology-cn_domain.txt) |
 
+## 下载
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 157 | 2026-12-14 | [pt-zh.yaml](./pt-zh/pt-zh.yaml) · [pt-zh_domain.txt](./pt-zh/pt-zh_domain.txt) |
+| [公共 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 291 | 2026-12-14 | [public-tracker.yaml](./public-tracker/public-tracker.yaml) · [public-tracker_domain.txt](./public-tracker/public-tracker_domain.txt) |
+| [教育网 PT 站](./pt-edu/) | 北邮人、TJUPT 等教育网 PT | 10 | 2026-12-14 | [pt-edu.yaml](./pt-edu/pt-edu.yaml) · [pt-edu_domain.txt](./pt-edu/pt-edu_domain.txt) |
+| [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 372 | 2026-12-14 | [pt-intl.yaml](./pt-intl/pt-intl.yaml) · [pt-intl_domain.txt](./pt-intl/pt-intl_domain.txt) |
+| [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 129 | 2026-12-14 | [torrent-sites.yaml](./torrent-sites/torrent-sites.yaml) · [torrent-sites_domain.txt](./torrent-sites/torrent-sites_domain.txt) |
+
+## 新闻
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [国际中文媒体](./news-intl-zh/) | 港澳台与海外中文媒体 | 355 | 2026-12-14 | [news-intl-zh.yaml](./news-intl-zh/news-intl-zh.yaml) · [news-intl-zh_domain.txt](./news-intl-zh/news-intl-zh_domain.txt) |
+| [国际外文媒体](./news-intl/) | NYT、BBC、路透、彭博等外文媒体 | 1189 | 2026-12-14 | [news-intl.yaml](./news-intl/news-intl.yaml) · [news-intl_domain.txt](./news-intl/news-intl_domain.txt) |
+
+## 金融
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 212 | 2026-12-14 | [crypto.yaml](./crypto/crypto.yaml) · [crypto_domain.txt](./crypto/crypto_domain.txt) |
+
+## 网络工具
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [IP 查询与检测（国内）](./ip-check-cn/) | ip138、ipw.cn 等国内 IP 查询，建议直连 | 54 | 2026-12-14 | [ip-check-cn.yaml](./ip-check-cn/ip-check-cn.yaml) · [ip-check-cn_domain.txt](./ip-check-cn/ip-check-cn_domain.txt) |
+| [IP 查询与检测（国外）](./ip-check/) | ipinfo、ping0 等国外 IP 查询与检测 | 1632 | 2026-12-14 | [ip-check.yaml](./ip-check/ip-check.yaml) · [ip-check_domain.txt](./ip-check/ip-check_domain.txt) |
+| [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 21 | 2026-12-14 | [speedtest-cn.yaml](./speedtest-cn/speedtest-cn.yaml) · [speedtest-cn_domain.txt](./speedtest-cn/speedtest-cn_domain.txt) |
+| [测速（国外）](./speedtest/) | Speedtest、Cloudflare 等国外测速 | 307 | 2026-12-14 | [speedtest.yaml](./speedtest/speedtest.yaml) · [speedtest_domain.txt](./speedtest/speedtest_domain.txt) |
+| [翻墙与隐私工具](./anticensorship/) | Tor、各类代理客户端与 VPN 服务商官网 | 168 | 2026-12-14 | [anticensorship.yaml](./anticensorship/anticensorship.yaml) · [anticensorship_domain.txt](./anticensorship/anticensorship_domain.txt) |
+
 ## 其他
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
@@ -122,11 +156,13 @@
 | [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.yaml](./paypal/paypal.yaml) · [paypal_domain.txt](./paypal/paypal_domain.txt) · [paypal_ipcidr.txt](./paypal/paypal_ipcidr.txt) |
 | [TestFlight](./testflight/) | TestFlight 测试版分发 | 2 | 2026-12-10 | [testflight.yaml](./testflight/testflight.yaml) · [testflight_domain.txt](./testflight/testflight_domain.txt) |
 | [vivo](./vivo/) | vivo / iQOO 官网、账号与系统服务（含海外） | 11 | 2026-12-11 | [vivo.yaml](./vivo/vivo.yaml) · [vivo_domain.txt](./vivo/vivo_domain.txt) |
+| [Wikipedia](./wikipedia/) | 维基百科与维基媒体全部项目 | 37 | 2026-12-14 | [wikipedia.yaml](./wikipedia/wikipedia.yaml) · [wikipedia_domain.txt](./wikipedia/wikipedia_domain.txt) · [wikipedia_ipcidr.txt](./wikipedia/wikipedia_ipcidr.txt) |
 | [Windows 更新与微软下载](./windows-update/) | Windows 更新、商店与游戏下载、Office 安装包 | 25 | 2026-12-11 | [windows-update.yaml](./windows-update/windows-update.yaml) · [windows-update_domain.txt](./windows-update/windows-update_domain.txt) |
 | [微软中国](./microsoft-cn/) | 必应国内版、世纪互联 Azure / Microsoft 365 | 90 | 2026-12-11 | [microsoft-cn.yaml](./microsoft-cn/microsoft-cn.yaml) · [microsoft-cn_domain.txt](./microsoft-cn/microsoft-cn_domain.txt) |
 | [必应](./bing/) | 必应国际版搜索与 CDN | 11 | 2026-12-11 | [bing.yaml](./bing/bing.yaml) · [bing_domain.txt](./bing/bing_domain.txt) |
 | [特斯拉](./tesla/) | 特斯拉国际站、账号与 App 接口 | 11 | 2026-12-09 | [tesla.yaml](./tesla/tesla.yaml) · [tesla_domain.txt](./tesla/tesla_domain.txt) |
 | [特斯拉 中国](./tesla-cn/) | 特斯拉中国站、账号与 App 接口 | 5 | 2026-12-09 | [tesla-cn.yaml](./tesla-cn/tesla-cn.yaml) · [tesla-cn_domain.txt](./tesla-cn/tesla-cn_domain.txt) |
+| [邮件收发](./mail/) | Gmail、Outlook 等邮箱的客户端收发 | 49 | 2026-12-14 | [mail.yaml](./mail/mail.yaml) · [mail_domain.txt](./mail/mail_domain.txt) |
 
 ## 说明
 

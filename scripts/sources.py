@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import codecs
 import ipaddress
 import json
 import os
@@ -12,7 +13,9 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import defaultdict
 from dataclasses import dataclass, field
+from pathlib import Path
 
 RAW = "https://raw.githubusercontent.com"
 UA = "proxy-rules-audit (+https://github.com/hoshinoshion/proxy-rules)"
@@ -306,29 +309,45 @@ def load_ddg_entity(name: str) -> RuleSet:
     return rs
 
 
-def load_v2fly(name: str, base: str = f"{RAW}/v2fly/domain-list-community/master/data",
-               skip_attrs: tuple[str, ...] = ("ads",), _seen: set | None = None) -> RuleSet:
-    """v2fly/domain-list-community 数据文件，递归展开 include，默认跳过 @ads 条目。"""
-    seen = _seen if _seen is not None else set()
-    rs = RuleSet()
+def _v2fly_entries(name: str, base: str, seen: set) -> list[tuple[str, str, set[str]]]:
+    """展开 v2fly 数据文件，返回 (类型, 值, 属性集合)。`include:x @a @-b` 只取 x 里带 @a、不带 @b 的条目。"""
     if name in seen:
-        return rs
+        return []
     seen.add(name)
+    out: list[tuple[str, str, set[str]]] = []
     for line in fetch(f"{base}/{name}").splitlines():
         line = line.split("#", 1)[0].strip()
         if not line:
             continue
         tokens = line.split()
         body, attrs = tokens[0], {t[1:] for t in tokens[1:] if t.startswith("@")}
-        if attrs & set(skip_attrs):
-            continue
         kind, _, value = body.rpartition(":") if ":" in body else ("domain", "", body)
         if kind == "include":
-            sub = load_v2fly(value, base, skip_attrs, seen)
-            rs.domain |= sub.domain
-            rs.suffix |= sub.suffix
-            rs.keyword |= sub.keyword
-        elif kind == "full":
+            need = {a for a in attrs if not a.startswith("-")}
+            deny = {a[1:] for a in attrs if a.startswith("-")}
+            out += [e for e in _v2fly_entries(value, base, seen) if need <= e[2] and not deny & e[2]]
+        else:
+            out.append((kind, value, attrs))
+    return out
+
+
+def load_v2fly(name: str, base: str = f"{RAW}/v2fly/domain-list-community/master/data",
+               skip_attrs: tuple[str, ...] = ("ads",)) -> RuleSet:
+    """v2fly/domain-list-community 数据文件，递归展开 include，默认跳过 @ads 条目。
+
+    名字可以带属性筛选（同 v2fly 里 include 的写法）：`category-speedtest@cn` 只取带 @cn 的条目，
+    `category-speedtest@-cn` 只取不带 @cn 的条目（用于把同一份列表拆成国内、国外两个规则）。
+    多个文件用 `+` 连接（如 `category-anticensorship+category-vpnservices`），取并集。
+    """
+    names, _, want = name.partition("@")
+    rs = RuleSet()
+    entries = [e for n in names.split("+") for e in _v2fly_entries(n, base, set())]
+    for kind, value, attrs in entries:
+        if attrs & set(skip_attrs):
+            continue
+        if want and ((want[1:] in attrs) if want.startswith("-") else (want not in attrs)):
+            continue
+        if kind == "full":
             rs.add("domain", value)
         elif kind == "domain":
             rs.add("suffix", value)
@@ -336,6 +355,227 @@ def load_v2fly(name: str, base: str = f"{RAW}/v2fly/domain-list-community/master
             rs.add("keyword", value)
         # regexp 无法在其他工具中等价表达，忽略
     return rs
+
+
+# ---------------------------------------------------------------------------
+# BT / PT 站点库：Prowlarr 索引器定义、PT-depiler（PT 助手）站点定义、pt-plugins/monitor 站点可用性监控
+# ---------------------------------------------------------------------------
+
+_tarballs: dict[str, dict[str, str]] = {}
+# 不是站点本身的主机：公共代理镜像服务（ninjaproxy、torrentbay 等）、本机地址、互联网档案馆
+PT_SKIP = re.compile(r"(^|\.)(ninjaproxy1\.com|proxyninja\.org|torrentbay\.st|torrentsbay\.org|archive\.org)$|^(localhost|127\.|\[)|\.i2p$|^[^.]+$")
+
+
+def _tarball(repo: str, branch: str, keep) -> dict[str, str]:
+    """下载 GitHub 仓库的源码包，返回 keep(路径) 为真的文本文件（路径去掉顶层目录）。
+
+    本地调试时可用环境变量 PT_LOCAL_<仓库名大写> 指向已 clone 的目录。"""
+    key = f"{repo}@{branch}"
+    if key in _tarballs:
+        return _tarballs[key]
+    files: dict[str, str] = {}
+    local = os.environ.get("PT_LOCAL_" + re.sub(r"\W", "_", repo.split("/")[1]).upper())
+    if local:
+        root = Path(local)
+        for f in root.rglob("*"):
+            rel = f.relative_to(root).as_posix()
+            if f.is_file() and ".git/" not in rel and keep(rel):
+                files[rel] = f.read_text("utf-8", "replace")
+    else:
+        import io
+        import tarfile
+        req = urllib.request.Request(f"https://codeload.github.com/{repo}/tar.gz/refs/heads/{branch}",
+                                     headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=180) as r:
+            data = r.read()
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+            for m in tar.getmembers():
+                rel = m.name.split("/", 1)[-1]
+                if m.isfile() and keep(rel):
+                    files[rel] = tar.extractfile(m).read().decode("utf-8", "replace")
+    _tarballs[key] = files
+    return files
+
+
+def _pt_host(url: str) -> str:
+    if url.startswith("uggc"):  # PT-depiler 用 ROT13 存站点地址
+        url = codecs.decode(url, "rot13")
+    h = re.sub(r"^[a-z]+://", "", url.strip()).split("/")[0].split(":")[0].lower()
+    return h.removeprefix("www.")
+
+
+@dataclass
+class PTSite:
+    id: str
+    type: str          # private / semi-private / public
+    lang: str          # zh / edu / other
+    urls: list[str]    # 现用域名
+    legacy: list[str]  # 旧域名
+    dead: bool = False
+
+
+def _pt_lang(hosts: list[str], zh: bool) -> str:
+    if any(h.endswith(".edu.cn") for h in hosts):
+        return "edu"
+    return "zh" if zh else "other"
+
+
+_prowlarr: list[PTSite] | None = None
+
+
+def prowlarr_sites() -> list[PTSite]:
+    """Prowlarr/Indexers 的站点定义（definitions/ 下版本号最大的目录）。语言取定义里的 language。"""
+    global _prowlarr
+    if _prowlarr is None:
+        files = _tarball("Prowlarr/Indexers", "master", lambda p: re.fullmatch(r"definitions/v\d+/[^/]+\.yml", p))
+        by_ver: dict[str, dict[str, str]] = defaultdict(dict)
+        for p, t in files.items():
+            by_ver[p.split("/")[1]][p.split("/")[2]] = t
+        latest = max((v for v in by_ver if len(by_ver[v]) > 50), key=lambda v: int(v[1:]))
+        _prowlarr = []
+        for name, text in sorted(by_ver[latest].items()):
+            typ = re.search(r"^type:\s*(\S+)", text, re.M)
+            lang = re.search(r"^language:\s*(\S+)", text, re.M)
+            def links(key: str) -> list[str]:
+                b = re.search(rf"^{key}:\s*\n((?:\s*-\s*.*\n)+)", text, re.M)
+                return [_pt_host(u) for u in re.findall(r"https?://[^\s\"']+", b.group(1))] if b else []
+            urls = links("links")
+            _prowlarr.append(PTSite(name[:-4], typ.group(1) if typ else "",
+                                    _pt_lang(urls, bool(lang and lang.group(1).lower().startswith("zh"))),
+                                    urls, links("legacylinks")))
+    return _prowlarr
+
+
+_ptd: list[PTSite] | None = None
+# PT-depiler 定义里写了 +0800 时区或用 NexusPHP、但不是中文站的（2026-12 人工核对）
+PTD_NOT_ZH = {"ceskeforum", "gtnet", "gtru", "hqmusic", "latteam", "lpbits", "trancetraffic"}
+
+
+def ptdepiler_sites() -> list[PTSite]:
+    """PT-depiler（PT 助手 Plus 的后继）的站点定义 src/packages/site/definitions/*.ts。
+
+    中文站判断：时区 +0800、或没写时区的 NexusPHP 站、或站名含汉字（PT-depiler 没有语言字段）。"""
+    global _ptd
+    if _ptd is None:
+        files = _tarball("pt-plugins/PT-depiler", "master",
+                         lambda p: re.fullmatch(r"src/packages/site/definitions/[^/]+\.ts", p))
+        _ptd = []
+        for p, text in sorted(files.items()):
+            typ = re.search(r'^\s*type:\s*"(\w[\w-]*)"', text, re.M)
+            if not typ:
+                continue
+            def arr(key: str) -> list[str]:
+                b = re.search(rf"^\s*{key}:\s*\[(.*?)\]", text, re.M | re.S)
+                return [_pt_host(u) for u in re.findall(r'"([^"]+)"', b.group(1))] if b else []
+            urls = arr("urls")
+            tz = re.search(r'timezoneOffset:\s*"([^"]+)"', text)
+            schema = re.search(r'^\s*schema:\s*"([^"]+)"', text, re.M)
+            name = re.search(r'^\s*name:\s*"([^"]+)"', text, re.M)
+            zh = (tz and tz.group(1) == "+0800") or (not tz and schema and schema.group(1) == "NexusPHP") \
+                or bool(name and re.search(r"[\u3400-\u9fff]", name.group(1)))
+            sid = Path(p).stem
+            if sid in PTD_NOT_ZH:
+                zh = False
+            _ptd.append(PTSite(sid, typ.group(1), _pt_lang(urls, bool(zh)), urls, arr("legacyUrls"),
+                               bool(re.search(r"^\s*isDead:\s*true", text, re.M))))
+        # Prowlarr 有同一站点（域名相同）时以它的 language 为准
+        try:
+            lang = {h: s.lang for s in prowlarr_sites() for h in s.urls}
+        except Exception:  # Prowlarr 获取失败时只用上面的判断
+            lang = {}
+        for s in _ptd:
+            known = [lang[h] for h in s.urls if h in lang]
+            if known and s.lang != "edu":
+                s.lang = known[0]
+    return _ptd
+
+
+def _load_pt(sites: list[PTSite], spec: str) -> RuleSet:
+    """`private:zh` 中文私有站（不含教育网）、`private:other` 其他语言私有站、`private:edu` 教育网站、`public` 公开站（含半私有）。
+
+    只取现用域名（去掉 www.，按后缀处理），已关站的不取。"""
+    kind, _, lang = spec.partition(":")
+    # 半私有（semi-private，开放注册的论坛式 BT 站，如 Kinozal、漫猫）按惯例与 RuTracker 一样算公开站
+    types = {"private"} if kind == "private" else {"public", "semi-private"}
+    rs = RuleSet()
+    for s in sites:
+        if s.dead or s.type not in types or (lang and s.lang != lang):
+            continue
+        for h in s.urls:
+            if not PT_SKIP.search(h):
+                rs.add("suffix", h)
+    return rs
+
+
+def load_prowlarr(spec: str) -> RuleSet:
+    return _load_pt(prowlarr_sites(), spec)
+
+
+def load_ptdepiler(spec: str) -> RuleSet:
+    return _load_pt(ptdepiler_sites(), spec)
+
+
+MONITOR = f"{RAW}/pt-plugins/monitor/main/data"
+
+
+def monitor_down(days: int = 28, min_probes: int = 10) -> dict[str, str]:
+    """pt-plugins/monitor 最近 days 天的探测记录里一次都没访问成功的站点（id → 说明）。
+
+    监控从 GitHub Actions 探测，只对海外开放或屏蔽海外 IP 的站点也会显示不可用，所以只用来提示人工确认。"""
+    import datetime as dt
+    now = dt.datetime.now(dt.timezone.utc)
+    since = now - dt.timedelta(days=days)
+    lines: list[str] = []
+    months_done: set[str] = set()
+    for i in range(days + 1):
+        d = (now - dt.timedelta(days=i)).date()
+        try:
+            lines += fetch(f"{MONITOR}/uptime/{d:%Y/%m/%d}.jsonl", retries=0).splitlines()
+        except FetchError:
+            m = f"{d:%Y/%m}"
+            if m not in months_done:  # 过去的月份会被合并成一个月度文件
+                months_done.add(m)
+                try:
+                    lines += fetch(f"{MONITOR}/uptime/{m}.jsonl", retries=0).splitlines()
+                except FetchError:
+                    pass
+    probes: dict[str, list[str]] = defaultdict(list)
+    seen: set[str] = set()
+    for line in lines:
+        try:
+            run = json.loads(line)
+        except ValueError:
+            continue
+        ts = run.get("timestamp", "")
+        if ts in seen or ts < since.isoformat():
+            continue
+        seen.add(ts)
+        for x in run.get("sites", []):
+            probes[x.get("id", "")].append(x.get("status", ""))
+    return {sid: f"pt-plugins/monitor 最近 {days} 天 {len(st)} 次探测都无法访问"
+            for sid, st in probes.items() if len(st) >= min_probes and "up" not in st}
+
+
+def pt_retired() -> tuple[dict[str, str], set[str]]:
+    """PT-depiler 标记已关站的站点域名、各站的旧域名、监控长期无法访问的站点域名（主机 → 原因），以及仍在用的域名。"""
+    retired: dict[str, str] = {}
+    live: set[str] = set()
+    down = monitor_down()
+    for s in ptdepiler_sites():
+        if s.dead:
+            for h in s.urls + s.legacy:
+                retired.setdefault(h, f"PT-depiler 标记 {s.id} 已关站")
+            continue
+        for h in s.legacy:
+            retired.setdefault(h, f"PT-depiler 列为 {s.id} 的旧域名")
+        if s.id in down:
+            for h in s.urls:
+                retired.setdefault(h, f"{s.id}：{down[s.id]}")
+        else:
+            live.update(s.urls)
+    for s in prowlarr_sites():  # Prowlarr 仍在用的域名也算在用（两边更新节奏不同）
+        live.update(s.urls)
+    return {h: r for h, r in retired.items() if h not in live and not PT_SKIP.search(h)}, live
 
 
 def load_adguard_service(name: str) -> RuleSet:
@@ -394,6 +634,14 @@ SOURCES = {
                 load=load_ddg_entity),
     # AdGuard 家长控制 / 屏蔽服务列表，按服务整理。2026-12 实测其 Facebook / Instagram / WhatsApp 部分照搬了 v2fly
     # （包括几百个品牌保护、拼写变体域名），所以算 v2fly 同一组，只提供候选、不单独投票（extra 里按正则筛选 services.json 的也一样）
+    # BT / PT 站点库：按站点维护公开 / 私有、语言和现用域名，开站、关站、换域名都会及时更新。
+    # Jackett 与 Prowlarr 同源（2026-12 实测 Jackett 只多 11 个主机，多是代理镜像），不再单独接入
+    "prowlarr": dict(family="prowlarr", title="Prowlarr/Indexers",
+                     url="https://github.com/Prowlarr/Indexers/tree/master/definitions",
+                     load=load_prowlarr),
+    "ptdepiler": dict(family="pt-plugins", title="PT-depiler 站点定义",
+                      url="https://github.com/pt-plugins/PT-depiler/tree/master/src/packages/site/definitions",
+                      load=load_ptdepiler),
     "adguard-services": dict(family="v2fly", title="AdGuard 屏蔽服务列表",
                              url="https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json",
                              load=load_adguard_service),

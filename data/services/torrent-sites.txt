@@ -1,0 +1,153 @@
+# 种子与磁力搜索站
+@name: 种子与磁力搜索站
+@category: 下载
+@desc: 公开的 BT 种子索引与磁力搜索网站：The Pirate Bay、1337x、RuTracker、Nyaa、动漫花园、蜜柑计划、ACG.RIP、萌番组、YTS、EXT、EZTV、LimeTorrents、Knaben、BTDigg 等
+@summary: 海盗湾、1337x、Nyaa、动漫花园等
+@url: https://thepiratebay.org
+@explored: 2026-12-14
+@note: 只收网站本身；独立域名的公共 Tracker 在 [公共 Tracker](../public-tracker/)。
+@note: 动漫花园只收具体主机名，`u2.dmhy.org`（U2）在 [中文 PT 站](../pt-zh/)。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/master/data)（`piratebay`、`1337x`、`rutracker`、`nyaa`、`btdig`，以及 `category-entertainment` 里的 `mikanani.me`）
+@source: 各站官网与官方公告的域名（YTS、EXT、EZTV、LimeTorrents、Knaben、ACG.RIP、萌番组），人工整理，参考 [TorrentFreak 2026 年最受欢迎种子站](https://torrentfreak.com/top-torrent-sites/)
+@source: [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers)（站点定义中的公开站）
+@source: [PT-depiler](https://github.com/pt-plugins/PT-depiler)（站点定义中的公开站，以及关站标记）
+@source: [pt-plugins/monitor](https://github.com/pt-plugins/monitor)（站点可用性监控）
+
+# The Pirate Bay（网页、apibay 搜索接口、官方论坛）
+suffix,thepiratebay.org
+suffix,apibay.org
+suffix,torrindex.net
+suffix,pirates-forum.org
+# 1337x（官方备用域名）
+suffix,1337x.to
+suffix,1337x.st
+suffix,1337x.is
+suffix,1337x.tw
+suffix,x1337x.ws
+suffix,x1337x.eu
+suffix,1337xx.to
+suffix,1337xto.to
+# RuTracker
+suffix,rutracker.org
+suffix,rutracker.net
+suffix,rutracker.cc
+suffix,rutracker.me
+suffix,rutracker.wiki
+suffix,rutrk.org
+# Nyaa
+suffix,nyaa.si
+suffix,nyaa.net
+# 动漫花园、蜜柑计划、ACG.RIP、萌番组
+domain,dmhy.org
+domain,www.dmhy.org
+domain,share.dmhy.org
+suffix,mikanani.me
+suffix,acg.rip
+suffix,bangumi.moe
+# YTS、EXT、EZTV、LimeTorrents
+suffix,yts.bz
+suffix,ext.to
+suffix,eztvx.to
+suffix,limetorrents.lol
+# 磁力搜索：Knaben、BTDigg、BitSearch
+suffix,knaben.org
+suffix,knaben.eu
+suffix,btdig.com
+suffix,bitsearch.to
+
+# Prowlarr、PT-depiler 站点库收录的站点（2026-12-14）
+suffix,16mag.net  # prowlarr, pt-plugins
+suffix,anibt.net  # prowlarr, pt-plugins
+suffix,asnet.pw  # prowlarr, pt-plugins
+suffix,bigfangroup.org  # prowlarr, pt-plugins
+suffix,blueroms.ws  # prowlarr, pt-plugins
+suffix,byrutgame.org  # prowlarr, pt-plugins
+suffix,catorrent.net  # prowlarr, pt-plugins
+suffix,crackingpatching.com  # prowlarr, pt-plugins
+suffix,damag.net  # prowlarr, pt-plugins
+suffix,darkfox8.cc  # prowlarr, pt-plugins
+suffix,e-hentai.org  # prowlarr, pt-plugins
+suffix,eztv.tf  # prowlarr, pt-plugins
+suffix,eztv.wf  # prowlarr, pt-plugins
+suffix,eztv.yt  # prowlarr, pt-plugins
+suffix,eztv1.xyz  # prowlarr, pt-plugins
+suffix,filemood.com  # prowlarr, pt-plugins
+suffix,freebfg.org  # prowlarr, pt-plugins
+suffix,freejavtorrent.com  # prowlarr, pt-plugins
+suffix,kattracker.com  # prowlarr, pt-plugins
+suffix,kick4ss.com  # prowlarr, pt-plugins
+suffix,kickasst.net  # prowlarr, pt-plugins
+suffix,kickasstorrents.bz  # prowlarr, pt-plugins
+suffix,kickasstorrents.id  # prowlarr, pt-plugins
+suffix,kkat.net  # prowlarr, pt-plugins
+suffix,kkickass.com  # prowlarr, pt-plugins
+suffix,limetorrents.fun  # prowlarr, pt-plugins
+suffix,linuxtracker.org  # prowlarr, pt-plugins
+suffix,magnetdownload.com  # prowlarr, pt-plugins
+suffix,megapeer.vip  # prowlarr, pt-plugins
+suffix,mixtapetorrent.com  # prowlarr, pt-plugins
+suffix,myporn.club  # prowlarr, pt-plugins
+suffix,nekobt.to  # prowlarr, pt-plugins
+suffix,newstudio.tv  # prowlarr, pt-plugins
+suffix,nnmclub.to  # prowlarr, pt-plugins
+suffix,nyaa.media  # prowlarr, pt-plugins
+suffix,nyaa.wiki  # prowlarr, pt-plugins
+suffix,onejav.com  # prowlarr, pt-plugins
+suffix,opensharing.org  # prowlarr, pt-plugins
+suffix,oxtorrent8.cc  # prowlarr, pt-plugins
+suffix,pandacd.io  # prowlarr, pt-plugins
+suffix,pc-torrents.games  # prowlarr, pt-plugins
+suffix,plugintorrent.com  # prowlarr, pt-plugins
+suffix,pornrips.to  # prowlarr, pt-plugins
+suffix,pornxlab.com  # prowlarr, pt-plugins
+suffix,rintor.net  # prowlarr, pt-plugins
+suffix,rutor.info  # prowlarr, pt-plugins
+suffix,rutor.is  # prowlarr, pt-plugins
+suffix,sexy-pics.us  # prowlarr, pt-plugins
+suffix,shanaproject.com  # prowlarr, pt-plugins
+suffix,showrss.info  # prowlarr, pt-plugins
+suffix,skidrowrepack.com  # prowlarr, pt-plugins
+suffix,thehiddenbay.com  # prowlarr, pt-plugins
+suffix,thekat.cc  # prowlarr, pt-plugins
+suffix,thepiratebay10.xyz  # prowlarr, pt-plugins
+suffix,tokyo-tosho.net  # prowlarr, pt-plugins
+suffix,tokyotosho.info  # prowlarr, pt-plugins
+suffix,torkitty.com  # prowlarr, pt-plugins
+suffix,torrent911.mom  # prowlarr, pt-plugins
+suffix,torrentkitty.app  # prowlarr, pt-plugins
+suffix,torrentkitty.best  # prowlarr, pt-plugins
+suffix,torrentkitty.cam  # prowlarr, pt-plugins
+suffix,torrentkitty.ink  # prowlarr, pt-plugins
+suffix,torrentkitty.io  # prowlarr, pt-plugins
+suffix,torrentkitty.lol  # prowlarr, pt-plugins
+suffix,torrentkitty.red  # prowlarr, pt-plugins
+suffix,torrentkitty.tv  # prowlarr, pt-plugins
+suffix,torrentkitty.vip  # prowlarr, pt-plugins
+suffix,torrentmac.net  # prowlarr, pt-plugins
+suffix,torrentsome276.com  # prowlarr, pt-plugins
+suffix,torrenttip256.top  # prowlarr, pt-plugins
+suffix,tpb.party  # prowlarr, pt-plugins
+suffix,tr4ker.net  # prowlarr, pt-plugins
+suffix,u3c3.com  # prowlarr, pt-plugins
+suffix,uindex.org  # prowlarr, pt-plugins
+suffix,vidlox.mom  # prowlarr, pt-plugins
+suffix,vsthouse.ru  # prowlarr, pt-plugins
+suffix,vstorrent.org  # prowlarr, pt-plugins
+suffix,wikibox.mom  # prowlarr, pt-plugins
+suffix,workino.mom  # prowlarr, pt-plugins
+suffix,worldivx.mom  # prowlarr, pt-plugins
+suffix,x1337x.cc  # prowlarr, pt-plugins
+suffix,xxxclub.cc  # prowlarr, pt-plugins
+suffix,xxxclub.me  # prowlarr, pt-plugins
+suffix,xxxclub.to  # prowlarr, pt-plugins
+suffix,xxxtor.com  # prowlarr, pt-plugins
+suffix,zamunda.life  # prowlarr, pt-plugins
+suffix,bt.etree.org  # prowlarr, pt-plugins
+suffix,nipponsei.minglong.org  # prowlarr, pt-plugins
+suffix,pornotorrent.com.br  # prowlarr, pt-plugins
+suffix,sosulka.bosk.cc  # prowlarr, pt-plugins
+suffix,u001.25img.com  # prowlarr, pt-plugins
+suffix,u002.25img.com  # prowlarr, pt-plugins
+suffix,u003.25img.com  # prowlarr, pt-plugins
+suffix,u3c3u3c3.u3c3u3c3u3c3.com  # prowlarr, pt-plugins
+suffix,www7.torrent9.to  # prowlarr, pt-plugins

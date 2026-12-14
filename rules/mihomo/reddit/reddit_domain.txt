@@ -1,0 +1,17 @@
+# NAME: Reddit
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 11
+# TOTAL: 12
+reddit.app.link
++.reddit.com
++.redd.it
++.redditstatic.com
++.redditmedia.com
++.reddituploads.com
++.redditmail.com
++.reddithelp.com
++.redditstatus.com
++.redditinc.com
++.redditblog.com
++.redditspace.com

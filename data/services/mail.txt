@@ -1,0 +1,76 @@
+# 邮件收发
+@name: 邮件收发
+@category: 其他
+@desc: 海外邮箱的客户端收发服务器（SMTP / IMAP / POP）：Gmail、Outlook / Microsoft 365、iCloud 邮件、Yahoo（含日本）、AOL、Yandex、Zoho、GMX、WEB.DE、mail.com、Mail.ru，以及只做邮件的 Proton Mail、Tuta、Fastmail 全站
+@summary: Gmail、Outlook 等邮箱的客户端收发
+@url: https://support.google.com/mail/answer/7126229
+@explored: 2026-12-14
+@note: 要写在 [Google](../google/)、[Microsoft 365](../microsoft-365/)、[iCloud](../icloud/) 之前，`smtp.gmail.com` 等主机在这些规则的域名下。`outlook.office365.com` 也是 Outlook 网页版的入口。
+@note: 网页版邮箱跟随各自服务的规则；Proton、Tuta、Fastmail 整站收录。不收国内邮箱。
+@source: 各邮箱官方的客户端设置说明：[Gmail](https://support.google.com/mail/answer/7126229)、[Outlook.com](https://support.microsoft.com/office/pop-imap-and-smtp-settings-for-outlook-com-d088b986-291d-42b8-9564-9c414e2aa040)、[iCloud 邮件](https://support.apple.com/102525)、[Fastmail](https://www.fastmail.help/hc/en-us/articles/1500000278342)
+@source: [Thunderbird ISPDB](https://github.com/thunderbird/autoconfig/tree/master/ispdb)（Thunderbird 自动配置邮箱用的服务器数据库，各邮箱的 SMTP / IMAP / POP 主机名）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Mail)（`Mail`）
+
+# Gmail
+domain,smtp.gmail.com
+domain,imap.gmail.com
+domain,pop.gmail.com
+# Outlook.com / Hotmail / Microsoft 365
+domain,outlook.office365.com
+domain,smtp.office365.com
+domain,smtp-mail.outlook.com
+domain,imap-mail.outlook.com
+domain,pop-mail.outlook.com
+# iCloud 邮件
+domain,smtp.mail.me.com
+domain,imap.mail.me.com
+# Yahoo 邮箱（含 Apple 邮件专用入口、日本 Yahoo!メール）
+domain,smtp.mail.yahoo.com
+domain,imap.mail.yahoo.com
+domain,pop.mail.yahoo.com
+domain,export.imap.mail.yahoo.com
+domain,apple.smtp.mail.yahoo.com
+domain,apple.imap.mail.yahoo.com
+domain,smtp.mail.yahoo.co.jp
+domain,imap.mail.yahoo.co.jp
+domain,pop.mail.yahoo.co.jp
+# AOL
+domain,smtp.aol.com
+domain,imap.aol.com
+domain,pop.aol.com
+# Yandex
+domain,smtp.yandex.com
+domain,imap.yandex.com
+domain,pop.yandex.com
+# Zoho Mail
+domain,smtp.zoho.com
+domain,imap.zoho.com
+domain,pop.zoho.com
+# GMX、WEB.DE、mail.com（同属 United Internet）
+domain,mail.gmx.com
+domain,imap.gmx.com
+domain,pop.gmx.com
+domain,mail.gmx.net
+domain,imap.gmx.net
+domain,pop.gmx.net
+domain,smtp.web.de
+domain,imap.web.de
+domain,pop3.web.de
+domain,smtp.mail.com
+domain,imap.mail.com
+domain,pop.mail.com
+# Mail.ru
+domain,smtp.mail.ru
+domain,imap.mail.ru
+domain,pop.mail.ru
+
+# 纯邮件服务（整站）
+# Proton Mail（网页版、App 与 Proton Mail Bridge 的接口）
+suffix,proton.me
+suffix,protonmail.com
+suffix,protonmail.ch
+# Tuta（原 Tutanota）
+suffix,tuta.com
+suffix,tutanota.com
+# Fastmail（网页版、App 与 IMAP / SMTP / JMAP）
+suffix,fastmail.com

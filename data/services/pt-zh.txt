@@ -1,0 +1,178 @@
+# 中文 PT 站
+@name: 中文 PT 站
+@category: 下载
+@desc: 中文私有 BT 站（PT 站）的网页与 Tracker：M-Team（馒头）、HDSky、CHDBits（彩虹岛）、OurBits、TTG、HDChina、春天、猫站、皇后、观众、海胆、朱雀、U2、天雪、红叶、青蛙、BTSchool 等
+@summary: M-Team、HDSky 等中文 PT
+@url: https://github.com/v2fly/domain-list-community/blob/master/data/category-pt
+@policy: DIRECT
+@explored: 2026-12-14
+@note: 建议直连：Tracker 按来源 IP 记录地址，多数站点也不允许通过代理汇报。
+@note: 含各站的 Tracker，包括独立域名的（如观众的 `cinefiles.info`）。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-pt)（`category-pt` 中的中文站）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PrivateTracker)（`PrivateTracker` 中的中文站，补充 v2fly 未收录的站点）
+@source: [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers)（站点定义中的中文站）
+@source: [PT-depiler](https://github.com/pt-plugins/PT-depiler)（站点定义中的中文站，以及关站标记）
+@source: [pt-plugins/monitor](https://github.com/pt-plugins/monitor)（站点可用性监控）
+
+# v2fly：category-pt
+suffix,52dic.vip
+suffix,52pt.site
+suffix,audiences.me
+suffix,carpt.net
+suffix,cinefiles.info
+suffix,dicmusic.com
+suffix,eastgame.org
+suffix,et8.org
+suffix,greatposterwall.com
+suffix,haidan.video
+suffix,hdarea.club
+suffix,hdcity.city
+suffix,hddolby.com
+suffix,hdfans.org
+suffix,hdtime.org
+suffix,hdvideo.one
+suffix,hhan.club
+suffix,hhanclub.net
+suffix,kufei.com
+suffix,kufei.org
+suffix,nicept.net
+suffix,open.cd
+suffix,piggo.me
+suffix,pt.0ff.cc
+suffix,pthome.net
+suffix,ptsbao.club
+suffix,pttime.org
+suffix,share.ilolicon.com
+suffix,zhuque.in
+suffix,skyey2.com
+suffix,skyeysnow.com
+suffix,m-team.cc
+suffix,m-team.io
+suffix,mt.cc
+suffix,dmhy.best
+suffix,chdbits.co
+suffix,chdbits.xyz
+suffix,ptchdbits.co
+suffix,rainbowisland.co
+suffix,hdkyl.in
+suffix,hdkylin.top
+suffix,pt.upxin.net
+suffix,ubits.club
+suffix,ultrahd.net
+suffix,ptcafe.club
+suffix,zmpt.cc
+suffix,wintersakura.net
+suffix,pandapt.net
+suffix,1ptba.com
+suffix,cyanbug.net
+suffix,lemonhd.net
+suffix,nexushd.org
+suffix,hdchina.org
+suffix,hdcmct.org
+suffix,hdhome.org
+suffix,hdsky.me
+suffix,hitpt.com
+suffix,keepfrds.com
+suffix,ourbits.club
+suffix,pterclub.net
+suffix,springsunday.net
+suffix,totheglory.im
+
+# blackmatrix7 PrivateTracker 补充
+suffix,u2.dmhy.org
+suffix,qingwa.pro
+suffix,kamept.com
+suffix,hdupt.com
+suffix,discfan.net
+suffix,hdarea.co
+suffix,hdroute.org
+suffix,13city.org
+suffix,dicmusic.club
+suffix,btschool.club
+suffix,soulvoice.club
+
+# Prowlarr、PT-depiler 站点库收录的站点（2026-12-14）
+suffix,agsvpt.com  # prowlarr, pt-plugins
+suffix,azusa.wiki  # prowlarr, pt-plugins
+suffix,bilibili.download  # prowlarr, pt-plugins
+suffix,cangbao.ge  # prowlarr, pt-plugins
+suffix,crabpt.vip  # prowlarr, pt-plugins
+suffix,cspt.top  # prowlarr, pt-plugins
+suffix,dstudio.me  # prowlarr, pt-plugins
+suffix,dubhe.site  # prowlarr, pt-plugins
+suffix,duckboobee.org  # prowlarr, pt-plugins
+suffix,gamegamept.com  # prowlarr, pt-plugins
+suffix,haidan.cc  # prowlarr, pt-plugins
+suffix,hdbao.cc  # prowlarr, pt-plugins
+suffix,hdcity.work  # prowlarr, pt-plugins
+suffix,hdvideo.top  # prowlarr, pt-plugins
+suffix,hdwing.org  # prowlarr, pt-plugins
+suffix,htpt.cc  # prowlarr, pt-plugins
+suffix,longpt.org  # prowlarr, pt-plugins
+suffix,monikadesign.uk  # prowlarr, pt-plugins
+suffix,musopia.vip  # prowlarr, pt-plugins
+suffix,naturept.top  # prowlarr, pt-plugins
+suffix,njtupt.top  # prowlarr, pt-plugins
+suffix,okpt.net  # prowlarr, pt-plugins
+suffix,oshen.win  # prowlarr, pt-plugins
+suffix,playlet.cc  # prowlarr, pt-plugins
+suffix,ptfans.cc  # prowlarr, pt-plugins
+suffix,ptlgs.org  # prowlarr, pt-plugins
+suffix,ptskit.org  # prowlarr, pt-plugins
+suffix,ptzone.xyz  # prowlarr, pt-plugins
+suffix,qingwapt.com  # prowlarr, pt-plugins
+suffix,rousi.pro  # prowlarr, pt-plugins
+suffix,sbpt.link  # prowlarr, pt-plugins
+suffix,sewerpt.com  # prowlarr, pt-plugins
+suffix,si-qi.xyz  # prowlarr, pt-plugins
+suffix,tangpt.top  # prowlarr, pt-plugins
+suffix,uhddolby.com  # prowlarr, pt-plugins
+suffix,xdypt.vip  # prowlarr, pt-plugins
+suffix,xingtan.one  # prowlarr, pt-plugins
+suffix,xingwan.cc  # prowlarr, pt-plugins
+suffix,cc.mypt.cc  # prowlarr, pt-plugins
+suffix,hdcity.leniter.org  # prowlarr, pt-plugins
+suffix,mua.xloli.cc  # prowlarr, pt-plugins
+suffix,na.hdkylin.com  # prowlarr, pt-plugins
+suffix,our.kelu.one  # prowlarr, pt-plugins
+suffix,p.t-baozi.cc  # prowlarr, pt-plugins
+suffix,pt.521.best  # prowlarr, pt-plugins
+suffix,pt.aling.de  # prowlarr, pt-plugins
+suffix,pt.daxiangjiao.org  # prowlarr, pt-plugins
+suffix,pt.hdclone.top  # prowlarr, pt-plugins
+suffix,pt.lajidui.top  # prowlarr, pt-plugins
+suffix,pt.luckpt.de  # prowlarr, pt-plugins
+suffix,pt.muxuege.org  # prowlarr, pt-plugins
+suffix,pt.novahd.top  # prowlarr, pt-plugins
+suffix,pt.tey.cc  # prowlarr, pt-plugins
+suffix,pt.vclib.online  # prowlarr, pt-plugins
+suffix,pt.xingyungept.org  # prowlarr, pt-plugins
+suffix,tracker.novahd.top  # prowlarr, pt-plugins
+suffix,colapt.com  # pt-plugins
+suffix,cspt.cc  # pt-plugins
+suffix,cusat.win  # pt-plugins
+suffix,dragonhd.xyz  # pt-plugins
+suffix,hxpt.org  # pt-plugins
+suffix,pthive.site  # pt-plugins
+suffix,ptneko.com  # pt-plugins
+suffix,ptskit.com  # pt-plugins
+suffix,qingwapt.org  # pt-plugins
+suffix,star-space.net  # pt-plugins
+suffix,sunnypt.top  # pt-plugins
+suffix,tokyo-manga.top  # pt-plugins
+suffix,yemapt.org  # pt-plugins
+suffix,yzyy.org  # pt-plugins
+suffix,bbs.yzyy.asia  # pt-plugins
+suffix,cf.hdkylin.com  # pt-plugins
+suffix,new.agsvpt.cn  # pt-plugins
+suffix,pt.1ctrl.cn  # pt-plugins
+suffix,pt.525968.xyz  # pt-plugins
+suffix,pt.agsvpt.cn  # pt-plugins
+suffix,pt.gtk.pw  # pt-plugins
+suffix,pt.gtkpw.xyz  # pt-plugins
+suffix,pt.hellohk.me  # pt-plugins
+suffix,pt.ibukifuko.tech  # pt-plugins
+suffix,pt.tu88.men  # pt-plugins
+suffix,pt.xzt.me  # pt-plugins
+suffix,pt.yinghuapt.top  # pt-plugins
+suffix,wiiii.dpdns.org  # pt-plugins
