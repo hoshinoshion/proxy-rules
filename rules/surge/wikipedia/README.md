@@ -16,16 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 20 |
+| DOMAIN-SUFFIX | 21 |
 | IP-CIDR | 6 |
 | IP-CIDR6 | 10 |
-| **合计** | **36** |
+| **合计** | **37** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [wikipedia.list](./wikipedia.list) | RULE-SET | 36 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/wikipedia/wikipedia.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/wikipedia/wikipedia.list) |
+| [wikipedia.list](./wikipedia.list) | RULE-SET | 37 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/wikipedia/wikipedia.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/wikipedia/wikipedia.list) |
 
 ## 使用
 

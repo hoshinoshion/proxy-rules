@@ -1,13 +1,14 @@
 # NAME: Wikipedia
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # ASN: AS14907
-# DOMAIN-SUFFIX: 20
+# DOMAIN-SUFFIX: 21
 # IP-CIDR: 6
 # IP-CIDR6: 10
-# TOTAL: 36
+# TOTAL: 37
 payload:
   - DOMAIN-SUFFIX,wikipedia.org
   - DOMAIN-SUFFIX,wikipedia.com
+  - DOMAIN-SUFFIX,wikipedia.de
   - DOMAIN-SUFFIX,wikimedia.org
   - DOMAIN-SUFFIX,wikidata.org
   - DOMAIN-SUFFIX,wiktionary.org

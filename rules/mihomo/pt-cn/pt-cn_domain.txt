@@ -1,8 +1,8 @@
 # NAME: 中文 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 1
-# DOMAIN-SUFFIX: 83
-# TOTAL: 84
+# DOMAIN-SUFFIX: 86
+# TOTAL: 87
 tracker.qingwapt.org
 +.52dic.vip
 +.52pt.site
@@ -83,6 +83,9 @@ tracker.qingwapt.org
 +.joyhd.net
 +.discfan.net
 +.hdarea.co
++.hdroute.org
++.13city.org
++.2xfree.org
 +.dicmusic.club
 +.btschool.club
 +.soulvoice.club

@@ -109,10 +109,10 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [中文 PT 站](./pt-cn/) | M-Team、HDSky 等中文 PT | 84 | 2026-12-14 | [pt-cn.yaml](./pt-cn/pt-cn.yaml) · [pt-cn_domain.txt](./pt-cn/pt-cn_domain.txt) |
+| [中文 PT 站](./pt-cn/) | M-Team、HDSky 等中文 PT | 87 | 2026-12-14 | [pt-cn.yaml](./pt-cn/pt-cn.yaml) · [pt-cn_domain.txt](./pt-cn/pt-cn_domain.txt) |
 | [公共 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 291 | 2026-12-14 | [public-tracker.yaml](./public-tracker/public-tracker.yaml) · [public-tracker_domain.txt](./public-tracker/public-tracker_domain.txt) |
 | [教育网 PT 站](./pt-edu/) | 北邮人、TJUPT 等教育网 PT | 11 | 2026-12-14 | [pt-edu.yaml](./pt-edu/pt-edu.yaml) · [pt-edu_domain.txt](./pt-edu/pt-edu_domain.txt) |
-| [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 54 | 2026-12-14 | [pt-intl.yaml](./pt-intl/pt-intl.yaml) · [pt-intl_domain.txt](./pt-intl/pt-intl_domain.txt) |
+| [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 61 | 2026-12-14 | [pt-intl.yaml](./pt-intl/pt-intl.yaml) · [pt-intl_domain.txt](./pt-intl/pt-intl_domain.txt) |
 | [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 34 | 2026-12-14 | [torrent-sites.yaml](./torrent-sites/torrent-sites.yaml) · [torrent-sites_domain.txt](./torrent-sites/torrent-sites_domain.txt) |
 
 ## 新闻
@@ -156,7 +156,7 @@
 | [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.yaml](./paypal/paypal.yaml) · [paypal_domain.txt](./paypal/paypal_domain.txt) · [paypal_ipcidr.txt](./paypal/paypal_ipcidr.txt) |
 | [TestFlight](./testflight/) | TestFlight 测试版分发 | 2 | 2026-12-10 | [testflight.yaml](./testflight/testflight.yaml) · [testflight_domain.txt](./testflight/testflight_domain.txt) |
 | [vivo](./vivo/) | vivo / iQOO 官网、账号与系统服务（含海外） | 11 | 2026-12-11 | [vivo.yaml](./vivo/vivo.yaml) · [vivo_domain.txt](./vivo/vivo_domain.txt) |
-| [Wikipedia](./wikipedia/) | 维基百科与维基媒体全部项目 | 36 | 2026-12-14 | [wikipedia.yaml](./wikipedia/wikipedia.yaml) · [wikipedia_domain.txt](./wikipedia/wikipedia_domain.txt) · [wikipedia_ipcidr.txt](./wikipedia/wikipedia_ipcidr.txt) |
+| [Wikipedia](./wikipedia/) | 维基百科与维基媒体全部项目 | 37 | 2026-12-14 | [wikipedia.yaml](./wikipedia/wikipedia.yaml) · [wikipedia_domain.txt](./wikipedia/wikipedia_domain.txt) · [wikipedia_ipcidr.txt](./wikipedia/wikipedia_ipcidr.txt) |
 | [Windows 更新与微软下载](./windows-update/) | Windows 更新、商店与游戏下载、Office 安装包 | 25 | 2026-12-11 | [windows-update.yaml](./windows-update/windows-update.yaml) · [windows-update_domain.txt](./windows-update/windows-update_domain.txt) |
 | [微软中国](./microsoft-cn/) | 必应国内版、世纪互联 Azure / Microsoft 365 | 90 | 2026-12-11 | [microsoft-cn.yaml](./microsoft-cn/microsoft-cn.yaml) · [microsoft-cn_domain.txt](./microsoft-cn/microsoft-cn_domain.txt) |
 | [必应](./bing/) | 必应国际版搜索与 CDN | 11 | 2026-12-11 | [bing.yaml](./bing/bing.yaml) · [bing_domain.txt](./bing/bing_domain.txt) |

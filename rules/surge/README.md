@@ -103,10 +103,10 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [中文 PT 站](./pt-cn/) | M-Team、HDSky 等中文 PT | 84 | 2026-12-14 | [pt-cn.list](./pt-cn/pt-cn.list) |
+| [中文 PT 站](./pt-cn/) | M-Team、HDSky 等中文 PT | 87 | 2026-12-14 | [pt-cn.list](./pt-cn/pt-cn.list) |
 | [公共 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 291 | 2026-12-14 | [public-tracker.list](./public-tracker/public-tracker.list) |
 | [教育网 PT 站](./pt-edu/) | 北邮人、TJUPT 等教育网 PT | 11 | 2026-12-14 | [pt-edu.list](./pt-edu/pt-edu.list) |
-| [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 54 | 2026-12-14 | [pt-intl.list](./pt-intl/pt-intl.list) |
+| [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 61 | 2026-12-14 | [pt-intl.list](./pt-intl/pt-intl.list) |
 | [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 34 | 2026-12-14 | [torrent-sites.list](./torrent-sites/torrent-sites.list) |
 
 ## 新闻
@@ -150,7 +150,7 @@
 | [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.list](./paypal/paypal.list) |
 | [TestFlight](./testflight/) | TestFlight 测试版分发 | 2 | 2026-12-10 | [testflight.list](./testflight/testflight.list) |
 | [vivo](./vivo/) | vivo / iQOO 官网、账号与系统服务（含海外） | 11 | 2026-12-11 | [vivo.list](./vivo/vivo.list) |
-| [Wikipedia](./wikipedia/) | 维基百科与维基媒体全部项目 | 36 | 2026-12-14 | [wikipedia.list](./wikipedia/wikipedia.list) |
+| [Wikipedia](./wikipedia/) | 维基百科与维基媒体全部项目 | 37 | 2026-12-14 | [wikipedia.list](./wikipedia/wikipedia.list) |
 | [Windows 更新与微软下载](./windows-update/) | Windows 更新、商店与游戏下载、Office 安装包 | 25 | 2026-12-11 | [windows-update.list](./windows-update/windows-update.list) |
 | [微软中国](./microsoft-cn/) | 必应国内版、世纪互联 Azure / Microsoft 365 | 90 | 2026-12-11 | [microsoft-cn.list](./microsoft-cn/microsoft-cn.list) |
 | [必应](./bing/) | 必应国际版搜索与 CDN | 11 | 2026-12-11 | [bing.list](./bing/bing.list) |

@@ -17,15 +17,15 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 1 |
-| DOMAIN-SUFFIX | 83 |
-| **合计** | **84** |
+| DOMAIN-SUFFIX | 86 |
+| **合计** | **87** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pt-cn.yaml](./pt-cn.yaml) | classical | 84 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-cn/pt-cn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-cn/pt-cn.yaml) |
-| [pt-cn_domain.txt](./pt-cn_domain.txt) | domain | 84 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-cn/pt-cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-cn/pt-cn_domain.txt) |
+| [pt-cn.yaml](./pt-cn.yaml) | classical | 87 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-cn/pt-cn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-cn/pt-cn.yaml) |
+| [pt-cn_domain.txt](./pt-cn_domain.txt) | domain | 87 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-cn/pt-cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-cn/pt-cn_domain.txt) |
 
 ## 使用
 

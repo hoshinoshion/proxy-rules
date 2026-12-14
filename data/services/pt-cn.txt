@@ -93,6 +93,9 @@ suffix,hdupt.com
 suffix,joyhd.net
 suffix,discfan.net
 suffix,hdarea.co
+suffix,hdroute.org
+suffix,13city.org
+suffix,2xfree.org
 suffix,dicmusic.club
 suffix,btschool.club
 suffix,soulvoice.club

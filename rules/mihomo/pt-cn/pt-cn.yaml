@@ -1,8 +1,8 @@
 # NAME: 中文 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 1
-# DOMAIN-SUFFIX: 83
-# TOTAL: 84
+# DOMAIN-SUFFIX: 86
+# TOTAL: 87
 payload:
   - DOMAIN,tracker.qingwapt.org
   - DOMAIN-SUFFIX,52dic.vip
@@ -84,6 +84,9 @@ payload:
   - DOMAIN-SUFFIX,joyhd.net
   - DOMAIN-SUFFIX,discfan.net
   - DOMAIN-SUFFIX,hdarea.co
+  - DOMAIN-SUFFIX,hdroute.org
+  - DOMAIN-SUFFIX,13city.org
+  - DOMAIN-SUFFIX,2xfree.org
   - DOMAIN-SUFFIX,dicmusic.club
   - DOMAIN-SUFFIX,btschool.club
   - DOMAIN-SUFFIX,soulvoice.club

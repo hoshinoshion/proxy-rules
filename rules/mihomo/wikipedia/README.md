@@ -16,17 +16,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 20 |
+| DOMAIN-SUFFIX | 21 |
 | IP-CIDR | 6 |
 | IP-CIDR6 | 10 |
-| **合计** | **36** |
+| **合计** | **37** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [wikipedia.yaml](./wikipedia.yaml) | classical | 36 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/wikipedia/wikipedia.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/wikipedia/wikipedia.yaml) |
-| [wikipedia_domain.txt](./wikipedia_domain.txt) | domain | 20 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/wikipedia/wikipedia_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/wikipedia/wikipedia_domain.txt) |
+| [wikipedia.yaml](./wikipedia.yaml) | classical | 37 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/wikipedia/wikipedia.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/wikipedia/wikipedia.yaml) |
+| [wikipedia_domain.txt](./wikipedia_domain.txt) | domain | 21 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/wikipedia/wikipedia_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/wikipedia/wikipedia_domain.txt) |
 | [wikipedia_ipcidr.txt](./wikipedia_ipcidr.txt) | ipcidr | 16 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/wikipedia/wikipedia_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/wikipedia/wikipedia_ipcidr.txt) |
 
 ## 使用

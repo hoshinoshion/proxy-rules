@@ -1,10 +1,11 @@
 # NAME: Wikipedia
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # ASN: AS14907
-# DOMAIN-SUFFIX: 20
-# TOTAL: 20
+# DOMAIN-SUFFIX: 21
+# TOTAL: 21
 +.wikipedia.org
 +.wikipedia.com
++.wikipedia.de
 +.wikimedia.org
 +.wikidata.org
 +.wiktionary.org

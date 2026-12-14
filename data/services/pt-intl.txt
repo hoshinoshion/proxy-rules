@@ -74,3 +74,13 @@ suffix,tleechreload.org
 domain,routing.bgp.technology
 domain,ssl.empirehost.me
 domain,localhost.stackoverflow.tech
+
+# 成人内容 PT 站（Empornium 现用 emparadise.rs、empornium.sx）
+suffix,emparadise.rs
+suffix,empornium.sx
+suffix,empornium.is
+suffix,empornium.me
+suffix,pornbits.net
+suffix,pussytorrents.org
+# 德语站
+suffix,madsrevolution.net

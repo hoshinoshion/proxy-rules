@@ -1,8 +1,8 @@
 # NAME: 海外 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 51
-# TOTAL: 54
+# DOMAIN-SUFFIX: 58
+# TOTAL: 61
 payload:
   - DOMAIN,routing.bgp.technology
   - DOMAIN,ssl.empirehost.me
@@ -58,3 +58,10 @@ payload:
   - DOMAIN-SUFFIX,flacsfor.me
   - DOMAIN-SUFFIX,opsfet.ch
   - DOMAIN-SUFFIX,tleechreload.org
+  - DOMAIN-SUFFIX,emparadise.rs
+  - DOMAIN-SUFFIX,empornium.sx
+  - DOMAIN-SUFFIX,empornium.is
+  - DOMAIN-SUFFIX,empornium.me
+  - DOMAIN-SUFFIX,pornbits.net
+  - DOMAIN-SUFFIX,pussytorrents.org
+  - DOMAIN-SUFFIX,madsrevolution.net
