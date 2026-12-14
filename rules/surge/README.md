@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。
 
-共 76 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 87 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -53,6 +53,7 @@
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 6 | 2026-12-09 | [messenger.list](./messenger/messenger.list) |
 | [Meta AI](./meta-ai/) | Meta AI 助手、Muse 智能体、Vibes、Llama | 13 | 2026-12-09 | [meta-ai.list](./meta-ai/meta-ai.list) |
 | [Quest](./quest/) | Meta Quest 头显、商店与下载 | 7 | 2026-12-09 | [quest.list](./quest/quest.list) |
+| [Reddit](./reddit/) | Reddit 网页与 App | 12 | 2026-12-14 | [reddit.list](./reddit/reddit.list) |
 | [Telegram](./telegram/) | Telegram 客户端、网页版与官方 IP 段 | 40 | 2026-12-09 | [telegram.list](./telegram/telegram.list) |
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | 2026-12-09 | [threads.list](./threads/threads.list) |
 | [TikTok](./tiktok/) | TikTok 国际版与字节海外基础设施 | 57 | 2026-12-09 | [tiktok.list](./tiktok/tiktok.list) |
@@ -98,6 +99,29 @@
 | [群晖 Synology](./synology/) | 群晖国际站、账户、套件更新、QuickConnect | 5 | 2026-12-11 | [synology.list](./synology/synology.list) |
 | [群晖 中国](./synology-cn/) | 群晖中国站、账户与 QuickConnect 中国区 | 2 | 2026-12-11 | [synology-cn.list](./synology-cn/synology-cn.list) |
 
+## 新闻
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [国际媒体](./news-intl/) | NYT、BBC、路透、彭博等国际媒体 | 1213 | 2026-12-14 | [news-intl.list](./news-intl/news-intl.list) |
+| [海外中文媒体](./news-zh/) | 港澳台与海外中文新闻媒体 | 386 | 2026-12-14 | [news-zh.list](./news-zh/news-zh.list) |
+
+## 金融
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 218 | 2026-12-14 | [crypto.list](./crypto/crypto.list) |
+
+## 网络工具
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [IP 查询与检测（国内）](./ip-check-cn/) | ip138、ipw.cn 等国内 IP 查询，建议直连 | 55 | 2026-12-14 | [ip-check-cn.list](./ip-check-cn/ip-check-cn.list) |
+| [IP 查询与检测（国外）](./ip-check/) | ipinfo、ping0 等国外 IP 查询与检测 | 1649 | 2026-12-14 | [ip-check.list](./ip-check/ip-check.list) |
+| [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 21 | 2026-12-14 | [speedtest-cn.list](./speedtest-cn/speedtest-cn.list) |
+| [测速（国外）](./speedtest/) | Speedtest、Cloudflare 等国外测速 | 309 | 2026-12-14 | [speedtest.list](./speedtest/speedtest.list) |
+| [翻墙与隐私工具](./anticensorship/) | Tor、各类代理客户端与 VPN / 机场官网 | 195 | 2026-12-14 | [anticensorship.list](./anticensorship/anticensorship.list) |
+
 ## 其他
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
@@ -116,11 +140,13 @@
 | [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.list](./paypal/paypal.list) |
 | [TestFlight](./testflight/) | TestFlight 测试版分发 | 2 | 2026-12-10 | [testflight.list](./testflight/testflight.list) |
 | [vivo](./vivo/) | vivo / iQOO 官网、账号与系统服务（含海外） | 11 | 2026-12-11 | [vivo.list](./vivo/vivo.list) |
+| [Wikipedia](./wikipedia/) | 维基百科与维基媒体全部项目 | 36 | 2026-12-14 | [wikipedia.list](./wikipedia/wikipedia.list) |
 | [Windows 更新与微软下载](./windows-update/) | Windows 更新、商店与游戏下载、Office 安装包 | 25 | 2026-12-11 | [windows-update.list](./windows-update/windows-update.list) |
 | [微软中国](./microsoft-cn/) | 必应国内版、世纪互联 Azure / Microsoft 365 | 90 | 2026-12-11 | [microsoft-cn.list](./microsoft-cn/microsoft-cn.list) |
 | [必应](./bing/) | 必应国际版搜索与 CDN | 11 | 2026-12-11 | [bing.list](./bing/bing.list) |
 | [特斯拉](./tesla/) | 特斯拉国际站、账号与 App 接口 | 11 | 2026-12-09 | [tesla.list](./tesla/tesla.list) |
 | [特斯拉 中国](./tesla-cn/) | 特斯拉中国站、账号与 App 接口 | 5 | 2026-12-09 | [tesla-cn.list](./tesla-cn/tesla-cn.list) |
+| [邮件收发](./mail/) | Gmail、Outlook 等邮箱的客户端收发 | 49 | 2026-12-14 | [mail.list](./mail/mail.list) |
 
 ## 说明
 

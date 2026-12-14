@@ -306,29 +306,45 @@ def load_ddg_entity(name: str) -> RuleSet:
     return rs
 
 
-def load_v2fly(name: str, base: str = f"{RAW}/v2fly/domain-list-community/master/data",
-               skip_attrs: tuple[str, ...] = ("ads",), _seen: set | None = None) -> RuleSet:
-    """v2fly/domain-list-community 数据文件，递归展开 include，默认跳过 @ads 条目。"""
-    seen = _seen if _seen is not None else set()
-    rs = RuleSet()
+def _v2fly_entries(name: str, base: str, seen: set) -> list[tuple[str, str, set[str]]]:
+    """展开 v2fly 数据文件，返回 (类型, 值, 属性集合)。`include:x @a @-b` 只取 x 里带 @a、不带 @b 的条目。"""
     if name in seen:
-        return rs
+        return []
     seen.add(name)
+    out: list[tuple[str, str, set[str]]] = []
     for line in fetch(f"{base}/{name}").splitlines():
         line = line.split("#", 1)[0].strip()
         if not line:
             continue
         tokens = line.split()
         body, attrs = tokens[0], {t[1:] for t in tokens[1:] if t.startswith("@")}
-        if attrs & set(skip_attrs):
-            continue
         kind, _, value = body.rpartition(":") if ":" in body else ("domain", "", body)
         if kind == "include":
-            sub = load_v2fly(value, base, skip_attrs, seen)
-            rs.domain |= sub.domain
-            rs.suffix |= sub.suffix
-            rs.keyword |= sub.keyword
-        elif kind == "full":
+            need = {a for a in attrs if not a.startswith("-")}
+            deny = {a[1:] for a in attrs if a.startswith("-")}
+            out += [e for e in _v2fly_entries(value, base, seen) if need <= e[2] and not deny & e[2]]
+        else:
+            out.append((kind, value, attrs))
+    return out
+
+
+def load_v2fly(name: str, base: str = f"{RAW}/v2fly/domain-list-community/master/data",
+               skip_attrs: tuple[str, ...] = ("ads",)) -> RuleSet:
+    """v2fly/domain-list-community 数据文件，递归展开 include，默认跳过 @ads 条目。
+
+    名字可以带属性筛选（同 v2fly 里 include 的写法）：`category-speedtest@cn` 只取带 @cn 的条目，
+    `category-speedtest@-cn` 只取不带 @cn 的条目（用于把同一份列表拆成国内、国外两个规则）。
+    多个文件用 `+` 连接（如 `category-anticensorship+category-vpnservices`），取并集。
+    """
+    names, _, want = name.partition("@")
+    rs = RuleSet()
+    entries = [e for n in names.split("+") for e in _v2fly_entries(n, base, set())]
+    for kind, value, attrs in entries:
+        if attrs & set(skip_attrs):
+            continue
+        if want and ((want[1:] in attrs) if want.startswith("-") else (want not in attrs)):
+            continue
+        if kind == "full":
             rs.add("domain", value)
         elif kind == "domain":
             rs.add("suffix", value)

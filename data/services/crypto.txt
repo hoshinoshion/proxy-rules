@@ -1,0 +1,257 @@
+# 加密货币交易所和钱包
+@name: 加密货币交易所和钱包
+@category: 金融
+@desc: 加密货币交易所（币安、OKX、Bybit、Coinbase、Kraken、Gate、HTX、KuCoin、Bitget、MEXC 等）、去中心化交易所（Uniswap、PancakeSwap、Hyperliquid、dYdX 等）、OpenSea、Polymarket、钱包（MetaMask、Trust Wallet、Phantom、OKX / Bitget 钱包、imToken、TokenPocket、Ledger、Trezor、OneKey、SafePal 等）、钱包连接与节点服务（WalletConnect / Reown、Infura 等），以及 RedotPay 等加密货币卡
+@summary: 币安、OKX 等交易所与常用钱包
+@url: https://www.binance.com
+@policy: 自建
+@explored: 2026-12-14
+@note: **为什么单独做**：交易所会按登录 IP 做风控和地区判断，机场的共享 IP 容易被判为高风险、触发验证或冻结；部分机场的使用条款也禁止访问交易所。**建议固定用同一个自建节点**，并确认节点所在地区在交易所的服务范围内（如币安不服务美国、OKX 不服务美国等地区）。示例里的策略组 `自建` 换成你自己指向自建服务器的策略组。
+@note: 只收交易和钱包要用到的域名；不收行情与数据网站（CoinGecko、CoinMarketCap 等）、新闻、区块浏览器、各公链基金会官网和借贷协议，这些不涉及账号风控。
+@note: 交易所 App 会访问几十个备用域名（如币安的 `binancezh.*`、Bybit 的 `byapis.com` 等），按 v2fly 整组收录；也收了少数挂在第三方服务下、但只属于该交易所的主机（如 Bybit 在 Zendesk 的帮助中心）。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-cryptocurrency)（`category-cryptocurrency`，人工去掉行情、新闻、浏览器与基金会网站）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Crypto)（`Crypto`，补充 v2fly 未收录的钱包与交易所）
+
+# 钱包与交易所（v2fly 未收录，取自 blackmatrix7 Crypto 或各自官网）
+suffix,ledger.com
+suffix,phantom.app
+suffix,rabby.io
+suffix,exodus.com
+suffix,token.im
+suffix,tokenpocket.pro
+suffix,tronlink.org
+suffix,myetherwallet.com
+suffix,trustwalletapp.com
+domain,token-api.metaswap.codefi.network
+suffix,reown.com
+suffix,upbit.com
+suffix,bnappzh.co
+suffix,bnappzh.com
+suffix,bnappzh.mobi
+suffix,bithumb.com
+suffix,coincheck.com
+suffix,korbit.co.kr
+suffix,poloniex.com
+suffix,pancakeswap.finance
+suffix,pancakeswap.com
+suffix,sushi.com
+suffix,raydium.io
+
+# v2fly：asproex
+suffix,asproex.com
+suffix,asproexapi.com
+# v2fly：bestchange
+suffix,bestchange.com
+suffix,bestchange.net
+suffix,bestchange.ru
+# v2fly：binance
+suffix,binance.cc
+suffix,binance.charity
+suffix,binance.cloud
+suffix,binance.co
+suffix,binance.com
+suffix,binance.info
+suffix,binance.me
+suffix,binance.net
+suffix,binance.org
+suffix,binance.us
+suffix,binance.vision
+suffix,binancecnt.com
+suffix,binancezh.be
+suffix,binancezh.biz
+suffix,binancezh.cc
+suffix,binancezh.co
+suffix,binancezh.com
+suffix,binancezh.info
+suffix,binancezh.ink
+suffix,binancezh.kim
+suffix,binancezh.link
+suffix,binancezh.live
+suffix,binancezh.mobi
+suffix,binancezh.net
+suffix,binancezh.pro
+suffix,binancezh.sh
+suffix,binancezh.top
+suffix,binanceapi.com
+suffix,binanceru.net
+suffix,bmwweb.solutions
+suffix,bnappweb.black
+suffix,bnbstatic.com
+suffix,bnbchain.org
+suffix,bntrace.com
+suffix,bsappapi.cc
+suffix,bsappapi.com
+suffix,bscdnweb.com
+suffix,nftstatic.com
+suffix,saasexch.cc
+suffix,saasexch.co
+suffix,saasexch.com
+suffix,saasexch.info
+suffix,saasexch.io
+domain,zftksc.cdn-settings.appsflyersdk.com
+domain,zftksc.launches.appsflyersdk.com
+# v2fly：bitflyer
+suffix,bitflyer.com
+suffix,bitflyer.jp
+# v2fly：bitsquare
+suffix,bisq.io
+suffix,bisq.network
+suffix,bitsquare.io
+# v2fly：bybit
+suffix,byabcde.com
+suffix,byapis.com
+suffix,byapps.net
+suffix,bybdc6.com
+suffix,bybit-global.com
+suffix,bybit.biz
+suffix,bybit.cloud
+suffix,bybit.com
+suffix,bybit.eu
+suffix,bybit.kz
+suffix,bybit.org
+suffix,bybitglobal.com
+suffix,bycbe.com
+suffix,bycsi.com
+suffix,byd3c3.com
+suffix,bymj.io
+suffix,bytick.com
+suffix,wsot2022.com
+suffix,ffbbbdc6d3c353211fe2ba39c9f744cd.com
+suffix,ffe390afd658c19dcbf707e0597b846d.de
+domain,bybit.ada.support
+# v2fly：coinone
+suffix,coinone.co.kr
+suffix,coinonecore.com
+suffix,coinonecorp.com
+# v2fly：deribit
+suffix,deribit.com
+domain,deribit.cdn.prismic.io
+# v2fly：gateio
+suffix,gate.com
+suffix,gate.io
+suffix,gate.tv
+suffix,gateapi.io
+suffix,gatedata.org
+suffix,gateimg.com
+suffix,gateio.live
+suffix,gateio.services
+# v2fly：huobi
+suffix,htx.com
+suffix,hbabit.com
+suffix,hbfile.net
+suffix,huobi.com
+suffix,huobi.me
+suffix,huobi.pro
+suffix,huobi.sc
+suffix,huobiasia.vip
+suffix,huobigroup.com
+suffix,huobitoken.com
+# v2fly：kraken
+suffix,kraken.com
+suffix,kraken.onl
+# v2fly：kucoin
+suffix,kucoin.com
+suffix,kucoin.plus
+# v2fly：lighter
+suffix,lighter.exchange
+suffix,lighter.xyz
+suffix,zklighter.elliot.ai
+# v2fly：localbitcoins
+suffix,localbitcoins.com
+suffix,localbitcoinschain.com
+# v2fly：nexo
+suffix,nexo.com
+suffix,nexo.io
+# v2fly：okx
+suffix,okex.com
+suffix,okx-dns.com
+suffix,okx-dns1.com
+suffix,okx-dns2.com
+suffix,okx.ac
+suffix,okx.cab
+suffix,okx.com
+suffix,okx.com.cdn.cloudflare.net
+suffix,xlayer.tech
+# v2fly：onekey
+suffix,onekey-asset.com
+suffix,onekey.so
+suffix,onekeycn.com
+domain,onekey.zendesk.com
+# v2fly：redotpay
+suffix,redotpay.com
+suffix,redotpay.zendesk.com
+suffix,pod-15-sunco-ws.zendesk.com
+suffix,xhpjc6-cdn-settings.appsflyersdk.com
+suffix,rp-static-apne1.s3.ap-northeast-1.amazonaws.com
+# v2fly：safepal
+suffix,isafepal.com
+suffix,safepal.com
+# v2fly：straitsx
+suffix,straitsx.com
+domain,d3r7nsslvs6aaf.cloudfront.net
+domain,straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com
+# v2fly：trustwallet
+suffix,trustwallet.com
+# v2fly：zb
+suffix,zb.app
+suffix,zb.com
+suffix,zb.io
+suffix,zb.live
+# v2fly：category-cryptocurrency
+suffix,1inch.io
+suffix,bingx.com
+suffix,bitbank.cc
+suffix,bitfinex.com
+suffix,bitget.com
+suffix,bitmex.com
+suffix,bitquick.co
+suffix,bitstamp.net
+suffix,bittrex.com
+suffix,blockchain.com
+suffix,blockfrost.io
+suffix,btcbox.co.jp
+suffix,cex.io
+suffix,chainid.network
+suffix,coinbase.com
+suffix,coingate.com
+suffix,crypto.com
+suffix,cryptomus.com
+suffix,curve.fi
+suffix,debot.ai
+suffix,delets.cash
+suffix,delets.online
+suffix,drpc.org
+suffix,dydx.exchange
+suffix,fiat24.com
+suffix,gemini.com
+suffix,gmgn.ai
+suffix,guardarian.com
+suffix,hashflow.com
+suffix,hyperliquid.xyz
+suffix,infura.io
+suffix,invity.io
+suffix,kurs.expert
+suffix,metamask.io
+suffix,mexc.co
+suffix,mexc.com
+suffix,mexcsensors.com
+suffix,nodereal.io
+suffix,onemoment.cc
+suffix,onfinality.io
+suffix,opensea.io
+suffix,osl.com
+suffix,paxful.com
+suffix,payget.pro
+suffix,platov.co
+suffix,polymarket.com
+suffix,ramon.cash
+suffix,ramon.money
+suffix,satoshilabs.com
+suffix,stealthex.io
+suffix,thirdweb.com
+suffix,trezor.io
+suffix,unisat.io
+suffix,uniswap.org
+suffix,walletconnect.com
+suffix,walletconnect.org
+suffix,web3modal.org

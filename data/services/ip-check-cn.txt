@@ -1,0 +1,69 @@
+# IP 查询与检测（国内）
+@name: IP 查询与检测（国内）
+@category: 网络工具
+@desc: 国内的 IP 查询与检测网站：IPIP.NET、ip.cn、ip138、ipw.cn、纯真 cz88、站长工具等
+@summary: ip138、ipw.cn 等国内 IP 查询，建议直连
+@url: https://www.ipip.net
+@policy: DIRECT
+@explored: 2026-12-14
+@note: **建议直连**：国内 IP 查询网站用来查本地宽带的 IP 与归属地，直连才能查到真实结果；配合 [IP 查询与检测（国外）](../ip-check/) 可以同时看到国内直连与代理出口两个 IP（很多分流检测页面就是这么做的）。
+@note: IPIP.NET（`ipip.net`）在 v2fly 里没有标 `@cn`，但它是国内公司、服务器在国内，收在本规则。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-ip-geo-detect)（`category-ip-geo-detect` 中带 `@cn` 的条目，含 `ipip`、`test-ipv6`）
+
+suffix,ipip.net
+# v2fly：test-ipv6
+suffix,testipv6.cn
+# v2fly：category-ip-geo-detect
+suffix,chaip.me
+suffix,check-host.cn
+suffix,cip.cc
+suffix,cz88.net
+suffix,geoip.cn
+suffix,getmyip.top
+suffix,haoip.cn
+suffix,ifcfg.cn
+suffix,ifconfig.cc
+suffix,ip-api.cn
+suffix,ip-api.com.cn
+suffix,ip-check.cn
+suffix,ip.cn
+suffix,ip.com.cn
+suffix,ip.plus
+suffix,ip00.cn
+suffix,ip111.cn
+suffix,ip111.com
+suffix,ip120.cn
+suffix,ip123.top
+suffix,ip138.com
+suffix,ip77.net
+suffix,ip9.com.cn
+suffix,ip99.com
+suffix,ipaddress.com.cn
+suffix,ipchacha.cn
+suffix,ipchaxun.com.cn
+suffix,ipchaxun.net
+suffix,ipchk.cn
+suffix,ipify.cn
+suffix,ipip.top
+suffix,ipjiance.com
+suffix,iplark.com
+suffix,ipsearch.com.cn
+suffix,ipsee.cn
+suffix,iptest.cn
+suffix,ipw.cn
+suffix,myipinfo.cn
+suffix,pingip.cn
+suffix,seeip.cn
+suffix,todetect.cn
+suffix,whatip.cn
+suffix,whatismyip.com.cn
+domain,ip.3322.net
+domain,ip.gymcalc.cn
+domain,ip.kutool.com
+domain,ip.plyz.net
+domain,ip.taobao.com
+domain,ip.webmasterhome.cn
+domain,ipv6test.wcode.net
+domain,mip.chinaz.com
+domain,v6test.ipgg.cn
+domain,whois.pconline.com.cn

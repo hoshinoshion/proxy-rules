@@ -1,0 +1,54 @@
+# NAME: 邮件收发
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 43
+# DOMAIN-SUFFIX: 6
+# TOTAL: 49
+smtp.gmail.com
+imap.gmail.com
+pop.gmail.com
+outlook.office365.com
+smtp.office365.com
+smtp-mail.outlook.com
+imap-mail.outlook.com
+pop-mail.outlook.com
+smtp.mail.me.com
+imap.mail.me.com
+smtp.mail.yahoo.com
+imap.mail.yahoo.com
+pop.mail.yahoo.com
+export.imap.mail.yahoo.com
+apple.smtp.mail.yahoo.com
+apple.imap.mail.yahoo.com
+smtp.mail.yahoo.co.jp
+imap.mail.yahoo.co.jp
+pop.mail.yahoo.co.jp
+smtp.aol.com
+imap.aol.com
+pop.aol.com
+smtp.yandex.com
+imap.yandex.com
+pop.yandex.com
+smtp.zoho.com
+imap.zoho.com
+pop.zoho.com
+mail.gmx.com
+imap.gmx.com
+pop.gmx.com
+mail.gmx.net
+imap.gmx.net
+pop.gmx.net
+smtp.web.de
+imap.web.de
+pop3.web.de
+smtp.mail.com
+imap.mail.com
+pop.mail.com
+smtp.mail.ru
+imap.mail.ru
+pop.mail.ru
++.proton.me
++.protonmail.com
++.protonmail.ch
++.tuta.com
++.tutanota.com
++.fastmail.com

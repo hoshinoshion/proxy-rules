@@ -1,0 +1,244 @@
+# 翻墙与隐私工具
+@name: 翻墙与隐私工具
+@category: 网络工具
+@desc: 翻墙与隐私工具的官网、文档和下载：Tor、Lantern、Psiphon、自由门 / 无界浏览、VPN Gate、Outline、WireGuard、OpenVPN、V2Ray / sing-box / Clash 系客户端、GreatFire、OONI、EFF，各家 VPN 与机场的官网，以及 IPFS 网关等
+@summary: Tor、各类代理客户端与 VPN / 机场官网
+@url: https://www.torproject.org
+@policy: 自建
+@explored: 2026-12-14
+@note: **为什么单独做**：这些网站在国内基本都被墙，常见的 V2bX 节点安装脚本默认屏蔽 `torproject`、自由门（`dongtaiwang`）、无界浏览（`wujieliulan`）等域名，机场节点经常打不开。示例里的策略组 `自建` 换成你自己指向自建服务器的策略组。
+@note: 本规则也收了各家 VPN 与机场的官网（来自 v2fly `category-vpnservices`），机场节点全部失效时可以用自建代理打开机场官网续费、更新订阅。订阅更新本身用的是机场给的订阅地址，不在本规则里。
+@note: 托管在 GitHub Pages 上的项目文档（如 `xtls.github.io`、`metacubex.github.io`）跟随 [GitHub](../github/) 规则，本规则不重复收录；浏览器指纹与泄露检测站（BrowserLeaks 等）在 [IP 查询与检测（国外）](../ip-check/) 里。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-anticensorship)（`category-anticensorship`、[`category-vpnservices`](https://github.com/v2fly/domain-list-community/blob/master/data/category-vpnservices)）
+@source: [gfwlist](https://github.com/gfwlist/gfwlist)（自由门、无界浏览、UltraSurf 的域名，人工核对）
+@source: 机场屏蔽依据：[V2bX-script（wyx2685）](https://github.com/wyx2685/V2bX-script/blob/master/initconfig.sh) 生成的默认路由屏蔽规则（`torproject`、`dongtaiwang`、`wujieliulan`）
+
+# 自由门（动态网）、无界浏览、UltraSurf
+suffix,dongtaiwang.com
+suffix,dongtaiwang.net
+suffix,wujieliulan.com
+suffix,ultrasurf.us
+
+# v2fly：cloudflare-ipfs
+suffix,cf-ipfs.com
+suffix,cloudflare-ipfs.com
+# v2fly：category-ipfs
+suffix,4everland.io
+suffix,c4rex.co
+suffix,crustwebsites.net
+suffix,dweb.link
+suffix,gateway.pinata.cloud
+suffix,ipfs-gateway.cloud
+suffix,ipfs.anonymize.com
+suffix,ipfs.best-practice.se
+suffix,ipfs.eternum.io
+suffix,ipfs.eth.aragon.network
+suffix,ipfs.fleek.co
+suffix,ipfs.io
+suffix,ipfs.lain.la
+suffix,ipfs.runfission.com
+suffix,ipfs.tech
+suffix,ipns.co
+suffix,jorropo.net
+suffix,nftstorage.link
+suffix,via0.com
+# v2fly：ceno
+suffix,ceno.app
+suffix,censorship.no
+# v2fly：citizenlab
+suffix,citizenlab.ca
+suffix,citizenlab.org
+# v2fly：epicbrowser
+suffix,epicbrowser.com
+# v2fly：greatfire
+suffix,applecensorship.com
+suffix,freebrowser.org
+suffix,freewechat.com
+suffix,freeweibo.com
+suffix,freezhihu.org
+suffix,googlecensorship.org
+suffix,googleplaycensorship.com
+suffix,greatfire.org
+suffix,greatfirevpn.com
+suffix,manyvoices.news
+suffix,pao-pao.net
+suffix,wikiunblocked.org
+# v2fly：haveibeenpwned
+suffix,haveibeenpwned.com
+suffix,pwnedpasswords.com
+# v2fly：lantern
+suffix,getlantern.org
+suffix,lantern.io
+# v2fly：paskoocheh
+suffix,paskoocheh.com
+# v2fly：softether
+suffix,softether.org
+suffix,softether-download.com
+# v2fly：torproject
+suffix,torproject.org
+# v2fly：v2ray
+suffix,v2ray.com
+suffix,v2ray.cool
+suffix,v2fly.org
+# v2fly：vpngate
+suffix,opengw.net
+suffix,vpngate.jp
+suffix,vpngate.net
+# v2fly：remnawave
+suffix,docs.rw
+suffix,log.rw
+suffix,remna.dev
+suffix,remna.st
+suffix,try.rw
+# v2fly：category-anticensorship
+domain,rabbit-hole-1.gitbook.io
+suffix,2dust.link
+suffix,ahmia.fi
+suffix,akasha.world
+suffix,amnezia.org
+suffix,bypasscensorship.org
+suffix,censorship.ai
+suffix,clashmi.app
+suffix,clashparty.org
+suffix,clashverge.dev
+suffix,clashyun.com
+suffix,dat.foundation
+suffix,democracy.earth
+suffix,eff.org
+suffix,ffprofile.com
+suffix,flclashx.app
+suffix,flowvy.io
+suffix,freenetproject.org
+suffix,fteproxy.org
+suffix,geti2p.net
+suffix,getoutline.org
+suffix,gfw.report
+suffix,guardianproject.info
+suffix,happ.info
+suffix,happ.su
+suffix,hiddify.com
+suffix,huarun.win
+suffix,incy.cc
+suffix,jitsi.org
+suffix,karing.app
+suffix,lokinet.org
+suffix,metacubex.one
+suffix,nsloon.com
+suffix,ntc.party
+suffix,onexray.com
+suffix,onionshare.org
+suffix,ooni.org
+suffix,openvpn.net
+suffix,privacytools.io
+suffix,prizrak.app
+suffix,proxifier.com
+suffix,psiphon.ca
+suffix,psiphon3.com
+suffix,sagernet.org
+suffix,shadowlaunch.com
+suffix,shadowsocks.org
+suffix,sing-box.app
+suffix,sspanel.net
+suffix,stash.wiki
+suffix,stash.ws
+suffix,stunnel.org
+suffix,telex.cc
+suffix,tribler.org
+suffix,tunsafe.com
+suffix,turkeyblocks.org
+suffix,twister.net.co
+suffix,uproxy.org
+suffix,vpnrouter.homes
+suffix,vuvuzela.io
+suffix,wgtunnel.com
+suffix,whonix.org
+suffix,wikileaks.org
+suffix,wireguard.com
+suffix,wiresock.net
+suffix,zeronet.io
+# v2fly：928plus
+suffix,928.plus
+suffix,zind.cloud
+# v2fly：boslife
+suffix,boslife.biz
+suffix,boslife.net
+# v2fly：cylink
+suffix,cylink.pro
+suffix,cylink0122.icu
+# v2fly：dlercloud
+suffix,dlercloud.com
+suffix,dlercloud.org
+suffix,dlercloud.me
+suffix,dleris.best
+# v2fly：duyaoss
+suffix,duyaoss.com
+suffix,duyaossr.com
+# v2fly：hitun
+suffix,hitun.io
+suffix,xn--90wwvt03e.com
+# v2fly：justmysocks
+suffix,justmysocks.net
+suffix,justmysocks1.net
+suffix,justmysocks2.net
+suffix,justmysocks4.net
+# v2fly：n3ro
+suffix,n3ro.lol
+suffix,n3ro.net
+suffix,n3ro.wtf
+# v2fly：nexitally
+suffix,nexitally.com
+suffix,nexitallysafe.com
+suffix,nexitcore.com
+# v2fly：nordvpn
+suffix,nordcdn.com
+suffix,nordvpn.com
+# v2fly：paofuyun
+suffix,paofu.cloud
+suffix,paofuyun.me
+# v2fly：shadowsockscom
+suffix,shadowsocks.com
+suffix,shadowsocks.nl
+# v2fly：squirrelvpn
+suffix,squirrelvpn.com
+suffix,squirrelgroup.net
+# v2fly：ssrcloud
+suffix,airport-gov-cn.com
+suffix,cnix-gov-cn.com
+suffix,xn--d4ty0ojsqzfd.com
+# v2fly：surflite
+suffix,surflite.co
+suffix,surflite.net
+# v2fly：vilavpn
+suffix,vilavpn.com
+suffix,vilavpn.xyz
+suffix,vilavpn1.xyz
+suffix,vilavpn2.xyz
+suffix,vilavpn3.xyz
+suffix,vilavpn4.xyz
+suffix,vilavpn5.xyz
+suffix,vilavpn6.xyz
+suffix,vilavpn7.xyz
+# v2fly：category-vpnservices
+suffix,aaex.uk
+suffix,amytele.com
+suffix,ark.to
+suffix,baicaonetwork.com
+suffix,bighead.group
+suffix,blinkload.zone
+suffix,cloudn.me
+suffix,conair.me
+suffix,cordcloud.org
+suffix,ctyun.online
+suffix,dfvpn.com
+suffix,geph.io
+suffix,gfw.press
+suffix,maying.co
+suffix,mocloudplus.com
+suffix,mray.club
+suffix,mudfish.net
+suffix,muncloud.dog
+suffix,renzhe.cloud
+suffix,ssplive.pw
+suffix,ssrpass.pw
+suffix,stc-server.com
+suffix,hutao.cloud

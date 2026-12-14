@@ -762,8 +762,8 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
             body += details("单一来源、已解析不到的域名（未加入）", [f"- `{h}`" for h in sorted(f.weak_dead)])
             body += details("只在官方网页版里出现、无法确认归属的域名（多是第三方服务，不列入待你决定）",
                             [f"- `{h}`" for h in sorted(f.web_unverified)])
-            if not (f.verified or f.pending or f.lookalike or f.weak_dead):  # 跳过 DNS 时未做验证
-                body += details("只有一个来源收录的域名（未验证）",
+            if not (f.verified or f.pending or f.lookalike or f.weak_dead):  # 跳过 DNS 时、或分类规则不做验证
+                body += details("只有一个来源收录的域名（未验证；分类规则需要的话手动加入）",
                                 [f"- `{k},{h}`（{'、'.join(s)}）" for k, h, s in f.weak])
             body += details("上游有、本仓库没有的关键词规则（关键词容易误伤，不自动加入）",
                             [f"- `keyword,{k}`（{'、'.join(s)}）" for k, s in f.keywords])
@@ -896,7 +896,9 @@ def main() -> int:
             print(f"  {h}: {s}", file=sys.stderr)
 
         for sid, f in findings.items():
-            if not f.weak:
+            # 分类规则（测速、媒体、加密货币等，mode: category）收录的是许多不相关公司的域名，无法按公司验证归属：
+            # 单一来源的候选只列在运行摘要里，不进「待你决定」，否则每周都会冒出几百条
+            if not f.weak or cfgs.get(sid, {}).get("mode") == "category":
                 continue
             group = {sid, *resolved[sid].includes, *resolved[sid].included_by}
             for s in list(group):  # 合集的子规则也算同一家（如 Facebook ↔ Meta ↔ Messenger）

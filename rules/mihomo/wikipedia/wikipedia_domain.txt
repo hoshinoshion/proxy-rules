@@ -1,0 +1,25 @@
+# NAME: Wikipedia
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# ASN: AS14907
+# DOMAIN-SUFFIX: 20
+# TOTAL: 20
++.wikipedia.org
++.wikipedia.com
++.wikimedia.org
++.wikidata.org
++.wiktionary.org
++.wikibooks.org
++.wikinews.org
++.wikiquote.org
++.wikisource.org
++.wikiversity.org
++.wikivoyage.org
++.wikifunctions.org
++.mediawiki.org
++.wikimediafoundation.org
++.w.wiki
++.wmfusercontent.org
++.toolforge.org
++.wikimediacloud.org
++.wmcloud.org
++.wmflabs.org

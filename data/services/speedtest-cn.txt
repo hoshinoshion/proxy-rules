@@ -1,0 +1,37 @@
+# 测速（国内）
+@name: 测速（国内）
+@category: 网络工具
+@desc: 国内测速网站与测速服务器：测速网 speedtest.cn、各高校测速站（中科大、南大、上大等），以及 17CE、ITDOG、BOCE 这类国内多节点网络测试工具
+@summary: 国内测速网站，建议直连
+@url: https://www.speedtest.cn
+@policy: DIRECT
+@explored: 2026-12-14
+@note: **建议直连**：国内测速是为了测本地宽带，走代理测不出真实速度。
+@note: **要写在 [测速（国外）](../speedtest/) 之前**：国外测速规则含关键词 `speedtest`，会把 `speedtest.cn` 等也匹配进去。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-speedtest)（`category-speedtest` 中带 `@cn` 的条目）
+@source: 国内多节点网络测试工具（17CE、ITDOG、BOCE）：人工整理
+
+# v2fly：category-speedtest（@cn）
+suffix,cnspeedtest.cn
+suffix,speed.neu6.edu.cn
+suffix,speed.nju.edu.cn
+suffix,speed.nuaa.edu.cn
+suffix,speed.qlu.edu.cn
+suffix,speed.ujs.edu.cn
+suffix,speed6.ujs.edu.cn
+suffix,speedtest.cn
+suffix,speedtest.mfcyun.com
+suffix,speedtest.shu.edu.cn
+suffix,speedtest.xaut.edu.cn
+suffix,speedtest6.shu.edu.cn
+suffix,test.nju.edu.cn
+suffix,test.ustc.edu.cn
+suffix,test6.nju.edu.cn
+suffix,test6.ustc.edu.cn
+suffix,wangsuceshi.bmcx.com
+suffix,xnfz.seu.edu.cn
+
+# 国内多节点测速 / Ping 工具
+suffix,17ce.com
+suffix,itdog.cn
+suffix,boce.com
