@@ -773,7 +773,7 @@ def report(findings: dict[str, Finding], names: dict[str, str], dead: dict[str, 
             body += [f"**{del_v}**（海外 Cloudflare、Google 与国内阿里、DNSPod 解析器复查均确认不存在）：", ""]
             body += [f"- `{x}`" for x in dead[sid]] + [""]
         if f.add_nxdomain:
-            body += ["多来源收录但域名已不存在，未加入：" + "、".join(f"`{h}`" for h, _ in f.add_nxdomain), ""]
+            body += ["多来源收录但域名已不存在或已停放，未加入：" + "、".join(f"`{h}`" for h, _ in f.add_nxdomain), ""]
         why = {"nxdomain?": "NXDOMAIN（本次 NXDOMAIN 数量异常，未删除）",
                "nxdomain-cn?": "海外解析器返回 NXDOMAIN，但国内解析器无响应，无法交叉确认，未删除",
                "nxdomain-sub": "本身解析不到（NXDOMAIN），但它是子域名后缀，下级域名可能仍在使用，未删除"}
@@ -938,7 +938,7 @@ def main() -> int:
         for sid, f in findings.items():
             keep = []
             for k, h, s in f.add:
-                (f.add_nxdomain.append((h, s)) if dns.get(h, "").startswith("nxdomain") else keep.append((k, h, s)))
+                (f.add_nxdomain.append((h, s)) if dns.get(h, "").startswith(("nxdomain", "parked")) else keep.append((k, h, s)))
             f.add = keep
             # 只删除两种可靠的情况：完整域名不存在；在注册局登记的域名（如 example.com）查不到。
             # 后缀规则若是 CDN / 大公司的子域（如 ad.xiaomi.com），不少权威 DNS 对「只有下级记录」的名字也回 NXDOMAIN，只报告不删除。
