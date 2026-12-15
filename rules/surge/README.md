@@ -138,7 +138,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [Apple](./apple/)（合集） | Apple 全家合集，建议直连 | 66 | 2026-12-10 | [apple.list](./apple/apple.list) |
-| [Google](./google/)（合集） | Google 全家合集，含 YouTube、Google AI | 1312 | 2026-12-10 | [google.list](./google/google.list) |
+| [Google](./google/)（合集） | Google 全家合集，含 YouTube、Google AI | 1311 | 2026-12-10 | [google.list](./google/google.list) |
 | [Microsoft](./microsoft/)（合集） | 微软全家合集，建议直连 | 295 | 2026-12-11 | [microsoft.list](./microsoft/microsoft.list) |
 | [App Store](./app-store/) | App Store 商店页面与购买（不含下载） | 9 | 2026-12-10 | [app-store.list](./app-store/app-store.list) |
 | [Apple News](./apple-news/) | Apple News 内容与地区定位接口 | 8 | 2026-12-10 | [apple-news.list](./apple-news/apple-news.list) |

@@ -18,19 +18,19 @@ Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chr
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 2 |
-| DOMAIN-SUFFIX | 907 |
+| DOMAIN-SUFFIX | 906 |
 | DOMAIN-KEYWORD | 2 |
 | IP-CIDR | 300 |
 | IP-CIDR6 | 98 |
 | PROCESS-NAME | 3 |
-| **合计** | **1312** |
+| **合计** | **1311** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [google.yaml](./google.yaml) | classical | 1312 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/google/google.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/google/google.yaml) |
-| [google_domain.txt](./google_domain.txt) | domain | 909 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/google/google_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/google/google_domain.txt) |
+| [google.yaml](./google.yaml) | classical | 1311 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/google/google.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/google/google.yaml) |
+| [google_domain.txt](./google_domain.txt) | domain | 908 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/google/google_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/google/google_domain.txt) |
 | [google_ipcidr.txt](./google_ipcidr.txt) | ipcidr | 398 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/google/google_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/google/google_ipcidr.txt) |
 
 ## 使用

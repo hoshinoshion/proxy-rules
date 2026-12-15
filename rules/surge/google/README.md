@@ -18,18 +18,18 @@ Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chr
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 2 |
-| DOMAIN-SUFFIX | 907 |
+| DOMAIN-SUFFIX | 906 |
 | DOMAIN-KEYWORD | 2 |
 | IP-CIDR | 300 |
 | IP-CIDR6 | 98 |
 | PROCESS-NAME | 3 |
-| **合计** | **1312** |
+| **合计** | **1311** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [google.list](./google.list) | RULE-SET | 1312 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/google/google.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/google/google.list) |
+| [google.list](./google.list) | RULE-SET | 1311 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/google/google.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/google/google.list) |
 
 ## 使用
 

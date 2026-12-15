@@ -3,8 +3,8 @@
 # INCLUDES: youtube, google-ai
 # IP-LIST: data/ip/google.txt
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 907
-# TOTAL: 909
+# DOMAIN-SUFFIX: 906
+# TOTAL: 908
 avail.googleflights.net
 qpx.googleflights.net
 +.google
@@ -700,7 +700,6 @@ qpx.googleflights.net
 +.doubleclick-cn.net
 +.google-analytics-cn.com
 +.googleadservices-cn.com
-+.googleads-cn.com
 +.googleapis-cn.com
 +.googleapps-cn.com
 +.googleflights-cn.net

@@ -726,7 +726,6 @@ suffix,dartsearch-cn.net
 suffix,doubleclick-cn.net
 suffix,google-analytics-cn.com
 suffix,googleadservices-cn.com
-suffix,googleads-cn.com
 suffix,googleapis-cn.com
 suffix,googleapps-cn.com
 suffix,googleflights-cn.net
