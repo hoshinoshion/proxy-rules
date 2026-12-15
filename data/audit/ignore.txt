@@ -582,3 +582,5 @@ anticensorship,ntc.party  # 反审查论坛：同上，NS 是 NameSilo 默认的
 pt-intl,rocket-hd.cc  # RocketHD：NS 是 NameSilo 默认的 dnsowl.com，Prowlarr 与 PT-depiler 都收录，不是停放
 pt-intl,cyclingarchive.club  # Cycling Archive：同上，NS 是 dnsowl.com
 public-tracker,worldboxingvideoarchive.com  # NS 是 NameSilo 默认的 dnsowl.com（审计把它当成停放服务），域名正常解析
+crypto,appsflyersdk.com  # AppsFlyer 归因统计（v2fly 里币安、RedotPay 的 AppsFlyer 账号主机），本项目不收统计归因；不复查
+crypto,pod-15-sunco-ws.zendesk.com  # Zendesk 多家客户共用的在线客服节点，不是 RedotPay 专用；不复查

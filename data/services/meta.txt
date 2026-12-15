@@ -18,11 +18,10 @@ include,threads
 include,meta-ai
 include,quest
 
-# Meta 品牌 / 账号中心 / Workplace
+# Meta 品牌 / 账号中心
 suffix,meta.com
 suffix,atmeta.com
 suffix,facebookwork.com
-suffix,workplace.com
 
 # Meta 企业 / 招聘 / 商务与员工工具（2026-12 从官方网页版发现，CNAME 或 IP 均在 Meta 自有网络）
 suffix,metacareers.com

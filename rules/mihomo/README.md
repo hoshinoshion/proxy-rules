@@ -52,7 +52,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 211 | 2026-12-09 | [meta.yaml](./meta/meta.yaml) · [meta_domain.txt](./meta/meta_domain.txt) · [meta_ipcidr.txt](./meta/meta_ipcidr.txt) |
+| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 210 | 2026-12-09 | [meta.yaml](./meta/meta.yaml) · [meta_domain.txt](./meta/meta_domain.txt) · [meta_ipcidr.txt](./meta/meta_ipcidr.txt) |
 | [Discord](./discord/) | Discord 网页、客户端与语音服务器 | 35 | 2026-12-09 | [discord.yaml](./discord/discord.yaml) · [discord_domain.txt](./discord/discord_domain.txt) · [discord_ipcidr.txt](./discord/discord_ipcidr.txt) |
 | [Facebook](./facebook/) | Facebook，含 Messenger | 29 | 2026-12-09 | [facebook.yaml](./facebook/facebook.yaml) · [facebook_domain.txt](./facebook/facebook_domain.txt) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | 2026-12-09 | [instagram.yaml](./instagram/instagram.yaml) · [instagram_domain.txt](./instagram/instagram_domain.txt) |
@@ -120,14 +120,14 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [国际中文媒体](./news-intl-zh/) | 港澳台与海外中文媒体 | 355 | 2026-12-14 | [news-intl-zh.yaml](./news-intl-zh/news-intl-zh.yaml) · [news-intl-zh_domain.txt](./news-intl-zh/news-intl-zh_domain.txt) |
-| [国际外文媒体](./news-intl/) | NYT、BBC、路透、彭博等外文媒体 | 1189 | 2026-12-14 | [news-intl.yaml](./news-intl/news-intl.yaml) · [news-intl_domain.txt](./news-intl/news-intl_domain.txt) |
+| [国际外文媒体](./news-intl/) | NYT、BBC、路透、彭博等外文媒体 | 1188 | 2026-12-14 | [news-intl.yaml](./news-intl/news-intl.yaml) · [news-intl_domain.txt](./news-intl/news-intl_domain.txt) |
 
 ## 金融
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.yaml](./paypal/paypal.yaml) · [paypal_domain.txt](./paypal/paypal_domain.txt) · [paypal_ipcidr.txt](./paypal/paypal_ipcidr.txt) |
-| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 212 | 2026-12-14 | [crypto.yaml](./crypto/crypto.yaml) · [crypto_domain.txt](./crypto/crypto_domain.txt) |
+| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 208 | 2026-12-14 | [crypto.yaml](./crypto/crypto.yaml) · [crypto_domain.txt](./crypto/crypto_domain.txt) |
 
 ## 网络工具
 

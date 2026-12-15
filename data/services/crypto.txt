@@ -80,8 +80,6 @@ suffix,saasexch.co
 suffix,saasexch.com
 suffix,saasexch.info
 suffix,saasexch.io
-domain,zftksc.cdn-settings.appsflyersdk.com
-domain,zftksc.launches.appsflyersdk.com
 # v2fly：bitflyer
 suffix,bitflyer.com
 suffix,bitflyer.jp
@@ -172,8 +170,6 @@ domain,onekey.zendesk.com
 # v2fly：redotpay
 suffix,redotpay.com
 suffix,redotpay.zendesk.com
-suffix,pod-15-sunco-ws.zendesk.com
-suffix,xhpjc6-cdn-settings.appsflyersdk.com
 suffix,rp-static-apne1.s3.ap-northeast-1.amazonaws.com
 # v2fly：safepal
 suffix,isafepal.com

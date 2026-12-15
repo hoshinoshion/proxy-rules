@@ -1,9 +1,8 @@
 # NAME: 国际外文媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 23
+# DOMAIN: 22
 # DOMAIN-SUFFIX: 1166
-# TOTAL: 1189
-asahishimbun.sc.omtrdc.net
+# TOTAL: 1188
 aod-pod-uk-live.akamaized.net
 as-dash-uk-live.akamaized.net
 as-hls-uk-live.akamaized.net

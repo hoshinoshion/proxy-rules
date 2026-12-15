@@ -3,13 +3,12 @@
 # INCLUDES: facebook, instagram, whatsapp, threads, meta-ai, quest
 # ASN: AS32934, AS63293, AS54115
 # DOMAIN: 1
-# DOMAIN-SUFFIX: 67
-# TOTAL: 68
+# DOMAIN-SUFFIX: 66
+# TOTAL: 67
 l.wl.co
 +.meta.com
 +.atmeta.com
 +.facebookwork.com
-+.workplace.com
 +.metacareers.com
 +.facebookrecruiting.com
 +.metaenterprise.com

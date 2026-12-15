@@ -46,7 +46,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 211 | 2026-12-09 | [meta.list](./meta/meta.list) |
+| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 210 | 2026-12-09 | [meta.list](./meta/meta.list) |
 | [Discord](./discord/) | Discord 网页、客户端与语音服务器 | 35 | 2026-12-09 | [discord.list](./discord/discord.list) |
 | [Facebook](./facebook/) | Facebook，含 Messenger | 29 | 2026-12-09 | [facebook.list](./facebook/facebook.list) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | 2026-12-09 | [instagram.list](./instagram/instagram.list) |
@@ -114,14 +114,14 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [国际中文媒体](./news-intl-zh/) | 港澳台与海外中文媒体 | 355 | 2026-12-14 | [news-intl-zh.list](./news-intl-zh/news-intl-zh.list) |
-| [国际外文媒体](./news-intl/) | NYT、BBC、路透、彭博等外文媒体 | 1189 | 2026-12-14 | [news-intl.list](./news-intl/news-intl.list) |
+| [国际外文媒体](./news-intl/) | NYT、BBC、路透、彭博等外文媒体 | 1188 | 2026-12-14 | [news-intl.list](./news-intl/news-intl.list) |
 
 ## 金融
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.list](./paypal/paypal.list) |
-| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 212 | 2026-12-14 | [crypto.list](./crypto/crypto.list) |
+| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 208 | 2026-12-14 | [crypto.list](./crypto/crypto.list) |
 
 ## 网络工具
 

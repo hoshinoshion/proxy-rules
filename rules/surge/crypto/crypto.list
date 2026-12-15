@@ -1,11 +1,9 @@
 # NAME: 加密货币交易所和钱包
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 8
-# DOMAIN-SUFFIX: 204
-# TOTAL: 212
+# DOMAIN: 6
+# DOMAIN-SUFFIX: 202
+# TOTAL: 208
 DOMAIN,token-api.metaswap.codefi.network
-DOMAIN,zftksc.cdn-settings.appsflyersdk.com
-DOMAIN,zftksc.launches.appsflyersdk.com
 DOMAIN,bybit.ada.support
 DOMAIN,deribit.cdn.prismic.io
 DOMAIN,onekey.zendesk.com
@@ -147,8 +145,6 @@ DOMAIN-SUFFIX,onekey.so
 DOMAIN-SUFFIX,onekeycn.com
 DOMAIN-SUFFIX,redotpay.com
 DOMAIN-SUFFIX,redotpay.zendesk.com
-DOMAIN-SUFFIX,pod-15-sunco-ws.zendesk.com
-DOMAIN-SUFFIX,xhpjc6-cdn-settings.appsflyersdk.com
 DOMAIN-SUFFIX,rp-static-apne1.s3.ap-northeast-1.amazonaws.com
 DOMAIN-SUFFIX,isafepal.com
 DOMAIN-SUFFIX,safepal.com
