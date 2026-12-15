@@ -39,6 +39,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - **ViuTV 的网上直播和点播只允许香港 IP，请把本规则指向香港节点。**
 - ViuTV 和东南亚等地的流媒体 **Viu**（`viu.com`）都属于电讯盈科集团，但不是同一个服务，账号、接口都不同，Viu 见「Viu」规则（`viu`）。不少规则仓库把两者合在一起，这里分开，方便 Viu 指向其他地区的节点。
 - 直播流还会用到名字形如 `ewcdnNN.nowe.com` 的主机（v2fly 用正则匹配），`nowe.com` 是电讯盈科 Now E 的网域，有许多与 ViuTV 无关的内容，所以不收整个域名；目前没有可靠来源列出具体主机，每周审计会继续找，也欢迎发请求日志补充。
+- `viu.now.com` 也被 [国际中文媒体](../news-intl-zh/) 的 `now.com` 覆盖，两者指向不同节点时，把本规则写在它前面。
 
 ## 数据来源
 

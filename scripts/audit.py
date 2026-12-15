@@ -989,13 +989,11 @@ def main() -> int:
     asn_issues = check_asn(cfgs, resolved)
     missing = sorted(s for s in own if s not in cfgs)
     asn_issues += [f"规则 {s} 没有写进 data/audit/upstreams.json，本次没有审计它" for s in missing]
-    applied = False
     if args.apply:
         date = dt.date.today().isoformat()
         for sid, f in findings.items():
             if f.add or f.verified or dead.get(sid):
                 apply(sid, f.add, f.verified, dead.get(sid, []), date)
-                applied = True
 
     names = {s: own[s].name for s in own}
     text, actionable = report(findings, names, dead, dns, dns_errors, asn_issues, args.apply, full=False, rechecked=rechecked)

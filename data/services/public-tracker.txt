@@ -169,7 +169,6 @@ domain,tracker.7471.top
 domain,tracker.aburaya.live
 domain,tracker.ali213.net
 domain,tracker.alt.cx
-domain,tracker.anibt.net
 domain,tracker.anonwebz.xyz
 domain,tracker.auctor.tv
 domain,tracker.bittor.pw
@@ -194,7 +193,6 @@ domain,tracker.filemail.com
 domain,tracker.foreverpirates.co
 domain,tracker.gcrreen.xyz
 domain,tracker.gcvchp.com
-domain,tracker.gigatorrents.ws
 domain,tracker.gmi.gd
 domain,tracker.halfchub.club
 domain,tracker.hismz.cn
@@ -209,7 +207,6 @@ domain,tracker.kitaujisub.site
 domain,tracker.linkomanija.org
 domain,tracker.lintk.me
 domain,tracker.minglong.org
-domain,tracker.monikadesign.uk
 domain,tracker.moviesdb.top
 domain,tracker.moxing.party
 domain,tracker.nekomi.cn
@@ -225,7 +222,6 @@ domain,tracker.picotorrent.one
 domain,tracker.playground.ru
 domain,tracker.pmman.tech
 domain,tracker.privateseedbox.xyz
-domain,tracker.pussytorrents.org
 domain,tracker.qu.ax
 domain,tracker.renfei.net
 domain,tracker.sbsub.com
@@ -241,7 +237,6 @@ domain,tracker.theoks.net
 domain,tracker.thinelephant.org
 domain,tracker.torrentbytes.net
 domain,tracker.torrents.observer
-domain,tracker.trancetraffic.com
 domain,tracker.transfur.org
 domain,tracker.tryhackx.org
 domain,tracker.tvgc.win

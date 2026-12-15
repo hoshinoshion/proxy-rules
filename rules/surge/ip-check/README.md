@@ -37,6 +37,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 注意事项
 
 - 浏览器指纹检测站（BrowserLeaks 等）也在本规则里。
+- `check.torproject.org` 也被 [翻墙与隐私工具](../anticensorship/) 的 `torproject.org` 覆盖，两者指向不同节点时，把本规则写在它前面。
 
 ## 数据来源
 
