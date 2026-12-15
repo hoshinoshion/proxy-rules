@@ -1,12 +1,9 @@
 # NAME: 爱奇艺国际版（iQIYI）
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 2
 # DOMAIN-SUFFIX: 5
 # PROCESS-NAME: 1
-# TOTAL: 8
+# TOTAL: 6
 payload:
-  - DOMAIN,akmcdnoversea-tw.inter.ptqy.gitv.tv
-  - DOMAIN,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv
   - DOMAIN-SUFFIX,iq.com
   - DOMAIN-SUFFIX,intl.iqiyi.com
   - DOMAIN-SUFFIX,inter.iqiyi.com

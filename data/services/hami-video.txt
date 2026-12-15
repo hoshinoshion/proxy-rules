@@ -21,14 +21,11 @@ domain,favoritescc-hamivideo2.cdn.hinet.net
 domain,hls-hamivideo.cdn.hinet.net
 domain,hls-hichannel.cdn.hinet.net
 domain,lgcscc-hamivideo2.cdn.hinet.net
-domain,mobilelive-hamivideo.cdn.hinet.net
 domain,pvr-hamivideo.cdn.hinet.net
 domain,scc-hamivideo.cdn.hinet.net
 domain,static-hamivideo.cdn.hinet.net
 domain,thumbnail-hamivideo.cdn.hinet.net
 domain,tlmr-hamivideo2.cdn.hinet.net
-domain,tvcastlive-hamivideo.cdn.hinet.net
-domain,weblive-hamivideo.cdn.hinet.net
 domain,weblivea-hamivideo.cdn.hinet.net
 domain,webvodad-hamivideo.cdn.hinet.net
 keyword,hamivideo

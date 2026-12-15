@@ -18,8 +18,8 @@ payload:
   - DOMAIN-SUFFIX,pps.tv
   - DOMAIN-SUFFIX,ppsimg.com
   - DOMAIN-SUFFIX,ppstream.com
-  - DOMAIN-SUFFIX,ppstream.net
   - DOMAIN-SUFFIX,ppsurl.com
   - DOMAIN-SUFFIX,gitv.tv
   - DOMAIN-SUFFIX,gitv.cn
+  - DOMAIN-SUFFIX,suike.cn
   - PROCESS-NAME,com.qiyi.video

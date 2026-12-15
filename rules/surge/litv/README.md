@@ -16,15 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 9 |
+| DOMAIN | 8 |
 | DOMAIN-SUFFIX | 3 |
-| **合计** | **12** |
+| **合计** | **11** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [litv.list](./litv.list) | RULE-SET | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/litv/litv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/litv/litv.list) |
+| [litv.list](./litv.list) | RULE-SET | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/litv/litv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/litv/litv.list) |
 
 ## 使用
 

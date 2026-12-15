@@ -16,16 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 16 |
+| DOMAIN | 13 |
 | DOMAIN-SUFFIX | 2 |
 | DOMAIN-KEYWORD | 1 |
-| **合计** | **19** |
+| **合计** | **16** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [hami-video.list](./hami-video.list) | RULE-SET | 19 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/hami-video/hami-video.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/hami-video/hami-video.list) |
+| [hami-video.list](./hami-video.list) | RULE-SET | 16 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/hami-video/hami-video.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/hami-video/hami-video.list) |
 
 ## 使用
 

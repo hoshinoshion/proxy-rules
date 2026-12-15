@@ -89,10 +89,10 @@ video-vip-1258344701.shiply-cdn.qq.com
 +.pps.tv
 +.ppsimg.com
 +.ppstream.com
-+.ppstream.net
 +.ppsurl.com
 +.gitv.tv
 +.gitv.cn
++.suike.cn
 +.youku.com
 +.youku.tv
 +.youkuhonor.com
@@ -119,6 +119,7 @@ video-vip-1258344701.shiply-cdn.qq.com
 +.cctv4g.com
 +.cctvpic.com
 +.icntvcdn.com
++.chinaott.com
 +.yangshipin.cn
 +.yspapp.cn
 +.ipanda.com
@@ -135,7 +136,6 @@ video-vip-1258344701.shiply-cdn.qq.com
 +.cctvlibrary.com.cn
 +.cctvpro.cn
 +.cctvpro.com.cn
-+.chinaepg.cn
 +.citv.net.cn
 +.cnms.net.cn
 +.tvcc.cn

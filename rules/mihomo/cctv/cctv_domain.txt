@@ -11,6 +11,7 @@
 +.cctv4g.com
 +.cctvpic.com
 +.icntvcdn.com
++.chinaott.com
 +.yangshipin.cn
 +.yspapp.cn
 +.ipanda.com
@@ -27,7 +28,6 @@
 +.cctvlibrary.com.cn
 +.cctvpro.cn
 +.cctvpro.com.cn
-+.chinaepg.cn
 +.citv.net.cn
 +.cnms.net.cn
 +.tvcc.cn

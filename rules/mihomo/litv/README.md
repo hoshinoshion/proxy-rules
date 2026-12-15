@@ -16,16 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 9 |
+| DOMAIN | 8 |
 | DOMAIN-SUFFIX | 3 |
-| **合计** | **12** |
+| **合计** | **11** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [litv.yaml](./litv.yaml) | classical | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/litv/litv.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/litv/litv.yaml) |
-| [litv_domain.txt](./litv_domain.txt) | domain | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/litv/litv_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/litv/litv_domain.txt) |
+| [litv.yaml](./litv.yaml) | classical | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/litv/litv.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/litv/litv.yaml) |
+| [litv_domain.txt](./litv_domain.txt) | domain | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/litv/litv_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/litv/litv_domain.txt) |
 
 ## 使用
 

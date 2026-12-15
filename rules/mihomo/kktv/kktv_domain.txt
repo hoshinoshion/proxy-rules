@@ -1,9 +1,8 @@
 # NAME: KKTV
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 2
+# DOMAIN: 1
 # DOMAIN-SUFFIX: 2
-# TOTAL: 4
+# TOTAL: 3
 theater-kktv.cdn.hinet.net
-kktv-theater.kk.stream
 +.kktv.me
 +.kktv.com.tw

@@ -1,11 +1,9 @@
 # NAME: Now TV（香港）
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 7
-# TOTAL: 7
+# DOMAIN-SUFFIX: 5
+# TOTAL: 5
 +.now.com
 +.now.com.hk
 +.now-tv.com
 +.nowe.com
 +.nowe.hk
-+.nowestatic.com
-+.now-ashare.com

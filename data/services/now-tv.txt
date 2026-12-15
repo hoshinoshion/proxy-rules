@@ -18,5 +18,3 @@ suffix,now.com.hk
 suffix,now-tv.com
 suffix,nowe.com
 suffix,nowe.hk
-suffix,nowestatic.com
-suffix,now-ashare.com

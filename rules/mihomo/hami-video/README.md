@@ -16,17 +16,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 16 |
+| DOMAIN | 13 |
 | DOMAIN-SUFFIX | 2 |
 | DOMAIN-KEYWORD | 1 |
-| **合计** | **19** |
+| **合计** | **16** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [hami-video.yaml](./hami-video.yaml) | classical | 19 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hami-video/hami-video.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hami-video/hami-video.yaml) |
-| [hami-video_domain.txt](./hami-video_domain.txt) | domain | 18 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hami-video/hami-video_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hami-video/hami-video_domain.txt) |
+| [hami-video.yaml](./hami-video.yaml) | classical | 16 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hami-video/hami-video.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hami-video/hami-video.yaml) |
+| [hami-video_domain.txt](./hami-video_domain.txt) | domain | 15 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hami-video/hami-video_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hami-video/hami-video_domain.txt) |
 
 ## 使用
 

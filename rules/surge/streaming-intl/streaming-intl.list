@@ -2,13 +2,13 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: netflix, disney-plus, hbo-max, prime-video, hulu, hulu-jp, apple-tv, youtube, viu, viutv, bahamut, dmm, bilibili-intl, paramount-plus, peacock, tubi, pluto-tv, discovery-plus, fox, crunchyroll, dazn, iqiyi-intl, wetv, bbc-iplayer, itvx, channel-4, hayu, abema, tver, u-next, niconico, nhk, mytv-super, tvb-anywhere, now-tv, fantv, kktv, litv, friday-video, 4gtv, hami-video, 9now, foxtel, stan, globoplay, twitch, soop, chzzk, pandatv, kick, 17live, bigo-live, twitcasting, showroom
 # ASN: AS2906, AS40027, AS55095
-# DOMAIN: 162
-# DOMAIN-SUFFIX: 411
+# DOMAIN: 151
+# DOMAIN-SUFFIX: 409
 # DOMAIN-KEYWORD: 8
 # IP-CIDR: 16
 # IP-CIDR6: 7
 # PROCESS-NAME: 35
-# TOTAL: 639
+# TOTAL: 626
 DOMAIN,h-netflix.online-metrix.net
 DOMAIN,e13252.dscg.akamaiedge.net
 DOMAIN,cdn.registerdisney.go.com
@@ -71,18 +71,12 @@ DOMAIN,cbsi.live.ott.irdeto.com
 DOMAIN,cbsplaylistserver.aws.syncbak.com
 DOMAIN,cbsservice.aws.syncbak.com
 DOMAIN,geolocation.digitalsvc.apps.nbcuni.com
-DOMAIN,content-ause1-ur-discovery1.uplynk.com
 DOMAIN,dplus-northamerica-cloudfront-gcs.prod-vod.h264.io
 DOMAIN,dplus-northamerica.media-edge.prod-vod.h264.io
 DOMAIN,discovery-us.conax.cloud
 DOMAIN,x-live-fox-stgec.uplynk.com
 DOMAIN,d151l6v8er5bdm.cloudfront.net
 DOMAIN,d1sgwhnao7452x.cloudfront.net
-DOMAIN,dc2-vodhls-perform.secure.footprint.net
-DOMAIN,dca-ll-livedazn-dznlivejp.s.llnwi.net
-DOMAIN,dca-ll-voddazn-dznvodjp.s.llnwi.net
-DOMAIN,akmcdnoversea-tw.inter.ptqy.gitv.tv
-DOMAIN,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv
 DOMAIN,wetv.qq.com
 DOMAIN,open.live.bbc.co.uk
 DOMAIN,aod-dash-uk-live.akamaized.net
@@ -115,8 +109,6 @@ DOMAIN,mytvsuperlimited.hb.omtrdc.net
 DOMAIN,mytvsuperlimited.sc.omtrdc.net
 DOMAIN,bcbolt446c5271-a.akamaihd.net
 DOMAIN,theater-kktv.cdn.hinet.net
-DOMAIN,kktv-theater.kk.stream
-DOMAIN,litvfreemobile-hichannel.cdn.hinet.net
 DOMAIN,ntdfreemobile-tgc.cdn.hinet.net
 DOMAIN,ntdfreepc-tgc.cdn.hinet.net
 DOMAIN,ntdfreetv-tgc.cdn.hinet.net
@@ -132,14 +124,11 @@ DOMAIN,favoritescc-hamivideo2.cdn.hinet.net
 DOMAIN,hls-hamivideo.cdn.hinet.net
 DOMAIN,hls-hichannel.cdn.hinet.net
 DOMAIN,lgcscc-hamivideo2.cdn.hinet.net
-DOMAIN,mobilelive-hamivideo.cdn.hinet.net
 DOMAIN,pvr-hamivideo.cdn.hinet.net
 DOMAIN,scc-hamivideo.cdn.hinet.net
 DOMAIN,static-hamivideo.cdn.hinet.net
 DOMAIN,thumbnail-hamivideo.cdn.hinet.net
 DOMAIN,tlmr-hamivideo2.cdn.hinet.net
-DOMAIN,tvcastlive-hamivideo.cdn.hinet.net
-DOMAIN,weblive-hamivideo.cdn.hinet.net
 DOMAIN,weblivea-hamivideo.cdn.hinet.net
 DOMAIN,webvodad-hamivideo.cdn.hinet.net
 DOMAIN,login.nine.com.au
@@ -536,8 +525,6 @@ DOMAIN-SUFFIX,now.com.hk
 DOMAIN-SUFFIX,now-tv.com
 DOMAIN-SUFFIX,nowe.com
 DOMAIN-SUFFIX,nowe.hk
-DOMAIN-SUFFIX,nowestatic.com
-DOMAIN-SUFFIX,now-ashare.com
 DOMAIN-SUFFIX,fantv.hk
 DOMAIN-SUFFIX,kktv.me
 DOMAIN-SUFFIX,kktv.com.tw

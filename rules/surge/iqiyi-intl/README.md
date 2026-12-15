@@ -16,16 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 5 |
 | PROCESS-NAME | 1 |
-| **合计** | **8** |
+| **合计** | **6** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [iqiyi-intl.list](./iqiyi-intl.list) | RULE-SET | 8 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/iqiyi-intl/iqiyi-intl.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/iqiyi-intl/iqiyi-intl.list) |
+| [iqiyi-intl.list](./iqiyi-intl.list) | RULE-SET | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/iqiyi-intl/iqiyi-intl.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/iqiyi-intl/iqiyi-intl.list) |
 
 ## 使用
 

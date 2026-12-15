@@ -1,13 +1,10 @@
 # NAME: DAZN
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 5
+# DOMAIN: 2
 # DOMAIN-SUFFIX: 10
-# TOTAL: 15
+# TOTAL: 12
 d151l6v8er5bdm.cloudfront.net
 d1sgwhnao7452x.cloudfront.net
-dc2-vodhls-perform.secure.footprint.net
-dca-ll-livedazn-dznlivejp.s.llnwi.net
-dca-ll-voddazn-dznvodjp.s.llnwi.net
 +.dazn.com
 +.dazn-api.com
 +.daznfeeds.com

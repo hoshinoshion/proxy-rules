@@ -17,7 +17,6 @@ suffix,litv.tv
 suffix,ofiii.com
 # 视频 CDN
 suffix,litvfreepc.akamaized.net
-domain,litvfreemobile-hichannel.cdn.hinet.net
 domain,ntdfreemobile-tgc.cdn.hinet.net
 domain,ntdfreepc-tgc.cdn.hinet.net
 domain,ntdfreetv-tgc.cdn.hinet.net

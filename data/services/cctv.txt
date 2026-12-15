@@ -22,6 +22,7 @@ suffix,cntvwb.cn
 suffix,cctv4g.com
 suffix,cctvpic.com
 suffix,icntvcdn.com
+suffix,chinaott.com
 # 央视频
 suffix,yangshipin.cn
 suffix,yspapp.cn
@@ -41,7 +42,6 @@ suffix,cctvlibrary.cn
 suffix,cctvlibrary.com.cn
 suffix,cctvpro.cn
 suffix,cctvpro.com.cn
-suffix,chinaepg.cn
 suffix,citv.net.cn
 suffix,cnms.net.cn
 suffix,tvcc.cn

@@ -16,18 +16,18 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 5 |
+| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 10 |
 | DOMAIN-KEYWORD | 1 |
 | PROCESS-NAME | 1 |
-| **合计** | **17** |
+| **合计** | **14** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [dazn.yaml](./dazn.yaml) | classical | 17 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/dazn/dazn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/dazn/dazn.yaml) |
-| [dazn_domain.txt](./dazn_domain.txt) | domain | 15 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/dazn/dazn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/dazn/dazn_domain.txt) |
+| [dazn.yaml](./dazn.yaml) | classical | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/dazn/dazn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/dazn/dazn.yaml) |
+| [dazn_domain.txt](./dazn_domain.txt) | domain | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/dazn/dazn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/dazn/dazn_domain.txt) |
 
 ## 使用
 
@@ -69,7 +69,7 @@ rules:
 ## 注意事项
 
 - **请把本规则指向你订阅 DAZN 的地区的节点**：DAZN 按国家销售，赛事转播权和价格各不相同（如 DAZN 日本），按 IP 判断地区。澳大利亚的 Foxtel、Kayo 虽然 2025 年被 DAZN 收购，仍是单独的服务，见 [Foxtel](../foxtel/) 规则。
-- 收录了 DAZN 在 Akamai、CloudFront、Limelight 等 CDN 上的专用主机，以及关键词 `voddazn`（匹配名字带 voddazn 的点播 CDN 主机，使用 mihomo domain 规则集时这部分会缺失）；不收 Sentry、Kochava、Optimizely、Intercom 等共用服务。
+- 收录了 DAZN 在 Akamai、CloudFront 等 CDN 上的专用主机，以及关键词 `voddazn`（匹配名字带 voddazn 的点播 CDN 主机，使用 mihomo domain 规则集时这部分会缺失）；不收 Sentry、Kochava、Optimizely、Intercom 等共用服务。
 
 ## 数据来源
 

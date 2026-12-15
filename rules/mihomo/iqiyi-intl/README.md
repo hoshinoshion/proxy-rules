@@ -16,17 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 5 |
 | PROCESS-NAME | 1 |
-| **合计** | **8** |
+| **合计** | **6** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [iqiyi-intl.yaml](./iqiyi-intl.yaml) | classical | 8 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/iqiyi-intl/iqiyi-intl.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/iqiyi-intl/iqiyi-intl.yaml) |
-| [iqiyi-intl_domain.txt](./iqiyi-intl_domain.txt) | domain | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/iqiyi-intl/iqiyi-intl_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/iqiyi-intl/iqiyi-intl_domain.txt) |
+| [iqiyi-intl.yaml](./iqiyi-intl.yaml) | classical | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/iqiyi-intl/iqiyi-intl.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/iqiyi-intl/iqiyi-intl.yaml) |
+| [iqiyi-intl_domain.txt](./iqiyi-intl_domain.txt) | domain | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/iqiyi-intl/iqiyi-intl_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/iqiyi-intl/iqiyi-intl_domain.txt) |
 
 ## 使用
 

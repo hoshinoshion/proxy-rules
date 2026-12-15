@@ -16,14 +16,14 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 7 |
-| **合计** | **7** |
+| DOMAIN-SUFFIX | 5 |
+| **合计** | **5** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [now-tv.list](./now-tv.list) | RULE-SET | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/now-tv/now-tv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/now-tv/now-tv.list) |
+| [now-tv.list](./now-tv.list) | RULE-SET | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/now-tv/now-tv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/now-tv/now-tv.list) |
 
 ## 使用
 

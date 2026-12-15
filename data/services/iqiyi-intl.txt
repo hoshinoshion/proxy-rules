@@ -18,9 +18,6 @@ suffix,intl.iqiyi.com
 suffix,inter.iqiyi.com
 suffix,intl-rcd.iqiyi.com
 suffix,intl-subscription.iqiyi.com
-# 海外视频 CDN
-domain,akmcdnoversea-tw.inter.ptqy.gitv.tv
-domain,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv
 
 # 进程（Android 包名）
 process,com.iqiyi.i18n

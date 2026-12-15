@@ -16,16 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 4 |
+| DOMAIN | 3 |
 | DOMAIN-SUFFIX | 8 |
 | PROCESS-NAME | 1 |
-| **合计** | **13** |
+| **合计** | **12** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [discovery-plus.list](./discovery-plus.list) | RULE-SET | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/discovery-plus/discovery-plus.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/discovery-plus/discovery-plus.list) |
+| [discovery-plus.list](./discovery-plus.list) | RULE-SET | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/discovery-plus/discovery-plus.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/discovery-plus/discovery-plus.list) |
 
 ## 使用
 
@@ -40,7 +40,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 注意事项
 
 - **请把本规则指向你订阅 Discovery+ 的地区的节点**：Discovery+ 按 IP 判断地区。2026 年仍在美国、印度、意大利、瑞典等地单独运营，欧洲多数国家、巴西、加拿大等地已并入 HBO Max（见 [HBO Max](../hbo-max/) 规则）。
-- 不收 Discovery 频道官网和其他 App（`discovery.com`、`go.discovery.com` 等），也不收 Verizon 的共用视频平台 `uplynk.com`（只收 Discovery 专用的主机）以及 New Relic、Blueshift、FreeWheel 等共用统计和广告服务。
+- 不收 Discovery 频道官网和其他 App（`discovery.com`、`go.discovery.com` 等），也不收 Verizon 的共用视频平台 `uplynk.com`，以及 New Relic、Blueshift、FreeWheel 等共用统计和广告服务。
 
 ## 数据来源
 

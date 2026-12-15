@@ -6,7 +6,7 @@
 @url: https://www.kktv.me
 @explored: 2026-12-15
 @note: **KKTV 只允许台湾 IP 观看，请把本规则指向台湾节点。**
-@note: 视频 CDN 只收 KKTV 专用的主机（中华电信 HiNet CDN、KKStream 上），不收 `hinet.net`、`kk.stream` 整个域名。
+@note: 视频 CDN 只收 KKTV 专用的中华电信 HiNet CDN 主机，不收 `hinet.net` 整个域名。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/kktv)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/KKTV)
 @source: [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/KKTV.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`KKTV`）
 @source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（KKTV 地区检测）
@@ -17,7 +17,6 @@ suffix,kktv.me
 suffix,kktv.com.tw
 # 视频 CDN
 domain,theater-kktv.cdn.hinet.net
-domain,kktv-theater.kk.stream
 
 # 进程（Android 包名）
 process,com.kktv.kktv

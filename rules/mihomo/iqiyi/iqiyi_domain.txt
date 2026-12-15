@@ -16,7 +16,7 @@
 +.pps.tv
 +.ppsimg.com
 +.ppstream.com
-+.ppstream.net
 +.ppsurl.com
 +.gitv.tv
 +.gitv.cn
++.suike.cn

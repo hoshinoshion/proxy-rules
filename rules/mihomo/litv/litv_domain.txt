@@ -1,9 +1,8 @@
 # NAME: LiTV
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 9
+# DOMAIN: 8
 # DOMAIN-SUFFIX: 3
-# TOTAL: 12
-litvfreemobile-hichannel.cdn.hinet.net
+# TOTAL: 11
 ntdfreemobile-tgc.cdn.hinet.net
 ntdfreepc-tgc.cdn.hinet.net
 ntdfreetv-tgc.cdn.hinet.net

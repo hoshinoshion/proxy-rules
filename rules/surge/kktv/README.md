@@ -16,16 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
+| DOMAIN | 1 |
 | DOMAIN-SUFFIX | 2 |
 | PROCESS-NAME | 1 |
-| **合计** | **5** |
+| **合计** | **4** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [kktv.list](./kktv.list) | RULE-SET | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/kktv/kktv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/kktv/kktv.list) |
+| [kktv.list](./kktv.list) | RULE-SET | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/kktv/kktv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/kktv/kktv.list) |
 
 ## 使用
 
@@ -40,7 +40,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 注意事项
 
 - **KKTV 只允许台湾 IP 观看，请把本规则指向台湾节点。**
-- 视频 CDN 只收 KKTV 专用的主机（中华电信 HiNet CDN、KKStream 上），不收 `hinet.net`、`kk.stream` 整个域名。
+- 视频 CDN 只收 KKTV 专用的中华电信 HiNet CDN 主机，不收 `hinet.net` 整个域名。
 
 ## 数据来源
 
