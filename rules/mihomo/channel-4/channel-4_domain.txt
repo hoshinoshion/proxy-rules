@@ -1,0 +1,6 @@
+# NAME: Channel 4
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 2
+# TOTAL: 2
++.channel4.com
++.c4assets.com

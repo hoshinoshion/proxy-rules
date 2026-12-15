@@ -1,0 +1,23 @@
+# WeTV
+@name: WeTV
+@category: 流媒体
+@desc: 腾讯视频的海外版 WeTV（含并入 WeTV 的 iflix）：网页、App 接口与视频 CDN
+@summary: 腾讯视频海外版 WeTV
+@url: https://wetv.vip
+@explored: 2026-12-15
+@note: **请把本规则指向你要看的地区的节点**：WeTV 在东南亚等海外地区运营，按 IP 判断地区，片库各不相同，中国大陆不能使用。
+@note: 和中国大陆的[腾讯视频](../tencent-video/)是两个服务；WeTV 播放时也会用到 `video.qq.com` 下的接口，这些主机和腾讯视频共用，留在腾讯视频规则里。
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/WeTV)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`WeTV`）
+@source: 社区工具：[yt-dlp 的腾讯视频提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/tencent.py)（WeTV、iflix 接口）
+@source: 官方网页版：[wetv.vip/](https://wetv.vip/)
+
+# 主站 / 网页版 / App 接口
+suffix,wetv.vip
+suffix,wetvinfo.com
+domain,wetv.qq.com
+# iflix（已并入 WeTV）
+suffix,iflix.com
+suffix,iflix-images.akamaized.net
+
+# 进程（Android 包名）
+process,com.tencent.qqlivei18n

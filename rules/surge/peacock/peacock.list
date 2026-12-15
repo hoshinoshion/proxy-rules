@@ -1,0 +1,10 @@
+# NAME: Peacock
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 2
+# PROCESS-NAME: 1
+# TOTAL: 4
+DOMAIN,geolocation.digitalsvc.apps.nbcuni.com
+DOMAIN-SUFFIX,peacocktv.com
+DOMAIN-SUFFIX,peacock.com
+PROCESS-NAME,com.peacocktv.peacockandroid

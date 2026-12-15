@@ -3575,6 +3575,1766 @@
           "family": "trackerslist"
         }
       ]
+    },
+    "paramount-plus": {
+      "sources": {
+        "blackmatrix7": "ParamountPlus",
+        "sukka": "Paramount+",
+        "adguard-services": "paramountplus"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "paramountplus",
+          "family": "region-check"
+        },
+        {
+          "title": "yt-dlp（cbs 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/cbs.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/cbs.py",
+          "format": "text",
+          "match": "paramount|cbs",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "官方网页版（www.paramountplus.com）",
+          "page": "https://www.paramountplus.com/",
+          "url": "https://www.paramountplus.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "paramount",
+        "pplus",
+        "cbs"
+      ],
+      "owner": [
+        "Paramount",
+        "CBS"
+      ]
+    },
+    "peacock": {
+      "sources": {
+        "blackmatrix7": "Peacock",
+        "sukka": "Peacock",
+        "adguard-services": "peacock_tv"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "peacock|nbcuni",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.peacocktv.com）",
+          "page": "https://www.peacocktv.com/",
+          "url": "https://www.peacocktv.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "peacock"
+      ],
+      "owner": [
+        "NBCUniversal",
+        "Peacock"
+      ]
+    },
+    "tubi": {
+      "sources": {
+        "v2fly": "tubi",
+        "sukka": "Tubi TV"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "tubi",
+          "family": "region-check"
+        },
+        {
+          "title": "yt-dlp（tubitv 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/tubitv.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/tubitv.py",
+          "format": "text",
+          "match": "tubi",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "官方网页版（tubitv.com）",
+          "page": "https://tubitv.com/",
+          "url": "https://tubitv.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "tubi"
+      ],
+      "owner": [
+        "Tubi",
+        "Fox Corporation"
+      ]
+    },
+    "pluto-tv": {
+      "sources": {
+        "v2fly": "plutotv",
+        "sukka": "Pluto TV",
+        "adguard-services": "pluto_tv"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（plutotv 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/plutotv.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/plutotv.py",
+          "format": "text",
+          "match": "pluto",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "streamlink（pluto 插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/pluto.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/pluto.py",
+          "format": "text",
+          "match": "pluto",
+          "family": "streamlink"
+        },
+        {
+          "title": "官方网页版（pluto.tv）",
+          "page": "https://pluto.tv/",
+          "url": "https://pluto.tv/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "pluto"
+      ],
+      "owner": [
+        "Pluto",
+        "Paramount"
+      ]
+    },
+    "discovery-plus": {
+      "sources": {
+        "v2fly": "discoveryplus",
+        "blackmatrix7": "DiscoveryPlus",
+        "acl4ssr": "DiscoveryPlus",
+        "sukka": "Discovery+",
+        "adguard-services": "discoveryplus"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "discoveryplus|disco-api",
+          "family": "region-check"
+        },
+        {
+          "title": "yt-dlp（dplay 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/dplay.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/dplay.py",
+          "format": "text",
+          "match": "discovery|disco-api|dplay",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "官方网页版（www.discoveryplus.com）",
+          "page": "https://www.discoveryplus.com/",
+          "url": "https://www.discoveryplus.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "discovery",
+        "dplus",
+        "disco"
+      ],
+      "owner": [
+        "Discovery",
+        "Warner Bros"
+      ]
+    },
+    "fox": {
+      "sources": {
+        "blackmatrix7": "FOXNOW",
+        "sukka": "Fox Now"
+      },
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（fox）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/fox",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/fox",
+          "format": "text",
+          "match": "foxnation|foxnewsgo|foxbusinessgo|foxsportsgo|foxsoccer|soccermatchpass|foxone",
+          "family": "v2fly"
+        },
+        {
+          "title": "yt-dlp（fox 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/fox.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/fox.py",
+          "format": "text",
+          "match": "fox",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "uplynk|fox",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.fox.com）",
+          "page": "https://www.fox.com/",
+          "url": "https://www.fox.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "fox"
+      ],
+      "owner": [
+        "Fox Corporation",
+        "Fox Media"
+      ]
+    },
+    "crunchyroll": {
+      "sources": {
+        "adguard-services": "crunchyroll"
+      },
+      "extra": [
+        {
+          "title": "anidl/multi-downloader-nx（Crunchyroll 接口）",
+          "page": "https://github.com/anidl/multi-downloader-nx/blob/master/modules/module.api-urls.ts",
+          "url": "https://raw.githubusercontent.com/anidl/multi-downloader-nx/master/modules/module.api-urls.ts",
+          "format": "text",
+          "match": "crunchyroll",
+          "family": "multi-downloader-nx"
+        },
+        {
+          "title": "官方网页版（www.crunchyroll.com）",
+          "page": "https://www.crunchyroll.com/",
+          "url": "https://www.crunchyroll.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "crunchyroll",
+        "vrv"
+      ],
+      "owner": [
+        "Crunchyroll",
+        "Sony"
+      ]
+    },
+    "dazn": {
+      "sources": {
+        "v2fly": "dazn",
+        "blackmatrix7": "DAZN",
+        "acl4ssr": "DAZN",
+        "sukka": "DAZN"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "dazn",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.dazn.com）",
+          "page": "https://www.dazn.com/",
+          "url": "https://www.dazn.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "dazn"
+      ],
+      "owner": [
+        "DAZN"
+      ]
+    },
+    "twitch": {
+      "sources": {
+        "v2fly": "twitch",
+        "blackmatrix7": "Twitch",
+        "acl4ssr": "Twitch",
+        "sukka": "Twitch",
+        "adguard-services": "twitch"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（twitch 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/twitch.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/twitch.py",
+          "format": "text",
+          "match": "twitch|jtvnw",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "streamlink（twitch 插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/twitch.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/twitch.py",
+          "format": "text",
+          "match": "twitch|jtvnw",
+          "family": "streamlink"
+        },
+        {
+          "title": "官方网页版（www.twitch.tv）",
+          "page": "https://www.twitch.tv/",
+          "url": "https://www.twitch.tv/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "twitch",
+        "jtvnw",
+        "ttvnw"
+      ],
+      "owner": [
+        "Twitch"
+      ]
+    },
+    "iqiyi-intl": {
+      "sources": {
+        "blackmatrix7": "iQIYIIntl",
+        "sukka": "iQiYi Global"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "(^|\\.)iq\\.com$",
+          "family": "region-check"
+        },
+        {
+          "title": "yt-dlp（iqiyi 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/iqiyi.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/iqiyi.py",
+          "format": "text",
+          "match": "(^|\\.)iq\\.com$",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "官方网页版（www.iq.com）",
+          "page": "https://www.iq.com/",
+          "url": "https://www.iq.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "iqiyi",
+        "iq"
+      ],
+      "owner": [
+        "iQIYI"
+      ]
+    },
+    "wetv": {
+      "sources": {
+        "blackmatrix7": "WeTV",
+        "sukka": "WeTV"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（tencent 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/tencent.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/tencent.py",
+          "format": "text",
+          "match": "wetv|iflix",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "官方网页版（wetv.vip）",
+          "page": "https://wetv.vip/",
+          "url": "https://wetv.vip/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "wetv",
+        "iflix"
+      ],
+      "owner": [
+        "Tencent"
+      ]
+    },
+    "bbc-iplayer": {
+      "sources": {
+        "blackmatrix7": "BBC",
+        "acl4ssr": "BBCiPlayer",
+        "sukka": "BBC"
+      },
+      "extra": [
+        {
+          "title": "streamlink（bbciplayer 插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/bbciplayer.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/bbciplayer.py",
+          "format": "text",
+          "match": "open\\.live\\.bbc|uk-live|bbcfmt",
+          "family": "streamlink"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "open\\.live\\.bbc",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.bbc.co.uk）",
+          "page": "https://www.bbc.co.uk/iplayer",
+          "url": "https://www.bbc.co.uk/iplayer",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "bbc",
+        "iplayer"
+      ],
+      "owner": [
+        "BBC",
+        "British Broadcasting"
+      ]
+    },
+    "itvx": {
+      "sources": {
+        "blackmatrix7": "ITV",
+        "acl4ssr": "ITV",
+        "sukka": "ITV"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（itv 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/itv.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/itv.py",
+          "format": "text",
+          "match": "itv",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "itv",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.itv.com）",
+          "page": "https://www.itv.com/",
+          "url": "https://www.itv.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "itv"
+      ],
+      "owner": [
+        "ITV"
+      ]
+    },
+    "channel-4": {
+      "sources": {
+        "blackmatrix7": "All4",
+        "acl4ssr": "All4",
+        "sukka": "All4"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "channel4",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.channel4.com）",
+          "page": "https://www.channel4.com/",
+          "url": "https://www.channel4.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "channel4",
+        "all4"
+      ],
+      "owner": [
+        "Channel Four",
+        "Channel 4"
+      ]
+    },
+    "hayu": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（nbcuniversal）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/nbcuniversal",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/nbcuniversal",
+          "format": "text",
+          "match": "hayu",
+          "family": "v2fly"
+        },
+        {
+          "title": "官方网页版（www.hayu.com）",
+          "page": "https://www.hayu.com/",
+          "url": "https://www.hayu.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "hayu"
+      ],
+      "owner": [
+        "NBCUniversal",
+        "hayu"
+      ]
+    },
+    "abema": {
+      "sources": {
+        "v2fly": "abema",
+        "blackmatrix7": "AbemaTV",
+        "acl4ssr": "AbemaTV",
+        "sukka": "AbemaTV"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（abematv 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/abematv.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/abematv.py",
+          "format": "text",
+          "match": "abema",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "streamlink（abematv 插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/abematv.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/abematv.py",
+          "format": "text",
+          "match": "abema",
+          "family": "streamlink"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "abema",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（abema.tv）",
+          "page": "https://abema.tv/",
+          "url": "https://abema.tv/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "abema"
+      ],
+      "owner": [
+        "AbemaTV",
+        "CyberAgent"
+      ]
+    },
+    "tver": {
+      "sources": {
+        "v2fly": "tver",
+        "blackmatrix7": "TVer"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（tver 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/tver.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/tver.py",
+          "format": "text",
+          "match": "tver",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "tver",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（tver.jp）",
+          "page": "https://tver.jp/",
+          "url": "https://tver.jp/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "tver"
+      ],
+      "owner": [
+        "TVer"
+      ]
+    },
+    "u-next": {
+      "sources": {
+        "v2fly": "unext"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "unext",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（video.unext.jp）",
+          "page": "https://video.unext.jp/",
+          "url": "https://video.unext.jp/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "unext",
+        "u-next"
+      ],
+      "owner": [
+        "U-NEXT"
+      ]
+    },
+    "niconico": {
+      "sources": {
+        "v2fly": "niconico",
+        "blackmatrix7": "Niconico",
+        "acl4ssr": "Niconico",
+        "sukka": "niconico"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（niconico 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/niconico.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/niconico.py",
+          "format": "text",
+          "match": "nico|dmc\\.nico|nimg",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "streamlink（nicolive 插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/nicolive.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/nicolive.py",
+          "format": "text",
+          "match": "nico",
+          "family": "streamlink"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "nico",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.nicovideo.jp）",
+          "page": "https://www.nicovideo.jp/",
+          "url": "https://www.nicovideo.jp/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "nico",
+        "niconico",
+        "nicovideo"
+      ],
+      "owner": [
+        "DWANGO",
+        "Dwango",
+        "KADOKAWA"
+      ]
+    },
+    "nhk": {
+      "sources": {
+        "v2fly": "nhk"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（nhk 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/nhk.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/nhk.py",
+          "format": "text",
+          "match": "nhk",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "官方网页版（www.nhk.jp）",
+          "page": "https://www.nhk.jp/",
+          "url": "https://www.nhk.jp/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "nhk"
+      ],
+      "owner": [
+        "NHK",
+        "Japan Broadcasting"
+      ]
+    },
+    "mytv-super": {
+      "sources": {
+        "v2fly": "mytvsuper",
+        "blackmatrix7": "myTVSUPER",
+        "sukka": "myTV Super"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "mytvsuper",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.mytvsuper.com）",
+          "page": "https://www.mytvsuper.com/",
+          "url": "https://www.mytvsuper.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "mytvsuper"
+      ],
+      "owner": [
+        "TVB",
+        "Television Broadcasts"
+      ]
+    },
+    "tvb-anywhere": {
+      "sources": {
+        "blackmatrix7": "EncoreTVB",
+        "acl4ssr": "EncoreTVB",
+        "sukka": "TVB Anywhere"
+      },
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（tvb）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/tvb",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/tvb",
+          "format": "text",
+          "match": "tvbanywhere|encoretvb",
+          "family": "v2fly"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "tvbanywhere|encoretvb",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.tvbanywhere.com）",
+          "page": "https://www.tvbanywhere.com/",
+          "url": "https://www.tvbanywhere.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "tvb",
+        "encoretvb"
+      ],
+      "owner": [
+        "TVB",
+        "Television Broadcasts"
+      ]
+    },
+    "now-tv": {
+      "sources": {
+        "v2fly": "now",
+        "blackmatrix7": "NowE",
+        "sukka": "Now E"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "nowe",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.nowe.com）",
+          "page": "https://www.nowe.com/",
+          "url": "https://www.nowe.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "nowe",
+        "now"
+      ],
+      "owner": [
+        "PCCW",
+        "Now TV"
+      ]
+    },
+    "fantv": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（cabletv）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/cabletv",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cabletv",
+          "format": "text",
+          "match": "fantv",
+          "family": "v2fly"
+        },
+        {
+          "title": "官方网页版（www.fantv.hk）",
+          "page": "https://www.fantv.hk/",
+          "url": "https://www.fantv.hk/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "fantv",
+        "i-cable"
+      ],
+      "owner": [
+        "i-CABLE",
+        "Hong Kong Cable"
+      ]
+    },
+    "kktv": {
+      "sources": {
+        "v2fly": "kktv",
+        "blackmatrix7": "KKTV",
+        "acl4ssr": "KKTV",
+        "sukka": "KKTV"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "kktv",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.kktv.me）",
+          "page": "https://www.kktv.me/",
+          "url": "https://www.kktv.me/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "kktv"
+      ],
+      "owner": [
+        "KKTV",
+        "KKCompany",
+        "KKBOX"
+      ]
+    },
+    "litv": {
+      "sources": {
+        "v2fly": "litv",
+        "blackmatrix7": "LiTV",
+        "acl4ssr": "LiTV",
+        "sukka": "LiTV"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（litv 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/litv.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/litv.py",
+          "format": "text",
+          "match": "litv",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "litv",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.litv.tv）",
+          "page": "https://www.litv.tv/",
+          "url": "https://www.litv.tv/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "litv"
+      ],
+      "owner": [
+        "LiTV"
+      ]
+    },
+    "friday-video": {
+      "sources": {
+        "blackmatrix7": "friDay",
+        "sukka": "Friday TW"
+      },
+      "extra": [
+        {
+          "title": "官方网页版（video.friday.tw）",
+          "page": "https://video.friday.tw/",
+          "url": "https://video.friday.tw/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "friday"
+      ],
+      "owner": [
+        "Far EasTone",
+        "遠傳"
+      ]
+    },
+    "4gtv": {
+      "sources": {
+        "sukka": "4gtv"
+      },
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（ftv）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/ftv",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/ftv",
+          "format": "text",
+          "match": "4gtv",
+          "family": "v2fly"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "4gtv",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.4gtv.tv）",
+          "page": "https://www.4gtv.tv/",
+          "url": "https://www.4gtv.tv/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "4gtv"
+      ],
+      "owner": [
+        "4gTV",
+        "Taiwan Mobile",
+        "台灣大"
+      ]
+    },
+    "hami-video": {
+      "sources": {
+        "v2fly": "hamivideo",
+        "blackmatrix7": "HamiVideo"
+      },
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "hamivideo",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（hamivideo.hinet.net）",
+          "page": "https://hamivideo.hinet.net/",
+          "url": "https://hamivideo.hinet.net/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "hami"
+      ],
+      "owner": [
+        "Chunghwa Telecom",
+        "中華電信"
+      ]
+    },
+    "9now": {
+      "extra": [
+        {
+          "title": "yt-dlp（ninenow 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/ninenow.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/ninenow.py",
+          "format": "text",
+          "match": "9now|nine\\.com\\.au",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "nine\\.com\\.au",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.9now.com.au）",
+          "page": "https://www.9now.com.au/",
+          "url": "https://www.9now.com.au/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "9now",
+        "nine"
+      ],
+      "owner": [
+        "Nine Entertainment",
+        "Nine Network"
+      ]
+    },
+    "foxtel": {
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "kayo|streamotion",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.foxtel.com.au）",
+          "page": "https://www.foxtel.com.au/",
+          "url": "https://www.foxtel.com.au/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "foxtel",
+        "kayo",
+        "binge",
+        "streamotion"
+      ],
+      "owner": [
+        "Foxtel",
+        "Streamotion"
+      ]
+    },
+    "stan": {
+      "extra": [
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "stan\\.com\\.au",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.stan.com.au）",
+          "page": "https://www.stan.com.au/",
+          "url": "https://www.stan.com.au/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "stan"
+      ],
+      "owner": [
+        "Stan Entertainment",
+        "Nine Entertainment"
+      ]
+    },
+    "globoplay": {
+      "sources": {
+        "adguard-services": "globoplay"
+      },
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（globo）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/globo",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/globo",
+          "format": "text",
+          "match": "globoplay",
+          "family": "v2fly"
+        },
+        {
+          "title": "yt-dlp（globo 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/globo.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/globo.py",
+          "format": "text",
+          "match": "globoplay|playback\\.video\\.globo",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "官方网页版（globoplay.globo.com）",
+          "page": "https://globoplay.globo.com/",
+          "url": "https://globoplay.globo.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "globo"
+      ],
+      "owner": [
+        "Globo"
+      ]
+    },
+    "soop": {
+      "extra": [
+        {
+          "title": "yt-dlp（afreecatv 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/afreecatv.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/afreecatv.py",
+          "format": "text",
+          "match": "afreeca|sooplive|soop",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "streamlink（soop 插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/soop.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/soop.py",
+          "format": "text",
+          "match": "afreeca|sooplive|soop",
+          "family": "streamlink"
+        },
+        {
+          "title": "lmc999/RegionRestrictionCheck",
+          "page": "https://github.com/lmc999/RegionRestrictionCheck/blob/main/check.sh",
+          "url": "https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/check.sh",
+          "format": "text",
+          "match": "afreeca",
+          "family": "region-check"
+        },
+        {
+          "title": "官方网页版（www.sooplive.co.kr）",
+          "page": "https://www.sooplive.co.kr/",
+          "url": "https://www.sooplive.co.kr/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "soop",
+        "afreeca"
+      ],
+      "owner": [
+        "SOOP",
+        "AfreecaTV"
+      ]
+    },
+    "chzzk": {
+      "extra": [
+        {
+          "title": "yt-dlp（chzzk 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/chzzk.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/chzzk.py",
+          "format": "text",
+          "match": "chzzk|naver",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "streamlink（chzzk 插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/chzzk.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/chzzk.py",
+          "format": "text",
+          "match": "chzzk|naver",
+          "family": "streamlink"
+        },
+        {
+          "title": "官方网页版（chzzk.naver.com）",
+          "page": "https://chzzk.naver.com/",
+          "url": "https://chzzk.naver.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "chzzk"
+      ],
+      "owner": [
+        "NAVER"
+      ]
+    },
+    "pandatv": {
+      "extra": [
+        {
+          "title": "yt-dlp（pandatv 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/pandatv.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/pandatv.py",
+          "format": "text",
+          "match": "panda",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "streamlink（pandalive 插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/pandalive.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/pandalive.py",
+          "format": "text",
+          "match": "panda",
+          "family": "streamlink"
+        },
+        {
+          "title": "官方网页版（www.pandalive.co.kr）",
+          "page": "https://www.pandalive.co.kr/",
+          "url": "https://www.pandalive.co.kr/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "panda"
+      ],
+      "owner": [
+        "PandaTV",
+        "Panda"
+      ]
+    },
+    "kick": {
+      "sources": {
+        "v2fly": "kick"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（kick 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/kick.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/kick.py",
+          "format": "text",
+          "match": "kick",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "streamlink（kick 插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/kick.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/kick.py",
+          "format": "text",
+          "match": "kick",
+          "family": "streamlink"
+        },
+        {
+          "title": "官方网页版（kick.com）",
+          "page": "https://kick.com/",
+          "url": "https://kick.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "kick"
+      ],
+      "owner": [
+        "Kick"
+      ]
+    },
+    "17live": {
+      "extra": [
+        {
+          "title": "yt-dlp（ichinanalive 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/ichinanalive.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/ichinanalive.py",
+          "format": "text",
+          "match": "17\\.live|17app",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "wbt5/real-url（17live）",
+          "page": "https://github.com/wbt5/real-url/blob/master/17live.py",
+          "url": "https://raw.githubusercontent.com/wbt5/real-url/master/17live.py",
+          "format": "text",
+          "match": "17\\.live|17app",
+          "family": "real-url"
+        },
+        {
+          "title": "官方网页版（17.live）",
+          "page": "https://17.live/",
+          "url": "https://17.live/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "17live",
+        "17app"
+      ],
+      "owner": [
+        "17LIVE",
+        "M17"
+      ]
+    },
+    "bigo-live": {
+      "sources": {
+        "adguard-services": "bigo_live"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（bigo 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/bigo.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/bigo.py",
+          "format": "text",
+          "match": "bigo",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "streamlink（bigo 插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/bigo.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/bigo.py",
+          "format": "text",
+          "match": "bigo",
+          "family": "streamlink"
+        },
+        {
+          "title": "wbt5/real-url（bigo）",
+          "page": "https://github.com/wbt5/real-url/blob/master/bigo.py",
+          "url": "https://raw.githubusercontent.com/wbt5/real-url/master/bigo.py",
+          "format": "text",
+          "match": "bigo",
+          "family": "real-url"
+        },
+        {
+          "title": "官方网页版（www.bigo.tv）",
+          "page": "https://www.bigo.tv/",
+          "url": "https://www.bigo.tv/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "bigo"
+      ],
+      "owner": [
+        "BIGO",
+        "JOYY"
+      ]
+    },
+    "twitcasting": {
+      "extra": [
+        {
+          "title": "yt-dlp（twitcasting 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/twitcasting.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/twitcasting.py",
+          "format": "text",
+          "match": "twitcasting|twitcas",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "streamlink（twitcasting 插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/twitcasting.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/twitcasting.py",
+          "format": "text",
+          "match": "twitcasting|twitcas",
+          "family": "streamlink"
+        },
+        {
+          "title": "官方网页版（twitcasting.tv）",
+          "page": "https://twitcasting.tv/",
+          "url": "https://twitcasting.tv/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "twitcasting",
+        "twitcas"
+      ],
+      "owner": [
+        "Moi Corporation",
+        "モイ"
+      ]
+    },
+    "showroom": {
+      "extra": [
+        {
+          "title": "yt-dlp（showroomlive 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/showroomlive.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/showroomlive.py",
+          "format": "text",
+          "match": "showroom",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "streamlink（showroom 插件）",
+          "page": "https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/showroom.py",
+          "url": "https://raw.githubusercontent.com/streamlink/streamlink/master/src/streamlink/plugins/showroom.py",
+          "format": "text",
+          "match": "showroom",
+          "family": "streamlink"
+        },
+        {
+          "title": "官方网页版（www.showroom-live.com）",
+          "page": "https://www.showroom-live.com/",
+          "url": "https://www.showroom-live.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "showroom"
+      ],
+      "owner": [
+        "SHOWROOM",
+        "DeNA"
+      ]
+    },
+    "iqiyi": {
+      "sources": {
+        "v2fly": "iqiyi",
+        "blackmatrix7": "iQIYI",
+        "adguard-services": "iqiyi"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（iqiyi 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/iqiyi.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/iqiyi.py",
+          "format": "text",
+          "match": "iqiyi|qiyi|71\\.am|iqiyipic",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "wbt5/real-url（iqiyi）",
+          "page": "https://github.com/wbt5/real-url/blob/master/iqiyi.py",
+          "url": "https://raw.githubusercontent.com/wbt5/real-url/master/iqiyi.py",
+          "format": "text",
+          "match": "iqiyi|qiyi",
+          "family": "real-url"
+        },
+        {
+          "title": "官方网页版（www.iqiyi.com）",
+          "page": "https://www.iqiyi.com/",
+          "url": "https://www.iqiyi.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "iqiyi",
+        "qiyi"
+      ],
+      "owner": [
+        "iQIYI",
+        "北京爱奇艺"
+      ]
+    },
+    "youku": {
+      "sources": {
+        "v2fly": "youku",
+        "blackmatrix7": "Youku",
+        "acl4ssr": "Youku"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（youku 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youku.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/youku.py",
+          "format": "text",
+          "match": "youku|ykimg|tudou",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "wbt5/real-url（youku）",
+          "page": "https://github.com/wbt5/real-url/blob/master/youku.py",
+          "url": "https://raw.githubusercontent.com/wbt5/real-url/master/youku.py",
+          "format": "text",
+          "match": "youku|ykimg",
+          "family": "real-url"
+        },
+        {
+          "title": "官方网页版（www.youku.com）",
+          "page": "https://www.youku.com/",
+          "url": "https://www.youku.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "youku",
+        "tudou",
+        "ykimg"
+      ],
+      "owner": [
+        "Youku",
+        "优酷",
+        "Alibaba"
+      ]
+    },
+    "tencent-video": {
+      "sources": {
+        "blackmatrix7": "TencentVideo",
+        "acl4ssr": "TencentVideo"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（tencent 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/tencent.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/tencent.py",
+          "format": "text",
+          "match": "v\\.qq\\.com|video\\.qq\\.com|gtimg|qqvideo",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "官方网页版（v.qq.com）",
+          "page": "https://v.qq.com/",
+          "url": "https://v.qq.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "qq",
+        "tencent"
+      ],
+      "owner": [
+        "Tencent",
+        "腾讯"
+      ]
+    },
+    "mgtv": {
+      "sources": {
+        "v2fly": "hunantv",
+        "blackmatrix7": "HunanTV"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（mgtv 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/mgtv.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/mgtv.py",
+          "format": "text",
+          "match": "mgtv|hitv|imgo",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "官方网页版（www.mgtv.com）",
+          "page": "https://www.mgtv.com/",
+          "url": "https://www.mgtv.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "mgtv",
+        "hunantv",
+        "imgo"
+      ],
+      "owner": [
+        "Hunan",
+        "芒果",
+        "湖南快乐阳光"
+      ]
+    },
+    "cctv": {
+      "sources": {
+        "v2fly": "cctv",
+        "blackmatrix7": "CCTV",
+        "acl4ssr": "CCTV"
+      },
+      "extra": [
+        {
+          "title": "yt-dlp（cctv 提取器）",
+          "page": "https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/cctv.py",
+          "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/yt_dlp/extractor/cctv.py",
+          "format": "text",
+          "match": "cctv|cntv|yangshipin|cctvpic",
+          "family": "yt-dlp"
+        },
+        {
+          "title": "官方网页版（tv.cctv.com）",
+          "page": "https://tv.cctv.com/",
+          "url": "https://tv.cctv.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "cctv",
+        "cntv",
+        "yangshipin"
+      ],
+      "owner": [
+        "CCTV",
+        "央视",
+        "China Central Television",
+        "CCTV.com"
+      ]
+    },
+    "migu-video": {
+      "sources": {
+        "blackmatrix7": "Migu"
+      },
+      "extra": [
+        {
+          "title": "wbt5/real-url（migu）",
+          "page": "https://github.com/wbt5/real-url/blob/master/migu.py",
+          "url": "https://raw.githubusercontent.com/wbt5/real-url/master/migu.py",
+          "format": "text",
+          "match": "migu|cmvideo",
+          "family": "real-url"
+        },
+        {
+          "title": "官方网页版（www.miguvideo.com）",
+          "page": "https://www.miguvideo.com/",
+          "url": "https://www.miguvideo.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "migu",
+        "cmvideo"
+      ],
+      "owner": [
+        "Migu",
+        "咪咕"
+      ]
+    },
+    "yy": {
+      "sources": {
+        "v2fly": "yy",
+        "adguard-services": "yy"
+      },
+      "extra": [
+        {
+          "title": "wbt5/real-url（yy）",
+          "page": "https://github.com/wbt5/real-url/blob/master/yy.py",
+          "url": "https://raw.githubusercontent.com/wbt5/real-url/master/yy.py",
+          "format": "text",
+          "match": "yy\\.com|yystatic|huanjuyun|bigda",
+          "family": "real-url"
+        },
+        {
+          "title": "官方网页版（www.yy.com）",
+          "page": "https://www.yy.com/",
+          "url": "https://www.yy.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "yy",
+        "duowan"
+      ],
+      "owner": [
+        "JOYY",
+        "广州华多"
+      ]
+    },
+    "cc-live": {
+      "extra": [
+        {
+          "title": "wbt5/real-url（cc）",
+          "page": "https://github.com/wbt5/real-url/blob/master/cc.py",
+          "url": "https://raw.githubusercontent.com/wbt5/real-url/master/cc.py",
+          "format": "text",
+          "match": "cc\\.163\\.com",
+          "family": "real-url"
+        },
+        {
+          "title": "官方网页版（cc.163.com）",
+          "page": "https://cc.163.com/",
+          "url": "https://cc.163.com/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "brands": [
+        "cc163"
+      ],
+      "owner": [
+        "NetEase",
+        "网易"
+      ]
+    },
+    "streaming-intl": {
+      "mode": "category",
+      "min_votes": 3,
+      "extra": [
+        {
+          "title": "blackmatrix7/ios_rule_script（GlobalMedia）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/GlobalMedia",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/GlobalMedia/GlobalMedia.list",
+          "format": "classical",
+          "family": "v2fly"
+        },
+        {
+          "title": "ACL4SSR（ProxyMedia）",
+          "page": "https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/ProxyMedia.list",
+          "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list",
+          "format": "classical",
+          "family": "acl4ssr"
+        }
+      ]
+    },
+    "streaming-cn": {
+      "mode": "category",
+      "min_votes": 3,
+      "extra": [
+        {
+          "title": "blackmatrix7/ios_rule_script（ChinaMedia）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/ChinaMedia",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/ChinaMedia/ChinaMedia.list",
+          "format": "classical",
+          "family": "v2fly"
+        },
+        {
+          "title": "ACL4SSR（ChinaMedia）",
+          "page": "https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/ChinaMedia.list",
+          "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaMedia.list",
+          "format": "classical",
+          "family": "acl4ssr"
+        }
+      ]
     }
   }
 }

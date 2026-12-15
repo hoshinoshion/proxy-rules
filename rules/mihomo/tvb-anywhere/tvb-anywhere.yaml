@@ -1,0 +1,10 @@
+# NAME: TVB Anywhere
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 3
+# TOTAL: 4
+payload:
+  - DOMAIN,bcbolt446c5271-a.akamaihd.net
+  - DOMAIN-SUFFIX,tvbanywhere.com
+  - DOMAIN-SUFFIX,tvbanywhere.com.sg
+  - DOMAIN-SUFFIX,encoretvb.com

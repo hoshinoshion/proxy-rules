@@ -1,0 +1,9 @@
+# NAME: 芒果TV
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 5
+# TOTAL: 5
++.mgtv.com
++.hunantv.com
++.hitv.com
++.hifuntv.com
++.imgo.tv

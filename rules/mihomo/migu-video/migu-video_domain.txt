@@ -1,0 +1,7 @@
+# NAME: 咪咕视频
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 3
+# TOTAL: 3
++.miguvideo.com
++.migu.cn
++.cmvideo.cn

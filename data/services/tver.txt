@@ -1,0 +1,21 @@
+# TVer
+@name: TVer
+@category: 流媒体
+@desc: 日本民放各台联合的免费网络电视 TVer：网页、App 接口与播放器，含 TVer 运营的奥运转播站
+@summary: 日本免费网络电视 TVer
+@url: https://tver.jp
+@explored: 2026-12-15
+@note: **TVer 只允许日本 IP 观看，请把本规则指向日本节点。**
+@note: 视频由 Brightcove 共用视频平台播放（`edge.api.brightcove.com`，多家网站共用，按播放者 IP 判断地区），本规则不收。播放时提示地区限制的话，可以另加一条 `DOMAIN,edge.api.brightcove.com` 指向日本节点。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/tver)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/TVer)（不收电视资讯站 `dogatch.jp` 等）
+@source: 社区工具：[yt-dlp 的 TVer 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/tver.py)、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（TVer 地区检测）
+@source: 官方网页版：[tver.jp/](https://tver.jp/)
+
+# 主站 / 网页版 / App 接口 / 播放器
+suffix,tver.jp
+suffix,tver.co.jp
+# TVer 运营的奥运转播站
+suffix,gorin.jp
+
+# 进程（Android 包名）
+process,jp.hamitv.hamiand1

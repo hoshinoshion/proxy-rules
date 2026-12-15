@@ -6,7 +6,7 @@
 @url: https://www.nytimes.com
 @explored: 2026-12-14
 @note: 中文媒体在 [国际中文媒体](../news-intl-zh/)。
-@note: 按 v2fly 整组收录媒体集团的域名，但不含旗下的流媒体（Paramount+、Peacock、Tubi、Fox Nation、Globoplay、9Now、Foxtel 等）和 BBC iPlayer 的英国视频流主机，流媒体按地区另做规则。BBC iPlayer 的网页和新闻同在 `bbc.co.uk`，仍随本规则。
+@note: 按 v2fly 整组收录媒体集团的域名，但不含旗下的流媒体（Paramount+、Peacock、Tubi、FOX、Globoplay、9Now、Foxtel 等）和 BBC iPlayer 的英国视频流主机，它们有各自的规则，见[海外流媒体](../streaming-intl/)合集。BBC iPlayer 的网页和新闻同在 `bbc.co.uk`，仍随本规则；`fox.com`、`cbsi.com`、`nine.com.au`、`globo.com`、NHK 等少数域名两边都有，流媒体规则要写在本规则前面。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-media)（`category-media` 去掉中文媒体与 `@cn` 条目，含 `category-tech-media`）
 
 # v2fly：9to5

@@ -9,7 +9,7 @@ YouTube（含 YouTube Music、YouTube Kids、YouTube TV、YouTube Studio）网�
 | 分类 | 流媒体 |
 | 官网 | https://www.youtube.com |
 | 探索时间 | 2026-12-10 |
-| 被包含于 | [Google](../google/) |
+| 被包含于 | [Google](../google/)、[海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/youtube.txt`](../../../data/services/youtube.txt) |
 
 ## 规则统计
@@ -34,7 +34,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `YouTube` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- 已使用 Google 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Google 之前。
+- 已使用 Google 或 海外流媒体 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Google 或 海外流媒体 之前。
 
 ## 注意事项
 

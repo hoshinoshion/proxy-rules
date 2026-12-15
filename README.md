@@ -7,7 +7,7 @@
 - [**mihomo (Clash Meta)**](rules/mihomo/)：classical / domain / ipcidr 规则集
 - [**Surge**](rules/surge/)：RULE-SET
 
-覆盖广告、流媒体、音乐、社交、AI、游戏、网盘等分类，大部分服务按产品细分，同时提供合集（如 Meta、Google、Apple、Microsoft）。完整列表、规则数和探索时间见上面两个总览页。
+覆盖广告、流媒体、直播、音乐、社交、AI、游戏、网盘等分类，大部分服务按产品细分，同时提供合集（如 Meta、Google、Apple、Microsoft，以及国内流媒体、海外流媒体）。完整列表、规则数和探索时间见上面两个总览页。
 
 每个规则目录里都有说明文档，列出规则统计、订阅链接（GitHub / jsDelivr）、配置示例、注意事项和数据来源。说明里的几个字段：
 

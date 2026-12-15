@@ -1,0 +1,21 @@
+# NAME: DAZN
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 10
+# DOMAIN-KEYWORD: 1
+# PROCESS-NAME: 1
+# TOTAL: 14
+DOMAIN,d151l6v8er5bdm.cloudfront.net
+DOMAIN,d1sgwhnao7452x.cloudfront.net
+DOMAIN-SUFFIX,dazn.com
+DOMAIN-SUFFIX,dazn-api.com
+DOMAIN-SUFFIX,daznfeeds.com
+DOMAIN-SUFFIX,daznplayer.com
+DOMAIN-SUFFIX,daznservices.com
+DOMAIN-SUFFIX,indazn.com
+DOMAIN-SUFFIX,indaznlab.com
+DOMAIN-SUFFIX,dazndn.com
+DOMAIN-SUFFIX,dcalivedazn.akamaized.net
+DOMAIN-SUFFIX,dcblivedazn.akamaized.net
+DOMAIN-KEYWORD,voddazn
+PROCESS-NAME,com.dazn

@@ -1,0 +1,41 @@
+# 爱奇艺
+@name: 爱奇艺
+@category: 流媒体
+@desc: 爱奇艺（iqiyi.com，中国大陆版）：网页、App 接口、视频与图片 CDN、直播，含 PPS 和电视端银河奇异果
+@summary: 爱奇艺中国大陆版
+@url: https://www.iqiyi.com
+@explored: 2026-12-15
+@note: 爱奇艺是国内服务，**一般设为直连**；身在海外看「仅限中国大陆」的内容时，把本规则指向回国节点。
+@note: 海外版 iQIYI（`iq.com`）是另一个服务，见[爱奇艺国际版](../iqiyi-intl/)规则；它有几个接口也在 `iqiyi.com` 下，两者都用时把国际版写在本规则前面。
+@note: 不收部分规则仓库里来源不明的域名、关键词 `qiyi` 和零散的 IP（多是 Akamai、运营商的共用 IP）。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/iqiyi)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/iQIYI)（人工筛选）
+@source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`iqiyi`）
+@source: 社区工具：[yt-dlp 的爱奇艺提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/iqiyi.py)、[wbt5/real-url](https://github.com/wbt5/real-url/blob/master/iqiyi.py)（爱奇艺直播源）
+@source: 官方网页版：[www.iqiyi.com/](https://www.iqiyi.com/)
+
+# 主站 / 网页版 / App 接口
+suffix,iqiyi.com
+suffix,qiyi.com
+suffix,qy.net
+suffix,qy.com
+suffix,71.am
+# 视频与图片 CDN
+suffix,iqiyipic.com
+suffix,qiyipic.com
+suffix,71edge.com
+suffix,71edge.net
+suffix,iqiyiedge.com
+suffix,iqiyiedge.net
+# PPS
+suffix,pps.tv
+suffix,ppsimg.com
+suffix,ppstream.com
+suffix,ppsurl.com
+# 电视端（银河奇异果）
+suffix,gitv.tv
+suffix,gitv.cn
+# 爱奇艺旗下（NS 在 iqiyi.com）
+suffix,suike.cn
+
+# 进程（Android 包名）
+process,com.qiyi.video

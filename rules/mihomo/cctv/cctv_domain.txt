@@ -1,0 +1,46 @@
+# NAME: 央视频 / CCTV
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 42
+# TOTAL: 42
++.cctv.com
++.cctv.cn
++.cctv.com.cn
++.cntv.cn
++.cntv.com.cn
++.cntvwb.cn
++.cctv4g.com
++.cctvpic.com
++.icntvcdn.com
++.chinaott.com
++.yangshipin.cn
++.yspapp.cn
++.ipanda.com
++.ipanda.cn
++.ipanda.com.cn
++.ipanda.net
++.livechina.com
++.livechina.cn
++.chinalive.com
++.olympicchannelchina.cn
++.cctvlib.cn
++.cctvlib.com.cn
++.cctvlibrary.cn
++.cctvlibrary.com.cn
++.cctvpro.cn
++.cctvpro.com.cn
++.citv.net.cn
++.cnms.net.cn
++.tvcc.cn
++.tvcc.com.cn
++.gjgbdszt.cn
++.gjgbdszt.com.cn
++.gjgbdszt.net.cn
++.zggbdszt.cn
++.zggbdszt.com.cn
++.zggbdszt.net.cn
++.zygbdszt.net.cn
++.xn--fiq53l6wcx3kp9bc7joo6apn8a.cn
++.xn--fiq53l90et9fpncc7joo6apn8a.cn
++.xn--kprv4ewxfr9cpxcc7joo6apn8a.cn
++.xn--fiq53l6wcx3kp9bc7joo6apn8a.xn--fiqs8s
++.xn--kprv4ewxfr9cpxcc7joo6apn8a.xn--fiqs8s

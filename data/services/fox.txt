@@ -1,0 +1,37 @@
+# FOX 流媒体
+@name: FOX 流媒体
+@category: 流媒体
+@desc: 福克斯旗下的流媒体 App 与网页：FOX One、FOX 网页版与 App（原 FOX Now）、Fox Nation、FOX Sports、Fox News / Fox Business 直播（Fox News Go 等），以及 Fox Soccer Plus
+@summary: FOX One、Fox Nation 等福克斯流媒体
+@url: https://www.foxone.com
+@explored: 2026-12-15
+@note: **FOX 的流媒体只在美国提供，请把本规则指向美国节点。**
+@note: `fox.com` 也在[国际外文媒体](../news-intl/)规则里；两者指向不同节点时把本规则写在前面。免费流媒体 Tubi 同属福克斯，见 [Tubi](../tubi/) 规则。
+@note: 不收 Verizon 的共用视频平台 `uplynk.com`，只收 FOX 专用的主机。
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/FOXNOW)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`Fox Now`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/fox)（只取 Fox Nation、Fox News Go、FOX Sports Go 等流媒体域名，新闻网站在国际外文媒体规则里）
+@source: 社区工具：[yt-dlp 的 FOX 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/fox.py)、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（FOX 地区检测）
+@source: 产品现状：[FOX One 上线公告](https://www.tvtechnology.com/news/fox-officially-launches-fox-one)（2025-08）
+@source: 官方网页版：[www.foxone.com/](https://www.foxone.com/)
+
+# FOX One
+suffix,foxone.com
+# FOX 网页版与 App（原 FOX Now）、接口
+suffix,fox.com
+suffix,foxdcg.com
+domain,x-live-fox-stgec.uplynk.com
+# Fox Nation
+suffix,foxnation.com
+suffix,thefoxnation.com
+# Fox News / Fox Business / FOX Sports 直播 App
+suffix,foxnewsgo.net
+suffix,foxnewsgo.org
+suffix,foxnewsgo.tv
+suffix,foxbusinessgo.com
+suffix,foxsportsgo.com
+# Fox Soccer Plus / Soccer Match Pass
+suffix,foxsoccerplus.com
+suffix,foxsoccerplus.net
+suffix,foxsoccerplus.tv
+suffix,foxsoccermatchpass.com
+suffix,soccermatchpass.com

@@ -1,0 +1,16 @@
+# NAME: niconico
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 10
+# PROCESS-NAME: 1
+# TOTAL: 11
+DOMAIN-SUFFIX,nicovideo.jp
+DOMAIN-SUFFIX,niconico.com
+DOMAIN-SUFFIX,nico.ms
+DOMAIN-SUFFIX,nico
+DOMAIN-SUFFIX,nicochannel.jp
+DOMAIN-SUFFIX,nicoseiga.jp
+DOMAIN-SUFFIX,nicomanga.jp
+DOMAIN-SUFFIX,nicodic.jp
+DOMAIN-SUFFIX,nimg.jp
+DOMAIN-SUFFIX,simg.jp
+PROCESS-NAME,jp.nicovideo.android

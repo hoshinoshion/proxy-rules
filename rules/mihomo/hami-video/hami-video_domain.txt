@@ -1,0 +1,20 @@
+# NAME: Hami Video
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 13
+# DOMAIN-SUFFIX: 2
+# TOTAL: 15
+apl-hamivideo.cdn.hinet.net
+chatscc-hamivideo2.cdn.hinet.net
+favoritescc-hamivideo2.cdn.hinet.net
+hls-hamivideo.cdn.hinet.net
+hls-hichannel.cdn.hinet.net
+lgcscc-hamivideo2.cdn.hinet.net
+pvr-hamivideo.cdn.hinet.net
+scc-hamivideo.cdn.hinet.net
+static-hamivideo.cdn.hinet.net
+thumbnail-hamivideo.cdn.hinet.net
+tlmr-hamivideo2.cdn.hinet.net
+weblivea-hamivideo.cdn.hinet.net
+webvodad-hamivideo.cdn.hinet.net
++.hamivideo.hinet.net
++.ott.hinet.net

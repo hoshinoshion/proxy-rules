@@ -1,0 +1,23 @@
+# 国内流媒体
+@name: 国内流媒体
+@category: 流媒体
+@desc: 中国大陆视频流媒体与直播平台合集：哔哩哔哩、爱奇艺、优酷、腾讯视频、芒果TV、央视频、咪咕视频、斗鱼、虎牙、YY、CC 直播
+@summary: 国内流媒体与直播合集，建议直连
+@url: https://www.bilibili.com
+@policy: DIRECT
+@explored: 2026-12-15
+@note: 在国内建议直连。身在海外、需要看「仅限中国大陆」的内容时，把本合集指向回国节点。
+@note: 爱奇艺国际版、WeTV、哔哩哔哩国际（BStation）等海外版不在本合集里，见[海外流媒体](../streaming-intl/)合集；爱奇艺国际版有几个接口也在 `iqiyi.com` 下，同时使用时把海外流媒体合集写在本合集前面。
+@source: 本仓库各国内流媒体、直播规则的合集；交叉核对 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/ChinaMedia)（`ChinaMedia`）、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/ChinaMedia.list)（`ChinaMedia`），用来发现还没有单独规则的服务
+
+include,bilibili
+include,douyu
+include,huya
+include,iqiyi
+include,youku
+include,tencent-video
+include,mgtv
+include,cctv
+include,migu-video
+include,yy
+include,cc-live

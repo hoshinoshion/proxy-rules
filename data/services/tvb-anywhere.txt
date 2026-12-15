@@ -1,0 +1,21 @@
+# TVB Anywhere
+@name: TVB Anywhere
+@category: 流媒体
+@desc: TVB 面向香港以外地区的 TVB Anywhere（含 TVB Anywhere+）与美国的 encoreTVB：网页、App 接口与视频
+@summary: TVB 海外版 TVB Anywhere、encoreTVB
+@url: https://www.tvbanywhere.com
+@explored: 2026-12-15
+@note: **TVB Anywhere 只给香港以外的地区使用**（东南亚、澳洲、北美、欧洲等，各地片库和价格不同），请把本规则指向你的账号所属地区的节点；香港本地请用 [myTV SUPER](../mytv-super/)。encoreTVB 只在美国提供。
+@note: 视频由 Brightcove、JW Player 等共用视频平台播放，这些平台本身不收，只收 TVB 专用的主机。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/tvb)（只取 TVB Anywhere、encoreTVB 部分，TVB 官网在国际中文媒体规则里）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/EncoreTVB)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/EncoreTVB.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`TVB Anywhere`、`encoreTVB`）
+@source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（TVB Anywhere+、encoreTVB 地区检测）
+@source: 官方网页版：[www.tvbanywhere.com/](https://www.tvbanywhere.com/)
+
+# TVB Anywhere
+suffix,tvbanywhere.com
+suffix,tvbanywhere.com.sg
+# encoreTVB
+suffix,encoretvb.com
+# 视频（Brightcove 上的专用主机）
+domain,bcbolt446c5271-a.akamaihd.net

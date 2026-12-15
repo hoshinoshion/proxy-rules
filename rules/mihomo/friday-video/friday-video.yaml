@@ -1,0 +1,6 @@
+# NAME: friDay 影音
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 1
+# TOTAL: 1
+payload:
+  - DOMAIN-SUFFIX,video.friday.tw

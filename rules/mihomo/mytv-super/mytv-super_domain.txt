@@ -1,0 +1,10 @@
+# NAME: myTV SUPER
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 3
+# DOMAIN-SUFFIX: 2
+# TOTAL: 5
+psg.cdn.hgc.com.hk
+mytvsuperlimited.hb.omtrdc.net
+mytvsuperlimited.sc.omtrdc.net
++.mytvsuper.com
++.tvb.com

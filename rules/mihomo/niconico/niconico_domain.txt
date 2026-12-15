@@ -1,0 +1,14 @@
+# NAME: niconico
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 10
+# TOTAL: 10
++.nicovideo.jp
++.niconico.com
++.nico.ms
++.nico
++.nicochannel.jp
++.nicoseiga.jp
++.nicomanga.jp
++.nicodic.jp
++.nimg.jp
++.simg.jp

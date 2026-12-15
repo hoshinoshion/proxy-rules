@@ -1,0 +1,11 @@
+# NAME: U-NEXT
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 4
+# PROCESS-NAME: 1
+# TOTAL: 5
+payload:
+  - DOMAIN-SUFFIX,unext.jp
+  - DOMAIN-SUFFIX,unext.co.jp
+  - DOMAIN-SUFFIX,unext-info.jp
+  - DOMAIN-SUFFIX,nxtv.jp
+  - PROCESS-NAME,jp.unext.mediaplayer

@@ -1,0 +1,9 @@
+# NAME: YY 直播
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 5
+# TOTAL: 5
++.yy.com
++.yystatic.com
++.yyeshop.cn
++.duowan.com
++.dwstatic.com

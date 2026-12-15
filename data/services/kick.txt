@@ -1,0 +1,15 @@
+# Kick
+@name: Kick
+@category: 直播
+@desc: 直播平台 Kick：网页、App 接口、聊天与静态资源
+@summary: 直播平台 Kick
+@url: https://kick.com
+@explored: 2026-12-15
+@note: Kick 在中国大陆无法正常访问，**需要代理**；直播本身没有地区限制，选延迟低的节点即可。
+@note: 直播视频流走亚马逊 Amazon IVS（`live-video.net`），这个域名收在 [Twitch](../twitch/) 规则里（Twitch 也用它），只用 Kick 时也要让它走代理。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/kick)
+@source: 社区工具：[yt-dlp 的 Kick 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/kick.py)、[streamlink 的 Kick 插件](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/kick.py)
+@source: 官方网页版：[kick.com/](https://kick.com/)
+
+# 主站 / 网页版 / App 接口
+suffix,kick.com

@@ -1,0 +1,17 @@
+# 网易 CC 直播
+@name: 网易 CC 直播
+@category: 直播
+@desc: 网易旗下的游戏直播平台 CC 直播（cc.163.com）：网页与 App 接口
+@summary: 网易 CC 直播
+@url: https://cc.163.com
+@explored: 2026-12-15
+@note: CC 直播是国内服务，**一般设为直连**；身在海外、看直播卡顿或遇到地区限制时，把本规则指向回国节点。
+@note: 只收 `cc.163.com`，不收网易各产品共用的 `163.com`、`126.net`、`netease.com`。
+@source: 社区工具：[wbt5/real-url](https://github.com/wbt5/real-url/blob/master/cc.py)（CC 直播源）
+@source: 官方网页版：[cc.163.com/](https://cc.163.com/)
+
+# 主站 / 网页版 / App 接口
+suffix,cc.163.com
+
+# 进程（Android 包名）
+process,com.netease.cc

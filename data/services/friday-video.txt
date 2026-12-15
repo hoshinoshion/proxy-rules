@@ -1,0 +1,14 @@
+# friDay 影音
+@name: friDay 影音
+@category: 流媒体
+@desc: 台湾远传电信旗下的流媒体 friDay 影音：网页、App 接口与视频
+@summary: 台湾 friDay 影音
+@url: https://video.friday.tw
+@explored: 2026-12-15
+@note: **friDay 影音只允许台湾 IP 观看，请把本规则指向台湾节点。**
+@note: 只收 `video.friday.tw`，不收 `friday.tw` 整个域名（还有 friDay 购物等其他服务）和远传电信的 `fetnet.net`。
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/friDay)（人工筛选）、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`Friday TW`）
+@source: 官方网页版：[video.friday.tw/](https://video.friday.tw/)
+
+# 主站 / 网页版 / App 接口 / 视频
+suffix,video.friday.tw

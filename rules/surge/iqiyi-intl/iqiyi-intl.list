@@ -1,0 +1,11 @@
+# NAME: 爱奇艺国际版（iQIYI）
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 5
+# PROCESS-NAME: 1
+# TOTAL: 6
+DOMAIN-SUFFIX,iq.com
+DOMAIN-SUFFIX,intl.iqiyi.com
+DOMAIN-SUFFIX,inter.iqiyi.com
+DOMAIN-SUFFIX,intl-rcd.iqiyi.com
+DOMAIN-SUFFIX,intl-subscription.iqiyi.com
+PROCESS-NAME,com.iqiyi.i18n

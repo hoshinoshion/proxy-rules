@@ -1,0 +1,11 @@
+# NAME: Foxtel
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 6
+# TOTAL: 6
+payload:
+  - DOMAIN-SUFFIX,foxtel.com.au
+  - DOMAIN-SUFFIX,foxtel.com
+  - DOMAIN-SUFFIX,kayosports.com.au
+  - DOMAIN-SUFFIX,binge.com.au
+  - DOMAIN-SUFFIX,hubbl.com.au
+  - DOMAIN-SUFFIX,streamotion.com.au

@@ -1,0 +1,9 @@
+# NAME: Crunchyroll
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 3
+# PROCESS-NAME: 1
+# TOTAL: 4
+DOMAIN-SUFFIX,crunchyroll.com
+DOMAIN-SUFFIX,gccrunchyroll.com
+DOMAIN-SUFFIX,crunchyrollsvc.com
+PROCESS-NAME,com.crunchyroll.crunchyroid

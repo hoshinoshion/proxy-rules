@@ -1,0 +1,42 @@
+# BBC iPlayer
+@name: BBC iPlayer
+@category: 流媒体
+@desc: BBC iPlayer（含 BBC Sounds）的地区检测与播放接口、英国视频与音频流 CDN，以及电视牌照网站
+@summary: BBC iPlayer 播放接口与视频流
+@url: https://www.bbc.co.uk/iplayer
+@explored: 2026-12-15
+@note: **BBC iPlayer 只允许英国 IP 观看，请把本规则指向英国节点**；BBC Sounds 的部分节目同样只限英国。
+@note: iPlayer 的网页和 BBC 新闻同在 `bbc.co.uk` 下，按域名无法分开，留在[国际外文媒体](../news-intl/)规则里。本规则只收决定能否播放的部分：地区检测与播放地址接口 `open.live.bbc.co.uk`、名字带 `uk-live` 的 Akamai 视频流主机、`bbcfmt` 系列 CDN 主机（含关键词 `bbcfmt`，使用 mihomo domain 规则集时这部分会缺失），请写在国际外文媒体规则**前面**。
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/BBC)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/BBCiPlayer.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`BBC`；只取 iPlayer 部分，新闻网站在国际外文媒体规则里）
+@source: 社区工具：[streamlink 的 BBC iPlayer 插件](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/bbciplayer.py)、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（BBC iPlayer 地区检测）
+
+# 地区检测与播放地址接口（Media Selector）
+domain,open.live.bbc.co.uk
+
+# 视频与音频流（Akamai）
+domain,aod-dash-uk-live.akamaized.net
+domain,aod-hls-uk-live.akamaized.net
+domain,aod-pod-uk-live.akamaized.net
+domain,as-dash-uk-live.akamaized.net
+domain,as-hls-uk-live.akamaized.net
+domain,ve-dash-uk-live.akamaized.net
+domain,ve-uhd-push-uk-live.akamaized.net
+domain,vod-dash-uk-live.akamaized.net
+domain,vod-hls-uk-live.akamaized.net
+domain,vod-sub-uk-live.akamaized.net
+domain,vod-thumb-uk-live.akamaized.net
+domain,vs-cmaf-push-uk-live.akamaized.net
+domain,vs-hls-push-uk-live.akamaized.net
+domain,vs-hls-pushb-uk-live.akamaized.net
+domain,vod-dash-ww-live.akamaized.net
+domain,vod-thumb-ww-live.akamaized.net
+# 视频流（Limelight 等 CDN）
+suffix,bbcfmt.hs.llnwd.net
+suffix,bbcfmt.s.llnwi.net
+keyword,bbcfmt
+
+# 电视牌照（观看 iPlayer 需要）
+suffix,tvlicensing.co.uk
+
+# 进程（Android 包名）
+process,bbc.iplayer.android

@@ -1,0 +1,8 @@
+# NAME: BIGO LIVE
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 4
+# TOTAL: 4
++.bigo.tv
++.bigolive.tv
++.bigovideo.tv
++.bigo.sg

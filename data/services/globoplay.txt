@@ -1,0 +1,24 @@
+# Globoplay
+@name: Globoplay
+@category: 流媒体
+@desc: 巴西环球集团（Grupo Globo）的流媒体 Globoplay：网页、App 接口、播放与视频 CDN
+@summary: 巴西 Globoplay
+@url: https://globoplay.globo.com
+@explored: 2026-12-15
+@note: **Globoplay 主要面向巴西，请把本规则指向巴西节点**；巴西以外的用户使用 Globoplay 国际版，片库不同。
+@note: 只收 Globoplay 专用的主机。`globo.com` 整个域名（G1 新闻、GE 体育、Globo 账号登录等）在[国际外文媒体](../news-intl/)规则里，同时使用时把本规则写在前面；登录因为地区出错时，把国际外文媒体规则也指向巴西节点。
+@source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`globoplay`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/globo)（只取 Globoplay 部分）
+@source: 社区工具：[yt-dlp 的 Globo 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/globo.py)（播放接口 `playback.video.globo.com`）
+@source: 官方网页版：[globoplay.globo.com/](https://globoplay.globo.com/)
+
+# 主站 / 网页版 / App 接口
+suffix,globoplay.com
+suffix,globoplay.com.br
+suffix,globoplay.globo.com
+domain,cloud-jarvis.globo.com
+# 播放接口与视频
+suffix,video.globo.com
+
+# 进程（Android 包名）
+process,com.globo.globotv

@@ -1,0 +1,17 @@
+# 17LIVE
+@name: 17LIVE
+@category: 直播
+@desc: 直播平台 17LIVE（一起直播，原 17 Media）：网页、App 接口与直播流
+@summary: 直播平台 17LIVE
+@url: https://17.live
+@explored: 2026-12-15
+@note: 17LIVE 主要在台湾、日本、香港等地运营，**一般选延迟低的节点即可**；各地区的主播和活动按账号地区区分。
+@source: 社区工具：[yt-dlp 的 17LIVE 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/ichinanalive.py)、[wbt5/real-url](https://github.com/wbt5/real-url/blob/master/17live.py)（17LIVE 直播源）
+@source: 官方网页版：[17.live/](https://17.live/)
+
+# 主站 / 网页版 / App 接口 / 直播流
+suffix,17.live
+suffix,17app.co
+
+# 进程（Android 包名）
+process,com.machipopo.media17

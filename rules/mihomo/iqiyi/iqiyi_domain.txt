@@ -1,0 +1,22 @@
+# NAME: 爱奇艺
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 18
+# TOTAL: 18
++.iqiyi.com
++.qiyi.com
++.qy.net
++.qy.com
++.71.am
++.iqiyipic.com
++.qiyipic.com
++.71edge.com
++.71edge.net
++.iqiyiedge.com
++.iqiyiedge.net
++.pps.tv
++.ppsimg.com
++.ppstream.com
++.ppsurl.com
++.gitv.tv
++.gitv.cn
++.suike.cn

@@ -1,0 +1,11 @@
+# NAME: NHK
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 4
+# TOTAL: 5
+payload:
+  - DOMAIN,nhks-vh.akamaihd.net
+  - DOMAIN-SUFFIX,nhk
+  - DOMAIN-SUFFIX,nhk.jp
+  - DOMAIN-SUFFIX,nhk.or.jp
+  - DOMAIN-SUFFIX,nhkworld.jp

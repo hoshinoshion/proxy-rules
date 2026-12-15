@@ -1,0 +1,8 @@
+# NAME: U-NEXT
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 4
+# TOTAL: 4
++.unext.jp
++.unext.co.jp
++.unext-info.jp
++.nxtv.jp
