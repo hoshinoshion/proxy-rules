@@ -902,12 +902,20 @@ def main() -> int:
     if only - set(own):
         print(f"--only 指定的规则不存在：{', '.join(sorted(only - set(own)))}", file=sys.stderr)
         return 1
-    targets = sorted((s for s in own if (not only or s in only)), key=lambda s: (len(resolved[s].includes), s))
+    # 地区兜底规则（cn / intl，mode: region）有十几万条，由 scripts/update_region.py 按上游同步，不在这里逐条审计，
+    # 也不参与其他规则的多来源对比和忽略清单复查
+    region = {s for s, c in cfgs.items() if c.get("mode") == "region"}
+    if only & region:
+        print(f"--only 不能指定地区兜底规则（{', '.join(sorted(only & region))}），它们由 scripts/update_region.py 同步",
+              file=sys.stderr)
+        return 1
+    targets = sorted((s for s in own if (not only or s in only) and s not in region),
+                     key=lambda s: (len(resolved[s].includes), s))
     claimed: set[str] = set()
     ignore = load_ignore()
     ignore_entries = load_ignore_entries()
     KEEP.update(ignore)
-    rulesets = {s: ruleset_of(v) for s, v in resolved.items()}
+    rulesets = {s: ruleset_of(v) for s, v in resolved.items() if s not in region}
     psl = PSL()
     findings: dict[str, Finding] = {sid: Finding() for sid in targets}
     cache = VerdictCache(args.cache)
@@ -1002,7 +1010,7 @@ def main() -> int:
         t = lap("单一来源归属验证", t)
 
     # 只审计部分规则（--only）时，只复查这些规则的忽略条目
-    recheck_entries = [e for e in ignore_entries if not only or e.svc in only]
+    recheck_entries = [e for e in ignore_entries if (not only or e.svc in only) and e.svc not in region]
     rechecked = recheck_ignore(recheck_entries, psl, [r for s, r in rulesets.items() if s != "ads"]) if not args.no_dns else []
     if not args.no_dns:
         t = lap("忽略清单复查", t)

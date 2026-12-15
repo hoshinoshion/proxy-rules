@@ -134,6 +134,30 @@ rules:
   - RULE-SET,nintendo,Nintendo
 ```
 
+**地区兜底规则放在最后**：[海外域名 `intl`](rules/mihomo/intl/)（约 2.6 万条）和[国内域名 `cn`](rules/mihomo/cn/)（约 11 万条）用来兜住没有单独规则的网站，写在所有服务规则之后、`GEOIP,CN` 之前，`intl` 在 `cn` 之前。它们只提供纯域名格式（mihomo 的 `domain` / `mrs`、Surge 的 `DOMAIN-SET`），十几万条也不影响匹配速度：
+
+```yaml
+rule-providers:
+  intl: {type: http, behavior: domain, format: mrs, url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/intl/intl.mrs, path: ./rules/intl.mrs, interval: 86400}
+  cn:   {type: http, behavior: domain, format: mrs, url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/cn/cn.mrs, path: ./rules/cn.mrs, interval: 86400}
+
+rules:
+  # ……广告、各服务规则
+  - RULE-SET,intl,PROXY       # 先海外：cn 后缀下被墙的子域名在 intl 里
+  - RULE-SET,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
+```
+
+```ini
+[Rule]
+# ……广告、各服务规则
+DOMAIN-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/intl/intl.txt,PROXY
+DOMAIN-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/cn/cn.txt,DIRECT
+GEOIP,CN,DIRECT
+FINAL,PROXY
+```
+
 各规则的说明里「注意事项」一节有更具体的建议。
 
 ## 目录结构
@@ -144,10 +168,13 @@ data/
   services/<规则>.txt      # 规则源文件（人工维护）
   asn/AS<号>.txt           # ASN 前缀缓存（脚本生成，勿手改）
   ip/<名>.txt              # 服务官方公布的 IP 列表缓存，如 Google（脚本生成，勿手改）
+  region/<名>.txt          # 地区兜底规则 cn / intl 的域名列表（脚本生成，勿手改）
   audit/upstreams.json     # 每个规则对应的上游来源（含专门来源、官方网页版）与归属验证信息
   audit/ignore.txt         # 审计时不再提议的域名
 scripts/
   update_asn.py            # 从 ipverse/as-ip-blocks 刷新 ASN 前缀，并刷新官方 IP 列表
+  update_region.py         # 从上游同步地区兜底规则 cn / intl 的域名列表
+  mrs.py                   # 调用 mihomo 把大型规则转换成 mrs（CI 校验用固定版本）
   build.py                 # 源文件 → rules/；--check 用于 CI 校验
   audit.py                 # 多来源对比、归属验证、DNS 存活检查
   sources.py               # 上游规则下载与解析（audit.py 使用）
@@ -157,8 +184,8 @@ docs/audit.md              # 审计方法、数据来源、抓包补充说明
 rules/                     # 生成产物（勿手改）
   <工具>/README.md         # 该工具的规则总览，按分类列出
   <工具>/<规则>/README.md  # 单个规则的说明
-  mihomo/<规则>/<规则>.yaml、<规则>_domain.txt、<规则>_ipcidr.txt
-  surge/<规则>/<规则>.list
+  mihomo/<规则>/<规则>.yaml、<规则>_domain.txt、<规则>_ipcidr.txt（地区兜底规则：<规则>.mrs、<规则>_domain.txt）
+  surge/<规则>/<规则>.list（地区兜底规则：<规则>.txt，DOMAIN-SET）
 ```
 
 ## 源文件格式
@@ -193,6 +220,7 @@ rules/                     # 生成产物（勿手改）
 | `ip-list` | 服务官方公布的 IP 列表（`data/ip/<名>.txt`，由 `update_asn.py` 按 `OFFICIAL_LISTS` 下载生成），构建时展开为网段 | 同上 | 同上 |
 | `process` | 进程名 / Android 包名 | `PROCESS-NAME` | `PROCESS-NAME`（仅 macOS） |
 | `include` | 引入另一个规则的全部内容，用于做合集 | — | — |
+| `domain-list` | 引入 `data/region/<名>.txt` 生成的大型域名列表（由 `update_region.py` 同步）。含有它的规则只输出纯域名格式，不出 classical | `domain` / `mrs` | `DOMAIN-SET` |
 
 `build.py` 会检查未知类型、重复条目、被某个 `suffix` 覆盖的冗余条目，以及 `include` 循环；合集展开后自动去重。
 

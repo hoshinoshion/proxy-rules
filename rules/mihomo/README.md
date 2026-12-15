@@ -9,8 +9,9 @@
 | `<规则>.yaml` | `classical` | 全部规则类型（推荐，最完整） |
 | `<规则>_domain.txt` | `domain` | 仅域名，匹配最快，但不含关键词规则 |
 | `<规则>_ipcidr.txt` | `ipcidr` | 仅 IP 段，规则有 IP 时才提供 |
+| `<规则>.mrs` | `domain` | 仅域名的二进制格式，只有「地区」分类的大型规则提供（它们不提供 classical） |
 
-共 143 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 145 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -195,6 +196,13 @@
 | [测速（国外）](./speedtest/) | Speedtest、Cloudflare 等国外测速 | 307 | 2026-12-14 | [speedtest.yaml](./speedtest/speedtest.yaml) · [speedtest_domain.txt](./speedtest/speedtest_domain.txt) |
 | [翻墙与隐私工具](./anticensorship/) | Tor、各类代理客户端与 VPN 服务商官网 | 168 | 2026-12-14 | [anticensorship.yaml](./anticensorship/anticensorship.yaml) · [anticensorship_domain.txt](./anticensorship/anticensorship_domain.txt) |
 
+## 地区
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [国内域名](./cn/) | 国内网站域名兜底，约 11 万条，建议直连 | 110169 | 2026-12-15 | [cn.mrs](./cn/cn.mrs) · [cn_domain.txt](./cn/cn_domain.txt) |
+| [海外域名](./intl/) | 海外网站与被墙域名兜底，约 2.6 万条 | 26483 | 2026-12-15 | [intl.mrs](./intl/intl.mrs) · [intl_domain.txt](./intl/intl_domain.txt) |
+
 ## 其他
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
@@ -223,6 +231,7 @@
 ## 说明
 
 - 规则从上到下匹配，先匹配先生效：广告规则放在最前面；标注「合集」的规则包含其细分规则的全部内容，所有产品走同一策略时只写合集，想让某个产品走别的策略就把细分规则写在合集之前。Apple、Microsoft 合集建议设为 `DIRECT` 放在最后，xAI 要写在 X（Twitter）之前，详见[根目录 README「合集与细分规则」](../../README.md#合集与细分规则)。
+- 「地区」分类的国内域名 `cn`、海外域名 `intl` 是十几万条的兜底规则，写在所有服务规则之后、`GEOIP,CN` 和最终规则之前，`intl` 写在 `cn` 之前；它们只提供纯域名格式，详见各自的说明。
 - 所有 IP 规则都带 `no-resolve`，不会为了匹配 IP 而触发 DNS 解析。
 - 「数据来源」里的「官方网页版」是每周审计会读取的网页，审计从网页及其脚本里找出引用的新域名。
 - 「探索时间」是最近一次人工探索该规则（新增，或重新查找数据源与域名）的日期，不含每周自动审计的改动；时间久了可以考虑重新探索。

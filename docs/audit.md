@@ -46,6 +46,7 @@
 | `min_votes` | 至少几个来源组收录就直接加入（仍需 DNS 能解析），默认 2；不足的走「单一来源验证」 |
 | `brands` | 品牌词，用于识别仿冒 / 品牌保护域名 |
 | `mode: "verify"` | 只核对现有条目，不增加（广告规则用） |
+| `mode: "region"` | 地区兜底规则 `cn` / `intl`：不由 `audit.py` 审计，由 `scripts/update_region.py` 按上游同步，见下方「地区兜底规则」；`extra` 只用来记录来源 |
 | `mode: "category"` | 分类规则（测速、IP 查询、媒体、加密货币、邮件、PT 站、Tracker 等，收录许多不相关公司的域名）：多来源一致的照常加入；单一来源的无法按公司验证归属，不做归属验证、不进「待你决定」，只列在运行摘要里，需要时手动加入 |
 | `trusted` | 分类规则里逐站维护、可直接信任的来源组（BT/PT 规则的 `prowlarr`、`pt-plugins`）：只有它们一家收录的站点也直接加入，解析不到的由 DNS 检查剔除 |
 | `retired: true` | BT/PT 规则：对照 PT-depiler 的关站标记、旧域名和 monitor 的可用性记录。已关站、且同一注册域名下没有站点在用的条目列入「待你决定」；旧域名（旧种子的 Tracker 可能还在用）和监控长期不可用的只进运行摘要；这些域名也不会被当作新站加入 |
@@ -191,6 +192,19 @@
 4. **PR 分组**：每周 PR 只列需要决定的条目，按服务分组折叠；条目太多时按分类拆成几个 PR。
 
 按这个方案估算，20 万条、8 个分片：DNS 每周约 5 万次检查，每片 5～10 分钟，主审计约 10～20 分钟。
+
+### 地区兜底规则（cn / intl）
+
+国内域名 `cn`（约 11 万条）和海外域名 `intl`（约 2.6 万条）按上面「分层」的做法处理：以上游为准，每周由 `scripts/update_region.py` 同步到 `data/region/`，不逐条验证，也不参与其他规则的多来源对比。
+
+- **来源**：`cn` = [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) 的 `accelerated-domains.china.conf`（权威 DNS 在中国大陆的域名）+ v2fly `geolocation-cn`（去掉 `@!cn`）；`intl` = v2fly `geolocation-!cn`（去掉 `@cn`）+ [GFWList](https://github.com/gfwlist/gfwlist)。不用 Loyalsoldier、MetaCubeX 等二次合成的版本；blackmatrix7 的 ChinaMax / Global 只做交叉核对（它们比我们多出的条目大多是已失效的随机域名或旧的 GFWList 条目），结果列在运行摘要里。
+- **冲突**：GFWList 收录的域名（含子域名）一律从 `cn` 去掉；两边都有的同一个域名，felixonmars 收录的留在 `cn`，其余留在 `intl`。一边的后缀下有另一边的子域名时不处理，靠推荐顺序（`intl` 在 `cn` 前）解决。
+- **顶级域名**：不收整个 `.cn`、`.中国`、`.公司` 等通用后缀（部分外国网站的 `.cn` 域名被墙）；只收公司专用的品牌顶级域名，手写在 `data/services/cn.txt`。
+- **排除**：在 `ignore.txt` 写 `cn,<域名>` 或 `intl,<域名>`，该域名及其子域名不再收录。
+- **保护**：任一上游取不到、或条数异常少时，本周不更新；某个列表比上次少了 10% 以上时不更新该列表。这两种情况都会在审计 PR 里报警。
+- **抽样**：每周各抽 300 条查 DNS（`cn` 用阿里 / DNSPod，`intl` 用 Cloudflare / Google），不存在的比例超过 5% 时报警。
+- **格式**：只输出纯域名格式。mihomo 的 `.mrs` 由 `scripts/mrs.py` 调用固定版本的 mihomo（workflow 里的 `MIHOMO_VERSION`）转换，CI 会确认它与文本规则一致；升级 mihomo 版本后要重新生成并提交 `.mrs`。
+- **耗时**：同步约 4～6 分钟（主要是逐个下载 v2fly 的数据文件），抽样 DNS 约 1 分钟。
 
 ### 国内交叉确认
 
