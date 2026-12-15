@@ -584,3 +584,58 @@ pt-intl,cyclingarchive.club  # Cycling Archive：同上，NS 是 dnsowl.com
 public-tracker,worldboxingvideoarchive.com  # NS 是 NameSilo 默认的 dnsowl.com（审计把它当成停放服务），域名正常解析
 crypto,appsflyersdk.com  # AppsFlyer 归因统计（v2fly 里币安、RedotPay 的 AppsFlyer 账号主机），本项目不收统计归因；不复查
 crypto,pod-15-sunco-ws.zendesk.com  # Zendesk 多家客户共用的在线客服节点，不是 RedotPay 专用；不复查
+
+# 新闻规则里拆出的流媒体（2026-12-15，用户决定新闻规则只留新闻网站，流媒体以后按地区单独做规则）
+news-intl,aod-pod-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
+news-intl,as-dash-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
+news-intl,as-hls-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
+news-intl,ve-dash-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
+news-intl,ve-uhd-push-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
+news-intl,vod-dash-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
+news-intl,vod-hls-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
+news-intl,vod-sub-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
+news-intl,vod-thumb-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
+news-intl,vs-cmaf-push-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
+news-intl,vs-hls-push-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
+news-intl,vs-hls-pushb-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
+news-intl,9now.com.au  # 流媒体，不放进新闻规则；不复查
+news-intl,paramountplus.com  # 流媒体，不放进新闻规则；不复查
+news-intl,pplusstatic.com  # 流媒体，不放进新闻规则；不复查
+news-intl,cbsaavideo.com  # 流媒体，不放进新闻规则；不复查
+news-intl,foxnation.com  # 流媒体，不放进新闻规则；不复查
+news-intl,thefoxnation.com  # 流媒体，不放进新闻规则；不复查
+news-intl,foxnewsgo.net  # 流媒体，不放进新闻规则；不复查
+news-intl,foxnewsgo.org  # 流媒体，不放进新闻规则；不复查
+news-intl,foxnewsgo.tv  # 流媒体，不放进新闻规则；不复查
+news-intl,foxbusinessgo.com  # 流媒体，不放进新闻规则；不复查
+news-intl,foxsportsgo.com  # 流媒体，不放进新闻规则；不复查
+news-intl,foxsoccermatchpass.com  # 流媒体，不放进新闻规则；不复查
+news-intl,soccermatchpass.com  # 流媒体，不放进新闻规则；不复查
+news-intl,foxsoccerplus.com  # 流媒体，不放进新闻规则；不复查
+news-intl,foxsoccerplus.net  # 流媒体，不放进新闻规则；不复查
+news-intl,foxsoccerplus.tv  # 流媒体，不放进新闻规则；不复查
+news-intl,foxtel.com  # 流媒体，不放进新闻规则；不复查
+news-intl,foxtel.com.au  # 流媒体，不放进新闻规则；不复查
+news-intl,tubi.io  # 流媒体，不放进新闻规则；不复查
+news-intl,tubi.tv  # 流媒体，不放进新闻规则；不复查
+news-intl,tubi.video  # 流媒体，不放进新闻规则；不复查
+news-intl,tubitv.com  # 流媒体，不放进新闻规则；不复查
+news-intl,globoplay.com  # 流媒体，不放进新闻规则；不复查
+news-intl,globoplay.com.br  # 流媒体，不放进新闻规则；不复查
+news-intl,hayu.com  # 流媒体，不放进新闻规则；不复查
+news-intl,peacocktv.com  # 流媒体，不放进新闻规则；不复查
+news-intl,cbsi.live.ott.irdeto.com  # 流媒体，不放进新闻规则；不复查
+news-intl,cbsplaylistserver.aws.syncbak.com  # 流媒体，不放进新闻规则；不复查
+news-intl,cbsservice.aws.syncbak.com  # 流媒体，不放进新闻规则；不复查
+news-intl,link.theplatform.com  # Comcast 的视频平台（mpx），多家共用；不复查
+news-intl-zh,now.com  # 流媒体，不放进新闻规则；不复查
+news-intl-zh,now.com.hk  # 流媒体，不放进新闻规则；不复查
+news-intl-zh,nowe.com  # 流媒体，不放进新闻规则；不复查
+news-intl-zh,nowe.hk  # 流媒体，不放进新闻规则；不复查
+news-intl-zh,now-tv.com  # 流媒体，不放进新闻规则；不复查
+news-intl-zh,mytvsuper.com  # 流媒体，不放进新闻规则；不复查
+news-intl-zh,tvbanywhere.com  # 流媒体，不放进新闻规则；不复查
+news-intl-zh,tvbanywhere.com.sg  # 流媒体，不放进新闻规则；不复查
+news-intl-zh,encoretvb.com  # 流媒体，不放进新闻规则；不复查
+news-intl-zh,4gtv.tv  # 流媒体，不放进新闻规则；不复查
+news-intl-zh,fantv.hk  # 流媒体，不放进新闻规则；不复查

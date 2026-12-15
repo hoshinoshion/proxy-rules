@@ -16,14 +16,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 3 |
-| DOMAIN-SUFFIX | 352 |
-| **合计** | **355** |
+| DOMAIN-SUFFIX | 342 |
+| **合计** | **345** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [news-intl-zh.list](./news-intl-zh.list) | RULE-SET | 355 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/news-intl-zh/news-intl-zh.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/news-intl-zh/news-intl-zh.list) |
+| [news-intl-zh.list](./news-intl-zh.list) | RULE-SET | 345 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/news-intl-zh/news-intl-zh.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/news-intl-zh/news-intl-zh.list) |
 
 ## 使用
 
@@ -36,6 +36,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 注意事项
 
+- 不含流媒体（Now TV、myTV SUPER、TVB Anywhere、四季线上 4gTV、有线 Fantv 等），流媒体按地区另做规则；Now 只收 Now 新闻（`news.now.com`）。
 - 按语言划分：中文网站在本规则，其他语言在 [国际外文媒体](../news-intl/)。BBC、德国之声、法广的中文版与外文版同域名，收在国际外文媒体；纽约时报中文网、华尔街日报中文网、美国之音中文有单独域名，收在本规则。
 
 ## 数据来源
