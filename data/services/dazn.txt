@@ -1,0 +1,36 @@
+# DAZN
+@name: DAZN
+@category: 流媒体
+@desc: 体育流媒体 DAZN：网页、App 接口、直播与点播视频 CDN
+@summary: 体育流媒体 DAZN
+@url: https://www.dazn.com
+@explored: 2026-12-15
+@note: **请把本规则指向你订阅 DAZN 的地区的节点**：DAZN 按国家销售，赛事转播权和价格各不相同（如 DAZN 日本），按 IP 判断地区。澳大利亚的 Foxtel、Kayo 虽然 2025 年被 DAZN 收购，仍是单独的服务，见 [Foxtel](../foxtel/) 规则。
+@note: 收录了 DAZN 在 Akamai、CloudFront、Limelight 等 CDN 上的专用主机，以及关键词 `voddazn`（匹配名字带 voddazn 的点播 CDN 主机，使用 mihomo domain 规则集时这部分会缺失）；不收 Sentry、Kochava、Optimizely、Intercom 等共用服务。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/dazn)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/DAZN)（人工筛选）
+@source: [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/DAZN.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`DAZN`）
+@source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（DAZN 地区检测）
+@source: 官方网页版：[www.dazn.com/](https://www.dazn.com/)
+
+# 主站 / 网页版 / App 接口
+suffix,dazn.com
+suffix,dazn-api.com
+suffix,daznfeeds.com
+suffix,daznplayer.com
+suffix,daznservices.com
+suffix,indazn.com
+suffix,indaznlab.com
+
+# 视频 CDN
+suffix,dazndn.com
+suffix,dcalivedazn.akamaized.net
+suffix,dcblivedazn.akamaized.net
+domain,d151l6v8er5bdm.cloudfront.net
+domain,d1sgwhnao7452x.cloudfront.net
+domain,dc2-vodhls-perform.secure.footprint.net
+domain,dca-ll-livedazn-dznlivejp.s.llnwi.net
+domain,dca-ll-voddazn-dznvodjp.s.llnwi.net
+keyword,voddazn
+
+# 进程（Android 包名）
+process,com.dazn

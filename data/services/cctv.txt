@@ -1,0 +1,60 @@
+# 央视频 / CCTV
+@name: 央视频 / CCTV
+@category: 流媒体
+@desc: 中央广播电视总台的网络视频：央视网（CCTV、CNTV）、央视频、熊猫频道 iPanda，以及总台的品牌域名
+@summary: 央视网、央视频
+@url: https://tv.cctv.com
+@explored: 2026-12-15
+@note: 央视网、央视频是国内服务，**一般设为直连**；身在海外时不少节目和体育赛事因版权只限中国大陆，需要把本规则指向回国节点。
+@note: 不收中国国际广播电台（`cri.cn`）和总台的广告平台。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/cctv)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/CCTV)
+@source: [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/CCTV.list)
+@source: 社区工具：[yt-dlp 的 CCTV 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/cctv.py)
+@source: 官方网页版：[tv.cctv.com/](https://tv.cctv.com/)
+
+# 央视网（CCTV、CNTV）
+suffix,cctv.com
+suffix,cctv.cn
+suffix,cctv.com.cn
+suffix,cntv.cn
+suffix,cntv.com.cn
+suffix,cntvwb.cn
+suffix,cctv4g.com
+suffix,cctvpic.com
+suffix,icntvcdn.com
+# 央视频
+suffix,yangshipin.cn
+suffix,yspapp.cn
+# 熊猫频道、央视影音等
+suffix,ipanda.com
+suffix,ipanda.cn
+suffix,ipanda.com.cn
+suffix,ipanda.net
+suffix,livechina.com
+suffix,livechina.cn
+suffix,chinalive.com
+suffix,olympicchannelchina.cn
+# 总台品牌与资料库域名
+suffix,cctvlib.cn
+suffix,cctvlib.com.cn
+suffix,cctvlibrary.cn
+suffix,cctvlibrary.com.cn
+suffix,cctvpro.cn
+suffix,cctvpro.com.cn
+suffix,chinaepg.cn
+suffix,citv.net.cn
+suffix,cnms.net.cn
+suffix,tvcc.cn
+suffix,tvcc.com.cn
+suffix,gjgbdszt.cn
+suffix,gjgbdszt.com.cn
+suffix,gjgbdszt.net.cn
+suffix,zggbdszt.cn
+suffix,zggbdszt.com.cn
+suffix,zggbdszt.net.cn
+suffix,zygbdszt.net.cn
+suffix,xn--fiq53l6wcx3kp9bc7joo6apn8a.cn
+suffix,xn--fiq53l90et9fpncc7joo6apn8a.cn
+suffix,xn--kprv4ewxfr9cpxcc7joo6apn8a.cn
+suffix,xn--fiq53l6wcx3kp9bc7joo6apn8a.xn--fiqs8s
+suffix,xn--kprv4ewxfr9cpxcc7joo6apn8a.xn--fiqs8s

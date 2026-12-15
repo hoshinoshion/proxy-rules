@@ -1,0 +1,17 @@
+# 四季线上 4gTV
+@name: 四季线上 4gTV
+@category: 流媒体
+@desc: 台湾流媒体四季线上 4gTV：网页、App 接口、电视直播与点播
+@summary: 台湾四季线上 4gTV
+@url: https://www.4gtv.tv
+@explored: 2026-12-15
+@note: **4gTV 只允许台湾 IP 观看，请把本规则指向台湾节点。**
+@note: 视频 CDN 只收 4gTV 专用的中华电信 HiNet CDN 主机，不收 `hinet.net` 整个域名。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/ftv)（只取 `4gtv.tv`，民视新闻在国际中文媒体规则里）、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`4gtv`）
+@source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（4gTV 地区检测）
+@source: 官方网页版：[www.4gtv.tv/](https://www.4gtv.tv/)
+
+# 主站 / 网页版 / App 接口
+suffix,4gtv.tv
+# 视频 CDN
+domain,4gtvfreepcvod-cds.cdn.hinet.net

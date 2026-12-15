@@ -1,0 +1,22 @@
+# NAME: ABEMA
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 7
+# DOMAIN-SUFFIX: 8
+# PROCESS-NAME: 1
+# TOTAL: 16
+DOMAIN,abematv.akamaized.net
+DOMAIN,ds-linear-abematv.akamaized.net
+DOMAIN,ds-vod-abematv.akamaized.net
+DOMAIN,linear-abematv.akamaized.net
+DOMAIN,vod-abematv.akamaized.net
+DOMAIN,d1otoma47x30pg.cloudfront.net
+DOMAIN,d2wy8f7a9ursnm.cloudfront.net
+DOMAIN-SUFFIX,abema.tv
+DOMAIN-SUFFIX,abema.io
+DOMAIN-SUFFIX,abema-tv.com
+DOMAIN-SUFFIX,abematv.co.jp
+DOMAIN-SUFFIX,hayabusa.io
+DOMAIN-SUFFIX,hayabusa.media
+DOMAIN-SUFFIX,hayabusa.dev
+DOMAIN-SUFFIX,bucketeer.jp
+PROCESS-NAME,tv.abema

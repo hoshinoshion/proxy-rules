@@ -1,0 +1,13 @@
+# NAME: Paramount+
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 3
+# DOMAIN-SUFFIX: 5
+# TOTAL: 8
+cbsi.live.ott.irdeto.com
+cbsplaylistserver.aws.syncbak.com
+cbsservice.aws.syncbak.com
++.paramountplus.com
++.pplusstatic.com
++.cbsaavideo.com
++.cbsivideo.com
++.cbsi.com

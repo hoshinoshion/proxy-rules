@@ -1,0 +1,8 @@
+# NAME: 17LIVE
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 2
+# PROCESS-NAME: 1
+# TOTAL: 3
+DOMAIN-SUFFIX,17.live
+DOMAIN-SUFFIX,17app.co
+PROCESS-NAME,com.machipopo.media17

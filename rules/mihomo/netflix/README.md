@@ -9,6 +9,7 @@ Netflix 网页、客户端、API 与 Open Connect 视频 CDN
 | 分类 | 流媒体 |
 | 官网 | https://www.netflix.com |
 | 探索时间 | 2026-12-09 |
+| 被包含于 | [海外流媒体](../streaming-intl/) |
 | ASN | AS2906、AS40027、AS55095 |
 | 源文件 | [`data/services/netflix.txt`](../../../data/services/netflix.txt) |
 
@@ -75,6 +76,7 @@ rules:
 ```
 
 - 示例里的 `Netflix` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 已使用 海外流媒体 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 海外流媒体 之前。
 
 ## 注意事项
 

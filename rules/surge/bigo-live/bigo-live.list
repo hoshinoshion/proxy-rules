@@ -1,0 +1,10 @@
+# NAME: BIGO LIVE
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 4
+# PROCESS-NAME: 1
+# TOTAL: 5
+DOMAIN-SUFFIX,bigo.tv
+DOMAIN-SUFFIX,bigolive.tv
+DOMAIN-SUFFIX,bigovideo.tv
+DOMAIN-SUFFIX,bigo.sg
+PROCESS-NAME,sg.bigo.live

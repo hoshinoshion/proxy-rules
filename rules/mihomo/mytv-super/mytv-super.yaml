@@ -1,0 +1,13 @@
+# NAME: myTV SUPER
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 3
+# DOMAIN-SUFFIX: 2
+# PROCESS-NAME: 1
+# TOTAL: 6
+payload:
+  - DOMAIN,psg.cdn.hgc.com.hk
+  - DOMAIN,mytvsuperlimited.hb.omtrdc.net
+  - DOMAIN,mytvsuperlimited.sc.omtrdc.net
+  - DOMAIN-SUFFIX,mytvsuper.com
+  - DOMAIN-SUFFIX,tvb.com
+  - PROCESS-NAME,com.tvb.mytvsuper

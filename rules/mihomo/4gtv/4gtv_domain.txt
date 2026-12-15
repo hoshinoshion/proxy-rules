@@ -1,0 +1,7 @@
+# NAME: 四季线上 4gTV
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 1
+# TOTAL: 2
+4gtvfreepcvod-cds.cdn.hinet.net
++.4gtv.tv

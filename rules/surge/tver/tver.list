@@ -1,0 +1,9 @@
+# NAME: TVer
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 3
+# PROCESS-NAME: 1
+# TOTAL: 4
+DOMAIN-SUFFIX,tver.jp
+DOMAIN-SUFFIX,tver.co.jp
+DOMAIN-SUFFIX,gorin.jp
+PROCESS-NAME,jp.hamitv.hamiand1

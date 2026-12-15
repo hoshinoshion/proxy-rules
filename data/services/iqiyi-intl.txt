@@ -1,0 +1,26 @@
+# 爱奇艺国际版（iQIYI）
+@name: 爱奇艺国际版（iQIYI）
+@category: 流媒体
+@desc: 爱奇艺面向海外的 iQIYI（iq.com）：网页、App 接口、会员订阅与海外视频 CDN
+@summary: 爱奇艺海外版 iq.com
+@url: https://www.iq.com
+@explored: 2026-12-15
+@note: **请把本规则指向你要看的地区的节点**：iQIYI 国际版在东南亚、港澳台等地区运营，按 IP 判断地区，片库各不相同，中国大陆不能使用。
+@note: 国际版的部分接口在 `iqiyi.com` 下（`intl.iqiyi.com`、`inter.iqiyi.com` 等），同时使用[爱奇艺](../iqiyi/)规则时把本规则写在它前面。两者共用的 `cache.video.iqiyi.com` 留在爱奇艺规则里。
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/iQIYIIntl)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`iQiYi Global`；不收 Akamai 等共用 IP）
+@source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（iQIYI 地区检测）、[yt-dlp 的爱奇艺提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/iqiyi.py)（iq.com 接口）
+@source: 官方网页版：[www.iq.com/](https://www.iq.com/)
+
+# 主站 / 网页版 / App 接口
+suffix,iq.com
+# iqiyi.com 下的国际版接口
+suffix,intl.iqiyi.com
+suffix,inter.iqiyi.com
+suffix,intl-rcd.iqiyi.com
+suffix,intl-subscription.iqiyi.com
+# 海外视频 CDN
+domain,akmcdnoversea-tw.inter.ptqy.gitv.tv
+domain,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv
+
+# 进程（Android 包名）
+process,com.iqiyi.i18n

@@ -9,6 +9,7 @@
 | 分类 | 流媒体 |
 | 官网 | https://www.bilibili.com |
 | 探索时间 | 2026-12-10 |
+| 被包含于 | [国内流媒体](../streaming-cn/) |
 | 源文件 | [`data/services/bilibili.txt`](../../../data/services/bilibili.txt) |
 
 ## 规则统计
@@ -34,6 +35,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `哔哩哔哩` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 国内流媒体 规则建议设为 `DIRECT`，本规则要走别的策略时，必须写在 国内流媒体 之前，否则会被它先匹配。
 
 ## 注意事项
 

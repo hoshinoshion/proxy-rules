@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。
 
-共 92 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 143 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -16,21 +16,77 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
+| [国内流媒体](./streaming-cn/)（合集） | 国内流媒体与直播合集，建议直连 | 173 | 2026-12-15 | [streaming-cn.list](./streaming-cn/streaming-cn.list) |
+| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 639 | 2026-12-15 | [streaming-intl.list](./streaming-intl/streaming-intl.list) |
+| [9Now](./9now/) | 澳大利亚 9Now | 2 | 2026-12-15 | [9now.list](./9now/9now.list) |
+| [ABEMA](./abema/) | 日本网络电视 ABEMA | 16 | 2026-12-15 | [abema.list](./abema/abema.list) |
 | [Apple TV](./apple-tv/) | Apple TV App 与网页版的播放接口 | 9 | 2026-12-10 | [apple-tv.list](./apple-tv/apple-tv.list) |
+| [BBC iPlayer](./bbc-iplayer/) | BBC iPlayer 播放接口与视频流 | 22 | 2026-12-15 | [bbc-iplayer.list](./bbc-iplayer/bbc-iplayer.list) |
+| [Channel 4](./channel-4/) | 英国 Channel 4 流媒体 | 3 | 2026-12-15 | [channel-4.list](./channel-4/channel-4.list) |
+| [Crunchyroll](./crunchyroll/) | 动画流媒体 Crunchyroll | 4 | 2026-12-15 | [crunchyroll.list](./crunchyroll/crunchyroll.list) |
+| [DAZN](./dazn/) | 体育流媒体 DAZN | 17 | 2026-12-15 | [dazn.list](./dazn/dazn.list) |
+| [Discovery+](./discovery-plus/) | Discovery+ | 13 | 2026-12-15 | [discovery-plus.list](./discovery-plus/discovery-plus.list) |
 | [Disney+](./disney-plus/) | Disney+ 网页、App 与视频 CDN | 12 | 2026-12-10 | [disney-plus.list](./disney-plus/disney-plus.list) |
 | [DMM](./dmm/) | DMM TV、DMM GAMES、FANZA 等 DMM 全站 | 6 | 2026-12-10 | [dmm.list](./dmm/dmm.list) |
+| [FOX 流媒体](./fox/) | FOX One、Fox Nation 等福克斯流媒体 | 16 | 2026-12-15 | [fox.list](./fox/fox.list) |
+| [Foxtel](./foxtel/) | 澳大利亚 Foxtel、Kayo、BINGE | 6 | 2026-12-15 | [foxtel.list](./foxtel/foxtel.list) |
+| [friDay 影音](./friday-video/) | 台湾 friDay 影音 | 1 | 2026-12-15 | [friday-video.list](./friday-video/friday-video.list) |
+| [Globoplay](./globoplay/) | 巴西 Globoplay | 6 | 2026-12-15 | [globoplay.list](./globoplay/globoplay.list) |
+| [Hami Video](./hami-video/) | 台湾中华电信 Hami Video | 19 | 2026-12-15 | [hami-video.list](./hami-video/hami-video.list) |
+| [hayu](./hayu/) | 真人秀流媒体 hayu | 1 | 2026-12-15 | [hayu.list](./hayu/hayu.list) |
 | [HBO Max](./hbo-max/) | HBO Max（原 Max）与 HBO 官网 | 30 | 2026-12-10 | [hbo-max.list](./hbo-max/hbo-max.list) |
 | [Hulu（日本）](./hulu-jp/) | 日本 Hulu | 6 | 2026-12-10 | [hulu-jp.list](./hulu-jp/hulu-jp.list) |
 | [Hulu（美国）](./hulu/) | 美国 Hulu，含 Hulu + Live TV | 14 | 2026-12-10 | [hulu.list](./hulu/hulu.list) |
+| [ITVX](./itvx/) | 英国 ITVX | 4 | 2026-12-15 | [itvx.list](./itvx/itvx.list) |
+| [KKTV](./kktv/) | 台湾 KKTV | 5 | 2026-12-15 | [kktv.list](./kktv/kktv.list) |
+| [LiTV](./litv/) | 台湾 LiTV、Ofiii | 12 | 2026-12-15 | [litv.list](./litv/litv.list) |
+| [myTV SUPER](./mytv-super/) | 香港 TVB 的 myTV SUPER | 6 | 2026-12-15 | [mytv-super.list](./mytv-super/mytv-super.list) |
 | [Netflix](./netflix/) | Netflix 网页、客户端、API 与 Open Connect 视频 CDN | 55 | 2026-12-09 | [netflix.list](./netflix/netflix.list) |
+| [NHK](./nhk/) | NHK ONE 与 NHK 官网 | 5 | 2026-12-15 | [nhk.list](./nhk/nhk.list) |
+| [niconico](./niconico/) | niconico 动画与生放送 | 11 | 2026-12-15 | [niconico.list](./niconico/niconico.list) |
+| [Now TV（香港）](./now-tv/) | 香港 Now TV、Now E | 7 | 2026-12-15 | [now-tv.list](./now-tv/now-tv.list) |
+| [Paramount+](./paramount-plus/) | Paramount+ | 9 | 2026-12-15 | [paramount-plus.list](./paramount-plus/paramount-plus.list) |
+| [Peacock](./peacock/) | 美国 Peacock | 4 | 2026-12-15 | [peacock.list](./peacock/peacock.list) |
+| [Pluto TV](./pluto-tv/) | 免费流媒体 Pluto TV | 3 | 2026-12-15 | [pluto-tv.list](./pluto-tv/pluto-tv.list) |
 | [Prime Video](./prime-video/) | 亚马逊 Prime Video | 22 | 2026-12-10 | [prime-video.list](./prime-video/prime-video.list) |
+| [Stan](./stan/) | 澳大利亚 Stan | 1 | 2026-12-15 | [stan.list](./stan/stan.list) |
+| [Tubi](./tubi/) | 免费流媒体 Tubi | 5 | 2026-12-15 | [tubi.list](./tubi/tubi.list) |
+| [TVB Anywhere](./tvb-anywhere/) | TVB 海外版 TVB Anywhere、encoreTVB | 4 | 2026-12-15 | [tvb-anywhere.list](./tvb-anywhere/tvb-anywhere.list) |
+| [TVer](./tver/) | 日本免费网络电视 TVer | 4 | 2026-12-15 | [tver.list](./tver/tver.list) |
+| [U-NEXT](./u-next/) | 日本流媒体 U-NEXT | 5 | 2026-12-15 | [u-next.list](./u-next/u-next.list) |
 | [Viu](./viu/) | 亚洲流媒体 Viu（viu.com） | 7 | 2026-12-10 | [viu.list](./viu/viu.list) |
 | [ViuTV](./viutv/) | 香港 ViuTV 直播与点播 | 3 | 2026-12-10 | [viutv.list](./viutv/viutv.list) |
+| [WeTV](./wetv/) | 腾讯视频海外版 WeTV | 6 | 2026-12-15 | [wetv.list](./wetv/wetv.list) |
 | [YouTube](./youtube/) | YouTube、YouTube Music 等，含视频 CDN | 178 | 2026-12-10 | [youtube.list](./youtube/youtube.list) |
+| [优酷](./youku/) | 优酷，含土豆、酷喵 | 10 | 2026-12-15 | [youku.list](./youku/youku.list) |
+| [咪咕视频](./migu-video/) | 中国移动咪咕视频 | 4 | 2026-12-15 | [migu-video.list](./migu-video/migu-video.list) |
 | [哔哩哔哩](./bilibili/) | B 站中国大陆主站，含国际版 App、漫画、猫耳FM | 57 | 2026-12-10 | [bilibili.list](./bilibili/bilibili.list) |
 | [哔哩哔哩国际（BStation）](./bilibili-intl/) | B 站海外版 bilibili.tv（BStation） | 9 | 2026-12-10 | [bilibili-intl.list](./bilibili-intl/bilibili-intl.list) |
+| [四季线上 4gTV](./4gtv/) | 台湾四季线上 4gTV | 2 | 2026-12-15 | [4gtv.list](./4gtv/4gtv.list) |
+| [央视频 / CCTV](./cctv/) | 央视网、央视频 | 42 | 2026-12-15 | [cctv.list](./cctv/cctv.list) |
 | [巴哈姆特](./bahamut/) | 巴哈姆特论坛与动画疯 | 8 | 2026-12-09 | [bahamut.list](./bahamut/bahamut.list) |
+| [有线 Fantv](./fantv/) | 香港有线 Fantv | 1 | 2026-12-15 | [fantv.list](./fantv/fantv.list) |
+| [爱奇艺](./iqiyi/) | 爱奇艺中国大陆版 | 19 | 2026-12-15 | [iqiyi.list](./iqiyi/iqiyi.list) |
+| [爱奇艺国际版（iQIYI）](./iqiyi-intl/) | 爱奇艺海外版 iq.com | 8 | 2026-12-15 | [iqiyi-intl.list](./iqiyi-intl/iqiyi-intl.list) |
+| [腾讯视频](./tencent-video/) | 腾讯视频 | 10 | 2026-12-15 | [tencent-video.list](./tencent-video/tencent-video.list) |
+| [芒果TV](./mgtv/) | 芒果TV，含国际版 | 6 | 2026-12-15 | [mgtv.list](./mgtv/mgtv.list) |
+
+## 直播
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [17LIVE](./17live/) | 直播平台 17LIVE | 3 | 2026-12-15 | [17live.list](./17live/17live.list) |
+| [BIGO LIVE](./bigo-live/) | 直播平台 BIGO LIVE | 5 | 2026-12-15 | [bigo-live.list](./bigo-live/bigo-live.list) |
+| [CHZZK（치지직）](./chzzk/) | 韩国 Naver 直播平台 CHZZK | 1 | 2026-12-15 | [chzzk.list](./chzzk/chzzk.list) |
+| [Kick](./kick/) | 直播平台 Kick | 1 | 2026-12-15 | [kick.list](./kick/kick.list) |
+| [PandaTV（팬더티비）](./pandatv/) | 韩国直播平台 PandaTV | 1 | 2026-12-15 | [pandatv.list](./pandatv/pandatv.list) |
+| [SHOWROOM](./showroom/) | 日本直播平台 SHOWROOM | 2 | 2026-12-15 | [showroom.list](./showroom/showroom.list) |
+| [SOOP（原 AfreecaTV）](./soop/) | 韩国直播平台 SOOP（原 AfreecaTV） | 4 | 2026-12-15 | [soop.list](./soop/soop.list) |
+| [TwitCasting](./twitcasting/) | 日本直播平台 TwitCasting | 1 | 2026-12-15 | [twitcasting.list](./twitcasting/twitcasting.list) |
+| [Twitch](./twitch/) | 直播平台 Twitch | 36 | 2026-12-15 | [twitch.list](./twitch/twitch.list) |
+| [YY 直播](./yy/) | YY 直播 | 6 | 2026-12-15 | [yy.list](./yy/yy.list) |
 | [斗鱼](./douyu/) | 斗鱼直播 | 11 | 2026-12-10 | [douyu.list](./douyu/douyu.list) |
+| [网易 CC 直播](./cc-live/) | 网易 CC 直播 | 2 | 2026-12-15 | [cc-live.list](./cc-live/cc-live.list) |
 | [虎牙](./huya/) | 虎牙直播 | 6 | 2026-12-10 | [huya.list](./huya/huya.list) |
 
 ## 音乐

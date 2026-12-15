@@ -1,0 +1,46 @@
+<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
+
+# TwitCasting
+
+日本直播平台 TwitCasting（ツイキャス）：网页、App 接口与直播流
+
+| 项目 | 内容 |
+| --- | --- |
+| 分类 | 直播 |
+| 官网 | https://twitcasting.tv |
+| 探索时间 | 2026-12-15 |
+| 被包含于 | [海外流媒体](../streaming-intl/) |
+| 源文件 | [`data/services/twitcasting.txt`](../../../data/services/twitcasting.txt) |
+
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN-SUFFIX | 1 |
+| **合计** | **1** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [twitcasting.list](./twitcasting.list) | RULE-SET | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/twitcasting/twitcasting.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/twitcasting/twitcasting.list) |
+
+## 使用
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/twitcasting/twitcasting.list,TwitCasting
+```
+
+- 示例里的 `TwitCasting` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 已使用 海外流媒体 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 海外流媒体 之前。
+
+## 注意事项
+
+- TwitCasting 没有明显的地区限制，**一般选延迟低的节点即可**（日本节点最稳）。
+- 目前没有专门的规则仓库收录 TwitCasting，只收主域名；每周审计会对照官方网页版继续找视频 CDN 域名。
+
+## 数据来源
+
+- 社区工具：[yt-dlp 的 TwitCasting 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/twitcasting.py)、[streamlink 的 TwitCasting 插件](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/twitcasting.py)
+- 官方网页版：[twitcasting.tv/](https://twitcasting.tv/)

@@ -1,0 +1,22 @@
+# NAME: FOX 流媒体
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 15
+# TOTAL: 16
+payload:
+  - DOMAIN,x-live-fox-stgec.uplynk.com
+  - DOMAIN-SUFFIX,foxone.com
+  - DOMAIN-SUFFIX,fox.com
+  - DOMAIN-SUFFIX,foxdcg.com
+  - DOMAIN-SUFFIX,foxnation.com
+  - DOMAIN-SUFFIX,thefoxnation.com
+  - DOMAIN-SUFFIX,foxnewsgo.net
+  - DOMAIN-SUFFIX,foxnewsgo.org
+  - DOMAIN-SUFFIX,foxnewsgo.tv
+  - DOMAIN-SUFFIX,foxbusinessgo.com
+  - DOMAIN-SUFFIX,foxsportsgo.com
+  - DOMAIN-SUFFIX,foxsoccerplus.com
+  - DOMAIN-SUFFIX,foxsoccerplus.net
+  - DOMAIN-SUFFIX,foxsoccerplus.tv
+  - DOMAIN-SUFFIX,foxsoccermatchpass.com
+  - DOMAIN-SUFFIX,soccermatchpass.com

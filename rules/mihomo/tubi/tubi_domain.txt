@@ -1,0 +1,8 @@
+# NAME: Tubi
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 4
+# TOTAL: 4
++.tubitv.com
++.tubi.tv
++.tubi.io
++.tubi.video

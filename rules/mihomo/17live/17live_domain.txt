@@ -1,0 +1,6 @@
+# NAME: 17LIVE
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 2
+# TOTAL: 2
++.17.live
++.17app.co

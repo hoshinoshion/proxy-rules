@@ -9,6 +9,7 @@ DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，
 | 分类 | 流媒体 |
 | 官网 | https://www.dmm.com |
 | 探索时间 | 2026-12-10 |
+| 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/dmm.txt`](../../../data/services/dmm.txt) |
 
 ## 规则统计
@@ -32,6 +33,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `DMM` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 已使用 海外流媒体 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 海外流媒体 之前。
 
 ## 注意事项
 

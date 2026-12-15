@@ -1,0 +1,7 @@
+# NAME: SHOWROOM
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 1
+# PROCESS-NAME: 1
+# TOTAL: 2
+DOMAIN-SUFFIX,showroom-live.com
+PROCESS-NAME,jp.dena.showroom

@@ -1,0 +1,6 @@
+# NAME: Pluto TV
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 2
+# TOTAL: 2
++.pluto.tv
++.plutotv.net

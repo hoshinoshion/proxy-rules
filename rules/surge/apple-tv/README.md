@@ -9,7 +9,7 @@ Apple TV App 与 tv.apple.com 网页版：Apple TV（2025-10 前叫 Apple TV+）
 | 分类 | 流媒体 |
 | 官网 | https://tv.apple.com |
 | 探索时间 | 2026-12-10 |
-| 被包含于 | [Apple](../apple/) |
+| 被包含于 | [Apple](../apple/)、[海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/apple-tv.txt`](../../../data/services/apple-tv.txt) |
 
 ## 规则统计
@@ -34,7 +34,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ```
 
 - 示例里的 `Apple TV` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
-- Apple 规则建议设为 `DIRECT`，本规则要走别的策略时，必须写在 Apple 之前，否则会被它先匹配。
+- Apple 规则建议设为 `DIRECT`，本规则要走别的策略时，必须写在 Apple 或 海外流媒体 之前，否则会被它先匹配。
 
 ## 注意事项
 

@@ -580,57 +580,69 @@ pt-intl,cyclingarchive.club  # Cycling Archive：同上，NS 是 dnsowl.com
 public-tracker,worldboxingvideoarchive.com  # NS 是 NameSilo 默认的 dnsowl.com（审计把它当成停放服务），域名正常解析
 crypto,pod-15-sunco-ws.zendesk.com  # Zendesk 多家客户共用的在线客服节点，不是 RedotPay 专用；不复查
 
-# 新闻规则里拆出的流媒体（2026-12-15，用户决定新闻规则只留新闻网站，流媒体以后按地区单独做规则）
-news-intl,aod-pod-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
-news-intl,as-dash-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
-news-intl,as-hls-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
-news-intl,ve-dash-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
-news-intl,ve-uhd-push-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
-news-intl,vod-dash-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
-news-intl,vod-hls-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
-news-intl,vod-sub-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
-news-intl,vod-thumb-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
-news-intl,vs-cmaf-push-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
-news-intl,vs-hls-push-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
-news-intl,vs-hls-pushb-uk-live.akamaized.net  # 流媒体，不放进新闻规则；不复查
-news-intl,9now.com.au  # 流媒体，不放进新闻规则；不复查
-news-intl,paramountplus.com  # 流媒体，不放进新闻规则；不复查
-news-intl,pplusstatic.com  # 流媒体，不放进新闻规则；不复查
-news-intl,cbsaavideo.com  # 流媒体，不放进新闻规则；不复查
-news-intl,foxnation.com  # 流媒体，不放进新闻规则；不复查
-news-intl,thefoxnation.com  # 流媒体，不放进新闻规则；不复查
-news-intl,foxnewsgo.net  # 流媒体，不放进新闻规则；不复查
-news-intl,foxnewsgo.org  # 流媒体，不放进新闻规则；不复查
-news-intl,foxnewsgo.tv  # 流媒体，不放进新闻规则；不复查
-news-intl,foxbusinessgo.com  # 流媒体，不放进新闻规则；不复查
-news-intl,foxsportsgo.com  # 流媒体，不放进新闻规则；不复查
-news-intl,foxsoccermatchpass.com  # 流媒体，不放进新闻规则；不复查
-news-intl,soccermatchpass.com  # 流媒体，不放进新闻规则；不复查
-news-intl,foxsoccerplus.com  # 流媒体，不放进新闻规则；不复查
-news-intl,foxsoccerplus.net  # 流媒体，不放进新闻规则；不复查
-news-intl,foxsoccerplus.tv  # 流媒体，不放进新闻规则；不复查
-news-intl,foxtel.com  # 流媒体，不放进新闻规则；不复查
-news-intl,foxtel.com.au  # 流媒体，不放进新闻规则；不复查
-news-intl,tubi.io  # 流媒体，不放进新闻规则；不复查
-news-intl,tubi.tv  # 流媒体，不放进新闻规则；不复查
-news-intl,tubi.video  # 流媒体，不放进新闻规则；不复查
-news-intl,tubitv.com  # 流媒体，不放进新闻规则；不复查
-news-intl,globoplay.com  # 流媒体，不放进新闻规则；不复查
-news-intl,globoplay.com.br  # 流媒体，不放进新闻规则；不复查
-news-intl,hayu.com  # 流媒体，不放进新闻规则；不复查
-news-intl,peacocktv.com  # 流媒体，不放进新闻规则；不复查
-news-intl,cbsi.live.ott.irdeto.com  # 流媒体，不放进新闻规则；不复查
-news-intl,cbsplaylistserver.aws.syncbak.com  # 流媒体，不放进新闻规则；不复查
-news-intl,cbsservice.aws.syncbak.com  # 流媒体，不放进新闻规则；不复查
+# 新闻规则只留新闻网站（2026-12-15）；拆出的流媒体已放进各流媒体规则
 news-intl,link.theplatform.com  # Comcast 的视频平台（mpx），多家共用；不复查
-news-intl-zh,now.com  # 流媒体，不放进新闻规则；不复查
-news-intl-zh,now.com.hk  # 流媒体，不放进新闻规则；不复查
-news-intl-zh,nowe.com  # 流媒体，不放进新闻规则；不复查
-news-intl-zh,nowe.hk  # 流媒体，不放进新闻规则；不复查
-news-intl-zh,now-tv.com  # 流媒体，不放进新闻规则；不复查
-news-intl-zh,mytvsuper.com  # 流媒体，不放进新闻规则；不复查
-news-intl-zh,tvbanywhere.com  # 流媒体，不放进新闻规则；不复查
-news-intl-zh,tvbanywhere.com.sg  # 流媒体，不放进新闻规则；不复查
-news-intl-zh,encoretvb.com  # 流媒体，不放进新闻规则；不复查
-news-intl-zh,4gtv.tv  # 流媒体，不放进新闻规则；不复查
-news-intl-zh,fantv.hk  # 流媒体，不放进新闻规则；不复查
+
+# 流媒体与直播规则（2026-12-15）：共用平台、同公司的其他服务
+paramount-plus,link.theplatform.com  # Comcast 的视频平台（mpx），多家共用；不复查
+discovery-plus,discovery.com  # Discovery 频道官网与 Discovery GO 等其他 App，不是 Discovery+；不复查
+discovery-plus,investigationdiscovery.com  # 同上；不复查
+discovery-plus,discoverylife.com  # 同上；不复查
+discovery-plus,uplynk.com  # Verizon 的共用视频平台，只收 Discovery 专用主机；不复查
+discovery-plus,getblueshift.com  # 第三方营销平台；不复查
+discovery-plus,litix.io  # Mux 的共用播放统计；不复查
+discovery-plus,fwmrm.net  # FreeWheel 广告平台；不复查
+discovery-plus,newrelic.com  # 共用统计服务；不复查
+discovery-plus,dplay.com  # Dplay 旧品牌，已并入 Discovery+ / HBO Max
+discovery-plus,dplay.dk  # 同上
+discovery-plus,dplay.fi  # 同上
+discovery-plus,dplay.no  # 同上
+discovery-plus,dplay.se  # 同上
+discovery-plus,dplay.jp  # 同上
+discovery-plus,discoveryplus.dk  # 丹麦 Discovery+ 2024-12 已关闭，并入 HBO Max
+discovery-plus,discoveryplus.es  # 西班牙 Discovery+ 2024-12 已关闭，并入 HBO Max
+discovery-plus,discoveryplus.fi  # 芬兰 Discovery+ 2024-12 已关闭，并入 HBO Max
+fox,uplynk.com  # Verizon 的共用视频平台，只收 FOX 专用主机；不复查
+dazn,kochava.com  # 第三方归因平台；不复查
+dazn,optimizely.com  # 第三方 A/B 测试平台；不复查
+dazn,intercom.io  # 第三方客服平台；不复查
+dazn,s.yimg.jp  # Yahoo! JAPAN 的共用静态资源；不复查
+twitch,rootonline.de  # 第三方 Twitch 扩展开发商；不复查
+abema,ameba.jp  # CyberAgent 的 Ameba 博客，不是 ABEMA；不复查
+abema,ameblo.jp  # 同上；不复查
+abema,amebame.com  # 同上；不复查
+abema,amebaownd.com  # CyberAgent 的 Ameba Ownd 建站服务；不复查
+abema,amebaowndme.com  # 同上；不复查
+abema,dokusho-ojikan.jp  # CyberAgent 的电子书服务；不复查
+abema,winticket.jp  # CyberAgent 的竞轮投注服务；不复查
+abema,adx.promo  # CyberAgent 的广告服务；不复查
+tver,brightcove.com  # Brightcove 共用视频平台；不复查
+tver,dogatch.jp  # TVer 运营的电视资讯站，不是视频；不复查
+tver,screens-lab.jp  # 同上；不复查
+tvb-anywhere,brightcove.com  # Brightcove 共用视频平台；不复查
+tvb-anywhere,jwplatform.com  # JW Player 共用视频平台；不复查
+tvb-anywhere,jwpsrv.com  # 同上；不复查
+bbc-iplayer,bbc.co  # BBC 的品牌域名，不是 iPlayer 的播放主机（iPlayer 网页在国际外文媒体规则里）；不复查
+bbc-iplayer,bbci.co  # 同上；不复查
+bbc-iplayer,bbcchinese.com  # BBC 中文网，新闻网站；不复查
+niconico,socdm.com  # Supership 的广告平台；不复查
+kktv,kk.stream  # KKStream 视频平台，多家共用，只收 KKTV 专用主机；不复查
+friday-video,friday.tw  # friDay 购物等远传的其他服务，只收 video.friday.tw；不复查
+friday-video,fetnet.net  # 远传电信网域；不复查
+hami-video,t.ssp.hinet.net  # 中华电信广告投放；不复查
+hami-video,efe8f8a4-abd5-44c9-bf5c-cd217442c52f.t.ssp.hinet.net  # 同上；不复查
+chzzk,apis.naver.com  # Naver 各服务共用接口；不复查
+tencent-video,dldir1.qq.com  # 腾讯各产品共用的下载主机；不复查
+tencent-video,iacc.qq.com  # 腾讯共用账号接口；不复查
+tencent-video,rdelivery.qq.com  # 腾讯共用配置下发；不复查
+tencent-video,ts.qq.com  # 腾讯共用主机；不复查
+tencent-video,yoo.gtimg.com  # 腾讯共用静态资源；不复查
+tencent-video,pgdt.gtimg.cn  # 腾讯广告；不复查
+tencent-video,cdntips.net  # 腾讯云共用 CDN；不复查
+tencent-video,tencent-cloud.net  # 腾讯云共用主机；不复查
+youku,alicdn.com  # 阿里巴巴共用 CDN，只收 ykimg.alicdn.com；不复查
+youku,alibaba.com  # 阿里巴巴；不复查
+mgtv,hnbntv.com  # 湖南有线，运营商；不复查
+mgtv,hunaniptv.com  # 湖南 IPTV，运营商；不复查
+cctv,cri.cn  # 中国国际广播电台，不是央视网；不复查
+cctv,cmgadx.com  # 总台广告平台；不复查

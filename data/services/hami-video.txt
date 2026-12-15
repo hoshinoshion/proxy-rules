@@ -1,0 +1,34 @@
+# Hami Video
+@name: Hami Video
+@category: 流媒体
+@desc: 台湾中华电信旗下的流媒体 Hami Video（含 hichannel 直播）：网页、App 接口、直播与点播视频 CDN
+@summary: 台湾中华电信 Hami Video
+@url: https://hamivideo.hinet.net
+@explored: 2026-12-15
+@note: **Hami Video 只允许台湾 IP 观看，请把本规则指向台湾节点。**
+@note: Hami Video 都在中华电信的 `hinet.net` 下，只收它专用的主机和 `ott.hinet.net`，另含关键词 `hamivideo`（匹配 `*-hamivideo.cdn.hinet.net` 等视频 CDN 主机，使用 mihomo domain 规则集时这部分会缺失）；不收 `hinet.net` 整个域名。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/hamivideo)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/HamiVideo)
+@source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Hami Video 地区检测）
+@source: 官方网页版：[hamivideo.hinet.net/](https://hamivideo.hinet.net/)
+
+# 主站 / 网页版 / App 接口
+suffix,hamivideo.hinet.net
+suffix,ott.hinet.net
+# 直播与点播视频 CDN
+domain,apl-hamivideo.cdn.hinet.net
+domain,chatscc-hamivideo2.cdn.hinet.net
+domain,favoritescc-hamivideo2.cdn.hinet.net
+domain,hls-hamivideo.cdn.hinet.net
+domain,hls-hichannel.cdn.hinet.net
+domain,lgcscc-hamivideo2.cdn.hinet.net
+domain,mobilelive-hamivideo.cdn.hinet.net
+domain,pvr-hamivideo.cdn.hinet.net
+domain,scc-hamivideo.cdn.hinet.net
+domain,static-hamivideo.cdn.hinet.net
+domain,thumbnail-hamivideo.cdn.hinet.net
+domain,tlmr-hamivideo2.cdn.hinet.net
+domain,tvcastlive-hamivideo.cdn.hinet.net
+domain,weblive-hamivideo.cdn.hinet.net
+domain,weblivea-hamivideo.cdn.hinet.net
+domain,webvodad-hamivideo.cdn.hinet.net
+keyword,hamivideo

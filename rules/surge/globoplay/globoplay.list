@@ -1,0 +1,12 @@
+# NAME: Globoplay
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 4
+# PROCESS-NAME: 1
+# TOTAL: 6
+DOMAIN,cloud-jarvis.globo.com
+DOMAIN-SUFFIX,globoplay.com
+DOMAIN-SUFFIX,globoplay.com.br
+DOMAIN-SUFFIX,globoplay.globo.com
+DOMAIN-SUFFIX,video.globo.com
+PROCESS-NAME,com.globo.globotv

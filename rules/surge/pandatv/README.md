@@ -1,0 +1,46 @@
+<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
+
+# PandaTV（팬더티비）
+
+韩国直播平台 PandaTV（팬더티비，PandaLive）：网页、App 接口与静态资源
+
+| 项目 | 内容 |
+| --- | --- |
+| 分类 | 直播 |
+| 官网 | https://www.pandalive.co.kr |
+| 探索时间 | 2026-12-15 |
+| 被包含于 | [海外流媒体](../streaming-intl/) |
+| 源文件 | [`data/services/pandatv.txt`](../../../data/services/pandatv.txt) |
+
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN-SUFFIX | 1 |
+| **合计** | **1** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [pandatv.list](./pandatv.list) | RULE-SET | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pandatv/pandatv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pandatv/pandatv.list) |
+
+## 使用
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pandatv/pandatv.list,PandaTV（팬더티비）
+```
+
+- 示例里的 `PandaTV（팬더티비）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 已使用 海外流媒体 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 海外流媒体 之前。
+
+## 注意事项
+
+- PandaTV 面向韩国用户，**建议指向韩国节点**，延迟最低；遇到地区限制时也要用韩国节点。
+- 目前没有专门的规则仓库收录 PandaTV，只收主域名；每周审计会对照官方网页版继续找视频 CDN 域名。
+
+## 数据来源
+
+- 社区工具：[yt-dlp 的 PandaTV 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/pandatv.py)、[streamlink 的 PandaLive 插件](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/pandalive.py)
+- 官方网页版：[www.pandalive.co.kr/](https://www.pandalive.co.kr/)

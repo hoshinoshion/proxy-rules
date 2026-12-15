@@ -1,0 +1,22 @@
+# NHK
+@name: NHK
+@category: 流媒体
+@desc: 日本 NHK 的网络服务：NHK ONE（2025-10 起取代 NHK+）的同步直播与点播、NHK 官网，以及面向海外的 NHK WORLD-JAPAN
+@summary: NHK ONE 与 NHK 官网
+@url: https://www.nhk.jp
+@explored: 2026-12-15
+@note: **NHK ONE 的直播和点播只允许日本 IP 观看，请把本规则指向日本节点。** NHK WORLD-JAPAN 面向海外、没有地区限制，跟着走日本节点也不影响。
+@note: `nhk` 是 NHK 自有的顶级域名，NHK ONE 的网页在它下面，整个收录。NHK 的域名也在[国际外文媒体](../news-intl/)规则里，两者指向不同节点时把本规则写在前面。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/nhk)
+@source: 社区工具：[yt-dlp 的 NHK 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/nhk.py)
+@source: 产品现状：[ITmedia：NHK ONE 于 10 月 1 日开始](https://www.itmedia.co.jp/pcuser/articles/2507/29/news108.html)
+@source: 官方网页版：[www.nhk.jp/](https://www.nhk.jp/)
+
+# NHK ONE 与官网
+suffix,nhk
+suffix,nhk.jp
+suffix,nhk.or.jp
+# NHK WORLD-JAPAN
+suffix,nhkworld.jp
+# 视频 CDN
+domain,nhks-vh.akamaihd.net

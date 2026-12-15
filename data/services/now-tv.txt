@@ -1,0 +1,22 @@
+# Now TV（香港）
+@name: Now TV（香港）
+@category: 流媒体
+@desc: 香港电讯盈科旗下的收费电视 Now TV 与网上平台 Now E：网页、App 接口、直播与点播
+@summary: 香港 Now TV、Now E
+@url: https://www.nowe.com
+@explored: 2026-12-15
+@note: **Now TV、Now E 只允许香港 IP 观看，请把本规则指向香港节点。** 和英国 Sky 旗下的 NOW（原 Now TV）不是同一个服务。
+@note: `now.com` 下还有 Now 新闻（`news.now.com`，在[国际中文媒体](../news-intl-zh/)规则里）和 ViuTV 的接口（`viu.now.com`，在 [ViuTV](../viutv/) 规则里）；它们指向不同节点时，把那两个规则写在本规则前面。
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/NowE)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`Now E`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/now)（只取流媒体部分，Now 新闻在国际中文媒体规则里）
+@source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Now E 地区检测）
+@source: 官方网页版：[www.nowe.com/](https://www.nowe.com/)
+
+# 主站 / 网页版 / App 接口 / 视频
+suffix,now.com
+suffix,now.com.hk
+suffix,now-tv.com
+suffix,nowe.com
+suffix,nowe.hk
+suffix,nowestatic.com
+suffix,now-ashare.com

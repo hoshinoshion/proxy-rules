@@ -1,0 +1,14 @@
+# CHZZK（치지직）
+@name: CHZZK（치지직）
+@category: 直播
+@desc: Naver 旗下的游戏直播平台 CHZZK（치지직）：网页与 App 接口
+@summary: 韩国 Naver 直播平台 CHZZK
+@url: https://chzzk.naver.com
+@explored: 2026-12-15
+@note: CHZZK 的直播海外也能看，**一般选延迟低的节点即可**；遇到地区限制时把本规则指向韩国节点。
+@note: 只收 `chzzk.naver.com`。登录、聊天、直播视频流用到的 `apis.naver.com`、`naver.com`、`pstatic.net` 等是 Naver 各服务共用的域名，不收。
+@source: 社区工具：[yt-dlp 的 CHZZK 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/chzzk.py)、[streamlink 的 CHZZK 插件](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/chzzk.py)
+@source: 官方网页版：[chzzk.naver.com/](https://chzzk.naver.com/)
+
+# 主站 / 网页版 / App 接口
+suffix,chzzk.naver.com

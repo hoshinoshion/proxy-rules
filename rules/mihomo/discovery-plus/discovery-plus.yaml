@@ -1,0 +1,20 @@
+# NAME: Discovery+
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 4
+# DOMAIN-SUFFIX: 8
+# PROCESS-NAME: 1
+# TOTAL: 13
+payload:
+  - DOMAIN,content-ause1-ur-discovery1.uplynk.com
+  - DOMAIN,dplus-northamerica-cloudfront-gcs.prod-vod.h264.io
+  - DOMAIN,dplus-northamerica.media-edge.prod-vod.h264.io
+  - DOMAIN,discovery-us.conax.cloud
+  - DOMAIN-SUFFIX,discoveryplus.com
+  - DOMAIN-SUFFIX,discoveryplus.co.uk
+  - DOMAIN-SUFFIX,discoveryplus.in
+  - DOMAIN-SUFFIX,discoveryplus.it
+  - DOMAIN-SUFFIX,discoveryplus.se
+  - DOMAIN-SUFFIX,discoveryplus.no
+  - DOMAIN-SUFFIX,disco-api.com
+  - DOMAIN-SUFFIX,dnitv.com
+  - PROCESS-NAME,com.discovery.discoveryplus.mobile

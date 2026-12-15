@@ -1,0 +1,14 @@
+# NAME: 腾讯视频
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 5
+# DOMAIN-SUFFIX: 4
+# TOTAL: 9
+v.streaming.qq.com
+ios.video.mpush.qq.com
+video-public-1258344701.shiply-cdn.qq.com
+video-search-1258344701.shiply-cdn.qq.com
+video-vip-1258344701.shiply-cdn.qq.com
++.v.qq.com
++.video.qq.com
++.qqvideo.gtimg.com
++.v.smtcdns.com

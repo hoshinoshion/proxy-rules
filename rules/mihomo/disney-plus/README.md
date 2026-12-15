@@ -9,6 +9,7 @@ Disney+ 网页、App 接口与视频 CDN（Disney Streaming / BAMTech 基础设�
 | 分类 | 流媒体 |
 | 官网 | https://www.disneyplus.com |
 | 探索时间 | 2026-12-10 |
+| 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/disney-plus.txt`](../../../data/services/disney-plus.txt) |
 
 ## 规则统计
@@ -62,6 +63,7 @@ rules:
 ```
 
 - 示例里的 `Disney+` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 已使用 海外流媒体 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 海外流媒体 之前。
 
 ## 注意事项
 

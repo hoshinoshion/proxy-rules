@@ -1,0 +1,28 @@
+# LiTV
+@name: LiTV
+@category: 流媒体
+@desc: 台湾流媒体 LiTV 立视与旗下的免费平台 Ofiii 欧飞：网页、App 接口与视频 CDN
+@summary: 台湾 LiTV、Ofiii
+@url: https://www.litv.tv
+@explored: 2026-12-15
+@note: **LiTV、Ofiii 只允许台湾 IP 观看，请把本规则指向台湾节点。**
+@note: 视频 CDN 只收 LiTV 专用的主机（中华电信 HiNet CDN、Akamai 上），不收 `hinet.net` 整个域名。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/litv)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/LiTV)
+@source: [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/LiTV.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`LiTV`）
+@source: 社区工具：[yt-dlp 的 LiTV 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/litv.py)、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（LiTV 地区检测）
+@source: 官方网页版：[www.litv.tv/](https://www.litv.tv/)
+
+# 主站 / 网页版 / App 接口
+suffix,litv.tv
+suffix,ofiii.com
+# 视频 CDN
+suffix,litvfreepc.akamaized.net
+domain,litvfreemobile-hichannel.cdn.hinet.net
+domain,ntdfreemobile-tgc.cdn.hinet.net
+domain,ntdfreepc-tgc.cdn.hinet.net
+domain,ntdfreetv-tgc.cdn.hinet.net
+domain,ntdfreevcpc-tgc.cdn.hinet.net
+domain,ntdofifreemobile-tgc.cdn.hinet.net
+domain,ntdofifreepc-tgc.cdn.hinet.net
+domain,ntdofifreetv-tgc.cdn.hinet.net
+domain,ntdofifreevcpc-tgc.cdn.hinet.net

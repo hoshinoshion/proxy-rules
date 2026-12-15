@@ -1,0 +1,25 @@
+# NAME: 爱奇艺
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 18
+# PROCESS-NAME: 1
+# TOTAL: 19
+payload:
+  - DOMAIN-SUFFIX,iqiyi.com
+  - DOMAIN-SUFFIX,qiyi.com
+  - DOMAIN-SUFFIX,qy.net
+  - DOMAIN-SUFFIX,qy.com
+  - DOMAIN-SUFFIX,71.am
+  - DOMAIN-SUFFIX,iqiyipic.com
+  - DOMAIN-SUFFIX,qiyipic.com
+  - DOMAIN-SUFFIX,71edge.com
+  - DOMAIN-SUFFIX,71edge.net
+  - DOMAIN-SUFFIX,iqiyiedge.com
+  - DOMAIN-SUFFIX,iqiyiedge.net
+  - DOMAIN-SUFFIX,pps.tv
+  - DOMAIN-SUFFIX,ppsimg.com
+  - DOMAIN-SUFFIX,ppstream.com
+  - DOMAIN-SUFFIX,ppstream.net
+  - DOMAIN-SUFFIX,ppsurl.com
+  - DOMAIN-SUFFIX,gitv.tv
+  - DOMAIN-SUFFIX,gitv.cn
+  - PROCESS-NAME,com.qiyi.video

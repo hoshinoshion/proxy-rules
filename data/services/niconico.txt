@@ -1,0 +1,30 @@
+# niconico
+@name: niconico
+@category: 流媒体
+@desc: DWANGO 旗下的 niconico：niconico 动画、niconico 生放送、niconico 频道、静画与漫画、大百科的网页、App 接口与视频 CDN
+@summary: niconico 动画与生放送
+@url: https://www.nicovideo.jp
+@explored: 2026-12-15
+@note: **看情况指向日本节点**：niconico 大部分内容海外也能看，但部分动画、频道节目和生放送只允许日本 IP，需要时把本规则指向日本节点。
+@note: `nico` 是 DWANGO 自有的顶级域名（如视频分发 `dmc.nico`、`*.domand.nicovideo.jp`），整个收录。不收 `socdm.com`（第三方广告平台）。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/niconico)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Niconico)
+@source: [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Niconico.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`niconico`）
+@source: 社区工具：[yt-dlp 的 niconico 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/niconico.py)、[streamlink 的 niconico 生放送插件](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/nicolive.py)
+@source: 官方网页版：[www.nicovideo.jp/](https://www.nicovideo.jp/)
+
+# 主站 / 网页版 / App 接口
+suffix,nicovideo.jp
+suffix,niconico.com
+suffix,nico.ms
+suffix,nico
+# 频道、静画、漫画、大百科
+suffix,nicochannel.jp
+suffix,nicoseiga.jp
+suffix,nicomanga.jp
+suffix,nicodic.jp
+# 图片与静态资源
+suffix,nimg.jp
+suffix,simg.jp
+
+# 进程（Android 包名）
+process,jp.nicovideo.android

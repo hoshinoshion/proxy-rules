@@ -1,0 +1,10 @@
+# NAME: WeTV
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 4
+# TOTAL: 5
+wetv.qq.com
++.wetv.vip
++.wetvinfo.com
++.iflix.com
++.iflix-images.akamaized.net

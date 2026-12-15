@@ -1,0 +1,14 @@
+# TwitCasting
+@name: TwitCasting
+@category: 直播
+@desc: 日本直播平台 TwitCasting（ツイキャス）：网页、App 接口与直播流
+@summary: 日本直播平台 TwitCasting
+@url: https://twitcasting.tv
+@explored: 2026-12-15
+@note: TwitCasting 没有明显的地区限制，**一般选延迟低的节点即可**（日本节点最稳）。
+@note: 目前没有专门的规则仓库收录 TwitCasting，只收主域名；每周审计会对照官方网页版继续找视频 CDN 域名。
+@source: 社区工具：[yt-dlp 的 TwitCasting 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/twitcasting.py)、[streamlink 的 TwitCasting 插件](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/twitcasting.py)
+@source: 官方网页版：[twitcasting.tv/](https://twitcasting.tv/)
+
+# 主站 / 网页版 / App 接口 / 直播流
+suffix,twitcasting.tv

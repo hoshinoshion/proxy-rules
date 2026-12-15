@@ -1,0 +1,58 @@
+# Twitch
+@name: Twitch
+@category: 直播
+@desc: 亚马逊旗下的直播平台 Twitch：网页、App 接口、聊天、直播与录像视频流、扩展
+@summary: 直播平台 Twitch
+@url: https://www.twitch.tv
+@explored: 2026-12-15
+@note: Twitch 在中国大陆无法访问，**需要代理**；直播本身没有地区限制，选延迟低的节点即可。
+@note: 直播流的播放列表和视频分片在 `ttvnw.net` 和 `live-video.net` 下。`live-video.net` 是亚马逊 Amazon IVS（由 Twitch 的直播技术衍生）的域名，Kick 等其他直播平台也在用，与它们指向不同节点时注意规则顺序。
+@note: 没有 IP 规则：Twitch 的 AS46489 目前不宣告任何 IP 段，服务托管在亚马逊 AWS 上。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/twitch)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Twitch)（不收其中的 AWS IP 段和第三方扩展主机）
+@source: [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Twitch.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`Twitch`）、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`twitch`）
+@source: 社区工具：[yt-dlp 的 Twitch 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/twitch.py)、[streamlink 的 Twitch 插件](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/twitch.py)
+@source: ASN：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS46489 无宣告前缀）
+@source: 官方网页版：[www.twitch.tv/](https://www.twitch.tv/)
+
+# 主站 / 网页版 / App 接口 / 扩展
+suffix,twitch.tv
+suffix,ext-twitch.tv
+suffix,twitchcon.com
+suffix,twitchsvc.net
+
+# 直播与录像视频流、图片 CDN
+suffix,ttvnw.net
+suffix,jtvnw.net
+suffix,twitchcdn.net
+suffix,live-video.net
+# Twitch 在 CloudFront 上的静态资源主机（v2fly 收录）
+domain,d1g1f25tn8m2e6.cloudfront.net
+domain,d1m7jfoe9zdc1j.cloudfront.net
+domain,d1mhjrowxxagfy.cloudfront.net
+domain,d1ndex63qxojbr.cloudfront.net
+domain,d1oca24q5dwo6d.cloudfront.net
+domain,d1w2poirtb3as9.cloudfront.net
+domain,d1xhnb4ptk05mw.cloudfront.net
+domain,d1ymi26ma8va5x.cloudfront.net
+domain,d2aba1wr3818hz.cloudfront.net
+domain,d2dylwb3shzel1.cloudfront.net
+domain,d2e2de1etea730.cloudfront.net
+domain,d2nvs31859zcd8.cloudfront.net
+domain,d2um2qdswy1tb0.cloudfront.net
+domain,d2vjef5jvl6bfs.cloudfront.net
+domain,d2xmjdvx03ij56.cloudfront.net
+domain,d36nr0u3xmc4mm.cloudfront.net
+domain,d3aqoihi2n8ty8.cloudfront.net
+domain,d3c27h4odz752x.cloudfront.net
+domain,d3stzm2eumvgb4.cloudfront.net
+domain,d3vd9lfkzbru3h.cloudfront.net
+domain,d6d4ismr40iw.cloudfront.net
+domain,d6tizftlrpuof.cloudfront.net
+domain,ddacn6pr5v0tl.cloudfront.net
+domain,dgeft87wbj63p.cloudfront.net
+domain,dqrpb9wgowsf5.cloudfront.net
+domain,ds0h3roq6wcgc.cloudfront.net
+domain,dykkng5hnh52u.cloudfront.net
+
+# 进程（Android 包名）
+process,tv.twitch.android.app

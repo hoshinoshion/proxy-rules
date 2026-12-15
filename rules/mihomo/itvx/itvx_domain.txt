@@ -1,0 +1,8 @@
+# NAME: ITVX
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 2
+# TOTAL: 3
+itvpnpmobile-a.akamaihd.net
++.itv.com
++.itvstatic.com

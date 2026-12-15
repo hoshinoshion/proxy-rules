@@ -1,0 +1,29 @@
+# Paramount+
+@name: Paramount+
+@category: 流媒体
+@desc: Paramount+（原 CBS All Access）网页、App 接口、视频 CDN 与播放授权
+@summary: Paramount+
+@url: https://www.paramountplus.com
+@explored: 2026-12-15
+@note: **请把本规则指向你订阅 Paramount+ 的地区的节点**：Paramount+ 按 IP 判断地区，美国、英国、加拿大、澳大利亚、拉美及部分欧洲国家可用，片库各不相同；中国大陆不提供服务。
+@note: `cbsi.com`、`cbsivideo.com` 是 CBS 的视频平台，也在[国际外文媒体](../news-intl/)规则里（CBS 新闻的视频同样用它）；两者指向不同节点时把本规则写在前面。
+@note: 不收 Comcast 的共用视频平台 `link.theplatform.com`。Pluto TV 同属派拉蒙，见 [Pluto TV](../pluto-tv/) 规则。
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/ParamountPlus)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`Paramount+`）
+@source: [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`paramountplus`）
+@source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Paramount+ 地区检测）、[yt-dlp 的 CBS 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/cbs.py)
+@source: 官方网页版：[www.paramountplus.com/](https://www.paramountplus.com/)
+
+# 主站 / 网页版 / App 接口 / 静态资源
+suffix,paramountplus.com
+suffix,pplusstatic.com
+
+# CBS 视频平台与播放
+suffix,cbsaavideo.com
+suffix,cbsivideo.com
+suffix,cbsi.com
+domain,cbsi.live.ott.irdeto.com
+domain,cbsplaylistserver.aws.syncbak.com
+domain,cbsservice.aws.syncbak.com
+
+# 进程（Android 包名）
+process,com.cbs.app
