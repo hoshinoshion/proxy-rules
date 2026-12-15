@@ -1,8 +1,8 @@
 # NAME: 国际中文媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 352
-# TOTAL: 355
+# DOMAIN-SUFFIX: 342
+# TOTAL: 345
 cn.nytimes.com
 cn.wsj.com
 himalaya-exchange.zendesk.com
@@ -163,7 +163,6 @@ himalaya-exchange.zendesk.com
 +.shenyun.org
 +.shenyuncreations.com
 +.shenyunperformingarts.org
-+.4gtv.tv
 +.ftv.com.tw
 +.ftvnews.com.tw
 +.rolfoundation.org
@@ -195,7 +194,6 @@ himalaya-exchange.zendesk.com
 +.ulifestyle.com.hk
 +.umagazine.com.hk
 +.cabletv.com.hk
-+.fantv.hk
 +.hkopentv.com
 +.hoy.tv
 +.i-cable.com
@@ -229,11 +227,7 @@ himalaya-exchange.zendesk.com
 +.mings-fashion.com
 +.myradio.hk
 +.myradio.com.hk
-+.now.com
-+.now.com.hk
-+.nowe.com
-+.nowe.hk
-+.now-tv.com
++.news.now.com
 +.etvonline.hk
 +.rthk.hk
 +.setn.com
@@ -257,15 +251,11 @@ himalaya-exchange.zendesk.com
 +.pcmarket.com.hk
 +.theinitium.com
 +.init.shop
-+.mytvsuper.com
 +.bigbigchannel.com.hk
 +.bigbigshop.com
-+.encoretvb.com
 +.neigbuy.com
 +.tvb.com
 +.tvb.com.au
-+.tvbanywhere.com
-+.tvbanywhere.com.sg
 +.tvbeventpower.com.hk
 +.tvbusa.com
 +.tvbweekly.com

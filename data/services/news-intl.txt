@@ -6,7 +6,7 @@
 @url: https://www.nytimes.com
 @explored: 2026-12-14
 @note: 中文媒体在 [国际中文媒体](../news-intl-zh/)。
-@note: 按 v2fly 整组收录媒体集团的域名，包括旗下的流媒体等业务（如 Tubi、Peacock）。
+@note: 按 v2fly 整组收录媒体集团的域名，但不含旗下的流媒体（Paramount+、Peacock、Tubi、Fox Nation、Globoplay、9Now、Foxtel 等）和 BBC iPlayer 的英国视频流主机，流媒体按地区另做规则。BBC iPlayer 的网页和新闻同在 `bbc.co.uk`，仍随本规则。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-media)（`category-media` 去掉中文媒体与 `@cn` 条目，含 `category-tech-media`）
 
 # v2fly：9to5
@@ -41,7 +41,6 @@ suffix,zdnet.redvideo.io
 suffix,9cdn.net
 suffix,9nation.com.au
 suffix,9news.com.au
-suffix,9now.com.au
 suffix,mi9.com.au
 suffix,mi9cdn.com
 suffix,nine.com.au
@@ -86,21 +85,9 @@ suffix,bbcmedia.co.uk
 suffix,bbcpersian.com
 suffix,bbcverticals.com
 suffix,bidi.net.uk
-domain,aod-pod-uk-live.akamaized.net
-domain,as-dash-uk-live.akamaized.net
-domain,as-hls-uk-live.akamaized.net
-domain,ve-dash-uk-live.akamaized.net
-domain,ve-uhd-push-uk-live.akamaized.net
-domain,vod-dash-uk-live.akamaized.net
 domain,vod-dash-ww-live.akamaized.net
-domain,vod-hls-uk-live.akamaized.net
-domain,vod-sub-uk-live.akamaized.net
-domain,vod-thumb-uk-live.akamaized.net
 domain,vod-thumb-ww-live.akamaized.net
-domain,vs-cmaf-push-uk-live.akamaized.net
 domain,vs-cmaf-pushb-ww-live.akamaized.net
-domain,vs-hls-push-uk-live.akamaized.net
-domain,vs-hls-pushb-uk-live.akamaized.net
 # v2fly：bloomberg
 suffix,bloomberg
 suffix,bbgevent.com
@@ -188,14 +175,7 @@ suffix,viacomcbs.com
 suffix,viacomcbspressexpress.com
 suffix,paramount.com
 suffix,amlg.io
-suffix,cbsaavideo.com
 suffix,mtvnservices.com
-suffix,paramountplus.com
-suffix,pplusstatic.com
-domain,cbsi.live.ott.irdeto.com
-domain,cbsplaylistserver.aws.syncbak.com
-domain,cbsservice.aws.syncbak.com
-domain,link.theplatform.com
 # v2fly：cnbc
 suffix,cnbc.com
 suffix,cnbccouncils.com
@@ -285,7 +265,6 @@ suffix,foxandfriends.com
 suffix,foxbet.com
 suffix,foxbusiness.com
 suffix,foxbusiness.tv
-suffix,foxbusinessgo.com
 suffix,foxcanvasroom.com
 suffix,foxcareers.com
 suffix,foxcharlotte.com
@@ -314,7 +293,6 @@ suffix,foxkansas.com
 suffix,foxla.com
 suffix,foxlexington.com
 suffix,foxmediacloud.com
-suffix,foxnation.com
 suffix,foxnebraska.com
 suffix,foxneo.com
 suffix,foxneodigital.com
@@ -329,9 +307,6 @@ suffix,foxnewsaffiliates.com
 suffix,foxnewsaroundtheworld.com
 suffix,foxnewsb2b.com
 suffix,foxnewschannel.com
-suffix,foxnewsgo.net
-suffix,foxnewsgo.org
-suffix,foxnewsgo.tv
 suffix,foxnewshealth.com
 suffix,foxnewslatino.com
 suffix,foxnewsmagazine.com
@@ -356,10 +331,6 @@ suffix,foxsmallbusinesscenter.net
 suffix,foxsmallbusinesscenter.org
 suffix,foxsoccer.net
 suffix,foxsoccer.tv
-suffix,foxsoccermatchpass.com
-suffix,foxsoccerplus.com
-suffix,foxsoccerplus.net
-suffix,foxsoccerplus.tv
 suffix,foxsoccershop.com
 suffix,foxsports-chicago.com
 suffix,foxsports-newyork.com
@@ -386,7 +357,6 @@ suffix,foxsports.sv
 suffix,foxsports.uy
 suffix,foxsports2.com
 suffix,foxsportsflorida.com
-suffix,foxsportsgo.com
 suffix,foxsportsla.com
 suffix,foxsportsnetmilwaukee.com
 suffix,foxsportsneworleans.com
@@ -396,8 +366,6 @@ suffix,foxsportsuniversity.com
 suffix,foxsportsworld.com
 suffix,foxstudiolot.com
 suffix,foxsuper6.com
-suffix,foxtel.com
-suffix,foxtel.com.au
 suffix,foxtelevisionstations.com
 suffix,foxtv.com
 suffix,foxtvdvd.com
@@ -458,24 +426,17 @@ suffix,realamericanstories.org
 suffix,realamericanstories.tv
 suffix,realmilwaukeenow.com
 suffix,rprimelab.com
-suffix,soccermatchpass.com
 suffix,speedfantasybid.com
 suffix,speedracegear.com
 suffix,teenchoice.com
 suffix,testonfox.com
 suffix,theclasshroom.com
-suffix,thefoxnation.com
 suffix,thegeorgiascene.com
 suffix,whatthefox.com
 suffix,whosthehost.com
 suffix,wofl.tv
 suffix,wogx.com
 domain,foxnewsplayer-a.akamaihd.net
-# v2fly：tubi
-suffix,tubi.io
-suffix,tubi.tv
-suffix,tubi.video
-suffix,tubitv.com
 # v2fly：ft
 suffix,agendaweek.com
 suffix,excedo.com
@@ -519,8 +480,6 @@ suffix,epocanegocios.com.br
 suffix,g1.com.br
 suffix,globo.com
 suffix,globo.com.br
-suffix,globoplay.com
-suffix,globoplay.com.br
 suffix,globoradio.com.br
 suffix,globoreporter.com.br
 suffix,globorural.com.br
@@ -646,12 +605,10 @@ suffix,universalstudioshollywood.com
 suffix,universalukproject.co.uk
 suffix,usj.co.jp
 suffix,bravotv.com
-suffix,hayu.com
 suffix,nbc.co
 suffix,nbc.com
 suffix,nbcolympics.com
 suffix,nbcsports.com
-suffix,peacocktv.com
 suffix,nbcnews.com
 suffix,s-nbcnews.com
 suffix,telemundo.com

@@ -1,14 +1,15 @@
 # NAME: Anthropic
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # ASN: AS399358
-# DOMAIN: 2
+# DOMAIN: 3
 # DOMAIN-SUFFIX: 18
 # IP-CIDR: 2
 # IP-CIDR6: 2
 # PROCESS-NAME: 5
-# TOTAL: 29
+# TOTAL: 30
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,claude.googleapis.com
+DOMAIN,o1158394.ingest.us.sentry.io
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,clau.de

@@ -41,6 +41,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - 语音 / 视频通话走 UDP，连的是 Discord 自有的 `66.22.192.0/18` 网段（RIPE 登记在 Discord Inc. 名下，由 i3D.net 等托管商代为宣告，所以没有 Discord 自己的 ASN 可用）。**语音要稳定，请用带 IP 的规则**，并确认代理节点支持 UDP。
 - Discord 的网页和 API 在 Cloudflare 上、部分语音节点在 Google Cloud 上，这些 IP 是多家网站共用的，没有收录，只能靠域名匹配。
 - 收录了 Discord 自己做的小游戏 / 机器人站点（`airhornbot.com`、`watchanimeattheoffice.com` 等）和附件上传用的 Google Cloud Storage 存储桶主机名。
+- 附件上传主机 `discord-attachments-uploads-prd.storage.googleapis.com`和 `discordapp.page.link` 也被 [Google](../google/) 规则覆盖，两者指向不同节点时，把本规则写在 Google 前面。
 
 ## 数据来源
 

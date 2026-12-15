@@ -15,16 +15,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 221 |
+| DOMAIN | 216 |
 | DOMAIN-SUFFIX | 70 |
-| **合计** | **291** |
+| **合计** | **286** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [public-tracker.yaml](./public-tracker.yaml) | classical | 291 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/public-tracker/public-tracker.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/public-tracker/public-tracker.yaml) |
-| [public-tracker_domain.txt](./public-tracker_domain.txt) | domain | 291 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/public-tracker/public-tracker_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/public-tracker/public-tracker_domain.txt) |
+| [public-tracker.yaml](./public-tracker.yaml) | classical | 286 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/public-tracker/public-tracker.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/public-tracker/public-tracker.yaml) |
+| [public-tracker_domain.txt](./public-tracker_domain.txt) | domain | 286 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/public-tracker/public-tracker_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/public-tracker/public-tracker_domain.txt) |
 
 ## 使用
 

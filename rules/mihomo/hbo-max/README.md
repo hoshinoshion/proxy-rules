@@ -15,17 +15,17 @@ HBO Max（2023～2025 年间叫 Max）网页、App 接口与视频 CDN，含 HBO
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 11 |
+| DOMAIN | 13 |
 | DOMAIN-SUFFIX | 16 |
 | PROCESS-NAME | 1 |
-| **合计** | **28** |
+| **合计** | **30** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [hbo-max.yaml](./hbo-max.yaml) | classical | 28 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hbo-max/hbo-max.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hbo-max/hbo-max.yaml) |
-| [hbo-max_domain.txt](./hbo-max_domain.txt) | domain | 27 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hbo-max/hbo-max_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hbo-max/hbo-max_domain.txt) |
+| [hbo-max.yaml](./hbo-max.yaml) | classical | 30 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hbo-max/hbo-max.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hbo-max/hbo-max.yaml) |
+| [hbo-max_domain.txt](./hbo-max_domain.txt) | domain | 29 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hbo-max/hbo-max_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hbo-max/hbo-max_domain.txt) |
 
 ## 使用
 

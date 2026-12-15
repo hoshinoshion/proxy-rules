@@ -1,8 +1,8 @@
 # NAME: 公共 Tracker
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 221
+# DOMAIN: 216
 # DOMAIN-SUFFIX: 70
-# TOTAL: 291
+# TOTAL: 286
 0d.kebhana.mx
 1337.abcvg.info
 60-fps.org
@@ -90,7 +90,6 @@ tracker.7471.top
 tracker.aburaya.live
 tracker.ali213.net
 tracker.alt.cx
-tracker.anibt.net
 tracker.anonwebz.xyz
 tracker.auctor.tv
 tracker.bittor.pw
@@ -115,7 +114,6 @@ tracker.filemail.com
 tracker.foreverpirates.co
 tracker.gcrreen.xyz
 tracker.gcvchp.com
-tracker.gigatorrents.ws
 tracker.gmi.gd
 tracker.halfchub.club
 tracker.hismz.cn
@@ -130,7 +128,6 @@ tracker.kitaujisub.site
 tracker.linkomanija.org
 tracker.lintk.me
 tracker.minglong.org
-tracker.monikadesign.uk
 tracker.moviesdb.top
 tracker.moxing.party
 tracker.nekomi.cn
@@ -146,7 +143,6 @@ tracker.picotorrent.one
 tracker.playground.ru
 tracker.pmman.tech
 tracker.privateseedbox.xyz
-tracker.pussytorrents.org
 tracker.qu.ax
 tracker.renfei.net
 tracker.sbsub.com
@@ -162,7 +158,6 @@ tracker.theoks.net
 tracker.thinelephant.org
 tracker.torrentbytes.net
 tracker.torrents.observer
-tracker.trancetraffic.com
 tracker.transfur.org
 tracker.tryhackx.org
 tracker.tvgc.win

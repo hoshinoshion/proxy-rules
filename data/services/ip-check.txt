@@ -6,6 +6,7 @@
 @url: https://ipinfo.io
 @explored: 2026-12-14
 @note: 浏览器指纹检测站（BrowserLeaks 等）也在本规则里。
+@note: `check.torproject.org` 也被 [翻墙与隐私工具](../anticensorship/) 的 `torproject.org` 覆盖，两者指向不同节点时，把本规则写在它前面。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-ip-geo-detect)（`category-ip-geo-detect` 中不带 `@cn` 的条目，含 `test-ipv6`）
 
 # v2fly：ipip

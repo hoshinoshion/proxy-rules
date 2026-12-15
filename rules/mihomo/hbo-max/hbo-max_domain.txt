@@ -1,8 +1,8 @@
 # NAME: HBO Max
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 11
+# DOMAIN: 13
 # DOMAIN-SUFFIX: 16
-# TOTAL: 27
+# TOTAL: 29
 hbo.map.fastly.net
 hbomax-images.warnermediacdn.com
 wmff.warnermediacdn.com
@@ -14,6 +14,8 @@ hboasia4-i.akamaihd.net
 hboasia5-i.akamaihd.net
 hboasialive.akamaized.net
 hbogoprod-vod.akamaized.net
+hbomaxdash.s.llnwi.net
+hbounify-prod.evergent.com
 +.hbomax.com
 +.max.com
 +.hbo.com

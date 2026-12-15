@@ -1,8 +1,8 @@
 # NAME: 国际中文媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 352
-# TOTAL: 355
+# DOMAIN-SUFFIX: 342
+# TOTAL: 345
 payload:
   - DOMAIN,cn.nytimes.com
   - DOMAIN,cn.wsj.com
@@ -164,7 +164,6 @@ payload:
   - DOMAIN-SUFFIX,shenyun.org
   - DOMAIN-SUFFIX,shenyuncreations.com
   - DOMAIN-SUFFIX,shenyunperformingarts.org
-  - DOMAIN-SUFFIX,4gtv.tv
   - DOMAIN-SUFFIX,ftv.com.tw
   - DOMAIN-SUFFIX,ftvnews.com.tw
   - DOMAIN-SUFFIX,rolfoundation.org
@@ -196,7 +195,6 @@ payload:
   - DOMAIN-SUFFIX,ulifestyle.com.hk
   - DOMAIN-SUFFIX,umagazine.com.hk
   - DOMAIN-SUFFIX,cabletv.com.hk
-  - DOMAIN-SUFFIX,fantv.hk
   - DOMAIN-SUFFIX,hkopentv.com
   - DOMAIN-SUFFIX,hoy.tv
   - DOMAIN-SUFFIX,i-cable.com
@@ -230,11 +228,7 @@ payload:
   - DOMAIN-SUFFIX,mings-fashion.com
   - DOMAIN-SUFFIX,myradio.hk
   - DOMAIN-SUFFIX,myradio.com.hk
-  - DOMAIN-SUFFIX,now.com
-  - DOMAIN-SUFFIX,now.com.hk
-  - DOMAIN-SUFFIX,nowe.com
-  - DOMAIN-SUFFIX,nowe.hk
-  - DOMAIN-SUFFIX,now-tv.com
+  - DOMAIN-SUFFIX,news.now.com
   - DOMAIN-SUFFIX,etvonline.hk
   - DOMAIN-SUFFIX,rthk.hk
   - DOMAIN-SUFFIX,setn.com
@@ -258,15 +252,11 @@ payload:
   - DOMAIN-SUFFIX,pcmarket.com.hk
   - DOMAIN-SUFFIX,theinitium.com
   - DOMAIN-SUFFIX,init.shop
-  - DOMAIN-SUFFIX,mytvsuper.com
   - DOMAIN-SUFFIX,bigbigchannel.com.hk
   - DOMAIN-SUFFIX,bigbigshop.com
-  - DOMAIN-SUFFIX,encoretvb.com
   - DOMAIN-SUFFIX,neigbuy.com
   - DOMAIN-SUFFIX,tvb.com
   - DOMAIN-SUFFIX,tvb.com.au
-  - DOMAIN-SUFFIX,tvbanywhere.com
-  - DOMAIN-SUFFIX,tvbanywhere.com.sg
   - DOMAIN-SUFFIX,tvbeventpower.com.hk
   - DOMAIN-SUFFIX,tvbusa.com
   - DOMAIN-SUFFIX,tvbweekly.com

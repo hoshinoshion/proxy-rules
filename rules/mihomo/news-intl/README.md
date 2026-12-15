@@ -15,16 +15,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 23 |
-| DOMAIN-SUFFIX | 1166 |
-| **合计** | **1189** |
+| DOMAIN | 7 |
+| DOMAIN-SUFFIX | 1140 |
+| **合计** | **1147** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [news-intl.yaml](./news-intl.yaml) | classical | 1189 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl/news-intl.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl/news-intl.yaml) |
-| [news-intl_domain.txt](./news-intl_domain.txt) | domain | 1189 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl/news-intl_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl/news-intl_domain.txt) |
+| [news-intl.yaml](./news-intl.yaml) | classical | 1147 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl/news-intl.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl/news-intl.yaml) |
+| [news-intl_domain.txt](./news-intl_domain.txt) | domain | 1147 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl/news-intl_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl/news-intl_domain.txt) |
 
 ## 使用
 
@@ -65,7 +65,7 @@ rules:
 ## 注意事项
 
 - 中文媒体在 [国际中文媒体](../news-intl-zh/)。
-- 按 v2fly 整组收录媒体集团的域名，包括旗下的流媒体等业务（如 Tubi、Peacock）。
+- 按 v2fly 整组收录媒体集团的域名，但不含旗下的流媒体（Paramount+、Peacock、Tubi、Fox Nation、Globoplay、9Now、Foxtel 等）和 BBC iPlayer 的英国视频流主机，流媒体按地区另做规则。BBC iPlayer 的网页和新闻同在 `bbc.co.uk`，仍随本规则。
 
 ## 数据来源
 

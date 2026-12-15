@@ -17,11 +17,11 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [Apple TV](./apple-tv/) | Apple TV App 与网页版的播放接口 | 9 | 2026-12-10 | [apple-tv.list](./apple-tv/apple-tv.list) |
-| [Disney+](./disney-plus/) | Disney+ 网页、App 与视频 CDN | 7 | 2026-12-10 | [disney-plus.list](./disney-plus/disney-plus.list) |
+| [Disney+](./disney-plus/) | Disney+ 网页、App 与视频 CDN | 12 | 2026-12-10 | [disney-plus.list](./disney-plus/disney-plus.list) |
 | [DMM](./dmm/) | DMM TV、DMM GAMES、FANZA 等 DMM 全站 | 6 | 2026-12-10 | [dmm.list](./dmm/dmm.list) |
-| [HBO Max](./hbo-max/) | HBO Max（原 Max）与 HBO 官网 | 28 | 2026-12-10 | [hbo-max.list](./hbo-max/hbo-max.list) |
+| [HBO Max](./hbo-max/) | HBO Max（原 Max）与 HBO 官网 | 30 | 2026-12-10 | [hbo-max.list](./hbo-max/hbo-max.list) |
 | [Hulu（日本）](./hulu-jp/) | 日本 Hulu | 6 | 2026-12-10 | [hulu-jp.list](./hulu-jp/hulu-jp.list) |
-| [Hulu（美国）](./hulu/) | 美国 Hulu，含 Hulu + Live TV | 11 | 2026-12-10 | [hulu.list](./hulu/hulu.list) |
+| [Hulu（美国）](./hulu/) | 美国 Hulu，含 Hulu + Live TV | 14 | 2026-12-10 | [hulu.list](./hulu/hulu.list) |
 | [Netflix](./netflix/) | Netflix 网页、客户端、API 与 Open Connect 视频 CDN | 55 | 2026-12-09 | [netflix.list](./netflix/netflix.list) |
 | [Prime Video](./prime-video/) | 亚马逊 Prime Video | 22 | 2026-12-10 | [prime-video.list](./prime-video/prime-video.list) |
 | [Viu](./viu/) | 亚洲流媒体 Viu（viu.com） | 7 | 2026-12-10 | [viu.list](./viu/viu.list) |
@@ -48,7 +48,7 @@
 | --- | --- | --- | --- | --- |
 | [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 211 | 2026-12-09 | [meta.list](./meta/meta.list) |
 | [Discord](./discord/) | Discord 网页、客户端与语音服务器 | 35 | 2026-12-09 | [discord.list](./discord/discord.list) |
-| [Facebook](./facebook/) | Facebook，含 Messenger | 29 | 2026-12-09 | [facebook.list](./facebook/facebook.list) |
+| [Facebook](./facebook/) | Facebook，含 Messenger | 30 | 2026-12-09 | [facebook.list](./facebook/facebook.list) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | 2026-12-09 | [instagram.list](./instagram/instagram.list) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 6 | 2026-12-09 | [messenger.list](./messenger/messenger.list) |
 | [Meta AI](./meta-ai/) | Meta AI 助手、Muse 智能体、Vibes、Llama | 13 | 2026-12-09 | [meta-ai.list](./meta-ai/meta-ai.list) |
@@ -56,7 +56,7 @@
 | [Reddit](./reddit/) | Reddit 网页与 App | 12 | 2026-12-14 | [reddit.list](./reddit/reddit.list) |
 | [Telegram](./telegram/) | Telegram 客户端、网页版与官方 IP 段 | 40 | 2026-12-09 | [telegram.list](./telegram/telegram.list) |
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | 2026-12-09 | [threads.list](./threads/threads.list) |
-| [TikTok](./tiktok/) | TikTok 国际版与字节海外基础设施 | 57 | 2026-12-09 | [tiktok.list](./tiktok/tiktok.list) |
+| [TikTok](./tiktok/) | TikTok 国际版与字节海外基础设施 | 61 | 2026-12-09 | [tiktok.list](./tiktok/tiktok.list) |
 | [WhatsApp](./whatsapp/) | WhatsApp 消息、通话、媒体文件与网页版 | 11 | 2026-12-09 | [whatsapp.list](./whatsapp/whatsapp.list) |
 | [X（Twitter）](./x/) | X（Twitter）网页、App、API 与 CDN | 43 | 2026-12-10 | [x.list](./x/x.list) |
 | [抖音](./douyin/) | 抖音中国大陆版与字节国内基础设施 | 84 | 2026-12-09 | [douyin.list](./douyin/douyin.list) |
@@ -65,12 +65,12 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Anthropic](./anthropic/) | Claude、Claude Code、Claude API | 29 | 2026-12-10 | [anthropic.list](./anthropic/anthropic.list) |
+| [Anthropic](./anthropic/) | Claude、Claude Code、Claude API | 30 | 2026-12-10 | [anthropic.list](./anthropic/anthropic.list) |
 | [Apple Intelligence](./apple-intelligence/) | Apple Intelligence 私有云计算中继 | 6 | 2026-12-10 | [apple-intelligence.list](./apple-intelligence/apple-intelligence.list) |
 | [GitHub Copilot](./github-copilot/) | Copilot 代码补全、Chat、CLI 与编码智能体 | 10 | 2026-12-10 | [github-copilot.list](./github-copilot/github-copilot.list) |
 | [Google AI](./google-ai/) | Gemini、AI Studio、Vertex AI、NotebookLM 等 Google 全部 AI 服务 | 97 | 2026-12-10 | [google-ai.list](./google-ai/google-ai.list) |
 | [Microsoft Copilot](./microsoft-copilot/) | Copilot 个人版、Microsoft 365 Copilot、Designer | 13 | 2026-12-11 | [microsoft-copilot.list](./microsoft-copilot/microsoft-copilot.list) |
-| [OpenAI](./openai/) | ChatGPT、Codex、Sora、OpenAI API | 33 | 2026-12-10 | [openai.list](./openai/openai.list) |
+| [OpenAI](./openai/) | ChatGPT、Codex、Sora、OpenAI API | 38 | 2026-12-10 | [openai.list](./openai/openai.list) |
 | [OpenRouter](./openrouter/) | OpenRouter 网页版与模型 API | 1 | 2026-12-10 | [openrouter.list](./openrouter/openrouter.list) |
 | [Perplexity](./perplexity/) | Perplexity 网页版、App、Comet、Sonar API | 8 | 2026-12-10 | [perplexity.list](./perplexity/perplexity.list) |
 | [xAI](./xai/) | Grok、xAI API 与 Grok Build（原 Cursor） | 21 | 2026-12-10 | [xai.list](./xai/xai.list) |
@@ -94,7 +94,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [115 网盘](./115/) | 115 网盘网页版、客户端与云下载 | 15 | 2026-12-11 | [115.list](./115/115.list) |
-| [PikPak](./pikpak/) | PikPak 网盘网页版、App 与下载 | 9 | 2026-12-11 | [pikpak.list](./pikpak/pikpak.list) |
+| [PikPak](./pikpak/) | PikPak 网盘网页版、App 与下载 | 10 | 2026-12-11 | [pikpak.list](./pikpak/pikpak.list) |
 | [群晖 DDNS](./synology-ddns/) | 群晖官方 DDNS 域名（访问自己的 NAS） | 13 | 2026-12-11 | [synology-ddns.list](./synology-ddns/synology-ddns.list) |
 | [群晖 Synology](./synology/) | 群晖国际站、账户、套件更新、QuickConnect | 5 | 2026-12-11 | [synology.list](./synology/synology.list) |
 | [群晖 中国](./synology-cn/) | 群晖中国站、账户与 QuickConnect 中国区 | 2 | 2026-12-11 | [synology-cn.list](./synology-cn/synology-cn.list) |
@@ -104,7 +104,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 157 | 2026-12-14 | [pt-zh.list](./pt-zh/pt-zh.list) |
-| [公共 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 291 | 2026-12-14 | [public-tracker.list](./public-tracker/public-tracker.list) |
+| [公共 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 286 | 2026-12-14 | [public-tracker.list](./public-tracker/public-tracker.list) |
 | [教育网 PT 站](./pt-edu/) | 北邮人、TJUPT 等教育网 PT | 10 | 2026-12-14 | [pt-edu.list](./pt-edu/pt-edu.list) |
 | [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 372 | 2026-12-14 | [pt-intl.list](./pt-intl/pt-intl.list) |
 | [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 129 | 2026-12-14 | [torrent-sites.list](./torrent-sites/torrent-sites.list) |
@@ -113,14 +113,15 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [国际中文媒体](./news-intl-zh/) | 港澳台与海外中文媒体 | 355 | 2026-12-14 | [news-intl-zh.list](./news-intl-zh/news-intl-zh.list) |
-| [国际外文媒体](./news-intl/) | NYT、BBC、路透、彭博等外文媒体 | 1189 | 2026-12-14 | [news-intl.list](./news-intl/news-intl.list) |
+| [国际中文媒体](./news-intl-zh/) | 港澳台与海外中文媒体 | 345 | 2026-12-14 | [news-intl-zh.list](./news-intl-zh/news-intl-zh.list) |
+| [国际外文媒体](./news-intl/) | NYT、BBC、路透、彭博等外文媒体 | 1147 | 2026-12-14 | [news-intl.list](./news-intl/news-intl.list) |
 
 ## 金融
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 212 | 2026-12-14 | [crypto.list](./crypto/crypto.list) |
+| [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.list](./paypal/paypal.list) |
+| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 211 | 2026-12-14 | [crypto.list](./crypto/crypto.list) |
 
 ## 网络工具
 
@@ -137,7 +138,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [Apple](./apple/)（合集） | Apple 全家合集，建议直连 | 66 | 2026-12-10 | [apple.list](./apple/apple.list) |
-| [Google](./google/)（合集） | Google 全家合集，含 YouTube、Google AI | 1310 | 2026-12-10 | [google.list](./google/google.list) |
+| [Google](./google/)（合集） | Google 全家合集，含 YouTube、Google AI | 1311 | 2026-12-10 | [google.list](./google/google.list) |
 | [Microsoft](./microsoft/)（合集） | 微软全家合集，建议直连 | 295 | 2026-12-11 | [microsoft.list](./microsoft/microsoft.list) |
 | [App Store](./app-store/) | App Store 商店页面与购买（不含下载） | 9 | 2026-12-10 | [app-store.list](./app-store/app-store.list) |
 | [Apple News](./apple-news/) | Apple News 内容与地区定位接口 | 8 | 2026-12-10 | [apple-news.list](./apple-news/apple-news.list) |
@@ -147,7 +148,6 @@
 | [iCloud](./icloud/) | iCloud 同步、照片、云盘、邮件、查找 | 16 | 2026-12-10 | [icloud.list](./icloud/icloud.list) |
 | [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 75 | 2026-12-11 | [microsoft-365.list](./microsoft-365/microsoft-365.list) |
 | [OneDrive](./onedrive/) | OneDrive 个人版同步与分享 | 14 | 2026-12-11 | [onedrive.list](./onedrive/onedrive.list) |
-| [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.list](./paypal/paypal.list) |
 | [TestFlight](./testflight/) | TestFlight 测试版分发 | 2 | 2026-12-10 | [testflight.list](./testflight/testflight.list) |
 | [vivo](./vivo/) | vivo / iQOO 官网、账号与系统服务（含海外） | 11 | 2026-12-11 | [vivo.list](./vivo/vivo.list) |
 | [Wikipedia](./wikipedia/) | 维基百科与维基媒体全部项目 | 37 | 2026-12-14 | [wikipedia.list](./wikipedia/wikipedia.list) |

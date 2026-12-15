@@ -15,18 +15,18 @@ TikTok 国际版：网页、App 接口、视频 / 图片 CDN、直播、TikTok S
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 4 |
+| DOMAIN | 8 |
 | DOMAIN-SUFFIX | 50 |
 | DOMAIN-KEYWORD | 1 |
 | PROCESS-NAME | 2 |
-| **合计** | **57** |
+| **合计** | **61** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [tiktok.yaml](./tiktok.yaml) | classical | 57 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/tiktok/tiktok.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/tiktok/tiktok.yaml) |
-| [tiktok_domain.txt](./tiktok_domain.txt) | domain | 54 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/tiktok/tiktok_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/tiktok/tiktok_domain.txt) |
+| [tiktok.yaml](./tiktok.yaml) | classical | 61 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/tiktok/tiktok.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/tiktok/tiktok.yaml) |
+| [tiktok_domain.txt](./tiktok_domain.txt) | domain | 58 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/tiktok/tiktok_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/tiktok/tiktok_domain.txt) |
 
 ## 使用
 

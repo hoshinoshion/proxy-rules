@@ -436,6 +436,7 @@ suffix,cc-dt.com
 suffix,dartsearch.net
 suffix,doubleclick.com
 suffix,doubleclick.net
+suffix,doubleclick.ne.jp
 suffix,google-analytics.com
 suffix,google-syndication.com
 suffix,googleadapis.com

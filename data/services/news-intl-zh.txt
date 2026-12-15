@@ -5,6 +5,7 @@
 @summary: 港澳台与海外中文媒体
 @url: https://www.zaobao.com.sg
 @explored: 2026-12-14
+@note: 不含流媒体（Now TV、myTV SUPER、TVB Anywhere、四季线上 4gTV、有线 Fantv 等），流媒体按地区另做规则；Now 只收 Now 新闻（`news.now.com`）。
 @note: 按语言划分：中文网站在本规则，其他语言在 [国际外文媒体](../news-intl/)。BBC、德国之声、法广的中文版与外文版同域名，收在国际外文媒体；纽约时报中文网、华尔街日报中文网、美国之音中文有单独域名，收在本规则。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-media)（`category-media` 中的中文媒体：`6park`、`appledaily`、`boxun`、`falungong`、`ftv`、`guo`、`hketgroup`、`icable`、`ltn`、`matters`、`mediachinesegroup`、`myradio`、`now`、`rthk`、`setn`、`singtaonewscorp`、`theinitium`、`tvb`、`udn`、`wantmedia`、`watchout`、`zaobao` 及直接列出的港台媒体，不含 `@cn` 条目）
 @source: [gfwlist](https://github.com/gfwlist/gfwlist)（明镜、多维、万维读者网、争鸣、博谈网等 v2fly 未收录的网站，人工核对）
@@ -181,7 +182,6 @@ suffix,shenyun.org
 suffix,shenyuncreations.com
 suffix,shenyunperformingarts.org
 # v2fly：ftv
-suffix,4gtv.tv
 suffix,ftv.com.tw
 suffix,ftvnews.com.tw
 # v2fly：ruleoflaw
@@ -218,7 +218,6 @@ suffix,ulifestyle.com.hk
 suffix,umagazine.com.hk
 # v2fly：cabletv
 suffix,cabletv.com.hk
-suffix,fantv.hk
 suffix,hkopentv.com
 suffix,hoy.tv
 suffix,i-cable.com
@@ -257,12 +256,8 @@ suffix,mings-fashion.com
 # v2fly：myradio
 suffix,myradio.hk
 suffix,myradio.com.hk
-# v2fly：now
-suffix,now.com
-suffix,now.com.hk
-suffix,nowe.com
-suffix,nowe.hk
-suffix,now-tv.com
+# v2fly：now（只收 Now 新闻）
+suffix,news.now.com
 # v2fly：rthk
 suffix,etvonline.hk
 suffix,rthk.hk
@@ -290,17 +285,12 @@ suffix,pcmarket.com.hk
 # v2fly：theinitium
 suffix,theinitium.com
 suffix,init.shop
-# v2fly：mytvsuper
-suffix,mytvsuper.com
 # v2fly：tvb
 suffix,bigbigchannel.com.hk
 suffix,bigbigshop.com
-suffix,encoretvb.com
 suffix,neigbuy.com
 suffix,tvb.com
 suffix,tvb.com.au
-suffix,tvbanywhere.com
-suffix,tvbanywhere.com.sg
 suffix,tvbeventpower.com.hk
 suffix,tvbusa.com
 suffix,tvbweekly.com

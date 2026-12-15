@@ -15,16 +15,16 @@ HBO Max（2023～2025 年间叫 Max）网页、App 接口与视频 CDN，含 HBO
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 11 |
+| DOMAIN | 13 |
 | DOMAIN-SUFFIX | 16 |
 | PROCESS-NAME | 1 |
-| **合计** | **28** |
+| **合计** | **30** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [hbo-max.list](./hbo-max.list) | RULE-SET | 28 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/hbo-max/hbo-max.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/hbo-max/hbo-max.list) |
+| [hbo-max.list](./hbo-max.list) | RULE-SET | 30 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/hbo-max/hbo-max.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/hbo-max/hbo-max.list) |
 
 ## 使用
 

@@ -55,5 +55,10 @@ domain,hboasia5-i.akamaihd.net
 domain,hboasialive.akamaized.net
 domain,hbogoprod-vod.akamaized.net
 
+
+# HBO Max 专属的视频 CDN（Limelight）与订阅计费（Evergent）主机
+domain,hbomaxdash.s.llnwi.net
+domain,hbounify-prod.evergent.com
+
 # 进程（Android 包名）
 process,com.wbd.stream

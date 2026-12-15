@@ -15,15 +15,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 221 |
+| DOMAIN | 216 |
 | DOMAIN-SUFFIX | 70 |
-| **合计** | **291** |
+| **合计** | **286** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [public-tracker.list](./public-tracker.list) | RULE-SET | 291 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/public-tracker/public-tracker.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/public-tracker/public-tracker.list) |
+| [public-tracker.list](./public-tracker.list) | RULE-SET | 286 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/public-tracker/public-tracker.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/public-tracker/public-tracker.list) |
 
 ## 使用
 

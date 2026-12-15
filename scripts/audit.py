@@ -34,7 +34,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
-from sources import (PSL, SOURCES, FetchError, RuleSet, pt_retired, doh, doh_cn, edit_distance, fetch,  # noqa: E402
+from sources import (PSL, SOURCES, FetchError, RuleSet, pt_retired, v2fly_tagged, doh, doh_cn, edit_distance, fetch,  # noqa: E402
                      load_extra, redirect_target, resolve1, tls_sans)
 
 ROOT = build.ROOT
@@ -122,6 +122,7 @@ class Finding:
     web_unverified: list[str] = field(default_factory=list)                   # 只有这类来源、又确认不了归属的域名
     retired: list[tuple[str, str]] = field(default_factory=list)              # BT/PT：上游标记已关站或旧域名 (条目, 原因)
     unreachable: list[tuple[str, str]] = field(default_factory=list)          # BT/PT：监控长期无法访问，只进运行摘要
+    tagged: RuleSet = field(default_factory=RuleSet)                          # v2fly 里带 @ads / @telemetry 的条目（默认不参与对比）
 
 
 def load_ignore() -> dict[str, set[str]]:
@@ -278,6 +279,12 @@ def fetch_families(cfg: dict, f: Finding) -> dict[str, RuleSet]:
         fam.nets += rs.nets
         if official:
             f.official_nets += [(n, title) for n in rs.nets]
+    v2 = cfg.get("sources", {}).get("v2fly")
+    if v2 and cfg.get("mode") != "verify":
+        try:
+            f.tagged = v2fly_tagged(v2)
+        except (FetchError, Exception) as e:
+            f.errors.append(f"v2fly @ads / @telemetry 条目获取失败：{e}")
     return fams
 
 
@@ -324,6 +331,19 @@ def compare(sid: str, cfg: dict, own: build.Service, ours: RuleSet, others: list
                 added.add(h)
         else:
             f.weak.append((kind, h, support))
+
+    # v2fly 标 @ads / @telemetry 的条目不参与投票，但服务自己挂在第三方平台上的统计、错误上报主机也在里面（本项目收录这类
+    # 服务专属主机，只排除多家共用的平台本身），所以不静默跳过：没被任何规则和忽略清单覆盖的列进「待你决定」
+    for h in sorted(f.tagged.hosts(), key=lambda h: (h.count("."), h)):
+        if h in hosts or ours.matches(h) or any(o.matches(h) for o in others) or h in claimed:
+            continue
+        parent = next((i for i in ignore if h.endswith("." + i)), None)
+        if h in ignore or (parent and h[: -len(parent) - 1] in reviewed.get(parent, set())):
+            continue  # 已排除，或上级是共用平台、这个子域名已人工复查过
+        kind = "suffix" if f.tagged.match_suffix(h) else "domain"
+        f.pending.append((kind, h, ["v2fly"], "v2fly 标为 @ads / @telemetry：是本服务专属的统计 / 错误上报 / 自家广告主机就收录，"
+                                             "第三方广告平台就加进忽略清单"))
+        claimed.add(h)
 
     kws = sorted(set().union(*(r.keyword for r in fams.values())) - ours.keyword)
     f.keywords = [(k, sorted(n for n, r in fams.items() if k in r.keyword)) for k in kws if k not in ignore]
@@ -989,13 +1009,11 @@ def main() -> int:
     asn_issues = check_asn(cfgs, resolved)
     missing = sorted(s for s in own if s not in cfgs)
     asn_issues += [f"规则 {s} 没有写进 data/audit/upstreams.json，本次没有审计它" for s in missing]
-    applied = False
     if args.apply:
         date = dt.date.today().isoformat()
         for sid, f in findings.items():
             if f.add or f.verified or dead.get(sid):
                 apply(sid, f.add, f.verified, dead.get(sid, []), date)
-                applied = True
 
     names = {s: own[s].name for s in own}
     text, actionable = report(findings, names, dead, dns, dns_errors, asn_issues, args.apply, full=False, rechecked=rechecked)

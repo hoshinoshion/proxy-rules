@@ -1,8 +1,8 @@
 # NAME: 公共 Tracker
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 221
+# DOMAIN: 216
 # DOMAIN-SUFFIX: 70
-# TOTAL: 291
+# TOTAL: 286
 payload:
   - DOMAIN,0d.kebhana.mx
   - DOMAIN,1337.abcvg.info
@@ -91,7 +91,6 @@ payload:
   - DOMAIN,tracker.aburaya.live
   - DOMAIN,tracker.ali213.net
   - DOMAIN,tracker.alt.cx
-  - DOMAIN,tracker.anibt.net
   - DOMAIN,tracker.anonwebz.xyz
   - DOMAIN,tracker.auctor.tv
   - DOMAIN,tracker.bittor.pw
@@ -116,7 +115,6 @@ payload:
   - DOMAIN,tracker.foreverpirates.co
   - DOMAIN,tracker.gcrreen.xyz
   - DOMAIN,tracker.gcvchp.com
-  - DOMAIN,tracker.gigatorrents.ws
   - DOMAIN,tracker.gmi.gd
   - DOMAIN,tracker.halfchub.club
   - DOMAIN,tracker.hismz.cn
@@ -131,7 +129,6 @@ payload:
   - DOMAIN,tracker.linkomanija.org
   - DOMAIN,tracker.lintk.me
   - DOMAIN,tracker.minglong.org
-  - DOMAIN,tracker.monikadesign.uk
   - DOMAIN,tracker.moviesdb.top
   - DOMAIN,tracker.moxing.party
   - DOMAIN,tracker.nekomi.cn
@@ -147,7 +144,6 @@ payload:
   - DOMAIN,tracker.playground.ru
   - DOMAIN,tracker.pmman.tech
   - DOMAIN,tracker.privateseedbox.xyz
-  - DOMAIN,tracker.pussytorrents.org
   - DOMAIN,tracker.qu.ax
   - DOMAIN,tracker.renfei.net
   - DOMAIN,tracker.sbsub.com
@@ -163,7 +159,6 @@ payload:
   - DOMAIN,tracker.thinelephant.org
   - DOMAIN,tracker.torrentbytes.net
   - DOMAIN,tracker.torrents.observer
-  - DOMAIN,tracker.trancetraffic.com
   - DOMAIN,tracker.transfur.org
   - DOMAIN,tracker.tryhackx.org
   - DOMAIN,tracker.tvgc.win

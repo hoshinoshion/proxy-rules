@@ -1,28 +1,12 @@
 # NAME: 国际外文媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 23
-# DOMAIN-SUFFIX: 1166
-# TOTAL: 1189
+# DOMAIN: 7
+# DOMAIN-SUFFIX: 1140
+# TOTAL: 1147
 asahishimbun.sc.omtrdc.net
-aod-pod-uk-live.akamaized.net
-as-dash-uk-live.akamaized.net
-as-hls-uk-live.akamaized.net
-ve-dash-uk-live.akamaized.net
-ve-uhd-push-uk-live.akamaized.net
-vod-dash-uk-live.akamaized.net
 vod-dash-ww-live.akamaized.net
-vod-hls-uk-live.akamaized.net
-vod-sub-uk-live.akamaized.net
-vod-thumb-uk-live.akamaized.net
 vod-thumb-ww-live.akamaized.net
-vs-cmaf-push-uk-live.akamaized.net
 vs-cmaf-pushb-ww-live.akamaized.net
-vs-hls-push-uk-live.akamaized.net
-vs-hls-pushb-uk-live.akamaized.net
-cbsi.live.ott.irdeto.com
-cbsplaylistserver.aws.syncbak.com
-cbsservice.aws.syncbak.com
-link.theplatform.com
 deutschewelle.h-cdn.com
 foxnewsplayer-a.akamaihd.net
 zeenews-fonts.s3.amazonaws.com
@@ -53,7 +37,6 @@ zeenews-fonts.s3.amazonaws.com
 +.9cdn.net
 +.9nation.com.au
 +.9news.com.au
-+.9now.com.au
 +.mi9.com.au
 +.mi9cdn.com
 +.nine.com.au
@@ -176,10 +159,7 @@ zeenews-fonts.s3.amazonaws.com
 +.viacomcbspressexpress.com
 +.paramount.com
 +.amlg.io
-+.cbsaavideo.com
 +.mtvnservices.com
-+.paramountplus.com
-+.pplusstatic.com
 +.cnbc.com
 +.cnbccouncils.com
 +.cnbcfm.com
@@ -261,7 +241,6 @@ zeenews-fonts.s3.amazonaws.com
 +.foxbet.com
 +.foxbusiness.com
 +.foxbusiness.tv
-+.foxbusinessgo.com
 +.foxcanvasroom.com
 +.foxcareers.com
 +.foxcharlotte.com
@@ -290,7 +269,6 @@ zeenews-fonts.s3.amazonaws.com
 +.foxla.com
 +.foxlexington.com
 +.foxmediacloud.com
-+.foxnation.com
 +.foxnebraska.com
 +.foxneo.com
 +.foxneodigital.com
@@ -305,9 +283,6 @@ zeenews-fonts.s3.amazonaws.com
 +.foxnewsaroundtheworld.com
 +.foxnewsb2b.com
 +.foxnewschannel.com
-+.foxnewsgo.net
-+.foxnewsgo.org
-+.foxnewsgo.tv
 +.foxnewshealth.com
 +.foxnewslatino.com
 +.foxnewsmagazine.com
@@ -332,10 +307,6 @@ zeenews-fonts.s3.amazonaws.com
 +.foxsmallbusinesscenter.org
 +.foxsoccer.net
 +.foxsoccer.tv
-+.foxsoccermatchpass.com
-+.foxsoccerplus.com
-+.foxsoccerplus.net
-+.foxsoccerplus.tv
 +.foxsoccershop.com
 +.foxsports-chicago.com
 +.foxsports-newyork.com
@@ -362,7 +333,6 @@ zeenews-fonts.s3.amazonaws.com
 +.foxsports.uy
 +.foxsports2.com
 +.foxsportsflorida.com
-+.foxsportsgo.com
 +.foxsportsla.com
 +.foxsportsnetmilwaukee.com
 +.foxsportsneworleans.com
@@ -372,8 +342,6 @@ zeenews-fonts.s3.amazonaws.com
 +.foxsportsworld.com
 +.foxstudiolot.com
 +.foxsuper6.com
-+.foxtel.com
-+.foxtel.com.au
 +.foxtelevisionstations.com
 +.foxtv.com
 +.foxtvdvd.com
@@ -434,22 +402,16 @@ zeenews-fonts.s3.amazonaws.com
 +.realamericanstories.tv
 +.realmilwaukeenow.com
 +.rprimelab.com
-+.soccermatchpass.com
 +.speedfantasybid.com
 +.speedracegear.com
 +.teenchoice.com
 +.testonfox.com
 +.theclasshroom.com
-+.thefoxnation.com
 +.thegeorgiascene.com
 +.whatthefox.com
 +.whosthehost.com
 +.wofl.tv
 +.wogx.com
-+.tubi.io
-+.tubi.tv
-+.tubi.video
-+.tubitv.com
 +.agendaweek.com
 +.excedo.com
 +.exec-appointments.com
@@ -489,8 +451,6 @@ zeenews-fonts.s3.amazonaws.com
 +.g1.com.br
 +.globo.com
 +.globo.com.br
-+.globoplay.com
-+.globoplay.com.br
 +.globoradio.com.br
 +.globoreporter.com.br
 +.globorural.com.br
@@ -606,12 +566,10 @@ zeenews-fonts.s3.amazonaws.com
 +.universalukproject.co.uk
 +.usj.co.jp
 +.bravotv.com
-+.hayu.com
 +.nbc.co
 +.nbc.com
 +.nbcolympics.com
 +.nbcsports.com
-+.peacocktv.com
 +.nbcnews.com
 +.s-nbcnews.com
 +.telemundo.com

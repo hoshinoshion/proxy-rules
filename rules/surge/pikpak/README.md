@@ -15,15 +15,16 @@ PikPak 网盘：网页版、App 与客户端接口、分享链接、离线下载
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 1 |
 | DOMAIN-SUFFIX | 8 |
 | PROCESS-NAME | 1 |
-| **合计** | **9** |
+| **合计** | **10** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pikpak.list](./pikpak.list) | RULE-SET | 9 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pikpak/pikpak.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pikpak/pikpak.list) |
+| [pikpak.list](./pikpak.list) | RULE-SET | 10 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pikpak/pikpak.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pikpak/pikpak.list) |
 
 ## 使用
 
@@ -38,7 +39,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - PikPak 在中国大陆无法直连，**需要走代理**。文件下载走 `mypikpak.com` / `mypikpak.net` 下的下载主机，流量较大，可以单独指向不限流量的节点。
 - 不收其他规则里的迅雷 `sandai.net` 主机（`hub5*.sandai.net` 等）：那是迅雷自己的 P2P 索引服务，迅雷国内用户也在用，放进 PikPak 规则会把迅雷流量也带进代理。
-- 不收 Sentry 错误上报主机（第三方服务）。
+- PikPak 自己的 Sentry 错误上报主机收在本规则里。
 
 ## 数据来源
 
