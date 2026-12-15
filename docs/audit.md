@@ -77,6 +77,11 @@
 | DNS 存活 | 海外（Cloudflare、Google）复查后都返回 NXDOMAIN，**且国内（阿里、DNSPod）也确认不存在**时删除（见下方「国内交叉确认」）：`domain` 条目，以及本身就是可注册域名（如 `example.com`）的 `suffix` 条目 | 子域名形式的 `suffix` 条目（如 `ad.xiaomi.com`）解析不到：不少 CDN 的权威 DNS 对「只有下级记录」的名字也回 NXDOMAIN，所以只报告；域名服务器指向停放服务（可能已过期转手）；NXDOMAIN 数量异常、或国内解析器无响应时一律不删 |
 | 广告规则核对 | 从不自动增加 | 已经不在任何上游广告列表里的条目 |
 | ASN 归属 | — | ASN 登记的组织名对不上 |
+| v2fly 的 `@ads` / `@telemetry` 条目 | 从不自动增加 | 没被任何规则和忽略清单覆盖的，列为「待你决定」：服务自己的统计、错误上报、自家广告主机就收录，第三方广告平台就加进忽略清单 |
+
+### 第三方平台上的服务专属主机
+
+多家公司共用的平台（Sentry、Adobe Analytics、Conviva、AppsFlyer、Zendesk、Limelight 等 CDN、Evergent 等计费服务）只排除平台本身（写进忽略清单）。挂在这些平台上、只属于某个服务的主机，无论是统计、归因、错误上报、隐私同意页，还是 CDN、计费、客服，都收进该服务的规则（如 OpenAI 的 `o33249.ingest.sentry.io`、HBO Max 的 `hbomaxdash.s.llnwi.net`）：服务走代理而这些主机直连时，可能触发风控、上报失败反复重试或播放卡住。
 
 ### 单一来源的域名怎么处理
 

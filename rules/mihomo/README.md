@@ -23,11 +23,11 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [Apple TV](./apple-tv/) | Apple TV App 与网页版的播放接口 | 9 | 2026-12-10 | [apple-tv.yaml](./apple-tv/apple-tv.yaml) · [apple-tv_domain.txt](./apple-tv/apple-tv_domain.txt) |
-| [Disney+](./disney-plus/) | Disney+ 网页、App 与视频 CDN | 7 | 2026-12-10 | [disney-plus.yaml](./disney-plus/disney-plus.yaml) · [disney-plus_domain.txt](./disney-plus/disney-plus_domain.txt) |
+| [Disney+](./disney-plus/) | Disney+ 网页、App 与视频 CDN | 12 | 2026-12-10 | [disney-plus.yaml](./disney-plus/disney-plus.yaml) · [disney-plus_domain.txt](./disney-plus/disney-plus_domain.txt) |
 | [DMM](./dmm/) | DMM TV、DMM GAMES、FANZA 等 DMM 全站 | 6 | 2026-12-10 | [dmm.yaml](./dmm/dmm.yaml) · [dmm_domain.txt](./dmm/dmm_domain.txt) |
-| [HBO Max](./hbo-max/) | HBO Max（原 Max）与 HBO 官网 | 28 | 2026-12-10 | [hbo-max.yaml](./hbo-max/hbo-max.yaml) · [hbo-max_domain.txt](./hbo-max/hbo-max_domain.txt) |
+| [HBO Max](./hbo-max/) | HBO Max（原 Max）与 HBO 官网 | 30 | 2026-12-10 | [hbo-max.yaml](./hbo-max/hbo-max.yaml) · [hbo-max_domain.txt](./hbo-max/hbo-max_domain.txt) |
 | [Hulu（日本）](./hulu-jp/) | 日本 Hulu | 6 | 2026-12-10 | [hulu-jp.yaml](./hulu-jp/hulu-jp.yaml) · [hulu-jp_domain.txt](./hulu-jp/hulu-jp_domain.txt) |
-| [Hulu（美国）](./hulu/) | 美国 Hulu，含 Hulu + Live TV | 11 | 2026-12-10 | [hulu.yaml](./hulu/hulu.yaml) · [hulu_domain.txt](./hulu/hulu_domain.txt) |
+| [Hulu（美国）](./hulu/) | 美国 Hulu，含 Hulu + Live TV | 14 | 2026-12-10 | [hulu.yaml](./hulu/hulu.yaml) · [hulu_domain.txt](./hulu/hulu_domain.txt) |
 | [Netflix](./netflix/) | Netflix 网页、客户端、API 与 Open Connect 视频 CDN | 55 | 2026-12-09 | [netflix.yaml](./netflix/netflix.yaml) · [netflix_domain.txt](./netflix/netflix_domain.txt) · [netflix_ipcidr.txt](./netflix/netflix_ipcidr.txt) |
 | [Prime Video](./prime-video/) | 亚马逊 Prime Video | 22 | 2026-12-10 | [prime-video.yaml](./prime-video/prime-video.yaml) · [prime-video_domain.txt](./prime-video/prime-video_domain.txt) |
 | [Viu](./viu/) | 亚洲流媒体 Viu（viu.com） | 7 | 2026-12-10 | [viu.yaml](./viu/viu.yaml) · [viu_domain.txt](./viu/viu_domain.txt) |
@@ -52,9 +52,9 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 210 | 2026-12-09 | [meta.yaml](./meta/meta.yaml) · [meta_domain.txt](./meta/meta_domain.txt) · [meta_ipcidr.txt](./meta/meta_ipcidr.txt) |
+| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 211 | 2026-12-09 | [meta.yaml](./meta/meta.yaml) · [meta_domain.txt](./meta/meta_domain.txt) · [meta_ipcidr.txt](./meta/meta_ipcidr.txt) |
 | [Discord](./discord/) | Discord 网页、客户端与语音服务器 | 35 | 2026-12-09 | [discord.yaml](./discord/discord.yaml) · [discord_domain.txt](./discord/discord_domain.txt) · [discord_ipcidr.txt](./discord/discord_ipcidr.txt) |
-| [Facebook](./facebook/) | Facebook，含 Messenger | 29 | 2026-12-09 | [facebook.yaml](./facebook/facebook.yaml) · [facebook_domain.txt](./facebook/facebook_domain.txt) |
+| [Facebook](./facebook/) | Facebook，含 Messenger | 30 | 2026-12-09 | [facebook.yaml](./facebook/facebook.yaml) · [facebook_domain.txt](./facebook/facebook_domain.txt) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | 2026-12-09 | [instagram.yaml](./instagram/instagram.yaml) · [instagram_domain.txt](./instagram/instagram_domain.txt) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 6 | 2026-12-09 | [messenger.yaml](./messenger/messenger.yaml) · [messenger_domain.txt](./messenger/messenger_domain.txt) |
 | [Meta AI](./meta-ai/) | Meta AI 助手、Muse 智能体、Vibes、Llama | 13 | 2026-12-09 | [meta-ai.yaml](./meta-ai/meta-ai.yaml) · [meta-ai_domain.txt](./meta-ai/meta-ai_domain.txt) |
@@ -62,7 +62,7 @@
 | [Reddit](./reddit/) | Reddit 网页与 App | 12 | 2026-12-14 | [reddit.yaml](./reddit/reddit.yaml) · [reddit_domain.txt](./reddit/reddit_domain.txt) |
 | [Telegram](./telegram/) | Telegram 客户端、网页版与官方 IP 段 | 40 | 2026-12-09 | [telegram.yaml](./telegram/telegram.yaml) · [telegram_domain.txt](./telegram/telegram_domain.txt) · [telegram_ipcidr.txt](./telegram/telegram_ipcidr.txt) |
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | 2026-12-09 | [threads.yaml](./threads/threads.yaml) · [threads_domain.txt](./threads/threads_domain.txt) |
-| [TikTok](./tiktok/) | TikTok 国际版与字节海外基础设施 | 57 | 2026-12-09 | [tiktok.yaml](./tiktok/tiktok.yaml) · [tiktok_domain.txt](./tiktok/tiktok_domain.txt) |
+| [TikTok](./tiktok/) | TikTok 国际版与字节海外基础设施 | 61 | 2026-12-09 | [tiktok.yaml](./tiktok/tiktok.yaml) · [tiktok_domain.txt](./tiktok/tiktok_domain.txt) |
 | [WhatsApp](./whatsapp/) | WhatsApp 消息、通话、媒体文件与网页版 | 11 | 2026-12-09 | [whatsapp.yaml](./whatsapp/whatsapp.yaml) · [whatsapp_domain.txt](./whatsapp/whatsapp_domain.txt) |
 | [X（Twitter）](./x/) | X（Twitter）网页、App、API 与 CDN | 43 | 2026-12-10 | [x.yaml](./x/x.yaml) · [x_domain.txt](./x/x_domain.txt) · [x_ipcidr.txt](./x/x_ipcidr.txt) |
 | [抖音](./douyin/) | 抖音中国大陆版与字节国内基础设施 | 84 | 2026-12-09 | [douyin.yaml](./douyin/douyin.yaml) · [douyin_domain.txt](./douyin/douyin_domain.txt) |
@@ -71,12 +71,12 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Anthropic](./anthropic/) | Claude、Claude Code、Claude API | 29 | 2026-12-10 | [anthropic.yaml](./anthropic/anthropic.yaml) · [anthropic_domain.txt](./anthropic/anthropic_domain.txt) · [anthropic_ipcidr.txt](./anthropic/anthropic_ipcidr.txt) |
+| [Anthropic](./anthropic/) | Claude、Claude Code、Claude API | 30 | 2026-12-10 | [anthropic.yaml](./anthropic/anthropic.yaml) · [anthropic_domain.txt](./anthropic/anthropic_domain.txt) · [anthropic_ipcidr.txt](./anthropic/anthropic_ipcidr.txt) |
 | [Apple Intelligence](./apple-intelligence/) | Apple Intelligence 私有云计算中继 | 6 | 2026-12-10 | [apple-intelligence.yaml](./apple-intelligence/apple-intelligence.yaml) · [apple-intelligence_domain.txt](./apple-intelligence/apple-intelligence_domain.txt) |
 | [GitHub Copilot](./github-copilot/) | Copilot 代码补全、Chat、CLI 与编码智能体 | 10 | 2026-12-10 | [github-copilot.yaml](./github-copilot/github-copilot.yaml) · [github-copilot_domain.txt](./github-copilot/github-copilot_domain.txt) |
 | [Google AI](./google-ai/) | Gemini、AI Studio、Vertex AI、NotebookLM 等 Google 全部 AI 服务 | 97 | 2026-12-10 | [google-ai.yaml](./google-ai/google-ai.yaml) · [google-ai_domain.txt](./google-ai/google-ai_domain.txt) |
 | [Microsoft Copilot](./microsoft-copilot/) | Copilot 个人版、Microsoft 365 Copilot、Designer | 13 | 2026-12-11 | [microsoft-copilot.yaml](./microsoft-copilot/microsoft-copilot.yaml) · [microsoft-copilot_domain.txt](./microsoft-copilot/microsoft-copilot_domain.txt) |
-| [OpenAI](./openai/) | ChatGPT、Codex、Sora、OpenAI API | 33 | 2026-12-10 | [openai.yaml](./openai/openai.yaml) · [openai_domain.txt](./openai/openai_domain.txt) · [openai_ipcidr.txt](./openai/openai_ipcidr.txt) |
+| [OpenAI](./openai/) | ChatGPT、Codex、Sora、OpenAI API | 38 | 2026-12-10 | [openai.yaml](./openai/openai.yaml) · [openai_domain.txt](./openai/openai_domain.txt) · [openai_ipcidr.txt](./openai/openai_ipcidr.txt) |
 | [OpenRouter](./openrouter/) | OpenRouter 网页版与模型 API | 1 | 2026-12-10 | [openrouter.yaml](./openrouter/openrouter.yaml) · [openrouter_domain.txt](./openrouter/openrouter_domain.txt) |
 | [Perplexity](./perplexity/) | Perplexity 网页版、App、Comet、Sonar API | 8 | 2026-12-10 | [perplexity.yaml](./perplexity/perplexity.yaml) · [perplexity_domain.txt](./perplexity/perplexity_domain.txt) |
 | [xAI](./xai/) | Grok、xAI API 与 Grok Build（原 Cursor） | 21 | 2026-12-10 | [xai.yaml](./xai/xai.yaml) · [xai_domain.txt](./xai/xai_domain.txt) |
@@ -100,7 +100,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [115 网盘](./115/) | 115 网盘网页版、客户端与云下载 | 15 | 2026-12-11 | [115.yaml](./115/115.yaml) · [115_domain.txt](./115/115_domain.txt) |
-| [PikPak](./pikpak/) | PikPak 网盘网页版、App 与下载 | 9 | 2026-12-11 | [pikpak.yaml](./pikpak/pikpak.yaml) · [pikpak_domain.txt](./pikpak/pikpak_domain.txt) |
+| [PikPak](./pikpak/) | PikPak 网盘网页版、App 与下载 | 10 | 2026-12-11 | [pikpak.yaml](./pikpak/pikpak.yaml) · [pikpak_domain.txt](./pikpak/pikpak_domain.txt) |
 | [群晖 DDNS](./synology-ddns/) | 群晖官方 DDNS 域名（访问自己的 NAS） | 13 | 2026-12-11 | [synology-ddns.yaml](./synology-ddns/synology-ddns.yaml) · [synology-ddns_domain.txt](./synology-ddns/synology-ddns_domain.txt) |
 | [群晖 Synology](./synology/) | 群晖国际站、账户、套件更新、QuickConnect | 5 | 2026-12-11 | [synology.yaml](./synology/synology.yaml) · [synology_domain.txt](./synology/synology_domain.txt) |
 | [群晖 中国](./synology-cn/) | 群晖中国站、账户与 QuickConnect 中国区 | 2 | 2026-12-11 | [synology-cn.yaml](./synology-cn/synology-cn.yaml) · [synology-cn_domain.txt](./synology-cn/synology-cn_domain.txt) |
@@ -120,14 +120,14 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [国际中文媒体](./news-intl-zh/) | 港澳台与海外中文媒体 | 345 | 2026-12-14 | [news-intl-zh.yaml](./news-intl-zh/news-intl-zh.yaml) · [news-intl-zh_domain.txt](./news-intl-zh/news-intl-zh_domain.txt) |
-| [国际外文媒体](./news-intl/) | NYT、BBC、路透、彭博等外文媒体 | 1146 | 2026-12-14 | [news-intl.yaml](./news-intl/news-intl.yaml) · [news-intl_domain.txt](./news-intl/news-intl_domain.txt) |
+| [国际外文媒体](./news-intl/) | NYT、BBC、路透、彭博等外文媒体 | 1147 | 2026-12-14 | [news-intl.yaml](./news-intl/news-intl.yaml) · [news-intl_domain.txt](./news-intl/news-intl_domain.txt) |
 
 ## 金融
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.yaml](./paypal/paypal.yaml) · [paypal_domain.txt](./paypal/paypal_domain.txt) · [paypal_ipcidr.txt](./paypal/paypal_ipcidr.txt) |
-| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 208 | 2026-12-14 | [crypto.yaml](./crypto/crypto.yaml) · [crypto_domain.txt](./crypto/crypto_domain.txt) |
+| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 211 | 2026-12-14 | [crypto.yaml](./crypto/crypto.yaml) · [crypto_domain.txt](./crypto/crypto_domain.txt) |
 
 ## 网络工具
 
@@ -144,7 +144,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [Apple](./apple/)（合集） | Apple 全家合集，建议直连 | 66 | 2026-12-10 | [apple.yaml](./apple/apple.yaml) · [apple_domain.txt](./apple/apple_domain.txt) · [apple_ipcidr.txt](./apple/apple_ipcidr.txt) |
-| [Google](./google/)（合集） | Google 全家合集，含 YouTube、Google AI | 1310 | 2026-12-10 | [google.yaml](./google/google.yaml) · [google_domain.txt](./google/google_domain.txt) · [google_ipcidr.txt](./google/google_ipcidr.txt) |
+| [Google](./google/)（合集） | Google 全家合集，含 YouTube、Google AI | 1312 | 2026-12-10 | [google.yaml](./google/google.yaml) · [google_domain.txt](./google/google_domain.txt) · [google_ipcidr.txt](./google/google_ipcidr.txt) |
 | [Microsoft](./microsoft/)（合集） | 微软全家合集，建议直连 | 295 | 2026-12-11 | [microsoft.yaml](./microsoft/microsoft.yaml) · [microsoft_domain.txt](./microsoft/microsoft_domain.txt) · [microsoft_ipcidr.txt](./microsoft/microsoft_ipcidr.txt) |
 | [App Store](./app-store/) | App Store 商店页面与购买（不含下载） | 9 | 2026-12-10 | [app-store.yaml](./app-store/app-store.yaml) · [app-store_domain.txt](./app-store/app-store_domain.txt) |
 | [Apple News](./apple-news/) | Apple News 内容与地区定位接口 | 8 | 2026-12-10 | [apple-news.yaml](./apple-news/apple-news.yaml) · [apple-news_domain.txt](./apple-news/apple-news_domain.txt) |

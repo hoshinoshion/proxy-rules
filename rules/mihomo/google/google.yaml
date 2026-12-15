@@ -3,12 +3,12 @@
 # INCLUDES: youtube, google-ai
 # IP-LIST: data/ip/google.txt
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 905
+# DOMAIN-SUFFIX: 907
 # DOMAIN-KEYWORD: 2
 # IP-CIDR: 300
 # IP-CIDR6: 98
 # PROCESS-NAME: 3
-# TOTAL: 1310
+# TOTAL: 1312
 payload:
   - DOMAIN,avail.googleflights.net
   - DOMAIN,qpx.googleflights.net
@@ -421,6 +421,7 @@ payload:
   - DOMAIN-SUFFIX,dartsearch.net
   - DOMAIN-SUFFIX,doubleclick.com
   - DOMAIN-SUFFIX,doubleclick.net
+  - DOMAIN-SUFFIX,doubleclick.ne.jp
   - DOMAIN-SUFFIX,google-analytics.com
   - DOMAIN-SUFFIX,google-syndication.com
   - DOMAIN-SUFFIX,googleadapis.com
@@ -704,6 +705,7 @@ payload:
   - DOMAIN-SUFFIX,doubleclick-cn.net
   - DOMAIN-SUFFIX,google-analytics-cn.com
   - DOMAIN-SUFFIX,googleadservices-cn.com
+  - DOMAIN-SUFFIX,googleads-cn.com
   - DOMAIN-SUFFIX,googleapis-cn.com
   - DOMAIN-SUFFIX,googleapps-cn.com
   - DOMAIN-SUFFIX,googleflights-cn.net

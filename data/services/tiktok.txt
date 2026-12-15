@@ -82,6 +82,13 @@ suffix,bytegecko-i18n.com
 suffix,bytedapm.com
 domain,lf16-effectcdn.byteeffecttos-g.com
 
+
+# 归因统计（TikTok 自己的 AppsFlyer 账号主机）
+domain,roovza-launches.appsflyersdk.com
+domain,roovza.inapps.appsflyersdk.com
+domain,roovza.launches.appsflyersdk.com
+domain,roovza.skadsdk.appsflyersdk.com
+
 # 进程（Android 包名：TikTok、部分亚洲地区版本）
 process,com.zhiliaoapp.musically
 process,com.ss.android.ugc.trill

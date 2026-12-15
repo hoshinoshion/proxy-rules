@@ -15,17 +15,17 @@ TikTok 国际版：网页、App 接口、视频 / 图片 CDN、直播、TikTok S
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 4 |
+| DOMAIN | 8 |
 | DOMAIN-SUFFIX | 50 |
 | DOMAIN-KEYWORD | 1 |
 | PROCESS-NAME | 2 |
-| **合计** | **57** |
+| **合计** | **61** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [tiktok.list](./tiktok.list) | RULE-SET | 57 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tiktok/tiktok.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/tiktok/tiktok.list) |
+| [tiktok.list](./tiktok.list) | RULE-SET | 61 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tiktok/tiktok.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/tiktok/tiktok.list) |
 
 ## 使用
 

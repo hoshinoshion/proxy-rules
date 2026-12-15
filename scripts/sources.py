@@ -357,6 +357,26 @@ def load_v2fly(name: str, base: str = f"{RAW}/v2fly/domain-list-community/master
     return rs
 
 
+def v2fly_tagged(name: str, attrs: tuple[str, ...] = ("ads", "telemetry"),
+                 base: str = f"{RAW}/v2fly/domain-list-community/master/data") -> RuleSet:
+    """v2fly 数据文件里带 @ads / @telemetry 的条目（load_v2fly 默认跳过 @ads）。
+
+    这里面既有服务自己挂在第三方平台上的统计 / 错误上报主机（如 OpenAI 的 Sentry 项目），也有真正的第三方广告平台，
+    审计把它们列进「待你决定」，由人判断。"""
+    names, _, want = name.partition("@")
+    rs = RuleSet()
+    for n in names.split("+"):
+        for kind, value, a in _v2fly_entries(n, base, set()):
+            if not a & set(attrs):
+                continue
+            if want and ((want[1:] in a) if want.startswith("-") else (want not in a)):
+                continue
+            if kind == "full":
+                rs.add("domain", value)
+            elif kind == "domain":
+                rs.add("suffix", value)
+    return rs
+
 # ---------------------------------------------------------------------------
 # BT / PT 站点库：Prowlarr 索引器定义、PT-depiler（PT 助手）站点定义、pt-plugins/monitor 站点可用性监控
 # ---------------------------------------------------------------------------

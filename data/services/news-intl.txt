@@ -70,6 +70,7 @@ suffix,asahi.com
 suffix,asahicom.jp
 suffix,asakonet.co.jp
 suffix,nikkansports.com
+domain,asahishimbun.sc.omtrdc.net
 # v2fly：bbc
 suffix,bbc
 suffix,bbc-reporting-api.app

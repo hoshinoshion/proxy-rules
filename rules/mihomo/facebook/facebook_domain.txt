@@ -1,8 +1,8 @@
 # NAME: Facebook
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: messenger
-# DOMAIN-SUFFIX: 23
-# TOTAL: 23
+# DOMAIN-SUFFIX: 24
+# TOTAL: 24
 +.facebook.com
 +.facebook.net
 +.fb.com
@@ -19,6 +19,7 @@
 +.tfbnw.net
 +.facebookmail.com
 +.accountkit.com
++.facebookads.com
 +.facebookblueprint.net
 +.facebookpay.com
 +.crowdtangle.com

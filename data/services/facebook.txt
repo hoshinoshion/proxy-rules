@@ -37,6 +37,7 @@ suffix,accountkit.com
 include,messenger
 
 # 广告、商务
+suffix,facebookads.com
 suffix,facebookblueprint.net
 suffix,facebookpay.com
 suffix,crowdtangle.com

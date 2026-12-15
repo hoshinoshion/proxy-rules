@@ -1,8 +1,9 @@
 # NAME: 国际外文媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 6
+# DOMAIN: 7
 # DOMAIN-SUFFIX: 1140
-# TOTAL: 1146
+# TOTAL: 1147
+DOMAIN,asahishimbun.sc.omtrdc.net
 DOMAIN,vod-dash-ww-live.akamaized.net
 DOMAIN,vod-thumb-ww-live.akamaized.net
 DOMAIN,vs-cmaf-pushb-ww-live.akamaized.net

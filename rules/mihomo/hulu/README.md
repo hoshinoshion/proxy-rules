@@ -15,17 +15,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 3 |
+| DOMAIN | 6 |
 | DOMAIN-SUFFIX | 7 |
 | PROCESS-NAME | 1 |
-| **合计** | **11** |
+| **合计** | **14** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [hulu.yaml](./hulu.yaml) | classical | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hulu/hulu.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hulu/hulu.yaml) |
-| [hulu_domain.txt](./hulu_domain.txt) | domain | 10 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hulu/hulu_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hulu/hulu_domain.txt) |
+| [hulu.yaml](./hulu.yaml) | classical | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hulu/hulu.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hulu/hulu.yaml) |
+| [hulu_domain.txt](./hulu_domain.txt) | domain | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hulu/hulu_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hulu/hulu_domain.txt) |
 
 ## 使用
 
@@ -69,7 +69,7 @@ rules:
 - 日本的 Hulu 是日本电视台旗下 HJ Holdings 运营的另一个服务，基础设施完全不同，见「Hulu（日本）」规则（`hulu-jp`）。
 - Hulu 正在并入 Disney+：美国的 Disney+ App 里已经可以看 Hulu 的全部内容，播放走 Disney 的基础设施（`bamgrid.com` 等，在「Disney+」规则里）。在 Disney+ App 里看 Hulu，Disney+ 规则也要指向美国节点。
 - 本规则含 `hulu.playback.edge.bamgrid.com`，它同时被 Disney+ 规则的 `bamgrid.com` 覆盖；两者指向不同节点时，请把本规则放在 `disney-plus` **前面**。
-- 未收录 v2fly 里大量的 Hulu 拼写变体 / 品牌保护域名（如 `hoolu.com`、`hu1u.com`、`huluitaly.com`），以及 `conviva.com`、`omtrdc.net` 等第三方统计服务。
+- 未收录 v2fly 里大量的 Hulu 拼写变体 / 品牌保护域名（如 `hoolu.com`、`hu1u.com`、`huluitaly.com`），以及 `conviva.com`、`omtrdc.net` 等第三方统计服务（只收其中 Hulu 专属的主机）。
 
 ## 数据来源
 

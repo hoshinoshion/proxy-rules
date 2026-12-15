@@ -243,3 +243,9 @@ suffix,uniswap.org
 suffix,walletconnect.com
 suffix,walletconnect.org
 suffix,web3modal.org
+
+
+# 归因统计（币安、RedotPay 自己的 AppsFlyer 账号主机）
+domain,zftksc.cdn-settings.appsflyersdk.com
+domain,zftksc.launches.appsflyersdk.com
+domain,xhpjc6-cdn-settings.appsflyersdk.com

@@ -15,17 +15,17 @@ Disney+ 网页、App 接口与视频 CDN（Disney Streaming / BAMTech 基础设�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 1 |
+| DOMAIN | 6 |
 | DOMAIN-SUFFIX | 5 |
 | PROCESS-NAME | 1 |
-| **合计** | **7** |
+| **合计** | **12** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [disney-plus.yaml](./disney-plus.yaml) | classical | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/disney-plus/disney-plus.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/disney-plus/disney-plus.yaml) |
-| [disney-plus_domain.txt](./disney-plus_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/disney-plus/disney-plus_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/disney-plus/disney-plus_domain.txt) |
+| [disney-plus.yaml](./disney-plus.yaml) | classical | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/disney-plus/disney-plus.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/disney-plus/disney-plus.yaml) |
+| [disney-plus_domain.txt](./disney-plus_domain.txt) | domain | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/disney-plus/disney-plus_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/disney-plus/disney-plus_domain.txt) |
 
 ## 使用
 
@@ -68,7 +68,7 @@ rules:
 - **请把本规则指向你订阅 Disney+ 的地区的节点**：Disney+ 按 IP 判断地区，不同地区片库不同，中国大陆不提供服务。美国的 Disney+ App 里已经整合了 Hulu 的内容（2026-12 起 Hulu 直播频道也并入），在 Disney+ App 里看 Hulu 内容要用**美国节点**。
 - 只收 Disney+ 的服务域名，不收迪士尼集团的其他网站（主题乐园、商店、ESPN、ABC、国家地理、漫威官网等）；印度的 JioHotstar 是另一个服务，也不收。
 - Hulu 在 Disney 基础设施上的播放主机 `hulu.playback.edge.bamgrid.com` 也会被本规则的 `bamgrid.com` 匹配。同时使用 Hulu 规则、并且两者指向不同节点时，请把 `hulu` 规则放在本规则**前面**。
-- 未收录 `braze.com`、`conviva.com`、`newrelic.com`、`omtrdc.net`、`demdex.net` 等多家网站共用的第三方统计服务（部分规则仓库收录了它们）。
+- 未收录 `braze.com`、`conviva.com`、`newrelic.com`、`omtrdc.net`、`demdex.net` 等多家网站共用的第三方统计服务，只收其中 Disney+ 专属的主机（如 `disney.my.sentry.io`、`disney.demdex.net`）。
 
 ## 数据来源
 
