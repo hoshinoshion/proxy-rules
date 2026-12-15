@@ -40,6 +40,8 @@ GFWLIST = f"{RAW}/gfwlist/gfwlist/master/gfwlist.txt"
 CROSS = {"cn": ("blackmatrix7 ChinaMax", f"{RAW}/blackmatrix7/ios_rule_script/master/rule/Surge/ChinaMax/ChinaMax_All.list"),
          "intl": ("blackmatrix7 Global", f"{RAW}/blackmatrix7/ios_rule_script/master/rule/Surge/Global/Global_All.list")}
 SHRINK = 0.10  # 比上次少了这么多就不更新
+# 抽样中不存在的比例超过它就报警。GFWList 留有不少已失效的旧域名，intl 平时就有 4～5%（2026-12 实测），所以不设得太低
+DEAD_RATE = 0.10
 HOST = re.compile(r"(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})")
 IP = re.compile(r"^\d+\.\d+\.\d+\.\d+$")
 
@@ -271,8 +273,8 @@ def main() -> int:
             body.append(f"- `{sid}` 抽样 {len(pick)} 条查 DNS（{'阿里 / DNSPod' if cn else 'Cloudflare / Google'}）："
                         f"查到 {ok} 条，不存在 {len(dead)} 条（{rate:.1%}）"
                         + ("：" + "、".join(f"`{h}`" for h in dead[:20]) if dead else ""))
-            if ok and rate > 0.05:
-                warn.append(f"`{sid}` 抽样中不存在的比例 {rate:.1%}，超过 5%，上游可能积累了较多失效域名")
+            if ok and rate > DEAD_RATE:
+                warn.append(f"`{sid}` 抽样中不存在的比例 {rate:.1%}，超过 {DEAD_RATE:.0%}，上游可能积累了较多失效域名")
         body.append("")
     for sid, (title, url) in CROSS.items():
         try:
