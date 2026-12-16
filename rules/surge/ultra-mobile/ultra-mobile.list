@@ -1,0 +1,12 @@
+# NAME: Ultra Mobile
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 2
+# IP-CIDR: 2
+# TOTAL: 6
+DOMAIN,cust-005-v4-prod-atl2.gdsb.net
+DOMAIN,eas3.msg.t-mobile.com
+DOMAIN-SUFFIX,ultramobile.com
+DOMAIN-SUFFIX,mnc260.mcc310.pub.3gppnetwork.org
+IP-CIDR,208.54.0.0/17,no-resolve
+IP-CIDR,208.54.128.0/19,no-resolve

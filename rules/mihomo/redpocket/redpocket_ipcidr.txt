@@ -1,0 +1,7 @@
+# NAME: Red Pocket
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# IP-CIDR: 3
+# TOTAL: 3
+107.122.31.0/24
+208.54.0.0/17
+208.54.128.0/19

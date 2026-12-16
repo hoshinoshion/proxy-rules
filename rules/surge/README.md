@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。「地区」分类的大型规则改为提供 `<规则>.txt`，用 `DOMAIN-SET` 引用。
 
-共 145 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 147 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -178,6 +178,13 @@
 | --- | --- | --- | --- | --- |
 | [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.list](./paypal/paypal.list) |
 | [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 211 | 2026-12-14 | [crypto.list](./crypto/crypto.list) |
+
+## 通信
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [Red Pocket](./redpocket/) | 美国运营商 Red Pocket（含 Wi-Fi Calling） | 18 | 2026-12-16 | [redpocket.list](./redpocket/redpocket.list) |
+| [Ultra Mobile](./ultra-mobile/) | 美国运营商 Ultra Mobile（含 Wi-Fi Calling） | 6 | 2026-12-16 | [ultra-mobile.list](./ultra-mobile/ultra-mobile.list) |
 
 ## 网络工具
 

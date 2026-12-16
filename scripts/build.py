@@ -26,7 +26,7 @@ CDN = "https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules"
 
 RULE_TYPES = ("domain", "suffix", "keyword", "ip-cidr", "asn", "ip-list", "domain-list", "process", "include")
 META_KEYS = ("name", "category", "desc", "summary", "url", "policy", "explored", "mrs", "note", "source")
-CATEGORY_ORDER = ["广告", "流媒体", "直播", "音乐", "社交", "AI", "游戏", "网盘", "下载", "新闻", "金融", "网络工具", "地区", "其他"]
+CATEGORY_ORDER = ["广告", "流媒体", "直播", "音乐", "社交", "AI", "游戏", "网盘", "下载", "新闻", "金融", "通信", "网络工具", "地区", "其他"]
 
 GENERATED = "<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->"
 
