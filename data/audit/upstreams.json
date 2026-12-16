@@ -5399,14 +5399,6 @@
           "match": "(^|\\.)(redpocket(mobile)?\\.com|goredpocket\\.com)$"
         },
         {
-          "title": "Red Pocket 手动设置页（SM-DP+ 地址）",
-          "page": "https://www.redpocket.com/configure-handset",
-          "url": "https://www.redpocket.com/configure-handset",
-          "format": "text",
-          "family": "official-help",
-          "match": "(^|\\.)(redpocket(mobile)?\\.com|goredpocket\\.com|[a-z0-9.-]*\\.(idemia\\.io|gdsb\\.net|otgeuicc\\.com))$"
-        },
-        {
           "title": "河马：美国运营商 Wi-Fi Calling 所需端口和域名",
           "page": "https://www.iamhippo.com/2022-10/1776.html",
           "url": "https://www.iamhippo.com/2022-10/1776.html",
