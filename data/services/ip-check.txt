@@ -4,6 +4,7 @@
 @desc: 国外的 IP 查询、IP 归属地与质量检测、DNS / WebRTC 泄露检测、IPv6 连通性测试网站与接口：ipinfo、ip.sb、ping0、Scamalytics、IPQualityScore、whoer、ipleak、test-ipv6 等
 @summary: ipinfo、ping0 等国外 IP 查询与检测
 @url: https://ipinfo.io
+@mrs: yes
 @explored: 2026-12-14
 @note: 浏览器指纹检测站（BrowserLeaks 等）也在本规则里。
 @note: `check.torproject.org` 也被 [翻墙与隐私工具](../anticensorship/) 的 `torproject.org` 覆盖，两者指向不同节点时，把本规则写在它前面。

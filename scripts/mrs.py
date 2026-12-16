@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""把大型规则（地区兜底 cn / intl）的 mihomo 文本 domain 规则集转换成二进制 mrs 格式。
+"""把大型规则的 mihomo 文本规则集转换成二进制 mrs 格式：
+- 地区兜底规则（cn / intl）：<规则>_domain.txt → <规则>.mrs
+- 写了 `@mrs: yes` 的规则：<规则>_domain.txt → <规则>_domain.mrs，<规则>_ipcidr.txt → <规则>_ipcidr.mrs
 
-mrs 只能用 mihomo 自己转换（`mihomo convert-ruleset domain text <输入> <输出>`），所以不放在 build.py 里：
-build.py 生成 rules/mihomo/<规则>/<规则>_domain.txt 之后，再运行本脚本。同一版本的 mihomo 转换结果逐字节相同，
+mrs 只能用 mihomo 自己转换（`mihomo convert-ruleset <domain|ipcidr> text <输入> <输出>`），所以不放在 build.py 里：
+build.py 生成文本规则集之后，再运行本脚本。同一版本的 mihomo 转换结果逐字节相同，
 CI 用固定版本（.github/workflows/build.yml 的 MIHOMO_VERSION）校验。
 
 用法：python3 scripts/mrs.py [--check] [--mihomo /path/to/mihomo]
@@ -31,17 +33,23 @@ def main() -> int:
         print("找不到 mihomo，请用 --mihomo 或环境变量 MIHOMO 指定", file=sys.stderr)
         return 1
     services = {p.stem: build.parse(p) for p in sorted(build.SERVICES_DIR.glob("*.txt"))}
-    large = [sid for sid, s in services.items() if s.large]
+    jobs = []  # (behavior, 输入 txt, 输出 mrs)
+    for sid, s in services.items():
+        d = build.OUT_DIR / "mihomo" / sid
+        if s.large:
+            jobs.append(("domain", d / f"{sid}_domain.txt", d / f"{sid}.mrs"))
+        elif s.mrs:
+            # 是否有 IP 要展开 include / ASN 后才知道，这里按 build.py 已生成的 txt 判断
+            jobs += [(b, d / f"{sid}_{b}.txt", d / f"{sid}_{b}.mrs") for b in ("domain", "ipcidr")
+                     if (d / f"{sid}_{b}.txt").exists()]
     bad = 0
     with tempfile.TemporaryDirectory() as tmp:
-        for sid in large:
-            d = build.OUT_DIR / "mihomo" / sid
-            src, dst = d / f"{sid}_domain.txt", d / f"{sid}.mrs"
+        for behavior, src, dst in jobs:
             if not src.exists():
                 print(f"缺少 {src.relative_to(build.ROOT)}，请先运行 scripts/build.py", file=sys.stderr)
                 return 1
             out = Path(tmp) / dst.name
-            subprocess.run([args.mihomo, "convert-ruleset", "domain", "text", str(src), str(out)],
+            subprocess.run([args.mihomo, "convert-ruleset", behavior, "text", str(src), str(out)],
                            check=True, stdout=subprocess.DEVNULL)
             same = dst.exists() and dst.read_bytes() == out.read_bytes()
             if args.check:
@@ -54,7 +62,7 @@ def main() -> int:
     if bad:
         print("mrs 与文本规则不一致，请运行 python3 scripts/mrs.py", file=sys.stderr)
         return 1
-    print(f"OK：{len(large)} 个 mrs 规则集" + ("均为最新" if args.check else "已生成"))
+    print(f"OK：{len(jobs)} 个 mrs 规则集" + ("均为最新" if args.check else "已生成"))
     return 0
 
 

@@ -174,7 +174,7 @@ data/
 scripts/
   update_asn.py            # 从 ipverse/as-ip-blocks 刷新 ASN 前缀，并刷新官方 IP 列表
   update_region.py         # 从上游同步地区兜底规则 cn / intl 的域名列表
-  mrs.py                   # 调用 mihomo 把大型规则转换成 mrs（CI 校验用固定版本）
+  mrs.py                   # 调用 mihomo 把地区兜底规则和 @mrs 规则转换成 mrs（CI 校验用固定版本）
   build.py                 # 源文件 → rules/；--check 用于 CI 校验
   audit.py                 # 多来源对比、归属验证、DNS 存活检查
   sources.py               # 上游规则下载与解析（audit.py 使用）
@@ -184,7 +184,7 @@ docs/audit.md              # 审计方法、数据来源、抓包补充说明
 rules/                     # 生成产物（勿手改）
   <工具>/README.md         # 该工具的规则总览，按分类列出
   <工具>/<规则>/README.md  # 单个规则的说明
-  mihomo/<规则>/<规则>.yaml、<规则>_domain.txt、<规则>_ipcidr.txt（地区兜底规则：<规则>.mrs、<规则>_domain.txt）
+  mihomo/<规则>/<规则>.yaml、<规则>_domain.txt、<规则>_ipcidr.txt（@mrs 规则另有 <规则>_domain.mrs、<规则>_ipcidr.mrs；地区兜底规则：<规则>.mrs、<规则>_domain.txt）
   surge/<规则>/<规则>.list（地区兜底规则：<规则>.txt，DOMAIN-SET）
 ```
 
@@ -203,6 +203,7 @@ rules/                     # 生成产物（勿手改）
 | `@url` | 官网 |
 | `@policy` | 配置示例里使用的策略（如 `REJECT`），默认用 `@name` 作策略组名 |
 | `@explored` | 探索时间（必填，`YYYY-MM-DD`，北京时间），何时更新见下方「维护流程」 |
+| `@mrs` | 写 `yes` 时 mihomo 额外提供 mrs 二进制格式（`<规则>_domain.mrs`，有 IP 时还有 `<规则>_ipcidr.mrs`）。只给条目上千的规则加，加上后不随条目数自动取消 |
 | `@note` | 注意事项，可写多行 |
 | `@source` | 数据来源，可写多行 |
 
