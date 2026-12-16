@@ -1,0 +1,119 @@
+# 局域网
+@name: 局域网
+@category: 网络工具
+@desc: 局域网与本机地址：私有 IP 段、本机回环、组播等不在公网路由的地址，localhost、.local、.lan、home.arpa 等本地域名，各品牌路由器的管理页域名，以及解析到本机或局域网的服务域名（Plex、Tailscale、QQ/微信本地登录等）
+@summary: 私有 IP 段、本地域名、路由器管理页
+@url: https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml
+@policy: DIRECT
+@explored: 2026-12-17
+@note: 建议直连，并写在所有规则的最前面。
+@note: mihomo 自带 `GEOIP,LAN`，Surge 自带 `RULE-SET,LAN`，两者只匹配 IP。本规则另外包含本地域名和路由器管理页域名，可以替代它们，也可以一起使用。
+@note: IP 规则带 `no-resolve`。如果需要让解析到局域网 IP 的自有域名（如 `nas.example.com`）也走直连，可在规则末尾、兜底规则之前另加一条不带 `no-resolve` 的 `GEOIP,LAN,DIRECT`。
+@note: `198.18.0.0/15` 也是 mihomo 与 Surge fake-ip 的默认地址池。fake-ip 模式下连接按还原后的域名匹配，不受影响。
+@note: 路由器管理页域名（如 routerlogin.net、miwifi.com）在公网上也是厂商官网，只收精确域名，不收整个后缀。
+@source: [IANA IPv4 特殊用途地址登记表](https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml)、[IPv6 特殊用途地址登记表](https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml)（「不可全球路由」的地址段）
+@source: [IANA 特殊用途域名登记表](https://www.iana.org/assignments/special-use-domain-names/special-use-domain-names.xhtml)（RFC 2606、6761、6762、8375）、[ICANN 关于 .internal 的决议](https://www.icann.org/en/public-comment/proceeding/proposed-top-level-domain-string-for-private-use-24-01-2024)
+@source: 路由器厂商官方文档：[NETGEAR](https://kb.netgear.com/27199/I-can-t-access-my-router-what-do-I-do)、[NETGEAR 商用](https://www.netgear.com/business/services/aplogincom/)、[TP-Link](https://www.tp-link.com/support/faq/1170/)、[华硕](https://www.asus.com/support/FAQ/1005263/)、[小米](https://www1.miwifi.com/miwifi_faq.html)
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/private)（`private`）
+@source: [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geoip/private.list)、[Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip/blob/release/text/private.txt)（`private` IP 段，与 mihomo `GEOIP,LAN` 同源）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Lan)（`Lan`）、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/LocalAreaNetwork.list)（`LocalAreaNetwork`）（交叉核对）
+
+# 保留与本地域名：RFC 2606 / 6761（localhost、test、invalid、example）、RFC 6762（local）、RFC 8375（home.arpa）、ICANN（internal）
+suffix,localhost
+suffix,local
+suffix,test
+suffix,invalid
+suffix,example
+suffix,home.arpa
+suffix,internal
+# 惯用的局域网后缀（非标准，但路由器和系统普遍使用）
+suffix,lan
+suffix,localdomain
+
+# 路由器管理页
+# Aruba
+domain,instant.arubanetworks.com
+domain,setmeup.arubanetworks.com
+# 华硕
+domain,router.asus.com
+domain,asusrouter.com
+domain,www.asusrouter.com
+# H3C
+domain,oasisauth.h3c.com
+# NETGEAR
+domain,routerlogin.net
+domain,www.routerlogin.net
+domain,routerlogin.com
+domain,www.routerlogin.com
+domain,aplogin.net
+domain,www.aplogin.net
+domain,aplogin.com
+domain,www.aplogin.com
+# TP-Link
+domain,tplinkwifi.net
+domain,tplinkmodem.net
+domain,tplinkrepeater.net
+domain,tplinkplc.net
+domain,tplogin.cn
+# 小米
+domain,miwifi.com
+domain,www.miwifi.com
+# 腾达
+suffix,tendawifi.com
+# 中兴
+suffix,zte.home
+# 斐讯
+suffix,phicomm.me
+suffix,p.to
+# 极路由、磊科、中国电信、中国移动等
+suffix,hiwifi.com
+suffix,leike.cc
+suffix,my.router
+suffix,peiluyou.com
+suffix,router.ctc
+suffix,wifi.cmcc
+
+# 解析到本机或局域网的服务
+# Plex 安全连接（子域名编码了局域网 IP）
+suffix,plex.direct
+# Tailscale MagicDNS
+suffix,ts.net
+# QQ 快速登录、微信与企业微信客户端本地登录（解析到 127.0.0.1）
+suffix,localhost.sec.qq.com
+suffix,localhost.ptlogin2.qq.com
+domain,localhost.weixin.qq.com
+domain,localhost.work.weixin.qq.com
+# AdGuard、卡巴斯基在本机注入脚本用的域名
+domain,local.adguard.org
+suffix,kis.v2.scr.kaspersky-labs.com
+
+# IPv4：IANA 登记为不可全球路由的地址段
+ip-cidr,0.0.0.0/8        # 本网络
+ip-cidr,10.0.0.0/8       # 私有地址（RFC 1918）
+ip-cidr,100.64.0.0/10    # 运营商级 NAT（RFC 6598），Tailscale 也使用
+ip-cidr,127.0.0.0/8      # 本机回环
+ip-cidr,169.254.0.0/16   # 链路本地
+ip-cidr,172.16.0.0/12    # 私有地址（RFC 1918）
+ip-cidr,192.0.0.0/24     # IETF 协议分配
+ip-cidr,192.0.2.0/24     # 文档示例（TEST-NET-1）
+ip-cidr,192.31.196.0/24  # AS112
+ip-cidr,192.52.193.0/24  # AMT
+ip-cidr,192.88.99.0/24   # 已废弃的 6to4 中继任播
+ip-cidr,192.168.0.0/16   # 私有地址（RFC 1918）
+ip-cidr,198.18.0.0/15    # 网络设备测试（RFC 2544）
+ip-cidr,198.51.100.0/24  # 文档示例（TEST-NET-2）
+ip-cidr,203.0.113.0/24   # 文档示例（TEST-NET-3）
+ip-cidr,224.0.0.0/3      # 组播、保留地址与广播
+# IPv6
+ip-cidr,::/127           # 未指定地址与本机回环
+ip-cidr,64:ff9b::/96     # NAT64
+ip-cidr,64:ff9b:1::/48   # 本地 NAT64
+ip-cidr,100::/64         # 丢弃专用
+ip-cidr,2001::/23        # IETF 协议分配
+ip-cidr,2001:db8::/32    # 文档示例
+ip-cidr,2620:4f:8000::/48  # AS112
+ip-cidr,3fff::/20        # 文档示例
+ip-cidr,5f00::/16        # SRv6 段标识
+ip-cidr,fc00::/7         # 唯一本地地址（ULA）
+ip-cidr,fe80::/10        # 链路本地
+ip-cidr,ff00::/8         # 组播
