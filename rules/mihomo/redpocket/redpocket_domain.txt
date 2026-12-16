@@ -1,11 +1,20 @@
 # NAME: Red Pocket
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 3
-# DOMAIN-SUFFIX: 3
-# TOTAL: 6
+# DOMAIN: 9
+# DOMAIN-SUFFIX: 6
+# TOTAL: 15
+dnc8pt3q0ulny.cloudfront.net
+rsp-4002.idemia.io
+cust-005-v4-prod-atl2.gdsb.net
+rpt.vzw.otgeuicc.com
 epdg.epc.att.net
+epdg.epc.att-idns.net
 sentitlement2.mobile.att.net
+vvm.mobile.att.net
 eas3.msg.t-mobile.com
 +.redpocket.com
-+.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
-+.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
++.redpocketmobile.com
++.goredpocket.com
++.mnc410.mcc310.pub.3gppnetwork.org
++.mnc280.mcc310.pub.3gppnetwork.org
++.mnc260.mcc310.pub.3gppnetwork.org

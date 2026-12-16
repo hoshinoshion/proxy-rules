@@ -183,7 +183,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Red Pocket](./redpocket/) | 美国运营商 Red Pocket（含 Wi-Fi Calling） | 8 | 2026-12-16 | [redpocket.list](./redpocket/redpocket.list) |
+| [Red Pocket](./redpocket/) | 美国运营商 Red Pocket（含 Wi-Fi Calling） | 18 | 2026-12-16 | [redpocket.list](./redpocket/redpocket.list) |
 | [Ultra Mobile](./ultra-mobile/) | 美国运营商 Ultra Mobile（含 Wi-Fi Calling） | 6 | 2026-12-16 | [ultra-mobile.list](./ultra-mobile/ultra-mobile.list) |
 
 ## 网络工具

@@ -191,7 +191,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Red Pocket](./redpocket/) | 美国运营商 Red Pocket（含 Wi-Fi Calling） | 8 | 2026-12-16 | [redpocket.yaml](./redpocket/redpocket.yaml) · [redpocket_domain.txt](./redpocket/redpocket_domain.txt) · [redpocket_ipcidr.txt](./redpocket/redpocket_ipcidr.txt) |
+| [Red Pocket](./redpocket/) | 美国运营商 Red Pocket（含 Wi-Fi Calling） | 18 | 2026-12-16 | [redpocket.yaml](./redpocket/redpocket.yaml) · [redpocket_domain.txt](./redpocket/redpocket_domain.txt) · [redpocket_ipcidr.txt](./redpocket/redpocket_ipcidr.txt) |
 | [Ultra Mobile](./ultra-mobile/) | 美国运营商 Ultra Mobile（含 Wi-Fi Calling） | 6 | 2026-12-16 | [ultra-mobile.yaml](./ultra-mobile/ultra-mobile.yaml) · [ultra-mobile_domain.txt](./ultra-mobile/ultra-mobile_domain.txt) · [ultra-mobile_ipcidr.txt](./ultra-mobile/ultra-mobile_ipcidr.txt) |
 
 ## 网络工具

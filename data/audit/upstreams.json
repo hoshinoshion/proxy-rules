@@ -5396,7 +5396,15 @@
           "url": "https://help.redpocket.com/how-to-activate-your-esim",
           "format": "text",
           "family": "official-help",
-          "match": "(^|\\.)redpocket\\.com$"
+          "match": "(^|\\.)(redpocket(mobile)?\\.com|goredpocket\\.com)$"
+        },
+        {
+          "title": "Red Pocket 手动设置页（SM-DP+ 地址）",
+          "page": "https://www.redpocket.com/configure-handset",
+          "url": "https://www.redpocket.com/configure-handset",
+          "format": "text",
+          "family": "official-help",
+          "match": "(^|\\.)(redpocket(mobile)?\\.com|goredpocket\\.com|[a-z0-9.-]*\\.(idemia\\.io|gdsb\\.net|otgeuicc\\.com))$"
         },
         {
           "title": "河马：美国运营商 Wi-Fi Calling 所需端口和域名",
@@ -5404,7 +5412,7 @@
           "url": "https://www.iamhippo.com/2022-10/1776.html",
           "format": "text",
           "family": "wifi-calling",
-          "match": "(^|\\.)(epdg\\.epc\\.att\\.net|[a-z0-9.-]*\\.mobile\\.att\\.net|([a-z0-9-]+\\.)*epdg\\.epc\\.([a-z0-9-]+\\.)?mnc260\\.mcc310\\.pub\\.3gppnetwork\\.org|[a-z0-9.-]*\\.msg\\.t-mobile\\.com)$"
+          "match": "(^|\\.)(epdg\\.epc\\.att(-idns)?\\.net|[a-z0-9.-]*\\.mobile\\.att\\.net|([a-z0-9-]+\\.)*mnc(410|280)\\.mcc310\\.pub\\.3gppnetwork\\.org|([a-z0-9-]+\\.)*mnc260\\.mcc310\\.pub\\.3gppnetwork\\.org|[a-z0-9.-]*\\.msg\\.t-mobile\\.com)$"
         },
         {
           "title": "MCNC：Allowing WiFi Calling",
@@ -5412,7 +5420,7 @@
           "url": "https://cne.mcnc.org/posts/allowing-wifi-calling/",
           "format": "text",
           "family": "wifi-calling",
-          "match": "(^|\\.)(epdg\\.epc\\.att\\.net|[a-z0-9.-]*\\.mobile\\.att\\.net|([a-z0-9-]+\\.)*epdg\\.epc\\.([a-z0-9-]+\\.)?mnc260\\.mcc310\\.pub\\.3gppnetwork\\.org|[a-z0-9.-]*\\.msg\\.t-mobile\\.com)$"
+          "match": "(^|\\.)(epdg\\.epc\\.att(-idns)?\\.net|[a-z0-9.-]*\\.mobile\\.att\\.net|([a-z0-9-]+\\.)*mnc(410|280)\\.mcc310\\.pub\\.3gppnetwork\\.org|([a-z0-9-]+\\.)*mnc260\\.mcc310\\.pub\\.3gppnetwork\\.org|[a-z0-9.-]*\\.msg\\.t-mobile\\.com)$"
         }
       ],
       "brands": [
@@ -5430,7 +5438,7 @@
           "url": "https://www.iamhippo.com/2022-10/1776.html",
           "format": "text",
           "family": "wifi-calling",
-          "match": "(^|\\.)(([a-z0-9-]+\\.)*epdg\\.epc\\.([a-z0-9-]+\\.)?mnc260\\.mcc310\\.pub\\.3gppnetwork\\.org|[a-z0-9.-]*\\.msg\\.t-mobile\\.com)$"
+          "match": "(^|\\.)(([a-z0-9-]+\\.)*mnc260\\.mcc310\\.pub\\.3gppnetwork\\.org|[a-z0-9.-]*\\.msg\\.t-mobile\\.com)$"
         },
         {
           "title": "MCNC：Allowing WiFi Calling",
@@ -5438,7 +5446,7 @@
           "url": "https://cne.mcnc.org/posts/allowing-wifi-calling/",
           "format": "text",
           "family": "wifi-calling",
-          "match": "(^|\\.)(([a-z0-9-]+\\.)*epdg\\.epc\\.([a-z0-9-]+\\.)?mnc260\\.mcc310\\.pub\\.3gppnetwork\\.org|[a-z0-9.-]*\\.msg\\.t-mobile\\.com)$"
+          "match": "(^|\\.)(([a-z0-9-]+\\.)*mnc260\\.mcc310\\.pub\\.3gppnetwork\\.org|[a-z0-9.-]*\\.msg\\.t-mobile\\.com)$"
         }
       ],
       "brands": [
