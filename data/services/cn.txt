@@ -1,0 +1,33 @@
+# 国内域名（地区兜底）
+@name: 国内域名
+@category: 地区
+@desc: 服务器或权威 DNS 在中国大陆的网站域名，约 11 万条，用作直连兜底
+@summary: 国内网站域名兜底，约 11 万条，建议直连
+@policy: DIRECT
+@explored: 2026-12-15
+@note: 写在所有服务规则之后、`GEOIP,CN` 和最终规则之前，并写在[海外域名](../intl/)之后。推荐顺序：各服务规则 → `intl` → `cn` → `GEOIP,CN` → `MATCH`。
+@note: 不收整个 `.cn` 等顶级域名：部分外国网站的 `.cn` 域名在国内被墙（如 `bloomberg.cn`、`google.cn`），需要走代理。没有收录的 `.cn` 网站交给后面的 `GEOIP,CN` 按服务器位置判断。只收公司专用的品牌顶级域名（`.baidu`、`.taobao` 等）。
+@note: GFWList 收录的域名不会出现在本规则里；本规则的后缀下有被墙的子域名时，它们在[海外域名](../intl/)里，所以要把 `intl` 写在前面。
+@note: 只提供纯域名格式（mihomo 的 domain / mrs、Surge 的 DOMAIN-SET）。条目由每周审计从上游同步，不逐条验证；要排除某个域名，在 `data/audit/ignore.txt` 写 `cn,<域名>`。
+@source: [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list)（`accelerated-domains.china.conf`，权威 DNS 在中国大陆的域名）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/geolocation-cn)（`geolocation-cn`，去掉标了 `@!cn` 的条目）
+@source: [gfwlist/gfwlist](https://github.com/gfwlist/gfwlist)：其中收录的域名从本规则去掉
+@source: 交叉核对 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/ChinaMax)（`ChinaMax`）
+
+domain-list,cn
+
+# 公司专用的品牌顶级域名（v2fly tld-cn 中只属于一家公司的部分；.中国、.公司、.网络 等谁都能注册的通用后缀不收）
+suffix,alibaba
+suffix,alipay
+suffix,taobao
+suffix,tmall
+suffix,baidu
+suffix,sina
+suffix,weibo
+suffix,xn--9krt00a  # .微博
+suffix,sohu
+suffix,icbc
+suffix,citic
+suffix,xn--fiq64b  # .中信
+suffix,unicom
+suffix,xn--8y0a063a  # .联通

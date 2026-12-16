@@ -18,14 +18,15 @@ ROOT = Path(__file__).resolve().parent.parent
 SERVICES_DIR = ROOT / "data" / "services"
 ASN_DIR = ROOT / "data" / "asn"
 IP_DIR = ROOT / "data" / "ip"
+REGION_DIR = ROOT / "data" / "region"
 OUT_DIR = ROOT / "rules"
 REPO = "https://github.com/hoshinoshion/proxy-rules"
 RAW = "https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules"
 CDN = "https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules"
 
-RULE_TYPES = ("domain", "suffix", "keyword", "ip-cidr", "asn", "ip-list", "process", "include")
+RULE_TYPES = ("domain", "suffix", "keyword", "ip-cidr", "asn", "ip-list", "domain-list", "process", "include")
 META_KEYS = ("name", "category", "desc", "summary", "url", "policy", "explored", "note", "source")
-CATEGORY_ORDER = ["广告", "流媒体", "直播", "音乐", "社交", "AI", "游戏", "网盘", "下载", "新闻", "金融", "网络工具", "其他"]
+CATEGORY_ORDER = ["广告", "流媒体", "直播", "音乐", "社交", "AI", "游戏", "网盘", "下载", "新闻", "金融", "网络工具", "地区", "其他"]
 
 GENERATED = "<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->"
 
@@ -55,6 +56,8 @@ class Service:
     asn: list[int] = field(default_factory=list)
     ip_lists: list[str] = field(default_factory=list)  # 服务官方发布的 IP 列表（data/ip/<名>.txt）
     process: list[str] = field(default_factory=list)
+    # 生成的大型域名列表（data/region/<名>.txt，scripts/update_region.py 生成）。含有它的规则只输出纯域名格式
+    domain_lists: list[str] = field(default_factory=list)
     # 展开 include 并去重后的结果
     ip4: list[str] = field(default_factory=list)
     ip6: list[str] = field(default_factory=list)
@@ -62,6 +65,11 @@ class Service:
     @property
     def has_ip(self) -> bool:
         return bool(self.ip4 or self.ip6)
+
+    @property
+    def large(self) -> bool:
+        """十几万条的地区兜底规则：不输出 classical（逐条比对太慢），只输出 mihomo domain / mrs 和 Surge DOMAIN-SET。"""
+        return bool(self.domain_lists)
 
 
 def load_asn(asn: int) -> list:
@@ -83,8 +91,25 @@ def load_ip_list(name: str) -> list:
     return nets
 
 
-def covered(d: str, suffixes: list[str]) -> str | None:
-    return next((s for s in suffixes if d != s and d.endswith("." + s)), None)
+def load_domain_list(name: str) -> tuple[list[str], list[str]]:
+    """data/region/<名>.txt：每行一个域名，`+.` 开头为后缀。返回 (完整域名, 后缀)。"""
+    f = REGION_DIR / f"{name}.txt"
+    if not f.exists():
+        raise SourceError(f"缺少 {f.relative_to(ROOT)}，请先运行 scripts/update_region.py")
+    domain, suffix = [], []
+    for line in f.read_text(encoding="utf-8").splitlines():
+        line = line.strip().lower()
+        if line and not line.startswith("#"):
+            (suffix.append(line[2:]) if line.startswith("+.") else domain.append(line))
+    if not domain and not suffix:
+        raise SourceError(f"{f.relative_to(ROOT)} 是空的，请先运行 scripts/update_region.py")
+    return domain, suffix
+
+
+def covered(d: str, suffixes: set[str]) -> str | None:
+    """d 被 suffixes 里的哪条上级后缀覆盖（不含自身）。按上级域名逐级查集合，十几万条也很快。"""
+    parts = d.split(".")
+    return next((s for s in (".".join(parts[i:]) for i in range(1, len(parts))) if s in suffixes), None)
 
 
 def parse(path: Path) -> Service:
@@ -118,14 +143,16 @@ def parse(path: Path) -> Service:
         if kind not in RULE_TYPES:
             errors.append(f"{where}: 未知类型 {kind!r}，可用：{', '.join(RULE_TYPES)}")
             continue
-        if kind in ("domain", "suffix", "keyword", "include", "ip-list"):
+        if kind in ("domain", "suffix", "keyword", "include", "ip-list", "domain-list"):
             value = value.lower().strip(".")
         if (kind, value) in seen:
             errors.append(f"{where}: 重复条目 {kind},{value}")
             continue
         seen.add((kind, value))
         try:
-            if kind == "ip-cidr":
+            if kind == "domain-list":
+                svc.domain_lists.append(value)
+            elif kind == "ip-cidr":
                 svc.nets.append(ipaddress.ip_network(value))
             elif kind == "asn":
                 svc.asn.append(int(value.upper().removeprefix("AS")))
@@ -150,9 +177,10 @@ def parse(path: Path) -> Service:
             errors.append(f"{rel}: @explored 要写成 YYYY-MM-DD，现在是 {svc.explored!r}")
         elif day > datetime.date.today() + datetime.timedelta(days=1):  # 留一天给时区差
             errors.append(f"{rel}: @explored {svc.explored} 是未来的日期")
+    own_suffix = set(svc.suffix)
     for kind in ("domain", "suffix"):
         for d in getattr(svc, kind):
-            if s := covered(d, svc.suffix):
+            if s := covered(d, own_suffix):
                 errors.append(f"{rel}: {kind},{d} 已被 suffix,{s} 覆盖")
     if errors:
         raise SourceError("\n".join(errors))
@@ -169,6 +197,12 @@ def resolve(services: dict[str, Service]) -> None:
         s = services[sid]
         dom, suf, kw, nets, asn, proc, ipl = (list(s.domain), list(s.suffix), list(s.keyword),
                                               list(s.nets), list(s.asn), list(s.process), list(s.ip_lists))
+        if s.includes and s.domain_lists:
+            raise SourceError(f"{sid}：domain-list 规则不能再 include 其他规则")
+        for name in s.domain_lists:
+            d, x = load_domain_list(name)
+            dom += d
+            suf += x
         for child in s.includes:
             c = expand(child, stack + (sid,))
             for acc, extra in zip((dom, suf, kw, nets, asn, proc, ipl), c):
@@ -177,8 +211,11 @@ def resolve(services: dict[str, Service]) -> None:
 
     for sid, s in services.items():
         dom, suf, kw, nets, asn, proc, ipl = expand(sid, ())
-        s.suffix = [d for d in suf if not covered(d, suf)]
-        s.domain = [d for d in dom if d not in s.suffix and not covered(d, s.suffix)]
+        suf = list(dict.fromkeys(suf))
+        sufset = set(suf)
+        s.suffix = [d for d in suf if not covered(d, sufset)]
+        sufset = set(s.suffix)
+        s.domain = [d for d in dict.fromkeys(dom) if d not in sufset and not covered(d, sufset)]
         s.keyword, s.process, s.asn, s.ip_lists = kw, proc, asn, ipl
         for a in asn:
             nets = nets + load_asn(a)
@@ -237,7 +274,11 @@ class RuleFile:
     filename: str
     kind: str      # 显示用：类型说明
     count: int
-    text: str
+    text: str | None  # None：不由本脚本生成（mihomo 的 .mrs 由 scripts/mrs.py 调用 mihomo 转换）
+
+
+# 不由本脚本生成、但属于规则输出的文件（.mrs），生成时不当作过期文件删除
+EXTERNAL: set[Path] = set()
 
 
 def is_collection(s: "Service") -> bool:
@@ -264,7 +305,10 @@ class Target:
         built = {s.id: self.files(s) for s in services}
         for s in services:
             for f in built[s.id]:
-                out[f"{self.id}/{s.id}/{f.filename}"] = f.text
+                if f.text is None:
+                    EXTERNAL.add(OUT_DIR / self.id / s.id / f.filename)
+                else:
+                    out[f"{self.id}/{s.id}/{f.filename}"] = f.text
             out[f"{self.id}/{s.id}/README.md"] = self.service_md(s, built[s.id], {x.id: x for x in services})
         out[f"{self.id}/README.md"] = self.index_md(services, built)
         return out
@@ -287,6 +331,8 @@ class Target:
                   "所有产品走同一策略时只写合集，想让某个产品走别的策略就把细分规则写在合集之前。"
                   "Apple、Microsoft 合集建议设为 `DIRECT` 放在最后，xAI 要写在 X（Twitter）之前，"
                   "详见[根目录 README「合集与细分规则」](../../README.md#合集与细分规则)。",
+                  "- 「地区」分类的国内域名 `cn`、海外域名 `intl` 是十几万条的兜底规则，写在所有服务规则之后、"
+                  "`GEOIP,CN` 和最终规则之前，`intl` 写在 `cn` 之前；它们只提供纯域名格式，详见各自的说明。",
                   "- 所有 IP 规则都带 `no-resolve`，不会为了匹配 IP 而触发 DNS 解析。",
                   "- 「数据来源」里的「官方网页版」是每周审计会读取的网页，审计从网页及其脚本里找出引用的新域名。",
                   "- 「探索时间」是最近一次人工探索该规则（新增，或重新查找数据源与域名）的日期，不含每周自动审计的改动；时间久了可以考虑重新探索。",
@@ -328,6 +374,9 @@ class Target:
         if s.ip_lists:
             meta.append(["官方 IP 列表", "、".join(f"[`data/ip/{n}.txt`](../../../data/ip/{n}.txt)" for n in s.ip_lists)])
         meta.append(["源文件", f"[`data/services/{s.id}.txt`](../../../data/services/{s.id}.txt)"])
+        if s.domain_lists:
+            meta.append(["域名列表", "、".join(f"[`data/region/{n}.txt`](../../../data/region/{n}.txt)" for n in s.domain_lists)
+                         + "（每周从上游同步生成）"])
         lines += md_table(meta) + [""]
 
         lines += ["## 规则统计", ""]
@@ -375,14 +424,19 @@ class Mihomo(Target):
         "| `<规则>.yaml` | `classical` | 全部规则类型（推荐，最完整） |",
         "| `<规则>_domain.txt` | `domain` | 仅域名，匹配最快，但不含关键词规则 |",
         "| `<规则>_ipcidr.txt` | `ipcidr` | 仅 IP 段，规则有 IP 时才提供 |",
+        "| `<规则>.mrs` | `domain` | 仅域名的二进制格式，只有「地区」分类的大型规则提供（它们不提供 classical） |",
     ]
 
     def files(self, s: Service) -> list[RuleFile]:
         c = counts(s)
+        domains = s.domain + [f"+.{d}" for d in s.suffix]
+        if s.large:
+            text = "\n".join(header(s, {"DOMAIN": len(s.domain), "DOMAIN-SUFFIX": len(s.suffix)}) + domains) + "\n"
+            return [RuleFile(f"{s.id}.mrs", "domain（mrs）", len(domains), None),
+                    RuleFile(f"{s.id}_domain.txt", "domain", len(domains), text)]
         rules = classical_rules(s)
         out = [RuleFile(f"{s.id}.yaml", "classical", len(rules),
                         "\n".join(header(s, c) + ["payload:"] + [f"  - {r}" for r in rules]) + "\n")]
-        domains = s.domain + [f"+.{d}" for d in s.suffix]
         if domains:
             out.append(RuleFile(f"{s.id}_domain.txt", "domain", len(domains), "\n".join(
                 header(s, {"DOMAIN": len(s.domain), "DOMAIN-SUFFIX": len(s.suffix)}) + domains) + "\n"))
@@ -393,6 +447,14 @@ class Mihomo(Target):
         return out
 
     def usage(self, s: Service, files: list[RuleFile]) -> list[str]:
+        if s.large:
+            mrs, txt = files
+            return ["推荐用 mrs 二进制格式，体积小、加载快：", "", "```yaml", "rule-providers:",
+                    f"  {s.id}:", "    type: http", "    behavior: domain", "    format: mrs",
+                    f"    url: {self.link(s, mrs)}", f"    path: ./rules/{mrs.filename}", "    interval: 86400", "",
+                    "rules:", f"  - RULE-SET,{s.id},{s.policy or s.name}", "```", "",
+                    f"也可以用文本格式（内容相同）：把 `format` 改成 `text`，链接和路径换成 `{txt.filename}`。"
+                    "本规则不提供 classical 格式：classical 会逐条比对，十几万条会明显拖慢每个连接。"]
         f = files[0]
         out = ["推荐用 classical 规则集，一个文件包含全部规则：", "", "```yaml", "rule-providers:",
                f"  {s.id}:", "    type: http", "    behavior: classical", "    format: yaml",
@@ -418,13 +480,22 @@ class Surge(Target):
     id = "surge"
     name = "Surge"
     intro = ["每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。"
-             "`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。"]
+             "`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。"
+             "「地区」分类的大型规则改为提供 `<规则>.txt`，用 `DOMAIN-SET` 引用。"]
 
     def files(self, s: Service) -> list[RuleFile]:
+        if s.large:
+            lines = s.domain + [f".{d}" for d in s.suffix]
+            return [RuleFile(f"{s.id}.txt", "DOMAIN-SET", len(lines), "\n".join(
+                header(s, {"DOMAIN": len(s.domain), "DOMAIN-SUFFIX": len(s.suffix)}) + lines) + "\n")]
         rules = classical_rules(s)
         return [RuleFile(f"{s.id}.list", "RULE-SET", len(rules), "\n".join(header(s, counts(s)) + rules) + "\n")]
 
     def usage(self, s: Service, files: list[RuleFile]) -> list[str]:
+        if s.large:
+            return ["```ini", "[Rule]", f"DOMAIN-SET,{self.link(s, files[0])},{s.policy or s.name}", "```", "",
+                    "`DOMAIN-SET` 是 Surge 为大型纯域名列表设计的格式。请用外部链接引用，不要把条目直接写进配置文件："
+                    "iOS 上写在配置里的规则会全部常驻内存。"]
         return ["```ini", "[Rule]", f"RULE-SET,{self.link(s, files[0])},{s.policy or s.name}", "```"]
 
 
@@ -464,7 +535,7 @@ def main() -> int:
             wanted[OUT_DIR / rel] = text
 
     existing = {p for p in OUT_DIR.rglob("*") if p.is_file()} if OUT_DIR.exists() else set()
-    stale = sorted(p for p in existing if p not in wanted)
+    stale = sorted(p for p in existing if p not in wanted and p not in EXTERNAL)
     changed = sorted(p for p, t in wanted.items()
                      if not p.exists() or p.read_text(encoding="utf-8") != t)
 

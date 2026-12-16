@@ -5335,6 +5335,58 @@
           "family": "acl4ssr"
         }
       ]
+    },
+    "cn": {
+      "mode": "region",
+      "extra": [
+        {
+          "title": "felixonmars/dnsmasq-china-list（accelerated-domains）",
+          "page": "https://github.com/felixonmars/dnsmasq-china-list",
+          "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
+          "format": "dnsmasq"
+        },
+        {
+          "title": "v2fly/domain-list-community（geolocation-cn）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/geolocation-cn",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/geolocation-cn",
+          "format": "v2fly"
+        },
+        {
+          "title": "gfwlist/gfwlist（收录的域名从 cn 去掉）",
+          "page": "https://github.com/gfwlist/gfwlist",
+          "url": "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt",
+          "format": "gfwlist"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（ChinaMax，交叉核对）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/ChinaMax",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/ChinaMax/ChinaMax_All.list",
+          "format": "classical"
+        }
+      ]
+    },
+    "intl": {
+      "mode": "region",
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（geolocation-!cn）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/geolocation-!cn",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/geolocation-!cn",
+          "format": "v2fly"
+        },
+        {
+          "title": "gfwlist/gfwlist",
+          "page": "https://github.com/gfwlist/gfwlist",
+          "url": "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt",
+          "format": "gfwlist"
+        },
+        {
+          "title": "blackmatrix7/ios_rule_script（Global，交叉核对）",
+          "page": "https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Global",
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Global/Global_All.list",
+          "format": "classical"
+        }
+      ]
     }
   }
 }

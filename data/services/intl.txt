@@ -1,0 +1,16 @@
+# 海外域名（地区兜底）
+@name: 海外域名
+@category: 地区
+@desc: 中国大陆以外的网站域名，以及在国内被墙的域名，约 2.6 万条，用作代理兜底
+@summary: 海外网站与被墙域名兜底，约 2.6 万条
+@policy: PROXY
+@explored: 2026-12-15
+@note: 写在所有服务规则之后、`GEOIP,CN` 和最终规则之前，并写在[国内域名](../cn/)之前。推荐顺序：各服务规则 → `intl` → `cn` → `GEOIP,CN` → `MATCH`。写在 `GEOIP,CN` 之前，命中的域名不需要在本地解析，可以避开 DNS 污染。
+@note: 示例里的 `PROXY` 请换成你实际的代理策略组。部分条目与本项目建议直连的规则（Apple、Microsoft、Steam 游戏下载等）重叠，把那些规则写在本规则之前即可。
+@note: v2fly 中标了 `@cn`（在国内有服务器或节点）的条目不收。
+@note: 只提供纯域名格式（mihomo 的 domain / mrs、Surge 的 DOMAIN-SET）。条目由每周审计从上游同步，不逐条验证；要排除某个域名，在 `data/audit/ignore.txt` 写 `intl,<域名>`。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/geolocation-!cn)（`geolocation-!cn`，去掉标了 `@cn` 的条目）
+@source: [gfwlist/gfwlist](https://github.com/gfwlist/gfwlist)（在国内被墙的域名）
+@source: 交叉核对 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Global)（`Global`）
+
+domain-list,intl

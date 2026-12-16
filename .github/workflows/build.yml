@@ -22,6 +22,10 @@ permissions:
   contents: write
   pull-requests: write
 
+env:
+  # 把大型规则转换成 mrs 用的 mihomo 版本（scripts/mrs.py）。同一版本转换结果逐字节相同；升级后要重新生成并提交 .mrs
+  MIHOMO_VERSION: v1.19.35
+
 jobs:
   check:
     if: github.event_name == 'push' || github.event_name == 'pull_request'
@@ -38,6 +42,14 @@ jobs:
           python-version: "3.12"
       - name: 校验源文件，确认 rules/ 已是最新
         run: python3 scripts/build.py --check
+      - name: 安装 mihomo（转换 mrs 用）
+        run: |
+          curl -sSfL "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-${MIHOMO_VERSION}.gz" \
+            | gunzip > "$RUNNER_TEMP/mihomo"
+          chmod +x "$RUNNER_TEMP/mihomo"
+          echo "MIHOMO=$RUNNER_TEMP/mihomo" >> "$GITHUB_ENV"
+      - name: 确认 mrs 已是最新
+        run: python3 scripts/mrs.py --check
 
   audit:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -73,6 +85,13 @@ jobs:
           fi
       - name: 刷新 ASN 前缀与官方 IP 列表
         run: python3 scripts/update_asn.py
+      # 地区兜底规则 cn / intl（十几万条）以上游为准同步，不逐条验证；只审计部分规则时跳过
+      - name: 同步地区兜底规则（cn / intl）
+        id: region
+        if: ${{ !inputs.only }}
+        run: |
+          python3 scripts/update_region.py --sample 300 \
+            --report "$RUNNER_TEMP/region.md" --full-report "$RUNNER_TEMP/region-full.md"
       - name: 多来源对比、归属验证、DNS 存活检查
         id: audit
         env:
@@ -81,6 +100,10 @@ jobs:
           python3 scripts/audit.py --apply ${ONLY:+--only "$ONLY"} \
             --report reports/audit.md --full-report "$RUNNER_TEMP/audit-full.md" \
             --cache "$RUNNER_TEMP/audit-cache/verdicts.json"
+          if [ -f "$RUNNER_TEMP/region.md" ]; then
+            { echo; cat "$RUNNER_TEMP/region.md"; } >> reports/audit.md
+            { echo; cat "$RUNNER_TEMP/region-full.md"; } >> "$RUNNER_TEMP/audit-full.md"
+          fi
       - name: 保存判定结果缓存（超时取消也保存已完成的部分）
         if: always()
         env:
@@ -95,6 +118,14 @@ jobs:
           git push -qf "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" audit-cache
       - name: 重新生成规则
         run: python3 scripts/build.py
+      - name: 安装 mihomo（转换 mrs 用）
+        run: |
+          curl -sSfL "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-${MIHOMO_VERSION}.gz" \
+            | gunzip > "$RUNNER_TEMP/mihomo"
+          chmod +x "$RUNNER_TEMP/mihomo"
+          echo "MIHOMO=$RUNNER_TEMP/mihomo" >> "$GITHUB_ENV"
+      - name: 生成 mrs
+        run: python3 scripts/mrs.py
       - name: 运行摘要
         if: always()
         run: |
@@ -104,7 +135,7 @@ jobs:
       - name: 推送到 auto/weekly-audit 并开 PR（等你审核，不会自动合并）
         if: github.ref_name == 'main' && !inputs.dry_run
         env:
-          ACTIONABLE: ${{ steps.audit.outputs.actionable }}
+          ACTIONABLE: ${{ steps.audit.outputs.actionable == 'true' || steps.region.outputs.region_warn == 'true' }}
           REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
