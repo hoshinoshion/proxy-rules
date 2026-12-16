@@ -9,13 +9,11 @@
 @note: 只收网盘主机，不收整个 `quark.cn`（夸克浏览器、搜索、AI 等其他服务）。
 @source: 社区工具：[OpenList 夸克网盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/quark_uc)（网页版 `pan.quark.cn`、接口 `drive.quark.cn`、开放平台 `open-api-drive.quark.cn`）
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn)（`category-netdisk-cn` 的 `pan.quark.cn`）
+@source: 官方网页版：[pan.quark.cn/](https://pan.quark.cn/)、[pan.quark.cn/list](https://pan.quark.cn/list)
 
 # 网页版 / 分享链接
 suffix,pan.quark.cn
 # 网盘接口
 suffix,drive.quark.cn
-suffix,drive-pc.quark.cn
-suffix,drive-h.quark.cn
-suffix,drive-m.quark.cn
 # 开放平台接口
 domain,open-api-drive.quark.cn

@@ -1,7 +1,7 @@
 # NAME: 蓝奏云
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 37
-# TOTAL: 37
+# DOMAIN-SUFFIX: 34
+# TOTAL: 34
 +.woozooo.com
 +.lanzou.com
 +.lanzoub.com
@@ -18,7 +18,6 @@
 +.lanzouo.com
 +.lanzoup.com
 +.lanzouq.com
-+.lanzous.com
 +.lanzout.com
 +.lanzouu.com
 +.lanzouv.com
@@ -26,7 +25,6 @@
 +.lanzoux.com
 +.lanzouy.com
 +.lanzov.com
-+.lanzv.com
 +.lanzn.com
 +.lanpv.com
 +.lanpw.com
@@ -35,7 +33,6 @@
 +.lanosso.com
 +.lanrar.com
 +.webgetstore.com
-+.wwentua.com
 +.bakstotre.com
 +.ilanzou.com
 +.feijipan.com

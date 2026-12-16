@@ -1,7 +1,7 @@
 # NAME: 蓝奏云
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 37
-# TOTAL: 37
+# DOMAIN-SUFFIX: 34
+# TOTAL: 34
 payload:
   - DOMAIN-SUFFIX,woozooo.com
   - DOMAIN-SUFFIX,lanzou.com
@@ -19,7 +19,6 @@ payload:
   - DOMAIN-SUFFIX,lanzouo.com
   - DOMAIN-SUFFIX,lanzoup.com
   - DOMAIN-SUFFIX,lanzouq.com
-  - DOMAIN-SUFFIX,lanzous.com
   - DOMAIN-SUFFIX,lanzout.com
   - DOMAIN-SUFFIX,lanzouu.com
   - DOMAIN-SUFFIX,lanzouv.com
@@ -27,7 +26,6 @@ payload:
   - DOMAIN-SUFFIX,lanzoux.com
   - DOMAIN-SUFFIX,lanzouy.com
   - DOMAIN-SUFFIX,lanzov.com
-  - DOMAIN-SUFFIX,lanzv.com
   - DOMAIN-SUFFIX,lanzn.com
   - DOMAIN-SUFFIX,lanpv.com
   - DOMAIN-SUFFIX,lanpw.com
@@ -36,7 +34,6 @@ payload:
   - DOMAIN-SUFFIX,lanosso.com
   - DOMAIN-SUFFIX,lanrar.com
   - DOMAIN-SUFFIX,webgetstore.com
-  - DOMAIN-SUFFIX,wwentua.com
   - DOMAIN-SUFFIX,bakstotre.com
   - DOMAIN-SUFFIX,ilanzou.com
   - DOMAIN-SUFFIX,feijipan.com

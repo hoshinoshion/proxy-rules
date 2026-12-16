@@ -15,15 +15,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 14 |
-| **合计** | **14** |
+| DOMAIN-SUFFIX | 17 |
+| **合计** | **17** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [123pan.yaml](./123pan.yaml) | classical | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/123pan/123pan.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/123pan/123pan.yaml) |
-| [123pan_domain.txt](./123pan_domain.txt) | domain | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/123pan/123pan_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/123pan/123pan_domain.txt) |
+| [123pan.yaml](./123pan.yaml) | classical | 17 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/123pan/123pan.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/123pan/123pan.yaml) |
+| [123pan_domain.txt](./123pan_domain.txt) | domain | 17 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/123pan/123pan_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/123pan/123pan_domain.txt) |
 
 ## 使用
 
@@ -69,3 +69,4 @@ rules:
 
 - 社区工具：[OpenList 123 云盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/123)（登录 `login.123pan.com`、开放平台 `open-api.123pan.com`）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn)（`category-netdisk-cn` 的 123 云盘部分，含分享用的 `1232xx.com` 等域名）
+- 官方网页版：[www.123pan.com/](https://www.123pan.com/)、[www.123pan.com/download](https://www.123pan.com/download)

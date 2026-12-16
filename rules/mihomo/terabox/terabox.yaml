@@ -1,7 +1,7 @@
 # NAME: TeraBox
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 16
-# TOTAL: 16
+# DOMAIN-SUFFIX: 17
+# TOTAL: 17
 payload:
   - DOMAIN-SUFFIX,terabox.com
   - DOMAIN-SUFFIX,teraboxapp.com
@@ -19,3 +19,4 @@ payload:
   - DOMAIN-SUFFIX,momerybox.com
   - DOMAIN-SUFFIX,tibibox.com
   - DOMAIN-SUFFIX,bestclouddrive.com
+  - DOMAIN-SUFFIX,teraaipix.ai

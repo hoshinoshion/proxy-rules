@@ -6131,10 +6131,9 @@
           "format": "web",
           "family": "official-web",
           "more": [
-            "https://www.box.com/resources/downloads",
             "https://app.box.com/login"
           ],
-          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+          "follow": "help|/features?"
         }
       ],
       "brands": [
@@ -6184,17 +6183,6 @@
           "format": "text",
           "family": "mediafire-community",
           "match": "(^|\\.)mediafire\\.[a-z]+$"
-        },
-        {
-          "title": "官方网页版（www.mediafire.com）",
-          "page": "https://www.mediafire.com/",
-          "url": "https://www.mediafire.com/",
-          "format": "web",
-          "family": "official-web",
-          "more": [
-            "https://app.mediafire.com/"
-          ],
-          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
         }
       ],
       "brands": [

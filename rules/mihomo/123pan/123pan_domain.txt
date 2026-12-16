@@ -1,9 +1,12 @@
 # NAME: 123 云盘
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 14
-# TOTAL: 14
+# DOMAIN-SUFFIX: 17
+# TOTAL: 17
 +.123pan.com
 +.123pan.cn
++.123panapi.com
++.123panapi.cn
++.123295.com
 +.123panpay.com
 +.123245.com
 +.123254.com

@@ -10,6 +10,7 @@
 @source: 社区工具：[OpenList 蓝奏云驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/lanzou)（网页版与上传 `pc.woozooo.com`、`up.woozooo.com`）、[OpenList 蓝奏云优享版驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/ilanzou)（`ilanzou.com`、`feijipan.com`）
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/lanzou)
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/LanZouYun)（`LanZouYun`）
+@source: 官方网页版：[www.lanzou.com/](https://www.lanzou.com/)、[pc.woozooo.com/](https://pc.woozooo.com/)、[www.ilanzou.com/](https://www.ilanzou.com/)
 
 # 网页版 / 上传 / 后台
 suffix,woozooo.com
@@ -29,7 +30,6 @@ suffix,lanzoum.com
 suffix,lanzouo.com
 suffix,lanzoup.com
 suffix,lanzouq.com
-suffix,lanzous.com
 suffix,lanzout.com
 suffix,lanzouu.com
 suffix,lanzouv.com
@@ -37,7 +37,6 @@ suffix,lanzouw.com
 suffix,lanzoux.com
 suffix,lanzouy.com
 suffix,lanzov.com
-suffix,lanzv.com
 suffix,lanzn.com
 suffix,lanpv.com
 suffix,lanpw.com
@@ -46,7 +45,6 @@ suffix,baidupan.com
 suffix,lanosso.com
 suffix,lanrar.com
 suffix,webgetstore.com
-suffix,wwentua.com
 suffix,bakstotre.com
 # 蓝奏云优享版
 suffix,ilanzou.com

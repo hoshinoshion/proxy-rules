@@ -11,13 +11,15 @@
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/mega)
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/MEGA)（`MEGA`，含 IP 段与 Android 包名）
 @source: ASN：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS205809、AS152880）
+@source: 官方网页版：[mega.io/](https://mega.io/)、[mega.nz/](https://mega.nz/)、[mega.io/desktop](https://mega.io/desktop)
 
 # 主站 / 网页版 / 接口 / 文件存储 / 分享链接
 suffix,mega.nz
 suffix,mega.co.nz
 suffix,mega.io
-# 支付
+# 支付与广告
 suffix,megapay.nz
+suffix,megaad.nz
 # MEGA S4 对象存储
 suffix,megas4.com
 # Transfer.it 文件传送

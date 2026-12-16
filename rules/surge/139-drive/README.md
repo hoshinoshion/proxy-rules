@@ -42,3 +42,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - 社区工具：[OpenList 中国移动云盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/139)（`yun.139.com` 下的个人、家庭、群组接口，以及 `aas.caiyun.feixin.10086.cn`）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn)（`category-netdisk-cn` 的 `yun.139.com`）
+- 官方网页版：[yun.139.com/](https://yun.139.com/)、[yun.139.com/w/](https://yun.139.com/w/)

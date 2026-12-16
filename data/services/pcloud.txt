@@ -8,6 +8,7 @@
 @note: pCloud 从中国大陆访问时**一般走代理**。
 @note: 美国数据区接口是 `api.pcloud.com`，欧洲数据区是 `eapi.pcloud.com`，下载主机也都在 `pcloud.com` 下。
 @source: 社区工具：[rclone pCloud 后端](https://github.com/rclone/rclone/tree/master/backend/pcloud)（`api.pcloud.com`、`eapi.pcloud.com`、`my.pcloud.com`）
+@source: 官方网页版：[www.pcloud.com/](https://www.pcloud.com/)、[www.pcloud.com/download-free-online-cloud-file-storage.html](https://www.pcloud.com/download-free-online-cloud-file-storage.html)、[my.pcloud.com/](https://my.pcloud.com/)
 
 # 主站 / 网页版 / 接口 / 上传下载
 suffix,pcloud.com

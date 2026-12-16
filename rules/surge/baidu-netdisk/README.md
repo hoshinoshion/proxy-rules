@@ -15,15 +15,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 3 |
+| DOMAIN | 5 |
 | DOMAIN-SUFFIX | 4 |
-| **合计** | **7** |
+| **合计** | **9** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [baidu-netdisk.list](./baidu-netdisk.list) | RULE-SET | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/baidu-netdisk/baidu-netdisk.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/baidu-netdisk/baidu-netdisk.list) |
+| [baidu-netdisk.list](./baidu-netdisk.list) | RULE-SET | 9 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/baidu-netdisk/baidu-netdisk.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/baidu-netdisk/baidu-netdisk.list) |
 
 ## 使用
 
@@ -43,3 +43,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - 社区工具：[OpenList 百度网盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/baidu_netdisk)（`pan.baidu.com`、`d.pcs.baidu.com`、`openapi.baidu.com`）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn)（`category-netdisk-cn` 的 `pan.baidu.com`，`baidu` 的 `baidupcs.com`）
+- 官方网页版：[pan.baidu.com/](https://pan.baidu.com/)、[pan.baidu.com/download](https://pan.baidu.com/download)

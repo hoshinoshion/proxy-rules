@@ -1,14 +1,17 @@
 # NAME: Yandex
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # ASN: AS13238
-# DOMAIN: 2
-# DOMAIN-SUFFIX: 110
+# DOMAIN: 5
+# DOMAIN-SUFFIX: 112
 # IP-CIDR: 14
 # IP-CIDR6: 1
-# TOTAL: 127
+# TOTAL: 132
 payload:
   - DOMAIN,kp-config-smart-tv.akamaized.net
   - DOMAIN,kp-configs-smart-tv.s3.eu-central-1.amazonaws.com
+  - DOMAIN,ui-cdn.yandexcloud.net
+  - DOMAIN,report.ap.yandex-net.ru
+  - DOMAIN,cdn-viewer.diplodoc.com
   - DOMAIN-SUFFIX,yandex
   - DOMAIN-SUFFIX,xn--d1acpjx3f.xn--p1ai
   - DOMAIN-SUFFIX,berizaryad.ru
@@ -119,6 +122,8 @@ payload:
   - DOMAIN-SUFFIX,ydb.tech
   - DOMAIN-SUFFIX,yndx.net
   - DOMAIN-SUFFIX,kinopoisk.ru
+  - DOMAIN-SUFFIX,webvisor.com
+  - DOMAIN-SUFFIX,webvisor.org
   - IP-CIDR,5.45.192.0/18,no-resolve
   - IP-CIDR,5.255.192.0/18,no-resolve
   - IP-CIDR,37.9.64.0/18,no-resolve

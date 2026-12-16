@@ -16,17 +16,17 @@ Dropbox：网页版、桌面与手机客户端、上传下载与分享链接、D
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 3 |
+| DOMAIN | 4 |
 | DOMAIN-SUFFIX | 23 |
 | IP-CIDR | 4 |
 | IP-CIDR6 | 1 |
-| **合计** | **31** |
+| **合计** | **32** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [dropbox.list](./dropbox.list) | RULE-SET | 31 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/dropbox/dropbox.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/dropbox/dropbox.list) |
+| [dropbox.list](./dropbox.list) | RULE-SET | 32 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/dropbox/dropbox.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/dropbox/dropbox.list) |
 
 ## 使用
 
@@ -41,7 +41,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - Dropbox 在中国大陆无法直连，**需要走代理**。
 - IP 规则用 Dropbox 自己的 AS19679（Dropbox 官方防火墙说明里指向的 IP 分配）。
-- 收录官方列出的 Dropbox 专用第三方主机：Paper 附件的 S3 存储桶、Zendesk 帮助中心、Arkose 人机验证。
+- 收录官方列出的 Dropbox 专用第三方主机：Paper 附件的 S3 存储桶、Zendesk 帮助中心、Arkose 人机验证、帮助中心搜索（Coveo）。
 
 ## 数据来源
 
@@ -49,3 +49,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - 社区工具：[rclone Dropbox 后端](https://github.com/rclone/rclone/tree/master/backend/dropbox)、[OpenList Dropbox 驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/dropbox)
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/dropbox)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Dropbox)（`Dropbox`）
+- 官方网页版：[www.dropbox.com/](https://www.dropbox.com/)、[www.dropbox.com/install](https://www.dropbox.com/install)、[www.dropbox.com/features](https://www.dropbox.com/features)

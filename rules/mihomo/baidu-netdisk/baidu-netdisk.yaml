@@ -1,9 +1,11 @@
 # NAME: 百度网盘
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 3
+# DOMAIN: 5
 # DOMAIN-SUFFIX: 4
-# TOTAL: 7
+# TOTAL: 9
 payload:
+  - DOMAIN,nd-static.bdstatic.com
+  - DOMAIN,ndstatic.cdn.bcebos.com
   - DOMAIN,openapi.baidu.com
   - DOMAIN,passport.baidu.com
   - DOMAIN,wappass.baidu.com

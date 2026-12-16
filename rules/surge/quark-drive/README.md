@@ -16,14 +16,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 1 |
-| DOMAIN-SUFFIX | 5 |
-| **合计** | **6** |
+| DOMAIN-SUFFIX | 2 |
+| **合计** | **3** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [quark-drive.list](./quark-drive.list) | RULE-SET | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/quark-drive/quark-drive.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/quark-drive/quark-drive.list) |
+| [quark-drive.list](./quark-drive.list) | RULE-SET | 3 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/quark-drive/quark-drive.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/quark-drive/quark-drive.list) |
 
 ## 使用
 
@@ -43,3 +43,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - 社区工具：[OpenList 夸克网盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/quark_uc)（网页版 `pan.quark.cn`、接口 `drive.quark.cn`、开放平台 `open-api-drive.quark.cn`）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn)（`category-netdisk-cn` 的 `pan.quark.cn`）
+- 官方网页版：[pan.quark.cn/](https://pan.quark.cn/)、[pan.quark.cn/list](https://pan.quark.cn/list)

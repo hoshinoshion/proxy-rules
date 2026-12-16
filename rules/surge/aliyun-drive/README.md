@@ -15,15 +15,14 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 1 |
 | DOMAIN-SUFFIX | 4 |
-| **合计** | **5** |
+| **合计** | **4** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [aliyun-drive.list](./aliyun-drive.list) | RULE-SET | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/aliyun-drive/aliyun-drive.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/aliyun-drive/aliyun-drive.list) |
+| [aliyun-drive.list](./aliyun-drive.list) | RULE-SET | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/aliyun-drive/aliyun-drive.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/aliyun-drive/aliyun-drive.list) |
 
 ## 使用
 
@@ -43,3 +42,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - 社区工具：[OpenList 阿里云盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/aliyundrive)（`api.alipan.com`、`auth.alipan.com`、开放平台 `openapi.alipan.com`、下载 `*-data.aliyundrive.net`）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/aliyun-drive)
+- 官方网页版：[www.alipan.com/](https://www.alipan.com/)、[www.alipan.com/drive/](https://www.alipan.com/drive/)

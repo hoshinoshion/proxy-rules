@@ -48,3 +48,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - 社区工具：[rclone Proton Drive 后端](https://github.com/rclone/rclone/tree/master/backend/protondrive)、[OpenList Proton Drive 驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/proton_drive)（`drive.proton.me`）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/protonmail)（`protonmail`）
 - ASN：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS62371）
+- 官方网页版：[proton.me/](https://proton.me/)、[account.proton.me/](https://account.proton.me/)、[proton.me/drive/download](https://proton.me/drive/download)、[proton.me/mail/download](https://proton.me/mail/download)

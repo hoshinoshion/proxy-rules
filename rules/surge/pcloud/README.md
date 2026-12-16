@@ -41,3 +41,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 数据来源
 
 - 社区工具：[rclone pCloud 后端](https://github.com/rclone/rclone/tree/master/backend/pcloud)（`api.pcloud.com`、`eapi.pcloud.com`、`my.pcloud.com`）
+- 官方网页版：[www.pcloud.com/](https://www.pcloud.com/)、[www.pcloud.com/download-free-online-cloud-file-storage.html](https://www.pcloud.com/download-free-online-cloud-file-storage.html)、[my.pcloud.com/](https://my.pcloud.com/)

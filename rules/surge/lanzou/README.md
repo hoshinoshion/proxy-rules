@@ -15,14 +15,14 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 37 |
-| **合计** | **37** |
+| DOMAIN-SUFFIX | 34 |
+| **合计** | **34** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [lanzou.list](./lanzou.list) | RULE-SET | 37 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/lanzou/lanzou.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/lanzou/lanzou.list) |
+| [lanzou.list](./lanzou.list) | RULE-SET | 34 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/lanzou/lanzou.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/lanzou/lanzou.list) |
 
 ## 使用
 
@@ -43,3 +43,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - 社区工具：[OpenList 蓝奏云驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/lanzou)（网页版与上传 `pc.woozooo.com`、`up.woozooo.com`）、[OpenList 蓝奏云优享版驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/ilanzou)（`ilanzou.com`、`feijipan.com`）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/lanzou)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/LanZouYun)（`LanZouYun`）
+- 官方网页版：[www.lanzou.com/](https://www.lanzou.com/)、[pc.woozooo.com/](https://pc.woozooo.com/)、[www.ilanzou.com/](https://www.ilanzou.com/)

@@ -16,18 +16,18 @@ Yandex 全部服务：搜索、Yandex 账号、邮件、云盘（Yandex Disk）�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
-| DOMAIN-SUFFIX | 110 |
+| DOMAIN | 5 |
+| DOMAIN-SUFFIX | 112 |
 | IP-CIDR | 14 |
 | IP-CIDR6 | 1 |
-| **合计** | **127** |
+| **合计** | **132** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [yandex.yaml](./yandex.yaml) | classical | 127 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/yandex/yandex.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/yandex/yandex.yaml) |
-| [yandex_domain.txt](./yandex_domain.txt) | domain | 112 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/yandex/yandex_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/yandex/yandex_domain.txt) |
+| [yandex.yaml](./yandex.yaml) | classical | 132 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/yandex/yandex.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/yandex/yandex.yaml) |
+| [yandex_domain.txt](./yandex_domain.txt) | domain | 117 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/yandex/yandex_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/yandex/yandex_domain.txt) |
 | [yandex_ipcidr.txt](./yandex_ipcidr.txt) | ipcidr | 15 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/yandex/yandex_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/yandex/yandex_ipcidr.txt) |
 
 ## 使用
@@ -77,8 +77,8 @@ rules:
 ## 注意事项
 
 - Yandex 是俄罗斯服务，在中国大陆可以直连但速度不稳定，按需要选择节点；部分服务（如 Kinopoisk、音乐）限俄罗斯等地区 IP。
-- 不收 `yandexcloud.net`（Yandex Cloud 上客户自己的存储桶和应用）和广告平台 `yandexadexchange.net`（在「广告」规则里）。IP 规则只用 Yandex 自己的 AS13238，不用 Yandex Cloud 的 AS200350（客户的服务器）。
-- 「IP 查询」「测速」「邮件收发」规则收了 Yandex 的 `internet.yandex.*`、`ipv4-internet.yandex.net`、`smtp.yandex.com` 等主机，这些规则要写在本规则之前。
+- 不收 `yandexcloud.net`（Yandex Cloud 上客户自己的存储桶和应用，只收 Yandex 自己网页用的 `ui-cdn.yandexcloud.net`）和广告平台 `yandexadexchange.net`（在「广告」规则里）。IP 规则只用 Yandex 自己的 AS13238，不用 Yandex Cloud 的 AS200350（客户的服务器）。
+- 「IP 查询」「测速」「邮件收发」「广告」规则收了 Yandex 的 `internet.yandex.*`、`ipv4-internet.yandex.net`、`smtp.yandex.com`、`an.yandex.ru` 等主机，这些规则要写在本规则之前。
 
 ## 数据来源
 
@@ -86,3 +86,4 @@ rules:
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Yandex)（`Yandex`）
 - 社区工具：[rclone Yandex Disk 后端](https://github.com/rclone/rclone/tree/master/backend/yandex)、[OpenList Yandex Disk 驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/yandex_disk)（`cloud-api.yandex.net`、`oauth.yandex.com`）
 - ASN：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS13238）
+- 官方网页版：[360.yandex.com/disk/](https://360.yandex.com/disk/)、[yandex.com/](https://yandex.com/)、[disk.yandex.com/](https://disk.yandex.com/)

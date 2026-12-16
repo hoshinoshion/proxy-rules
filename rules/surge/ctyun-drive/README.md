@@ -43,3 +43,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - 社区工具：[OpenList 天翼云盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/189pc)（`cloud.189.cn`、`api.cloud.189.cn`、`upload.cloud.189.cn`、登录 `open.e.189.cn`）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn)（`category-netdisk-cn` 的 `cloud.189.cn`）
+- 官方网页版：[cloud.189.cn/](https://cloud.189.cn/)、[cloud.189.cn/web/main/](https://cloud.189.cn/web/main/)、[cloud.189.cn/web/download/](https://cloud.189.cn/web/download/)

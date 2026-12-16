@@ -12,6 +12,7 @@
 @source: 第三方分析：[Netify TeraBox](https://www.netify.ai/resources/applications/terabox)（`terabox.com`、`nephobox.com`、`dubox.com`；人工核对）
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/terabox)
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/TeraBox)（`TeraBox`）
+@source: 官方网页版：[www.terabox.com/](https://www.terabox.com/)、[www.terabox.com/download](https://www.terabox.com/download)
 
 # 主站 / 网页版 / 接口
 suffix,terabox.com
@@ -32,3 +33,5 @@ suffix,mirrobox.com
 suffix,momerybox.com
 suffix,tibibox.com
 suffix,bestclouddrive.com
+# TeraBox 运营公司 Flextech 的 AI 图片产品
+suffix,teraaipix.ai

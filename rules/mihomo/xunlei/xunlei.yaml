@@ -1,8 +1,8 @@
 # NAME: 迅雷
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 36
+# DOMAIN-SUFFIX: 40
 # PROCESS-NAME: 1
-# TOTAL: 37
+# TOTAL: 41
 payload:
   - DOMAIN-SUFFIX,xunlei.com
   - DOMAIN-SUFFIX,xunlei.cn
@@ -25,6 +25,10 @@ payload:
   - DOMAIN-SUFFIX,xcloudbase.com
   - DOMAIN-SUFFIX,guangyapan.com
   - DOMAIN-SUFFIX,guangyacdn.com
+  - DOMAIN-SUFFIX,onethingcloud.com
+  - DOMAIN-SUFFIX,onethingpcs.com
+  - DOMAIN-SUFFIX,onething.net
+  - DOMAIN-SUFFIX,onethingai.com
   - DOMAIN-SUFFIX,kankan.com
   - DOMAIN-SUFFIX,xlyouxi.net
   - DOMAIN-SUFFIX,geilijiasu.com

@@ -1,9 +1,7 @@
 # NAME: 阿里云盘
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 1
 # DOMAIN-SUFFIX: 4
-# TOTAL: 5
-yunpan.aliyun.com
+# TOTAL: 4
 +.alipan.com
 +.aliyundrive.com
 +.aliyundrive.net

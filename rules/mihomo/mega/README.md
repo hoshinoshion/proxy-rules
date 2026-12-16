@@ -16,18 +16,18 @@ MEGA：网页版、桌面与手机客户端、上传下载与分享链接、MEGA
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 6 |
+| DOMAIN-SUFFIX | 7 |
 | IP-CIDR | 9 |
 | IP-CIDR6 | 13 |
 | PROCESS-NAME | 1 |
-| **合计** | **29** |
+| **合计** | **30** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [mega.yaml](./mega.yaml) | classical | 29 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/mega/mega.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/mega/mega.yaml) |
-| [mega_domain.txt](./mega_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/mega/mega_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/mega/mega_domain.txt) |
+| [mega.yaml](./mega.yaml) | classical | 30 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/mega/mega.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/mega/mega.yaml) |
+| [mega_domain.txt](./mega_domain.txt) | domain | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/mega/mega_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/mega/mega_domain.txt) |
 | [mega_ipcidr.txt](./mega_ipcidr.txt) | ipcidr | 22 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/mega/mega_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/mega/mega_ipcidr.txt) |
 
 ## 使用
@@ -85,3 +85,4 @@ rules:
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/mega)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/MEGA)（`MEGA`，含 IP 段与 Android 包名）
 - ASN：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS205809、AS152880）
+- 官方网页版：[mega.io/](https://mega.io/)、[mega.nz/](https://mega.nz/)、[mega.io/desktop](https://mega.io/desktop)

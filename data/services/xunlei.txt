@@ -1,7 +1,7 @@
 # 迅雷
 @name: 迅雷
 @category: 下载
-@desc: 迅雷全部服务：迅雷下载（P2P 加速、索引服务器）、迅雷云盘、迅雷账号与会员、迅雷浏览器、迅雷国际版、光鸭云盘，以及迅雷旗下其他网站
+@desc: 迅雷全部服务：迅雷下载（P2P 加速、索引服务器）、迅雷云盘、迅雷账号与会员、迅雷浏览器、迅雷国际版、光鸭云盘、网心科技（网心云、玩客云），以及迅雷旗下其他网站
 @summary: 迅雷下载、迅雷云盘与迅雷旗下服务
 @url: https://www.xunlei.com
 @explored: 2026-12-16
@@ -10,6 +10,7 @@
 @source: 社区工具：[OpenList 迅雷云盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/thunder)（`api-pan.xunlei.com`、账号 `xluser-ssl.xunlei.com`）、[迅雷浏览器驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/thunder_browser)、[迅雷国际版驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/thunderx)（`xunleix.com`）
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/xunlei)
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Xunlei)（`Xunlei`）
+@source: 官方网页版：[www.xunlei.com/](https://www.xunlei.com/)、[pan.xunlei.com/](https://pan.xunlei.com/)、[dl.xunlei.com/](https://dl.xunlei.com/)
 
 # 主站 / 账号 / 会员 / 迅雷云盘（pan.xunlei.com）
 suffix,xunlei.com
@@ -37,6 +38,11 @@ suffix,xcloudbase.com
 # 光鸭云盘
 suffix,guangyapan.com
 suffix,guangyacdn.com
+# 网心科技（迅雷子公司：网心云、玩客云、OneThing AI）
+suffix,onethingcloud.com
+suffix,onethingpcs.com
+suffix,onething.net
+suffix,onethingai.com
 # 迅雷旗下其他网站（看看、游戏、加速器等）
 suffix,kankan.com
 suffix,xlyouxi.net

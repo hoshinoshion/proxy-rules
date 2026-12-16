@@ -15,15 +15,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 37 |
-| **合计** | **37** |
+| DOMAIN-SUFFIX | 34 |
+| **合计** | **34** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [lanzou.yaml](./lanzou.yaml) | classical | 37 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/lanzou/lanzou.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/lanzou/lanzou.yaml) |
-| [lanzou_domain.txt](./lanzou_domain.txt) | domain | 37 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/lanzou/lanzou_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/lanzou/lanzou_domain.txt) |
+| [lanzou.yaml](./lanzou.yaml) | classical | 34 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/lanzou/lanzou.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/lanzou/lanzou.yaml) |
+| [lanzou_domain.txt](./lanzou_domain.txt) | domain | 34 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/lanzou/lanzou_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/lanzou/lanzou_domain.txt) |
 
 ## 使用
 
@@ -71,3 +71,4 @@ rules:
 - 社区工具：[OpenList 蓝奏云驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/lanzou)（网页版与上传 `pc.woozooo.com`、`up.woozooo.com`）、[OpenList 蓝奏云优享版驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/ilanzou)（`ilanzou.com`、`feijipan.com`）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/lanzou)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/LanZouYun)（`LanZouYun`）
+- 官方网页版：[www.lanzou.com/](https://www.lanzou.com/)、[pc.woozooo.com/](https://pc.woozooo.com/)、[www.ilanzou.com/](https://www.ilanzou.com/)

@@ -15,15 +15,15 @@ TeraBox（百度网盘海外版，原 Dubox）：网页版、客户端接口、�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 16 |
-| **合计** | **16** |
+| DOMAIN-SUFFIX | 17 |
+| **合计** | **17** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [terabox.yaml](./terabox.yaml) | classical | 16 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/terabox/terabox.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/terabox/terabox.yaml) |
-| [terabox_domain.txt](./terabox_domain.txt) | domain | 16 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/terabox/terabox_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/terabox/terabox_domain.txt) |
+| [terabox.yaml](./terabox.yaml) | classical | 17 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/terabox/terabox.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/terabox/terabox.yaml) |
+| [terabox_domain.txt](./terabox_domain.txt) | domain | 17 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/terabox/terabox_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/terabox/terabox_domain.txt) |
 
 ## 使用
 
@@ -73,3 +73,4 @@ rules:
 - 第三方分析：[Netify TeraBox](https://www.netify.ai/resources/applications/terabox)（`terabox.com`、`nephobox.com`、`dubox.com`；人工核对）
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/terabox)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/TeraBox)（`TeraBox`）
+- 官方网页版：[www.terabox.com/](https://www.terabox.com/)、[www.terabox.com/download](https://www.terabox.com/download)

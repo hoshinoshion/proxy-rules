@@ -1,15 +1,16 @@
 # NAME: Dropbox
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # ASN: AS19679
-# DOMAIN: 3
+# DOMAIN: 4
 # DOMAIN-SUFFIX: 23
 # IP-CIDR: 4
 # IP-CIDR6: 1
-# TOTAL: 31
+# TOTAL: 32
 payload:
   - DOMAIN,paper-attachments.s3.amazonaws.com
   - DOMAIN,dropbox.zendesk.com
   - DOMAIN,dropbox-api.arkoselabs.com
+  - DOMAIN,dropboxproductionpmlw0l3v.org.coveo.com
   - DOMAIN-SUFFIX,dropbox.com
   - DOMAIN-SUFFIX,dropboxapi.com
   - DOMAIN-SUFFIX,dropboxusercontent.com

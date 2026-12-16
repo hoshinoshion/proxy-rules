@@ -1,7 +1,7 @@
 # NAME: 迅雷
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 36
-# TOTAL: 36
+# DOMAIN-SUFFIX: 40
+# TOTAL: 40
 +.xunlei.com
 +.xunlei.cn
 +.xunlei.net
@@ -23,6 +23,10 @@
 +.xcloudbase.com
 +.guangyapan.com
 +.guangyacdn.com
++.onethingcloud.com
++.onethingpcs.com
++.onething.net
++.onethingai.com
 +.kankan.com
 +.xlyouxi.net
 +.geilijiasu.com
