@@ -660,3 +660,24 @@ yandex,yandexcloud.net  # Yandex Cloud 客户的存储桶和应用；子域名�
 yandex,adfox.ru  # 广告平台；不复查
 yandex,360org.ru  # 只跳转到 360.yandex.ru
 baidu-netdisk,hm.baidu.com  # 百度统计，多家网站共用；不复查
+# 局域网规则（2026-12-17 新增）
+lan,acl4.ssr  # ACL4SSR 用来标记自己规则的域名，不是局域网地址；不复查
+# 以下为现有条目：保留与本地后缀在公网上解析不到，人工确认保留
+lan,localhost  # 不复查
+lan,local  # 不复查
+lan,test  # 不复查
+lan,invalid  # 不复查
+lan,example  # 不复查
+lan,internal  # 不复查
+lan,home.arpa  # 不复查
+lan,lan  # 不复查
+lan,localdomain  # 不复查
+lan,my.router  # 不复查
+lan,router.ctc  # 不复查
+lan,wifi.cmcc  # 不复查
+lan,zte.home  # 不复查
+lan,router.asus.com  # 只在局域网内由路由器解析，公网 NXDOMAIN；不复查
+lan,www.asusrouter.com  # 同上；不复查
+lan,instant.arubanetworks.com  # 同上；不复查
+lan,setmeup.arubanetworks.com  # 同上；不复查
+lan,p.to  # 斐讯路由器管理页，公网域名已停放，路由器仍在局域网内拦截解析；不复查

@@ -1,0 +1,53 @@
+# NAME: 局域网
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 24
+# DOMAIN-SUFFIX: 24
+# TOTAL: 48
+instant.arubanetworks.com
+setmeup.arubanetworks.com
+router.asus.com
+asusrouter.com
+www.asusrouter.com
+oasisauth.h3c.com
+routerlogin.net
+www.routerlogin.net
+routerlogin.com
+www.routerlogin.com
+aplogin.net
+www.aplogin.net
+aplogin.com
+www.aplogin.com
+tplinkwifi.net
+tplinkmodem.net
+tplinkrepeater.net
+tplinkplc.net
+tplogin.cn
+miwifi.com
+www.miwifi.com
+localhost.weixin.qq.com
+localhost.work.weixin.qq.com
+local.adguard.org
++.localhost
++.local
++.test
++.invalid
++.example
++.home.arpa
++.internal
++.lan
++.localdomain
++.tendawifi.com
++.zte.home
++.phicomm.me
++.p.to
++.hiwifi.com
++.leike.cc
++.my.router
++.peiluyou.com
++.router.ctc
++.wifi.cmcc
++.plex.direct
++.ts.net
++.localhost.sec.qq.com
++.localhost.ptlogin2.qq.com
++.kis.v2.scr.kaspersky-labs.com

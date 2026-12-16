@@ -3380,6 +3380,31 @@
         "v2fly": "category-ip-geo-detect@cn"
       }
     },
+    "lan": {
+      "mode": "category",
+      "sources": {
+        "v2fly": "private",
+        "blackmatrix7": "Lan",
+        "metacubex-ip": "private"
+      },
+      "extra": [
+        {
+          "title": "ACL4SSR LocalAreaNetwork",
+          "page": "https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/LocalAreaNetwork.list",
+          "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list",
+          "format": "classical",
+          "family": "acl4ssr"
+        },
+        {
+          "title": "Loyalsoldier/geoip private（按 IANA 特殊用途地址登记表生成）",
+          "page": "https://github.com/Loyalsoldier/geoip/blob/release/text/private.txt",
+          "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+          "format": "ip-list",
+          "family": "v2fly",
+          "official_ip": true
+        }
+      ]
+    },
     "anticensorship": {
       "mode": "category",
       "sources": {

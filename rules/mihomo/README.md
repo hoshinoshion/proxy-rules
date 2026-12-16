@@ -12,7 +12,7 @@
 | `<规则>.mrs` | `domain` | 仅域名的二进制格式，只有「地区」分类的大型规则提供（它们不提供 classical） |
 | `<规则>_domain.mrs`、`<规则>_ipcidr.mrs` | `domain`、`ipcidr` | 与对应 txt 内容相同的二进制格式，只有条目上千的规则提供 |
 
-共 163 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 164 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -214,6 +214,7 @@
 | --- | --- | --- | --- | --- |
 | [IP 查询与检测（国内）](./ip-check-cn/) | ip138、ipw.cn 等国内 IP 查询，建议直连 | 54 | 2026-12-14 | [ip-check-cn.yaml](./ip-check-cn/ip-check-cn.yaml) · [ip-check-cn_domain.txt](./ip-check-cn/ip-check-cn_domain.txt) |
 | [IP 查询与检测（国外）](./ip-check/) | ipinfo、ping0 等国外 IP 查询与检测 | 1632 | 2026-12-14 | [ip-check.yaml](./ip-check/ip-check.yaml) · [ip-check_domain.txt](./ip-check/ip-check_domain.txt) · [ip-check_domain.mrs](./ip-check/ip-check_domain.mrs) |
+| [局域网](./lan/) | 私有 IP 段、本地域名、路由器管理页 | 76 | 2026-12-17 | [lan.yaml](./lan/lan.yaml) · [lan_domain.txt](./lan/lan_domain.txt) · [lan_ipcidr.txt](./lan/lan_ipcidr.txt) |
 | [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 48 | 2026-12-16 | [speedtest-cn.yaml](./speedtest-cn/speedtest-cn.yaml) · [speedtest-cn_domain.txt](./speedtest-cn/speedtest-cn_domain.txt) |
 | [测速（国外）](./speedtest/) | Speedtest、Cloudflare 等国外测速 | 307 | 2026-12-14 | [speedtest.yaml](./speedtest/speedtest.yaml) · [speedtest_domain.txt](./speedtest/speedtest_domain.txt) |
 | [翻墙与隐私工具](./anticensorship/) | Tor、各类代理客户端与 VPN 服务商官网 | 168 | 2026-12-14 | [anticensorship.yaml](./anticensorship/anticensorship.yaml) · [anticensorship_domain.txt](./anticensorship/anticensorship_domain.txt) |

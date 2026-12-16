@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。「地区」分类的大型规则改为提供 `<规则>.txt`，用 `DOMAIN-SET` 引用。
 
-共 163 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 164 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -206,6 +206,7 @@
 | --- | --- | --- | --- | --- |
 | [IP 查询与检测（国内）](./ip-check-cn/) | ip138、ipw.cn 等国内 IP 查询，建议直连 | 54 | 2026-12-14 | [ip-check-cn.list](./ip-check-cn/ip-check-cn.list) |
 | [IP 查询与检测（国外）](./ip-check/) | ipinfo、ping0 等国外 IP 查询与检测 | 1632 | 2026-12-14 | [ip-check.list](./ip-check/ip-check.list) |
+| [局域网](./lan/) | 私有 IP 段、本地域名、路由器管理页 | 76 | 2026-12-17 | [lan.list](./lan/lan.list) |
 | [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 48 | 2026-12-16 | [speedtest-cn.list](./speedtest-cn/speedtest-cn.list) |
 | [测速（国外）](./speedtest/) | Speedtest、Cloudflare 等国外测速 | 307 | 2026-12-14 | [speedtest.list](./speedtest/speedtest.list) |
 | [翻墙与隐私工具](./anticensorship/) | Tor、各类代理客户端与 VPN 服务商官网 | 168 | 2026-12-14 | [anticensorship.list](./anticensorship/anticensorship.list) |
