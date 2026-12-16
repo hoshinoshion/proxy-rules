@@ -454,7 +454,7 @@ payload:
   - DOMAIN-SUFFIX,discoveryplus.no
   - DOMAIN-SUFFIX,disco-api.com
   - DOMAIN-SUFFIX,dnitv.com
-  - DOMAIN-SUFFIX,prod-vod.h264.io
+  - DOMAIN-SUFFIX,h264.io
   - DOMAIN-SUFFIX,foxone.com
   - DOMAIN-SUFFIX,fox.com
   - DOMAIN-SUFFIX,foxdcg.com

@@ -449,7 +449,7 @@ img-twitcasting.s3-us-west-1.amazonaws.com
 +.discoveryplus.no
 +.disco-api.com
 +.dnitv.com
-+.prod-vod.h264.io
++.h264.io
 +.foxone.com
 +.fox.com
 +.foxdcg.com

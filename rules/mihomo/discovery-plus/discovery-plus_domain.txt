@@ -13,4 +13,4 @@ discoveryplus.zendesk.com
 +.discoveryplus.no
 +.disco-api.com
 +.dnitv.com
-+.prod-vod.h264.io
++.h264.io

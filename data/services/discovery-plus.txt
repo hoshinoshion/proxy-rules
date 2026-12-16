@@ -24,7 +24,7 @@ suffix,discoveryplus.no
 # App 接口 / 视频 CDN / 播放授权
 suffix,disco-api.com
 suffix,dnitv.com
-suffix,prod-vod.h264.io
+suffix,h264.io
 domain,discovery-us.conax.cloud
 # 客服中心
 domain,discoveryplus.zendesk.com
