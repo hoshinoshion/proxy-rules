@@ -334,7 +334,7 @@ class Target:
                 rows.append([name, s.summary or s.desc, str(sum(counts(s).values())), s.explored, files])
             lines += md_table(rows) + [""]
         lines += ["## 说明", "",
-                  "- 规则从上到下匹配，先匹配先生效：广告规则放在最前面；标注「合集」的规则包含其细分规则的全部内容，"
+                  "- 规则从上到下匹配，先匹配先生效：局域网规则（直连）放在最前面，其次是广告规则；标注「合集」的规则包含其细分规则的全部内容，"
                   "所有产品走同一策略时只写合集，想让某个产品走别的策略就把细分规则写在合集之前。"
                   "Apple、Microsoft 合集建议设为 `DIRECT` 放在最后，xAI 要写在 X（Twitter）之前，"
                   "详见[根目录 README「合集与细分规则」](../../README.md#合集与细分规则)。",
@@ -424,7 +424,7 @@ class Mihomo(Target):
     id = "mihomo"
     name = "mihomo (Clash Meta)"
     intro = [
-        "每个规则目录下最多有三个文件，按需选择：",
+        "每个规则目录下的文件如下，按需选择：",
         "",
         "| 文件 | rule-provider behavior | 内容 |",
         "| --- | --- | --- |",
