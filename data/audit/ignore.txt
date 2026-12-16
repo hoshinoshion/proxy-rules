@@ -676,3 +676,8 @@ lan,my.router  # 不复查
 lan,router.ctc  # 不复查
 lan,wifi.cmcc  # 不复查
 lan,zte.home  # 不复查
+lan,router.asus.com  # 只在局域网内由路由器解析，公网 NXDOMAIN；不复查
+lan,www.asusrouter.com  # 同上；不复查
+lan,instant.arubanetworks.com  # 同上；不复查
+lan,setmeup.arubanetworks.com  # 同上；不复查
+lan,p.to  # 斐讯路由器管理页，公网域名已停放，路由器仍在局域网内拦截解析；不复查

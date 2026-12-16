@@ -974,8 +974,11 @@ def main() -> int:
             f.add = keep
             # 只删除两种可靠的情况：完整域名不存在；在注册局登记的域名（如 example.com）查不到。
             # 后缀规则若是 CDN / 大公司的子域（如 ad.xiaomi.com），不少权威 DNS 对「只有下级记录」的名字也回 NXDOMAIN，只报告不删除。
+            # ignore.txt 里写了的现有条目是人工确认保留的（如只在局域网内由路由器解析的 router.asus.com），不删除
+            kept = KEEP.get(sid, set()) | KEEP.get("*", set())
             dead[sid] = [f"{k},{h}" for k in ("domain", "suffix") for h in getattr(own[sid], k)
-                         if dns.get(h) == "nxdomain" and (k == "domain" or psl.registrable(h, icann_only=True) == h)]
+                         if dns.get(h) == "nxdomain" and h not in kept
+                         and (k == "domain" or psl.registrable(h, icann_only=True) == h)]
             for h in own[sid].suffix:
                 if dns.get(h) == "nxdomain" and psl.registrable(h, icann_only=True) != h:
                     dns[h] = "nxdomain-sub"
