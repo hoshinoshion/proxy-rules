@@ -1,0 +1,13 @@
+# NAME: Box
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 5
+# TOTAL: 7
+payload:
+  - DOMAIN,box.zendesk.com
+  - DOMAIN,box.demdex.net
+  - DOMAIN-SUFFIX,box.com
+  - DOMAIN-SUFFIX,box.net
+  - DOMAIN-SUFFIX,boxcdn.net
+  - DOMAIN-SUFFIX,boxcloud.com
+  - DOMAIN-SUFFIX,box-test.com

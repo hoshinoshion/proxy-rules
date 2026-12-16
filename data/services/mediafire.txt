@@ -1,0 +1,12 @@
+# MediaFire
+@name: MediaFire
+@category: 网盘
+@desc: MediaFire：网页版、手机客户端、上传下载与分享链接
+@summary: MediaFire 网页版、下载与分享
+@url: https://www.mediafire.com
+@explored: 2026-12-16
+@note: MediaFire 从中国大陆访问时**一般走代理**。下载主机（`download*.mediafire.com`）也在 `mediafire.com` 下。
+@source: 社区工具：[OpenList MediaFire 驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/mediafire)（`www.mediafire.com`、`app.mediafire.com`）
+
+# 主站 / 网页版 / 接口 / 上传下载 / 分享链接
+suffix,mediafire.com

@@ -12,7 +12,7 @@
 | `<规则>.mrs` | `domain` | 仅域名的二进制格式，只有「地区」分类的大型规则提供（它们不提供 classical） |
 | `<规则>_domain.mrs`、`<规则>_ipcidr.mrs` | `domain`、`ipcidr` | 与对应 txt 内容相同的二进制格式，只有条目上千的规则提供 |
 
-共 147 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 163 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -158,10 +158,23 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [115 网盘](./115/) | 115 网盘网页版、客户端与云下载 | 15 | 2026-12-11 | [115.yaml](./115/115.yaml) · [115_domain.txt](./115/115_domain.txt) |
+| [123 云盘](./123pan/) | 123 云盘网页版、客户端、下载与分享 | 14 | 2026-12-16 | [123pan.yaml](./123pan/123pan.yaml) · [123pan_domain.txt](./123pan/123pan_domain.txt) |
+| [Box](./box/) | Box 网页版、客户端、上传下载与分享 | 7 | 2026-12-16 | [box.yaml](./box/box.yaml) · [box_domain.txt](./box/box_domain.txt) |
+| [Dropbox](./dropbox/) | Dropbox 网页版、客户端、同步与分享 | 31 | 2026-12-16 | [dropbox.yaml](./dropbox/dropbox.yaml) · [dropbox_domain.txt](./dropbox/dropbox_domain.txt) · [dropbox_ipcidr.txt](./dropbox/dropbox_ipcidr.txt) |
+| [MediaFire](./mediafire/) | MediaFire 网页版、下载与分享 | 1 | 2026-12-16 | [mediafire.yaml](./mediafire/mediafire.yaml) · [mediafire_domain.txt](./mediafire/mediafire_domain.txt) |
+| [MEGA](./mega/) | MEGA 网页版、客户端、下载与分享 | 29 | 2026-12-16 | [mega.yaml](./mega/mega.yaml) · [mega_domain.txt](./mega/mega_domain.txt) · [mega_ipcidr.txt](./mega/mega_ipcidr.txt) |
+| [pCloud](./pcloud/) | pCloud 网页版、客户端、下载与分享 | 2 | 2026-12-16 | [pcloud.yaml](./pcloud/pcloud.yaml) · [pcloud_domain.txt](./pcloud/pcloud_domain.txt) |
 | [PikPak](./pikpak/) | PikPak 网盘网页版、App 与下载 | 10 | 2026-12-11 | [pikpak.yaml](./pikpak/pikpak.yaml) · [pikpak_domain.txt](./pikpak/pikpak_domain.txt) |
+| [TeraBox](./terabox/) | TeraBox 网页版、客户端与分享链接 | 16 | 2026-12-16 | [terabox.yaml](./terabox/terabox.yaml) · [terabox_domain.txt](./terabox/terabox_domain.txt) |
+| [中国移动云盘](./139-drive/) | 中国移动云盘网页版、客户端与上传下载 | 2 | 2026-12-16 | [139-drive.yaml](./139-drive/139-drive.yaml) · [139-drive_domain.txt](./139-drive/139-drive_domain.txt) |
+| [天翼云盘](./ctyun-drive/) | 天翼云盘网页版、客户端与上传下载 | 2 | 2026-12-16 | [ctyun-drive.yaml](./ctyun-drive/ctyun-drive.yaml) · [ctyun-drive_domain.txt](./ctyun-drive/ctyun-drive_domain.txt) |
+| [夸克网盘](./quark-drive/) | 夸克网盘网页版、客户端与上传下载 | 6 | 2026-12-16 | [quark-drive.yaml](./quark-drive/quark-drive.yaml) · [quark-drive_domain.txt](./quark-drive/quark-drive_domain.txt) |
+| [百度网盘](./baidu-netdisk/) | 百度网盘网页版、客户端与上传下载 | 7 | 2026-12-16 | [baidu-netdisk.yaml](./baidu-netdisk/baidu-netdisk.yaml) · [baidu-netdisk_domain.txt](./baidu-netdisk/baidu-netdisk_domain.txt) |
 | [群晖 DDNS](./synology-ddns/) | 群晖官方 DDNS 域名（访问自己的 NAS） | 13 | 2026-12-11 | [synology-ddns.yaml](./synology-ddns/synology-ddns.yaml) · [synology-ddns_domain.txt](./synology-ddns/synology-ddns_domain.txt) |
 | [群晖 Synology](./synology/) | 群晖国际站、账户、套件更新、QuickConnect | 5 | 2026-12-11 | [synology.yaml](./synology/synology.yaml) · [synology_domain.txt](./synology/synology_domain.txt) |
 | [群晖 中国](./synology-cn/) | 群晖中国站、账户与 QuickConnect 中国区 | 2 | 2026-12-11 | [synology-cn.yaml](./synology-cn/synology-cn.yaml) · [synology-cn_domain.txt](./synology-cn/synology-cn_domain.txt) |
+| [蓝奏云](./lanzou/) | 蓝奏云网页版、上传下载与分享链接 | 37 | 2026-12-16 | [lanzou.yaml](./lanzou/lanzou.yaml) · [lanzou_domain.txt](./lanzou/lanzou_domain.txt) |
+| [阿里云盘](./aliyun-drive/) | 阿里云盘网页版、客户端与上传下载 | 5 | 2026-12-16 | [aliyun-drive.yaml](./aliyun-drive/aliyun-drive.yaml) · [aliyun-drive_domain.txt](./aliyun-drive/aliyun-drive_domain.txt) |
 
 ## 下载
 
@@ -172,6 +185,7 @@
 | [教育网 PT 站](./pt-edu/) | 北邮人、TJUPT 等教育网 PT | 10 | 2026-12-14 | [pt-edu.yaml](./pt-edu/pt-edu.yaml) · [pt-edu_domain.txt](./pt-edu/pt-edu_domain.txt) |
 | [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 372 | 2026-12-14 | [pt-intl.yaml](./pt-intl/pt-intl.yaml) · [pt-intl_domain.txt](./pt-intl/pt-intl_domain.txt) |
 | [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 129 | 2026-12-14 | [torrent-sites.yaml](./torrent-sites/torrent-sites.yaml) · [torrent-sites_domain.txt](./torrent-sites/torrent-sites_domain.txt) |
+| [迅雷](./xunlei/) | 迅雷下载、迅雷云盘与迅雷旗下服务 | 37 | 2026-12-16 | [xunlei.yaml](./xunlei/xunlei.yaml) · [xunlei_domain.txt](./xunlei/xunlei_domain.txt) |
 
 ## 新闻
 
@@ -226,10 +240,12 @@
 | [iCloud](./icloud/) | iCloud 同步、照片、云盘、邮件、查找 | 16 | 2026-12-10 | [icloud.yaml](./icloud/icloud.yaml) · [icloud_domain.txt](./icloud/icloud_domain.txt) |
 | [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 75 | 2026-12-11 | [microsoft-365.yaml](./microsoft-365/microsoft-365.yaml) · [microsoft-365_domain.txt](./microsoft-365/microsoft-365_domain.txt) · [microsoft-365_ipcidr.txt](./microsoft-365/microsoft-365_ipcidr.txt) |
 | [OneDrive](./onedrive/) | OneDrive 个人版同步与分享 | 14 | 2026-12-11 | [onedrive.yaml](./onedrive/onedrive.yaml) · [onedrive_domain.txt](./onedrive/onedrive_domain.txt) |
+| [Proton](./proton/) | Proton Mail、Drive、VPN、Pass 等全部服务 | 25 | 2026-12-16 | [proton.yaml](./proton/proton.yaml) · [proton_domain.txt](./proton/proton_domain.txt) · [proton_ipcidr.txt](./proton/proton_ipcidr.txt) |
 | [TestFlight](./testflight/) | TestFlight 测试版分发 | 2 | 2026-12-16 | [testflight.yaml](./testflight/testflight.yaml) · [testflight_domain.txt](./testflight/testflight_domain.txt) |
 | [vivo](./vivo/) | vivo / iQOO 官网、账号与系统服务（含海外） | 11 | 2026-12-11 | [vivo.yaml](./vivo/vivo.yaml) · [vivo_domain.txt](./vivo/vivo_domain.txt) |
 | [Wikipedia](./wikipedia/) | 维基百科与维基媒体全部项目 | 37 | 2026-12-14 | [wikipedia.yaml](./wikipedia/wikipedia.yaml) · [wikipedia_domain.txt](./wikipedia/wikipedia_domain.txt) · [wikipedia_ipcidr.txt](./wikipedia/wikipedia_ipcidr.txt) |
 | [Windows 更新与微软下载](./windows-update/) | Windows 更新、商店与游戏下载、Office 安装包 | 25 | 2026-12-11 | [windows-update.yaml](./windows-update/windows-update.yaml) · [windows-update_domain.txt](./windows-update/windows-update_domain.txt) |
+| [Yandex](./yandex/) | Yandex 搜索、邮件、云盘与旗下全部服务 | 127 | 2026-12-16 | [yandex.yaml](./yandex/yandex.yaml) · [yandex_domain.txt](./yandex/yandex_domain.txt) · [yandex_ipcidr.txt](./yandex/yandex_ipcidr.txt) |
 | [微软中国](./microsoft-cn/) | 必应国内版、世纪互联 Azure / Microsoft 365 | 90 | 2026-12-11 | [microsoft-cn.yaml](./microsoft-cn/microsoft-cn.yaml) · [microsoft-cn_domain.txt](./microsoft-cn/microsoft-cn_domain.txt) |
 | [必应](./bing/) | 必应国际版搜索与 CDN | 11 | 2026-12-11 | [bing.yaml](./bing/bing.yaml) · [bing_domain.txt](./bing/bing_domain.txt) |
 | [特斯拉](./tesla/) | 特斯拉国际站、账号与 App 接口 | 11 | 2026-12-16 | [tesla.yaml](./tesla/tesla.yaml) · [tesla_domain.txt](./tesla/tesla_domain.txt) |

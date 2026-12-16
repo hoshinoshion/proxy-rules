@@ -1,0 +1,34 @@
+# TeraBox
+@name: TeraBox
+@category: 网盘
+@desc: TeraBox（百度网盘海外版，原 Dubox）：网页版、客户端接口、上传下载，以及分享链接用的各个镜像域名
+@summary: TeraBox 网页版、客户端与分享链接
+@url: https://www.terabox.com
+@explored: 2026-12-16
+@note: TeraBox 面向海外用户，从中国大陆访问时**一般走代理**；与「百度网盘」规则没有重叠的域名。
+@note: 分享链接经常换用镜像域名（`1024tera.com`、`terasharelink.com`、`4funbox.com` 等），新域名依靠每周审计补充。
+@source: 社区工具：[OpenList TeraBox 驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/terabox)
+@source: 社区工具：[Trabx terabox.py](https://huggingface.co/spaces/understanding/Trabx/blob/main/terabox.py)（TeraBox 分享链接下载工具，列出 `mirrobox.com`、`momerybox.com`、`tibibox.com`、`terabox.app` 等分享镜像域名）
+@source: 第三方分析：[Netify TeraBox](https://www.netify.ai/resources/applications/terabox)（`terabox.com`、`nephobox.com`、`dubox.com`；人工核对）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/terabox)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/TeraBox)（`TeraBox`）
+
+# 主站 / 网页版 / 接口
+suffix,terabox.com
+suffix,teraboxapp.com
+suffix,terabox.app
+suffix,dubox.com
+# 下载与静态资源
+suffix,teraboxcdn.com
+# 分享链接镜像域名
+suffix,1024terabox.com
+suffix,terabox1024.com
+suffix,1024tera.com
+suffix,freeterabox.com
+suffix,terasharelink.com
+suffix,nephobox.com
+suffix,4funbox.com
+suffix,mirrobox.com
+suffix,momerybox.com
+suffix,tibibox.com
+suffix,bestclouddrive.com

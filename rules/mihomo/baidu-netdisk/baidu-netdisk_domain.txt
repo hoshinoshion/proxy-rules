@@ -1,0 +1,12 @@
+# NAME: 百度网盘
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 3
+# DOMAIN-SUFFIX: 4
+# TOTAL: 7
+openapi.baidu.com
+passport.baidu.com
+wappass.baidu.com
++.pan.baidu.com
++.yun.baidu.com
++.pcs.baidu.com
++.baidupcs.com

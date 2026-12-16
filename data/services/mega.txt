@@ -1,0 +1,29 @@
+# MEGA
+@name: MEGA
+@category: 网盘
+@desc: MEGA：网页版、桌面与手机客户端、上传下载与分享链接、MEGA S4 对象存储、Transfer.it 文件传送与 MEGA VPN / Pass
+@summary: MEGA 网页版、客户端、下载与分享
+@url: https://mega.io
+@explored: 2026-12-16
+@note: MEGA 在中国大陆无法直连，**需要走代理**。
+@note: IP 规则用 MEGA 自己的 AS205809（MEGA Privacy Kft.）和 AS152880（Mega Limited），文件存储节点 `*.userstorage.mega.co.nz` 就在这些网段里，客户端也会直接用 IP 连接。
+@source: 社区工具：[rclone MEGA 后端](https://github.com/rclone/rclone/tree/master/backend/mega)、[OpenList MEGA 驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/mega)
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/mega)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/MEGA)（`MEGA`，含 IP 段与 Android 包名）
+@source: ASN：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS205809、AS152880）
+
+# 主站 / 网页版 / 接口 / 文件存储 / 分享链接
+suffix,mega.nz
+suffix,mega.co.nz
+suffix,mega.io
+# 支付
+suffix,megapay.nz
+# MEGA S4 对象存储
+suffix,megas4.com
+# Transfer.it 文件传送
+suffix,transfer.it
+# Android 客户端
+process,mega.privacy.android.app
+
+asn,205809
+asn,152880

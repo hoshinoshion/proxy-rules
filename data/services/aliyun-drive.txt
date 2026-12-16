@@ -1,0 +1,20 @@
+# 阿里云盘
+@name: 阿里云盘
+@category: 网盘
+@desc: 阿里云盘：网页版、客户端与开放平台接口、登录、上传下载与分享链接
+@summary: 阿里云盘网页版、客户端与上传下载
+@url: https://www.alipan.com
+@explored: 2026-12-16
+@note: 阿里云盘是中国大陆服务，**一般设为直连**；在海外使用时可指向中国大陆节点。
+@note: 2024 年起主域名由 `aliyundrive.com` 改为 `alipan.com`，旧域名仍在使用，一并收录。
+@source: 社区工具：[OpenList 阿里云盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/aliyundrive)（`api.alipan.com`、`auth.alipan.com`、开放平台 `openapi.alipan.com`、下载 `*-data.aliyundrive.net`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/aliyun-drive)
+
+# 主站 / 网页版 / 接口 / 登录 / 分享
+suffix,alipan.com
+suffix,aliyundrive.com
+# 上传下载
+suffix,aliyundrive.net
+suffix,aliyundrive.cloud
+# 旧入口
+domain,yunpan.aliyun.com

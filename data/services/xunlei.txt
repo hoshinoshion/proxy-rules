@@ -1,0 +1,57 @@
+# 迅雷
+@name: 迅雷
+@category: 下载
+@desc: 迅雷全部服务：迅雷下载（P2P 加速、索引服务器）、迅雷云盘、迅雷账号与会员、迅雷浏览器、迅雷国际版、光鸭云盘，以及迅雷旗下其他网站
+@summary: 迅雷下载、迅雷云盘与迅雷旗下服务
+@url: https://www.xunlei.com
+@explored: 2026-12-16
+@note: 迅雷是中国大陆服务，**一般设为直连**。迅雷的 P2P 下载流量很大，不建议走代理。
+@note: 「PikPak」规则不收迅雷的 `sandai.net`，两个规则没有重叠的域名。
+@source: 社区工具：[OpenList 迅雷云盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/thunder)（`api-pan.xunlei.com`、账号 `xluser-ssl.xunlei.com`）、[迅雷浏览器驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/thunder_browser)、[迅雷国际版驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/thunderx)（`xunleix.com`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/xunlei)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Xunlei)（`Xunlei`）
+
+# 主站 / 账号 / 会员 / 迅雷云盘（pan.xunlei.com）
+suffix,xunlei.com
+suffix,xunlei.cn
+suffix,xunlei.net
+suffix,xlpan.com
+# 迅雷国际版
+suffix,xunleix.com
+# 下载索引与 P2P 加速
+suffix,sandai.net
+suffix,thunderurl.com
+suffix,p2cdn.com
+suffix,thundercdn.com
+suffix,xycdn.com
+suffix,xycloud.com
+suffix,00cdn.com
+suffix,88cdn.com
+suffix,kanimg.com
+suffix,8uri.cn
+suffix,xlisp.net
+# 云服务平台（账号 SDK、文件服务）
+suffix,xbase.cloud
+suffix,xbase.xyz
+suffix,xcloudbase.com
+# 光鸭云盘
+suffix,guangyapan.com
+suffix,guangyacdn.com
+# 迅雷旗下其他网站（看看、游戏、加速器等）
+suffix,kankan.com
+suffix,xlyouxi.net
+suffix,geilijiasu.com
+suffix,geilijiasu.net
+suffix,gigaget.com
+suffix,sjzhushou.com
+suffix,szxlxzb.com
+suffix,n0808.com
+suffix,155.com
+suffix,2sonar.com
+suffix,falconalliance.cn
+suffix,fontong.com
+suffix,kuaipan.cn
+suffix,neoimaging.cn
+suffix,newvr.com
+# 迅雷客户端进程
+process,Thunder

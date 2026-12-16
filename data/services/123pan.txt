@@ -1,0 +1,28 @@
+# 123 云盘
+@name: 123 云盘
+@category: 网盘
+@desc: 123 云盘：网页版、客户端与开放平台接口、登录、上传下载，以及分享链接用的各个短域名
+@summary: 123 云盘网页版、客户端、下载与分享
+@url: https://www.123pan.com
+@explored: 2026-12-16
+@note: 123 云盘是中国大陆服务，**一般设为直连**；在海外使用时可指向中国大陆节点。
+@source: 社区工具：[OpenList 123 云盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/123)（登录 `login.123pan.com`、开放平台 `open-api.123pan.com`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn)（`category-netdisk-cn` 的 123 云盘部分，含分享用的 `1232xx.com` 等域名）
+
+# 主站 / 网页版 / 接口 / 下载
+suffix,123pan.com
+suffix,123pan.cn
+# 会员支付
+suffix,123panpay.com
+# 分享链接短域名
+suffix,123245.com
+suffix,123254.com
+suffix,123278.com
+suffix,123294.com
+suffix,123624.com
+suffix,123641.com
+suffix,123842.com
+suffix,123860.com
+suffix,123912.com
+suffix,123952.com
+suffix,123957.com

@@ -1,0 +1,45 @@
+<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
+
+# 蓝奏云
+
+蓝奏云与蓝奏云优享版：网页版、上传下载，以及分享链接用的大量 lanzou*.com 等域名
+
+| 项目 | 内容 |
+| --- | --- |
+| 分类 | 网盘 |
+| 官网 | https://www.lanzou.com |
+| 探索时间 | 2026-12-16 |
+| 源文件 | [`data/services/lanzou.txt`](../../../data/services/lanzou.txt) |
+
+## 规则统计
+
+| 类型 | 数量 |
+| --- | --- |
+| DOMAIN-SUFFIX | 37 |
+| **合计** | **37** |
+
+## 文件
+
+| 文件 | 类型 | 条数 | 订阅链接 |
+| --- | --- | --- | --- |
+| [lanzou.list](./lanzou.list) | RULE-SET | 37 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/lanzou/lanzou.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/lanzou/lanzou.list) |
+
+## 使用
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/lanzou/lanzou.list,蓝奏云
+```
+
+- 示例里的 `蓝奏云` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+
+## 注意事项
+
+- 蓝奏云是中国大陆服务，**一般设为直连**；在海外使用时可指向中国大陆节点。
+- 蓝奏云经常换分享域名，新域名依靠每周审计补充。
+
+## 数据来源
+
+- 社区工具：[OpenList 蓝奏云驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/lanzou)（网页版与上传 `pc.woozooo.com`、`up.woozooo.com`）、[OpenList 蓝奏云优享版驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/ilanzou)（`ilanzou.com`、`feijipan.com`）
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/lanzou)
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/LanZouYun)（`LanZouYun`）

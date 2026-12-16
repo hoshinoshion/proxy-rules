@@ -1,0 +1,5 @@
+# AS152880 MEGA-AS-NZ - Mega Limited
+# 由 scripts/update_asn.py 自动生成，请勿手动编辑
+157.20.64.0/24
+2001:df1:e7c1::/48
+2403:9800:c020::/48

@@ -1,0 +1,20 @@
+# NAME: TeraBox
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 16
+# TOTAL: 16
++.terabox.com
++.teraboxapp.com
++.terabox.app
++.dubox.com
++.teraboxcdn.com
++.1024terabox.com
++.terabox1024.com
++.1024tera.com
++.freeterabox.com
++.terasharelink.com
++.nephobox.com
++.4funbox.com
++.mirrobox.com
++.momerybox.com
++.tibibox.com
++.bestclouddrive.com

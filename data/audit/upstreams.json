@@ -5534,6 +5534,723 @@
         "Ultra Mobile",
         "UVNV"
       ]
+    },
+    "baidu-netdisk": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（category-netdisk-cn 的百度网盘）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-netdisk-cn",
+          "format": "text",
+          "family": "v2fly",
+          "match": "^pan\\.baidu\\.com$"
+        },
+        {
+          "title": "v2fly/domain-list-community（baidu 的网盘主机）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/baidu",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/baidu",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(baidupcs\\.com|pcs\\.baidu\\.com|pan\\.baidu\\.com|yun\\.baidu\\.com)$"
+        },
+        {
+          "title": "OpenList 百度网盘驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/baidu_netdisk",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/baidu_netdisk/util.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(baidupcs\\.com|baidu\\.com)$"
+        },
+        {
+          "title": "OpenList 百度网盘（配置）驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/baidu_netdisk",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/baidu_netdisk/meta.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(baidupcs\\.com|baidu\\.com)$"
+        },
+        {
+          "title": "官方网页版（pan.baidu.com）",
+          "page": "https://pan.baidu.com/",
+          "url": "https://pan.baidu.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://pan.baidu.com/download"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "baidupcs",
+        "pan.baidu"
+      ],
+      "owner": [
+        "Baidu",
+        "百度"
+      ]
+    },
+    "aliyun-drive": {
+      "sources": {
+        "v2fly": "aliyun-drive",
+        "metacubex": "aliyun-drive"
+      },
+      "extra": [
+        {
+          "title": "OpenList 阿里云盘驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/aliyundrive",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/aliyundrive/util.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(alipan|aliyundrive)\\.[a-z]+$"
+        },
+        {
+          "title": "OpenList 阿里云盘开放平台驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/aliyundrive_open",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/aliyundrive_open/util.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(alipan|aliyundrive)\\.[a-z]+$"
+        },
+        {
+          "title": "官方网页版（www.alipan.com）",
+          "page": "https://www.alipan.com/",
+          "url": "https://www.alipan.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://www.alipan.com/drive/"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "alipan",
+        "aliyundrive"
+      ],
+      "owner": [
+        "Alibaba",
+        "阿里",
+        "Hangzhou Alibaba",
+        "Zhejiang"
+      ]
+    },
+    "quark-drive": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（category-netdisk-cn 的夸克网盘）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-netdisk-cn",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)quark\\.cn$"
+        },
+        {
+          "title": "OpenList 夸克网盘驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/quark_uc",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/quark_uc/meta.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)quark\\.cn$"
+        },
+        {
+          "title": "OpenList 夸克网盘开放平台驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/quark_open",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/quark_open/meta.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)quark\\.cn$"
+        },
+        {
+          "title": "官方网页版（pan.quark.cn）",
+          "page": "https://pan.quark.cn/",
+          "url": "https://pan.quark.cn/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://pan.quark.cn/list"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "pan.quark",
+        "drive.quark"
+      ],
+      "owner": [
+        "Alibaba",
+        "UC",
+        "优视"
+      ]
+    },
+    "123pan": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（category-netdisk-cn 的 123 云盘）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-netdisk-cn",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(123pan\\w*|123\\d{3})\\.(com|cn)$"
+        },
+        {
+          "title": "OpenList 123 云盘驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/123",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/123/util.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(123pan\\w*|123\\d{3})\\.(com|cn)$"
+        },
+        {
+          "title": "OpenList 123 云盘开放平台驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/123_open",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/123_open/util.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(123pan\\w*|123\\d{3})\\.(com|cn)$"
+        },
+        {
+          "title": "官方网页版（www.123pan.com）",
+          "page": "https://www.123pan.com/",
+          "url": "https://www.123pan.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://www.123pan.com/download"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "123pan"
+      ],
+      "owner": [
+        "123",
+        "福州",
+        "Fuzhou"
+      ]
+    },
+    "ctyun-drive": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（category-netdisk-cn 的天翼云盘）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-netdisk-cn",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)cloud\\.189\\.cn$"
+        },
+        {
+          "title": "OpenList 天翼云盘驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/189pc",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/189pc/utils.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)189\\.cn$"
+        },
+        {
+          "title": "OpenList 天翼云盘（旧版）驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/189",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/189/util.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)189\\.cn$"
+        },
+        {
+          "title": "官方网页版（cloud.189.cn）",
+          "page": "https://cloud.189.cn/",
+          "url": "https://cloud.189.cn/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://cloud.189.cn/web/main/",
+            "https://cloud.189.cn/web/download/"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "cloud.189"
+      ],
+      "owner": [
+        "China Telecom",
+        "中国电信",
+        "天翼"
+      ]
+    },
+    "139-drive": {
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（category-netdisk-cn 的中国移动云盘）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-netdisk-cn",
+          "format": "text",
+          "family": "v2fly",
+          "match": "(^|\\.)(yun\\.139\\.com|caiyun\\.feixin\\.10086\\.cn)$"
+        },
+        {
+          "title": "OpenList 中国移动云盘驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/139",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/139/util.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(139\\.com|10086\\.cn)$"
+        },
+        {
+          "title": "OpenList 中国移动云盘（配置）驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/139",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/139/meta.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(139\\.com|10086\\.cn)$"
+        },
+        {
+          "title": "官方网页版（yun.139.com）",
+          "page": "https://yun.139.com/",
+          "url": "https://yun.139.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://yun.139.com/w/"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "yun.139",
+        "caiyun"
+      ],
+      "owner": [
+        "China Mobile",
+        "中国移动"
+      ]
+    },
+    "lanzou": {
+      "sources": {
+        "v2fly": "lanzou",
+        "metacubex": "lanzou",
+        "blackmatrix7": "LanZouYun"
+      },
+      "extra": [
+        {
+          "title": "OpenList 蓝奏云驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/lanzou",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/lanzou/util.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(lan\\w+|woozooo|ilanzou|feijipan)\\.com$"
+        },
+        {
+          "title": "OpenList 蓝奏云优享版驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/ilanzou",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/ilanzou/meta.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(lan\\w+|woozooo|ilanzou|feijipan)\\.com$"
+        },
+        {
+          "title": "官方网页版（www.lanzou.com）",
+          "page": "https://www.lanzou.com/",
+          "url": "https://www.lanzou.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://pc.woozooo.com/",
+            "https://www.ilanzou.com/"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "lanzou",
+        "woozooo",
+        "ilanzou"
+      ],
+      "owner": [
+        "蓝奏",
+        "lanzou"
+      ]
+    },
+    "xunlei": {
+      "sources": {
+        "v2fly": "xunlei",
+        "metacubex": "xunlei",
+        "blackmatrix7": "Xunlei"
+      },
+      "extra": [
+        {
+          "title": "OpenList 迅雷云盘驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/thunder",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/thunder/util.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(xunlei\\w*|xbase)\\.[a-z]+$"
+        },
+        {
+          "title": "OpenList 迅雷浏览器驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/thunder_browser",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/thunder_browser/util.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(xunlei\\w*|xbase)\\.[a-z]+$"
+        },
+        {
+          "title": "OpenList 迅雷国际版驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/thunderx",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/thunderx/util.go",
+          "format": "text",
+          "family": "netdisk-community",
+          "match": "(^|\\.)(xunlei\\w*|xbase)\\.[a-z]+$"
+        },
+        {
+          "title": "官方网页版（www.xunlei.com）",
+          "page": "https://www.xunlei.com/",
+          "url": "https://www.xunlei.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://pan.xunlei.com/",
+            "https://dl.xunlei.com/"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "xunlei",
+        "sandai",
+        "thunder"
+      ],
+      "owner": [
+        "Xunlei",
+        "迅雷",
+        "Shenzhen Xunlei",
+        "Thunder"
+      ],
+      "asn_owner": []
+    },
+    "dropbox": {
+      "sources": {
+        "v2fly": "dropbox",
+        "metacubex": "dropbox",
+        "blackmatrix7": "Dropbox",
+        "adguard-services": "dropbox"
+      },
+      "extra": [
+        {
+          "title": "Dropbox 官方域名列表",
+          "page": "https://help.dropbox.com/security/official-domains",
+          "url": "https://help.dropbox.com/security/official-domains",
+          "format": "text",
+          "family": "dropbox-official",
+          "match": "(^|\\.)(dropbox\\w*|db\\.tt|dash\\.ai|docsend|hello(sign|fax)|arkoselabs)\\.[a-z.]+$"
+        },
+        {
+          "title": "rclone Dropbox 后端",
+          "page": "https://github.com/rclone/rclone/tree/master/backend/dropbox",
+          "url": "https://raw.githubusercontent.com/rclone/rclone/master/backend/dropbox/dropbox.go",
+          "format": "text",
+          "family": "dropbox-community",
+          "match": "(^|\\.)dropbox\\w*\\.com$"
+        },
+        {
+          "title": "官方网页版（www.dropbox.com）",
+          "page": "https://www.dropbox.com/",
+          "url": "https://www.dropbox.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://www.dropbox.com/install",
+            "https://www.dropbox.com/features"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "dropbox"
+      ],
+      "owner": [
+        "Dropbox"
+      ],
+      "asn_owner": [
+        "dropbox"
+      ]
+    },
+    "mega": {
+      "sources": {
+        "v2fly": "mega",
+        "metacubex": "mega",
+        "blackmatrix7": "MEGA"
+      },
+      "extra": [
+        {
+          "title": "rclone MEGA 后端",
+          "page": "https://github.com/rclone/rclone/tree/master/backend/mega",
+          "url": "https://raw.githubusercontent.com/rclone/rclone/master/backend/mega/mega.go",
+          "format": "text",
+          "family": "mega-community",
+          "match": "(^|\\.)mega\\.[a-z.]+$"
+        },
+        {
+          "title": "官方网页版（mega.io）",
+          "page": "https://mega.io/",
+          "url": "https://mega.io/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://mega.nz/",
+            "https://mega.io/desktop"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "mega"
+      ],
+      "owner": [
+        "Mega Limited",
+        "MEGA Privacy"
+      ],
+      "asn_owner": [
+        "mega"
+      ]
+    },
+    "terabox": {
+      "sources": {
+        "v2fly": "terabox",
+        "metacubex": "terabox",
+        "blackmatrix7": "TeraBox"
+      },
+      "extra": [
+        {
+          "title": "OpenList TeraBox 驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/terabox",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/terabox/util.go",
+          "format": "text",
+          "family": "terabox-community",
+          "match": "(^|\\.)(\\w*tera\\w*|\\w*box)\\.[a-z]+$"
+        },
+        {
+          "title": "官方网页版（www.terabox.com）",
+          "page": "https://www.terabox.com/",
+          "url": "https://www.terabox.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://www.terabox.com/download"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "terabox",
+        "dubox",
+        "nephobox"
+      ],
+      "owner": [
+        "Flextech",
+        "TeraBox"
+      ]
+    },
+    "proton": {
+      "sources": {
+        "v2fly": "protonmail",
+        "metacubex": "protonmail",
+        "adguard-services": "proton"
+      },
+      "extra": [
+        {
+          "title": "Proton Pass 防火墙设置",
+          "page": "https://proton.me/support/pass-deploy-behind-firewall",
+          "url": "https://proton.me/support/pass-deploy-behind-firewall",
+          "format": "text",
+          "family": "proton-official",
+          "match": "(^|\\.)(proton\\w*|pm)\\.[a-z]+$"
+        },
+        {
+          "title": "rclone Proton Drive 后端",
+          "page": "https://github.com/rclone/rclone/tree/master/backend/protondrive",
+          "url": "https://raw.githubusercontent.com/rclone/rclone/master/backend/protondrive/protondrive.go",
+          "format": "text",
+          "family": "proton-community",
+          "match": "(^|\\.)proton\\w*\\.[a-z]+$"
+        },
+        {
+          "title": "官方网页版（proton.me）",
+          "page": "https://proton.me/",
+          "url": "https://proton.me/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://account.proton.me/",
+            "https://proton.me/drive/download",
+            "https://proton.me/mail/download"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "proton",
+        "simplelogin",
+        "standardnotes"
+      ],
+      "owner": [
+        "Proton AG",
+        "Proton Technologies",
+        "SimpleLogin",
+        "Standard Notes"
+      ],
+      "asn_owner": [
+        "proton"
+      ]
+    },
+    "box": {
+      "sources": {
+        "adguard-services": "box"
+      },
+      "extra": [
+        {
+          "title": "Box 防火墙设置",
+          "page": "https://support.box.com/hc/en-us/articles/33552262497683-Configuring-A-Firewall-For-Box-Applications-and-Services",
+          "url": "https://support.box.com/hc/en-us/articles/33552262497683-Configuring-A-Firewall-For-Box-Applications-and-Services",
+          "format": "text",
+          "family": "box-official",
+          "match": "(^|\\.)(box(cdn|cloud)?|box-test)\\.(com|net)$"
+        },
+        {
+          "title": "rclone Box 后端",
+          "page": "https://github.com/rclone/rclone/tree/master/backend/box",
+          "url": "https://raw.githubusercontent.com/rclone/rclone/master/backend/box/box.go",
+          "format": "text",
+          "family": "box-community",
+          "match": "(^|\\.)box\\w*\\.(com|net)$"
+        },
+        {
+          "title": "官方网页版（www.box.com）",
+          "page": "https://www.box.com/",
+          "url": "https://www.box.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://www.box.com/resources/downloads",
+            "https://app.box.com/login"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "box"
+      ],
+      "owner": [
+        "Box, Inc",
+        "Box Inc"
+      ]
+    },
+    "pcloud": {
+      "extra": [
+        {
+          "title": "rclone pCloud 后端",
+          "page": "https://github.com/rclone/rclone/tree/master/backend/pcloud",
+          "url": "https://raw.githubusercontent.com/rclone/rclone/master/backend/pcloud/pcloud.go",
+          "format": "text",
+          "family": "pcloud-community",
+          "match": "(^|\\.)pcloud\\.[a-z]+$"
+        },
+        {
+          "title": "官方网页版（www.pcloud.com）",
+          "page": "https://www.pcloud.com/",
+          "url": "https://www.pcloud.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://www.pcloud.com/download-free-online-cloud-file-storage.html",
+            "https://my.pcloud.com/"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "pcloud"
+      ],
+      "owner": [
+        "pCloud"
+      ]
+    },
+    "mediafire": {
+      "extra": [
+        {
+          "title": "OpenList MediaFire 驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/mediafire",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/mediafire/util.go",
+          "format": "text",
+          "family": "mediafire-community",
+          "match": "(^|\\.)mediafire\\.[a-z]+$"
+        },
+        {
+          "title": "官方网页版（www.mediafire.com）",
+          "page": "https://www.mediafire.com/",
+          "url": "https://www.mediafire.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://app.mediafire.com/"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "mediafire"
+      ],
+      "owner": [
+        "MediaFire"
+      ]
+    },
+    "yandex": {
+      "sources": {
+        "v2fly": "yandex",
+        "metacubex": "yandex",
+        "blackmatrix7": "Yandex"
+      },
+      "extra": [
+        {
+          "title": "rclone Yandex Disk 后端",
+          "page": "https://github.com/rclone/rclone/tree/master/backend/yandex",
+          "url": "https://raw.githubusercontent.com/rclone/rclone/master/backend/yandex/yandex.go",
+          "format": "text",
+          "family": "yandex-community",
+          "match": "(^|\\.)yandex\\.[a-z.]+$"
+        },
+        {
+          "title": "OpenList Yandex Disk 驱动",
+          "page": "https://github.com/OpenListTeam/OpenList/tree/main/drivers/yandex_disk",
+          "url": "https://raw.githubusercontent.com/OpenListTeam/OpenList/main/drivers/yandex_disk/util.go",
+          "format": "text",
+          "family": "yandex-community",
+          "match": "(^|\\.)yandex\\.[a-z.]+$"
+        },
+        {
+          "title": "官方网页版（360.yandex.com）",
+          "page": "https://360.yandex.com/disk/",
+          "url": "https://360.yandex.com/disk/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://yandex.com/",
+            "https://disk.yandex.com/"
+          ],
+          "follow": "help|support|faq|download|/apps?\\b|/install|/features?|/pricing|/drive"
+        }
+      ],
+      "brands": [
+        "yandex",
+        "yango"
+      ],
+      "owner": [
+        "Yandex",
+        "YANDEX"
+      ],
+      "asn_owner": [
+        "yandex"
+      ]
     }
   }
 }

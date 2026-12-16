@@ -1,0 +1,23 @@
+# 百度网盘
+@name: 百度网盘
+@category: 网盘
+@desc: 百度网盘（百度云）：网页版、客户端与开放平台接口、上传下载、分享链接，以及登录用的百度账号主机
+@summary: 百度网盘网页版、客户端与上传下载
+@url: https://pan.baidu.com
+@explored: 2026-12-16
+@note: 百度网盘是中国大陆服务，**一般设为直连**；在海外使用时可指向中国大陆节点。
+@note: 只收网盘自己的主机和登录主机，不收整个 `baidu.com`。海外版 TeraBox 见「TeraBox」规则，两者没有重叠。
+@source: 社区工具：[OpenList 百度网盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/baidu_netdisk)（`pan.baidu.com`、`d.pcs.baidu.com`、`openapi.baidu.com`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn)（`category-netdisk-cn` 的 `pan.baidu.com`，`baidu` 的 `baidupcs.com`）
+
+# 网页版 / 客户端接口 / 分享链接
+suffix,pan.baidu.com
+suffix,yun.baidu.com
+# 文件存储与上传下载（PCS）
+suffix,pcs.baidu.com
+suffix,baidupcs.com
+# 开放平台接口（第三方客户端授权、文件接口）
+domain,openapi.baidu.com
+# 百度账号登录
+domain,passport.baidu.com
+domain,wappass.baidu.com

@@ -1,0 +1,12 @@
+# NAME: 夸克网盘
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 5
+# TOTAL: 6
+payload:
+  - DOMAIN,open-api-drive.quark.cn
+  - DOMAIN-SUFFIX,pan.quark.cn
+  - DOMAIN-SUFFIX,drive.quark.cn
+  - DOMAIN-SUFFIX,drive-pc.quark.cn
+  - DOMAIN-SUFFIX,drive-h.quark.cn
+  - DOMAIN-SUFFIX,drive-m.quark.cn

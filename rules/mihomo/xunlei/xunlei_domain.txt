@@ -1,0 +1,40 @@
+# NAME: 迅雷
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 36
+# TOTAL: 36
++.xunlei.com
++.xunlei.cn
++.xunlei.net
++.xlpan.com
++.xunleix.com
++.sandai.net
++.thunderurl.com
++.p2cdn.com
++.thundercdn.com
++.xycdn.com
++.xycloud.com
++.00cdn.com
++.88cdn.com
++.kanimg.com
++.8uri.cn
++.xlisp.net
++.xbase.cloud
++.xbase.xyz
++.xcloudbase.com
++.guangyapan.com
++.guangyacdn.com
++.kankan.com
++.xlyouxi.net
++.geilijiasu.com
++.geilijiasu.net
++.gigaget.com
++.sjzhushou.com
++.szxlxzb.com
++.n0808.com
++.155.com
++.2sonar.com
++.falconalliance.cn
++.fontong.com
++.kuaipan.cn
++.neoimaging.cn
++.newvr.com

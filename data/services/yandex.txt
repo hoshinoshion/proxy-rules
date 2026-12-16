@@ -1,0 +1,131 @@
+# Yandex
+@name: Yandex
+@category: 其他
+@desc: Yandex 全部服务：搜索、Yandex 账号、邮件、云盘（Yandex Disk）、地图、浏览器、翻译、音乐、Kinopoisk、Market、Go / Yango、Yandex Cloud 控制台、Alice 与 Shedevrum 等
+@summary: Yandex 搜索、邮件、云盘与旗下全部服务
+@url: https://yandex.com
+@explored: 2026-12-16
+@note: Yandex 是俄罗斯服务，在中国大陆可以直连但速度不稳定，按需要选择节点；部分服务（如 Kinopoisk、音乐）限俄罗斯等地区 IP。
+@note: 不收 `yandexcloud.net`（Yandex Cloud 上客户自己的存储桶和应用）和广告平台 `yandexadexchange.net`（在「广告」规则里）。IP 规则只用 Yandex 自己的 AS13238，不用 Yandex Cloud 的 AS200350（客户的服务器）。
+@note: 「IP 查询」「测速」「邮件收发」「广告」规则收了 Yandex 的 `internet.yandex.*`、`ipv4-internet.yandex.net`、`smtp.yandex.com`、`an.yandex.ru` 等主机，这些规则要写在本规则之前。
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/yandex)（`yandex`，含 `kinopoisk`，去掉 `@ads`）
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Yandex)（`Yandex`）
+@source: 社区工具：[rclone Yandex Disk 后端](https://github.com/rclone/rclone/tree/master/backend/yandex)、[OpenList Yandex Disk 驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/yandex_disk)（`cloud-api.yandex.net`、`oauth.yandex.com`）
+@source: ASN：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS13238）
+
+# Yandex 主域名与各国域名、静态资源、云盘、Yango、Shedevrum 等
+suffix,yandex
+suffix,xn--d1acpjx3f.xn--p1ai
+suffix,berizaryad.ru
+suffix,beru.ru
+suffix,bookmate.ru
+suffix,cabconnect.org
+suffix,clck.ru
+suffix,clstorage.net
+suffix,delivery-club.ru
+suffix,driveawaytaxi.org
+suffix,edadeal.ru
+suffix,elama.ru
+suffix,foodfox.ru
+suffix,gogettaxi.org
+suffix,goup.ai
+suffix,hayya.ae
+suffix,market.ru
+suffix,meteum.ai
+suffix,my-manager-account.com
+suffix,naydex.net
+suffix,realtyverif.ru
+suffix,rostaxi.org
+suffix,rutaxi.ru
+suffix,shedevrum.ai
+suffix,shedevrum.com
+suffix,shedevrum.ru
+suffix,sourcecraft.dev
+suffix,static-storage.net
+suffix,support-uber.com
+suffix,taxiaid.org
+suffix,taxiguru.org
+suffix,taxitax.org
+suffix,thequestion.ru
+suffix,turbopages.org
+suffix,vezet.ru
+suffix,ya.cc
+suffix,ya.ru
+suffix,yadi.sk
+suffix,yandex-ad.cn
+suffix,yandex-bank.net
+suffix,yandex-team.com
+suffix,yandex-team.ru
+suffix,yandex.aero
+suffix,yandex.asia
+suffix,yandex.az
+suffix,yandex.by
+suffix,yandex.cloud
+suffix,yandex.co.il
+suffix,yandex.com
+suffix,yandex.com.am
+suffix,yandex.com.ge
+suffix,yandex.com.ru
+suffix,yandex.com.tr
+suffix,yandex.com.ua
+suffix,yandex.de
+suffix,yandex.ee
+suffix,yandex.eu
+suffix,yandex.fi
+suffix,yandex.fr
+suffix,yandex.it
+suffix,yandex.jobs
+suffix,yandex.kg
+suffix,yandex.kz
+suffix,yandex.lt
+suffix,yandex.lv
+suffix,yandex.market
+suffix,yandex.md
+suffix,yandex.mobi
+suffix,yandex.net
+suffix,yandex.net.ru
+suffix,yandex.org
+suffix,yandex.pl
+suffix,yandex.pro
+suffix,yandex.ru
+suffix,yandex.st
+suffix,yandex.sx
+suffix,yandex.taxi
+suffix,yandex.tj
+suffix,yandex.tm
+suffix,yandex.tr
+suffix,yandex.travel
+suffix,yandex.ua
+suffix,yandex.uz
+suffix,yandexcom.net
+suffix,yandexdataschool.com
+suffix,yandexdataschool.ru
+suffix,yandexgo.com
+suffix,yandexlyceum.ru
+suffix,yandexwebcache.net
+suffix,yango-b2b.com
+suffix,yango-team.com
+suffix,yango-tech.com
+suffix,yango.africa
+suffix,yango.ao
+suffix,yango.bh
+suffix,yango.co.il
+suffix,yango.com
+suffix,yango.fi
+suffix,yango.qa
+suffix,yango.taxi
+suffix,yango.tech
+suffix,yangofellowship.com
+suffix,yastat.net
+suffix,yastatic-net.ru
+suffix,yastatic.net
+suffix,yb-payment.ru
+suffix,yccdn.ru
+suffix,ydb.tech
+suffix,yndx.net
+# Kinopoisk
+suffix,kinopoisk.ru
+domain,kp-config-smart-tv.akamaized.net
+domain,kp-configs-smart-tv.s3.eu-central-1.amazonaws.com
+
+asn,13238

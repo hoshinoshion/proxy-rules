@@ -1,0 +1,16 @@
+# 中国移动云盘
+@name: 中国移动云盘
+@category: 网盘
+@desc: 中国移动云盘（原和彩云）：网页版、客户端接口、上传下载与分享链接
+@summary: 中国移动云盘网页版、客户端与上传下载
+@url: https://yun.139.com
+@explored: 2026-12-16
+@note: 中国移动云盘是中国大陆服务，**一般设为直连**；在海外使用时可指向中国大陆节点。
+@note: 只收云盘主机，不收整个 `139.com`（139 邮箱）和 `10086.cn`（中国移动网上营业厅）。
+@source: 社区工具：[OpenList 中国移动云盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/139)（`yun.139.com` 下的个人、家庭、群组接口，以及 `aas.caiyun.feixin.10086.cn`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn)（`category-netdisk-cn` 的 `yun.139.com`）
+
+# 网页版 / 接口 / 上传下载 / 分享
+suffix,yun.139.com
+# 和彩云接口与登录
+suffix,caiyun.feixin.10086.cn

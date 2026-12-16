@@ -1,0 +1,21 @@
+# NAME: TeraBox
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 16
+# TOTAL: 16
+payload:
+  - DOMAIN-SUFFIX,terabox.com
+  - DOMAIN-SUFFIX,teraboxapp.com
+  - DOMAIN-SUFFIX,terabox.app
+  - DOMAIN-SUFFIX,dubox.com
+  - DOMAIN-SUFFIX,teraboxcdn.com
+  - DOMAIN-SUFFIX,1024terabox.com
+  - DOMAIN-SUFFIX,terabox1024.com
+  - DOMAIN-SUFFIX,1024tera.com
+  - DOMAIN-SUFFIX,freeterabox.com
+  - DOMAIN-SUFFIX,terasharelink.com
+  - DOMAIN-SUFFIX,nephobox.com
+  - DOMAIN-SUFFIX,4funbox.com
+  - DOMAIN-SUFFIX,mirrobox.com
+  - DOMAIN-SUFFIX,momerybox.com
+  - DOMAIN-SUFFIX,tibibox.com
+  - DOMAIN-SUFFIX,bestclouddrive.com
