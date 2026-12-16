@@ -5391,13 +5391,6 @@
     "redpocket": {
       "extra": [
         {
-          "title": "官方网页版（www.redpocket.com）",
-          "page": "https://www.redpocket.com/",
-          "url": "https://www.redpocket.com/",
-          "format": "web",
-          "family": "official-web"
-        },
-        {
           "title": "Red Pocket 帮助中心（eSIM 激活）",
           "page": "https://help.redpocket.com/how-to-activate-your-esim",
           "url": "https://help.redpocket.com/how-to-activate-your-esim",
@@ -5431,21 +5424,6 @@
     },
     "ultra-mobile": {
       "extra": [
-        {
-          "title": "官方网页版（www.ultramobile.com）",
-          "page": "https://www.ultramobile.com/",
-          "url": "https://www.ultramobile.com/",
-          "format": "web",
-          "family": "official-web"
-        },
-        {
-          "title": "Ultra Mobile 官网（Wi-Fi Talk & Text）",
-          "page": "https://www.ultramobile.com/wifi-talk-text/",
-          "url": "https://www.ultramobile.com/wifi-talk-text/",
-          "format": "text",
-          "family": "official-help",
-          "match": "(^|\\.)ultramobile\\.com$"
-        },
         {
           "title": "河马：美国运营商 Wi-Fi Calling 所需端口和域名",
           "page": "https://www.iamhippo.com/2022-10/1776.html",

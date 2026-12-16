@@ -15,8 +15,8 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 4 |
-| DOMAIN-SUFFIX | 2 |
+| DOMAIN | 3 |
+| DOMAIN-SUFFIX | 3 |
 | IP-CIDR | 2 |
 | **合计** | **8** |
 
@@ -83,5 +83,4 @@ rules:
 
 - 官方：[Red Pocket 帮助中心：eSIM 激活](https://help.redpocket.com/how-to-activate-your-esim)、[Wi-Fi Calling 支持的网络](https://help.redpocket.com/what-is-wifi-calling-and-can-i-use-it-with-my-red-pocket-service)
 - Wi-Fi Calling 主机：[河马：美国运营商 Wi-Fi Calling 所需端口和域名](https://www.iamhippo.com/2022-10/1776.html)、[MCNC：Allowing WiFi Calling](https://cne.mcnc.org/posts/allowing-wifi-calling/)；ePDG 主机名按 3GPP TS 23.003 由 MCC / MNC 组成（T-Mobile 310-260）
-- [Netify](https://www.netify.ai/resources/hostnames/epdg.epc.mnc260.mcc310.pub.3gppnetwork.org)（T-Mobile ePDG 解析出的 IP，人工核对）；T-Mobile IP 段：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS21928 宣告的 208.54.0.0/17、208.54.128.0/19）
-- 官方网页版：[www.redpocket.com](https://www.redpocket.com/)
+- [Netify](https://www.netify.ai/resources/hostnames/epdg.epc.mnc260.mcc310.pub.3gppnetwork.org)（T-Mobile ePDG 解析出的 IP，人工核对；ePDG 按解析位置返回不同 IP，2026-12 核对均在下面两个网段内）；T-Mobile IP 段：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS21928 宣告的 208.54.0.0/17、208.54.128.0/19）

@@ -1,13 +1,13 @@
 # NAME: Ultra Mobile
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 2
-# DOMAIN-SUFFIX: 2
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 3
 # IP-CIDR: 2
 # TOTAL: 6
 payload:
-  - DOMAIN,ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
   - DOMAIN,eas3.msg.t-mobile.com
   - DOMAIN-SUFFIX,ultramobile.com
   - DOMAIN-SUFFIX,epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
+  - DOMAIN-SUFFIX,epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
   - IP-CIDR,208.54.0.0/17,no-resolve
   - IP-CIDR,208.54.128.0/19,no-resolve

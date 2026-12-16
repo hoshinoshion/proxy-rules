@@ -15,8 +15,8 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
-| DOMAIN-SUFFIX | 2 |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 3 |
 | IP-CIDR | 2 |
 | **合计** | **6** |
 
@@ -39,12 +39,11 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - 激活和账户管理在 `my.ultramobile.com`，建议指向美国节点。
 - Ultra Mobile 使用 T-Mobile 网络，Wi-Fi Calling 连的是 T-Mobile 的 ePDG 网关，本规则收了这些主机和它们所在的 IP 段，以及 E911 地址设置服务器。
-- Wi-Fi Calling 走 UDP 500 / 4500（IPsec），节点需要支持 UDP；第一次开启和填写 E911 地址时需要美国 IP。
+- Wi-Fi Calling 走 UDP 500 / 4500（IPsec），节点需要支持 UDP；第一次开启和填写 E911 地址时需要美国 IP。ePDG 只能靠域名匹配时，需要在 TUN 或 fake-ip 模式下才能匹配到 IPsec 流量；本规则另外收了 T-Mobile ePDG 的 IP 段。
 - T-Mobile 的 Wi-Fi Calling 主机和 IP 段与 [Red Pocket](../redpocket/) 规则相同，两条规则可以单独使用。
 
 ## 数据来源
 
 - 官方：[Ultra Mobile：Wi-Fi Talk & Text](https://www.ultramobile.com/wifi-talk-text/)、[eSIM](https://www.ultramobile.com/esim/)
 - Wi-Fi Calling 主机：[河马：美国运营商 Wi-Fi Calling 所需端口和域名](https://www.iamhippo.com/2022-10/1776.html)、[MCNC：Allowing WiFi Calling](https://cne.mcnc.org/posts/allowing-wifi-calling/)；ePDG 主机名按 3GPP TS 23.003 由 MCC / MNC 组成（T-Mobile 310-260）
-- [Netify](https://www.netify.ai/resources/hostnames/epdg.epc.mnc260.mcc310.pub.3gppnetwork.org)（T-Mobile ePDG 解析出的 IP，人工核对）；T-Mobile IP 段：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS21928 宣告的 208.54.0.0/17、208.54.128.0/19）
-- 官方网页版：[www.ultramobile.com](https://www.ultramobile.com/)
+- [Netify](https://www.netify.ai/resources/hostnames/epdg.epc.mnc260.mcc310.pub.3gppnetwork.org)（T-Mobile ePDG 解析出的 IP，人工核对；ePDG 按解析位置返回不同 IP，2026-12 核对均在下面两个网段内）；T-Mobile IP 段：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS21928 宣告的 208.54.0.0/17、208.54.128.0/19）
