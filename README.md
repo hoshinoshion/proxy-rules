@@ -7,7 +7,7 @@
 - [**mihomo (Clash Meta)**](rules/mihomo/)：classical / domain / ipcidr 规则集
 - [**Surge**](rules/surge/)：RULE-SET
 
-覆盖广告、流媒体、直播、音乐、社交、AI、游戏、网盘等分类，大部分服务按产品细分，同时提供合集（如 Meta、Google、Apple、Microsoft，以及国内流媒体、海外流媒体）。完整列表、规则数和探索时间见上面两个总览页。
+覆盖广告、流媒体、直播、音乐、社交、AI、游戏、网盘、下载、新闻、金融、通信、网络工具、地区等分类，大部分服务按产品细分，同时提供合集（如 Meta、Google、Apple、Microsoft，以及国内流媒体、海外流媒体）。完整列表、规则数和探索时间见上面两个总览页。
 
 每个规则目录里都有说明文档，列出规则统计、订阅链接（GitHub / jsDelivr）、配置示例、注意事项和数据来源。说明里的几个字段：
 
@@ -23,10 +23,17 @@
 | mihomo | `https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/<规则>/<规则>.yaml` | `https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/<规则>/<规则>.yaml` |
 | Surge | `https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/<规则>/<规则>.list` | `https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/<规则>/<规则>.list` |
 
-**mihomo** 示例（广告拦截 + Netflix + Meta，Instagram 单独走另一个策略组）：
+**mihomo** 示例（局域网直连 + 广告拦截 + Netflix + Meta，Instagram 单独走另一个策略组）：
 
 ```yaml
 rule-providers:
+  lan:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/lan/lan.yaml
+    path: ./rules/lan.yaml
+    interval: 86400
   ads:
     type: http
     behavior: classical
@@ -57,7 +64,8 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,ads,REJECT          # 广告放最前面
+  - RULE-SET,lan,DIRECT          # 局域网放最前面
+  - RULE-SET,ads,REJECT          # 其次是广告
   - RULE-SET,netflix,Netflix
   - RULE-SET,instagram,Instagram # 细分规则写在合集之前
   - RULE-SET,meta,Meta
@@ -69,6 +77,7 @@ rules:
 
 ```ini
 [Rule]
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/lan/lan.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/ads/ads.list,REJECT
 RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/netflix/netflix.list,Netflix
 RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/instagram/instagram.list,Instagram
@@ -80,7 +89,7 @@ FINAL,PROXY
 要点：
 
 - `Netflix`、`Meta` 等是策略组名，换成你配置里实际的策略组。
-- 规则从上到下匹配，先匹配先生效：**广告规则放最前面**；细分规则（Instagram、WhatsApp 等）想走不同策略时写在合集（Meta）之前，否则只用合集即可。各合集的写法见下方「合集与细分规则」。
+- 规则从上到下匹配，先匹配先生效：**局域网规则（直连）放最前面，其次是广告规则**；细分规则（Instagram、WhatsApp 等）想走不同策略时写在合集（Meta）之前，否则只用合集即可。各合集的写法见下方「合集与细分规则」。
 - mihomo 还提供只含域名 / 只含 IP 的规则集，匹配更快，用法见各规则目录的说明。
 - 规则的变更都经过审核后才合并到 `main`，客户端按 `interval`（上例为一天）自动拉取。
 
@@ -90,6 +99,8 @@ FINAL,PROXY
 
 | 合集 | 细分规则 | 常见写法 |
 | --- | --- | --- |
+| [国内流媒体](rules/mihomo/streaming-cn/) | 哔哩哔哩、爱奇艺、优酷、腾讯视频、芒果TV、斗鱼、虎牙等国内平台 | 只写合集并设为 `DIRECT`；在海外看国内限定内容时指向回国节点 |
+| [海外流媒体](rules/mihomo/streaming-intl/) | Netflix、Disney+、BBC iPlayer、ABEMA 等所有需要代理的流媒体与直播平台 | 只写合集；限定地区的服务（如 BBC iPlayer、ABEMA）要走对应地区节点时，把它们的规则写在合集前面。同时用国内流媒体合集时，海外合集写在前面 |
 | [Meta](rules/mihomo/meta/) | Facebook（含 Messenger）、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Quest | 只写 Meta；某个产品要单独走节点时把它写在 Meta 前面 |
 | [Google](rules/mihomo/google/) | YouTube、Google AI | AI 服务常要指定地区：`Google AI` → `YouTube` → `Google`。YouTube、Google AI 离不开 Google 的共用域名（登录、`gstatic.com` 等），所以 Google 合集本身也要走代理 |
 | [GitHub](rules/mihomo/github/) | GitHub Copilot | `GitHub Copilot` → `GitHub`；Copilot 也要用 GitHub 的登录和 `api.github.com`，GitHub 本身同样要能连通 |
@@ -164,6 +175,7 @@ FINAL,PROXY
 
 ```
 .github/workflows/build.yml  # CI 校验、每周审计与 ASN 刷新
+.github/pull_request_template.md  # PR 模板（含新增规则检查清单）
 data/
   services/<规则>.txt      # 规则源文件（人工维护）
   asn/AS<号>.txt           # ASN 前缀缓存（脚本生成，勿手改）
