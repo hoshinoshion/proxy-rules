@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.douyin.com |
-| 探索时间 | 2026-12-09 |
+| 探索时间 | 2026-12-16 |
 | 源文件 | [`data/services/douyin.txt`](../../../data/services/douyin.txt) |
 
 ## 规则统计

@@ -4,11 +4,10 @@
 @desc: 英国 ITV 的流媒体 ITVX（原 ITV Hub）：网页、App 接口与视频 CDN
 @summary: 英国 ITVX
 @url: https://www.itv.com
-@explored: 2026-12-15
+@explored: 2026-12-16
 @note: **ITVX 只允许英国 IP 观看，请把本规则指向英国节点。**
 @source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/ITV)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/ITV.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`ITV`）
 @source: 社区工具：[yt-dlp 的 ITV 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/itv.py)、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（ITVX 地区检测）
-@source: 官方网页版：[www.itv.com/](https://www.itv.com/)
 
 # 主站 / 网页版 / App 接口 / 静态资源
 suffix,itv.com

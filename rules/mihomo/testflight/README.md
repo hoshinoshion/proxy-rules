@@ -8,7 +8,7 @@ TestFlight（App 测试版分发）的邀请页、测试版列表与反馈接口
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://testflight.apple.com |
-| 探索时间 | 2026-12-10 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [Apple](../apple/) |
 | 源文件 | [`data/services/testflight.txt`](../../../data/services/testflight.txt) |
 
@@ -74,3 +74,5 @@ rules:
 
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/TestFlight)
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/itunes)（`tf-feedback.itunes.apple.com`）
+- Apple 官方：[在企业网络中使用 Apple 产品](https://support.apple.com/en-us/101555)（TestFlight 部分）
+- 官方网页版：[developer.apple.com/testflight/](https://developer.apple.com/testflight/)

@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.fantv.hk |
-| 探索时间 | 2026-12-15 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/fantv.txt`](../../../data/services/fantv.txt) |
 
@@ -16,14 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 1 |
 | DOMAIN-SUFFIX | 1 |
-| **合计** | **1** |
+| **合计** | **2** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [fantv.list](./fantv.list) | RULE-SET | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/fantv/fantv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/fantv/fantv.list) |
+| [fantv.list](./fantv.list) | RULE-SET | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/fantv/fantv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/fantv/fantv.list) |
 
 ## 使用
 
@@ -38,9 +39,9 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 注意事项
 
 - **Fantv 部分直播和节目只允许香港 IP 观看，请把本规则指向香港节点。**
-- 有线新闻和有线电视官网（`i-cable.com`、`cabletv.com.hk`）在[国际中文媒体](../news-intl-zh/)规则里。目前没有专门的规则仓库收录 Fantv，只收主域名；每周审计会对照官方网页版继续找接口和视频 CDN 域名。
+- 有线新闻和有线电视官网（`i-cable.com`、`cabletv.com.hk`）在[国际中文媒体](../news-intl-zh/)规则里。目前没有专门的规则仓库收录 Fantv；`www.fantv.hk` 对审计脚本经常超时，补漏主要靠 i-CABLE 官网和请求日志。
 
 ## 数据来源
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/cabletv)（只取 Fantv 部分）
-- 官方网页版：[www.fantv.hk/](https://www.fantv.hk/)
+- 官方网页版：[www.i-cable.com/](https://www.i-cable.com/)、[www.fantv.hk/](https://www.fantv.hk/)（并顺着页面链接读帮助、支持设备等子页面）

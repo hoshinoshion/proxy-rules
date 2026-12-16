@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 直播 |
 | 官网 | https://kick.com |
-| 探索时间 | 2026-12-15 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/kick.txt`](../../../data/services/kick.txt) |
 
@@ -16,14 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 1 |
 | DOMAIN-SUFFIX | 1 |
-| **合计** | **1** |
+| **合计** | **2** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [kick.list](./kick.list) | RULE-SET | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/kick/kick.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/kick/kick.list) |
+| [kick.list](./kick.list) | RULE-SET | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/kick/kick.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/kick/kick.list) |
 
 ## 使用
 
@@ -44,4 +45,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/kick)
 - 社区工具：[yt-dlp 的 Kick 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/kick.py)、[streamlink 的 Kick 插件](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/kick.py)
-- 官方网页版：[kick.com/](https://kick.com/)
+- 官方网页版：[kick.com/](https://kick.com/)、[kick.com/browse](https://kick.com/browse)（并顺着页面链接读帮助、支持设备等子页面）

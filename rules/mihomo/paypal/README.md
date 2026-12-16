@@ -8,7 +8,7 @@ PayPal：网页版与 App、登录与付款、商户结账按钮与接口（含 
 | --- | --- |
 | 分类 | 金融 |
 | 官网 | https://www.paypal.com |
-| 探索时间 | 2026-12-11 |
+| 探索时间 | 2026-12-16 |
 | ASN | AS17012、AS1449 |
 | 源文件 | [`data/services/paypal.txt`](../../../data/services/paypal.txt) |
 
@@ -17,17 +17,17 @@ PayPal：网页版与 App、登录与付款、商户结账按钮与接口（含 
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN-SUFFIX | 12 |
-| IP-CIDR | 20 |
+| IP-CIDR | 19 |
 | IP-CIDR6 | 1 |
-| **合计** | **33** |
+| **合计** | **32** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [paypal.yaml](./paypal.yaml) | classical | 33 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/paypal/paypal.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/paypal/paypal.yaml) |
+| [paypal.yaml](./paypal.yaml) | classical | 32 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/paypal/paypal.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/paypal/paypal.yaml) |
 | [paypal_domain.txt](./paypal_domain.txt) | domain | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/paypal/paypal_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/paypal/paypal_domain.txt) |
-| [paypal_ipcidr.txt](./paypal_ipcidr.txt) | ipcidr | 21 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/paypal/paypal_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/paypal/paypal_ipcidr.txt) |
+| [paypal_ipcidr.txt](./paypal_ipcidr.txt) | ipcidr | 20 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/paypal/paypal_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/paypal/paypal_ipcidr.txt) |
 
 ## 使用
 
@@ -77,7 +77,7 @@ rules:
 
 - PayPal 会根据登录 IP 做风险判断，**建议固定指向账号所在国家 / 地区的同一个节点**，频繁换 IP 容易触发验证或风控。
 - 中国大陆账号（PayPal 中国站 `paypal.cn`）也收在本规则里；中国大陆账号登录和付款用的仍是 `www.paypal.com`。
-- IP 规则 = PayPal 的两个 ASN（AS17012、AS1449）。AS17012 的网段与 PayPal 官方公布的服务器 IP 段一致；ASN 前缀每周自动刷新。
+- IP 规则 = PayPal 的两个 ASN（AS17012、AS1449）。AS17012 的网段与 PayPal 官方公布的服务器 IP 段一致；ASN 前缀每周自动刷新。另加 [Netify](https://www.netify.ai/resources/applications/paypal) 列出的亚太网段 `43.230.180.0/22`（由 AS1449 宣告，ASN 前缀列表暂未收录）。
 - 只收 PayPal 本身和商户结账用到的 Braintree；不收 Venmo、Xoom、Honey 等 PayPal 旗下的其他品牌，也不收 `paypal-login.com`、`paypa1.com` 这类防仿冒注册的品牌保护域名和拼写变体（只跳转到主站）。
 
 ## 数据来源

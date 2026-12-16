@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.nhk.jp |
-| 探索时间 | 2026-12-15 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/nhk.txt`](../../../data/services/nhk.txt) |
 
@@ -17,15 +17,15 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 1 |
-| DOMAIN-SUFFIX | 4 |
-| **合计** | **5** |
+| DOMAIN-SUFFIX | 5 |
+| **合计** | **6** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [nhk.yaml](./nhk.yaml) | classical | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/nhk/nhk.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/nhk/nhk.yaml) |
-| [nhk_domain.txt](./nhk_domain.txt) | domain | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/nhk/nhk_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/nhk/nhk_domain.txt) |
+| [nhk.yaml](./nhk.yaml) | classical | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/nhk/nhk.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/nhk/nhk.yaml) |
+| [nhk_domain.txt](./nhk_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/nhk/nhk_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/nhk/nhk_domain.txt) |
 
 ## 使用
 
@@ -74,4 +74,4 @@ rules:
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/nhk)
 - 社区工具：[yt-dlp 的 NHK 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/nhk.py)
 - 产品现状：[ITmedia：NHK ONE 于 10 月 1 日开始](https://www.itmedia.co.jp/pcuser/articles/2507/29/news108.html)
-- 官方网页版：[www.nhk.jp/](https://www.nhk.jp/)
+- 官方网页版：[www.nhk.jp/](https://www.nhk.jp/)、[www.nhk.or.jp/](https://www.nhk.or.jp/)、[plus.nhk.jp/](https://plus.nhk.jp/)（并顺着页面链接读帮助、支持设备等子页面）

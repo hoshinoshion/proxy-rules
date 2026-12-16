@@ -271,6 +271,7 @@ def fetch_families(cfg: dict, f: Finding) -> dict[str, RuleSet]:
             continue
         if rs.note:
             print(f"  {title}：{rs.note}，{len(rs.hosts())} 个主机名", file=sys.stderr)
+        f.errors += [f"{title}（{name}）{w}" for w in rs.warnings]
         UPSTREAM_HOSTS.update(rs.hosts())
         fam = fams.setdefault(family, RuleSet())
         fam.domain |= rs.domain
@@ -498,7 +499,10 @@ def verify_single(f: Finding, related: RuleSet, brands: list[str], psl: PSL, own
             f.web_unverified.append(h)
         elif state == "nodata":
             live = nodata_live[h]
-            if live:
+            if live and not lk and set(src) <= f.quiet_families:
+                # 只在官方网页版里出现、又不含品牌词的（akamaized.net、cloudfront.net 这类共用平台）：子域名在用很正常，不打扰你
+                f.web_unverified.append(h)
+            elif live:
                 f.pending.append((kind, h, src, f"根域名没有地址记录，但子域名在用：{'、'.join(live[:3])}"))
             else:
                 f.weak_dead.append(h)

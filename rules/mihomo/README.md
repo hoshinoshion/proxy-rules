@@ -25,43 +25,43 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [国内流媒体](./streaming-cn/)（合集） | 国内流媒体与直播合集，建议直连 | 173 | 2026-12-15 | [streaming-cn.yaml](./streaming-cn/streaming-cn.yaml) · [streaming-cn_domain.txt](./streaming-cn/streaming-cn_domain.txt) |
-| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 626 | 2026-12-15 | [streaming-intl.yaml](./streaming-intl/streaming-intl.yaml) · [streaming-intl_domain.txt](./streaming-intl/streaming-intl_domain.txt) · [streaming-intl_ipcidr.txt](./streaming-intl/streaming-intl_ipcidr.txt) |
-| [9Now](./9now/) | 澳大利亚 9Now | 2 | 2026-12-15 | [9now.yaml](./9now/9now.yaml) · [9now_domain.txt](./9now/9now_domain.txt) |
+| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 643 | 2026-12-15 | [streaming-intl.yaml](./streaming-intl/streaming-intl.yaml) · [streaming-intl_domain.txt](./streaming-intl/streaming-intl_domain.txt) · [streaming-intl_ipcidr.txt](./streaming-intl/streaming-intl_ipcidr.txt) |
+| [9Now](./9now/) | 澳大利亚 9Now | 4 | 2026-12-16 | [9now.yaml](./9now/9now.yaml) · [9now_domain.txt](./9now/9now_domain.txt) |
 | [ABEMA](./abema/) | 日本网络电视 ABEMA | 16 | 2026-12-15 | [abema.yaml](./abema/abema.yaml) · [abema_domain.txt](./abema/abema_domain.txt) |
 | [Apple TV](./apple-tv/) | Apple TV App 与网页版的播放接口 | 9 | 2026-12-10 | [apple-tv.yaml](./apple-tv/apple-tv.yaml) · [apple-tv_domain.txt](./apple-tv/apple-tv_domain.txt) |
 | [BBC iPlayer](./bbc-iplayer/) | BBC iPlayer 播放接口与视频流 | 22 | 2026-12-15 | [bbc-iplayer.yaml](./bbc-iplayer/bbc-iplayer.yaml) · [bbc-iplayer_domain.txt](./bbc-iplayer/bbc-iplayer_domain.txt) |
 | [Channel 4](./channel-4/) | 英国 Channel 4 流媒体 | 3 | 2026-12-15 | [channel-4.yaml](./channel-4/channel-4.yaml) · [channel-4_domain.txt](./channel-4/channel-4_domain.txt) |
 | [Crunchyroll](./crunchyroll/) | 动画流媒体 Crunchyroll | 4 | 2026-12-15 | [crunchyroll.yaml](./crunchyroll/crunchyroll.yaml) · [crunchyroll_domain.txt](./crunchyroll/crunchyroll_domain.txt) |
-| [DAZN](./dazn/) | 体育流媒体 DAZN | 14 | 2026-12-15 | [dazn.yaml](./dazn/dazn.yaml) · [dazn_domain.txt](./dazn/dazn_domain.txt) |
-| [Discovery+](./discovery-plus/) | Discovery+ | 12 | 2026-12-15 | [discovery-plus.yaml](./discovery-plus/discovery-plus.yaml) · [discovery-plus_domain.txt](./discovery-plus/discovery-plus_domain.txt) |
+| [DAZN](./dazn/) | 体育流媒体 DAZN | 15 | 2026-12-16 | [dazn.yaml](./dazn/dazn.yaml) · [dazn_domain.txt](./dazn/dazn_domain.txt) |
+| [Discovery+](./discovery-plus/) | Discovery+ | 12 | 2026-12-16 | [discovery-plus.yaml](./discovery-plus/discovery-plus.yaml) · [discovery-plus_domain.txt](./discovery-plus/discovery-plus_domain.txt) |
 | [Disney+](./disney-plus/) | Disney+ 网页、App 与视频 CDN | 12 | 2026-12-10 | [disney-plus.yaml](./disney-plus/disney-plus.yaml) · [disney-plus_domain.txt](./disney-plus/disney-plus_domain.txt) |
 | [DMM](./dmm/) | DMM TV、DMM GAMES、FANZA 等 DMM 全站 | 6 | 2026-12-10 | [dmm.yaml](./dmm/dmm.yaml) · [dmm_domain.txt](./dmm/dmm_domain.txt) |
 | [FOX 流媒体](./fox/) | FOX One、Fox Nation 等福克斯流媒体 | 16 | 2026-12-15 | [fox.yaml](./fox/fox.yaml) · [fox_domain.txt](./fox/fox_domain.txt) |
-| [Foxtel](./foxtel/) | 澳大利亚 Foxtel、Kayo、BINGE | 6 | 2026-12-15 | [foxtel.yaml](./foxtel/foxtel.yaml) · [foxtel_domain.txt](./foxtel/foxtel_domain.txt) |
+| [Foxtel](./foxtel/) | 澳大利亚 Foxtel、Kayo、BINGE | 6 | 2026-12-16 | [foxtel.yaml](./foxtel/foxtel.yaml) · [foxtel_domain.txt](./foxtel/foxtel_domain.txt) |
 | [friDay 影音](./friday-video/) | 台湾 friDay 影音 | 1 | 2026-12-15 | [friday-video.yaml](./friday-video/friday-video.yaml) · [friday-video_domain.txt](./friday-video/friday-video_domain.txt) |
 | [Globoplay](./globoplay/) | 巴西 Globoplay | 6 | 2026-12-15 | [globoplay.yaml](./globoplay/globoplay.yaml) · [globoplay_domain.txt](./globoplay/globoplay_domain.txt) |
 | [Hami Video](./hami-video/) | 台湾中华电信 Hami Video | 16 | 2026-12-15 | [hami-video.yaml](./hami-video/hami-video.yaml) · [hami-video_domain.txt](./hami-video/hami-video_domain.txt) |
-| [hayu](./hayu/) | 真人秀流媒体 hayu | 1 | 2026-12-15 | [hayu.yaml](./hayu/hayu.yaml) · [hayu_domain.txt](./hayu/hayu_domain.txt) |
-| [HBO Max](./hbo-max/) | HBO Max（原 Max）与 HBO 官网 | 30 | 2026-12-10 | [hbo-max.yaml](./hbo-max/hbo-max.yaml) · [hbo-max_domain.txt](./hbo-max/hbo-max_domain.txt) |
+| [hayu](./hayu/) | 真人秀流媒体 hayu | 1 | 2026-12-16 | [hayu.yaml](./hayu/hayu.yaml) · [hayu_domain.txt](./hayu/hayu_domain.txt) |
+| [HBO Max](./hbo-max/) | HBO Max（原 Max）与 HBO 官网 | 29 | 2026-12-16 | [hbo-max.yaml](./hbo-max/hbo-max.yaml) · [hbo-max_domain.txt](./hbo-max/hbo-max_domain.txt) |
 | [Hulu（日本）](./hulu-jp/) | 日本 Hulu | 6 | 2026-12-10 | [hulu-jp.yaml](./hulu-jp/hulu-jp.yaml) · [hulu-jp_domain.txt](./hulu-jp/hulu-jp_domain.txt) |
 | [Hulu（美国）](./hulu/) | 美国 Hulu，含 Hulu + Live TV | 14 | 2026-12-10 | [hulu.yaml](./hulu/hulu.yaml) · [hulu_domain.txt](./hulu/hulu_domain.txt) |
-| [ITVX](./itvx/) | 英国 ITVX | 4 | 2026-12-15 | [itvx.yaml](./itvx/itvx.yaml) · [itvx_domain.txt](./itvx/itvx_domain.txt) |
-| [KKTV](./kktv/) | 台湾 KKTV | 4 | 2026-12-15 | [kktv.yaml](./kktv/kktv.yaml) · [kktv_domain.txt](./kktv/kktv_domain.txt) |
+| [ITVX](./itvx/) | 英国 ITVX | 4 | 2026-12-16 | [itvx.yaml](./itvx/itvx.yaml) · [itvx_domain.txt](./itvx/itvx_domain.txt) |
+| [KKTV](./kktv/) | 台湾 KKTV | 4 | 2026-12-16 | [kktv.yaml](./kktv/kktv.yaml) · [kktv_domain.txt](./kktv/kktv_domain.txt) |
 | [LiTV](./litv/) | 台湾 LiTV、Ofiii | 11 | 2026-12-15 | [litv.yaml](./litv/litv.yaml) · [litv_domain.txt](./litv/litv_domain.txt) |
 | [myTV SUPER](./mytv-super/) | 香港 TVB 的 myTV SUPER | 6 | 2026-12-15 | [mytv-super.yaml](./mytv-super/mytv-super.yaml) · [mytv-super_domain.txt](./mytv-super/mytv-super_domain.txt) |
 | [Netflix](./netflix/) | Netflix 网页、客户端、API 与 Open Connect 视频 CDN | 55 | 2026-12-09 | [netflix.yaml](./netflix/netflix.yaml) · [netflix_domain.txt](./netflix/netflix_domain.txt) · [netflix_ipcidr.txt](./netflix/netflix_ipcidr.txt) |
-| [NHK](./nhk/) | NHK ONE 与 NHK 官网 | 5 | 2026-12-15 | [nhk.yaml](./nhk/nhk.yaml) · [nhk_domain.txt](./nhk/nhk_domain.txt) |
+| [NHK](./nhk/) | NHK ONE 与 NHK 官网 | 6 | 2026-12-16 | [nhk.yaml](./nhk/nhk.yaml) · [nhk_domain.txt](./nhk/nhk_domain.txt) |
 | [niconico](./niconico/) | niconico 动画与生放送 | 11 | 2026-12-15 | [niconico.yaml](./niconico/niconico.yaml) · [niconico_domain.txt](./niconico/niconico_domain.txt) |
 | [Now TV（香港）](./now-tv/) | 香港 Now TV、Now E | 5 | 2026-12-15 | [now-tv.yaml](./now-tv/now-tv.yaml) · [now-tv_domain.txt](./now-tv/now-tv_domain.txt) |
 | [Paramount+](./paramount-plus/) | Paramount+ | 9 | 2026-12-15 | [paramount-plus.yaml](./paramount-plus/paramount-plus.yaml) · [paramount-plus_domain.txt](./paramount-plus/paramount-plus_domain.txt) |
 | [Peacock](./peacock/) | 美国 Peacock | 4 | 2026-12-15 | [peacock.yaml](./peacock/peacock.yaml) · [peacock_domain.txt](./peacock/peacock_domain.txt) |
 | [Pluto TV](./pluto-tv/) | 免费流媒体 Pluto TV | 3 | 2026-12-15 | [pluto-tv.yaml](./pluto-tv/pluto-tv.yaml) · [pluto-tv_domain.txt](./pluto-tv/pluto-tv_domain.txt) |
 | [Prime Video](./prime-video/) | 亚马逊 Prime Video | 22 | 2026-12-10 | [prime-video.yaml](./prime-video/prime-video.yaml) · [prime-video_domain.txt](./prime-video/prime-video_domain.txt) |
-| [Stan](./stan/) | 澳大利亚 Stan | 1 | 2026-12-15 | [stan.yaml](./stan/stan.yaml) · [stan_domain.txt](./stan/stan_domain.txt) |
+| [Stan](./stan/) | 澳大利亚 Stan | 2 | 2026-12-16 | [stan.yaml](./stan/stan.yaml) · [stan_domain.txt](./stan/stan_domain.txt) |
 | [Tubi](./tubi/) | 免费流媒体 Tubi | 5 | 2026-12-15 | [tubi.yaml](./tubi/tubi.yaml) · [tubi_domain.txt](./tubi/tubi_domain.txt) |
 | [TVB Anywhere](./tvb-anywhere/) | TVB 海外版 TVB Anywhere、encoreTVB | 4 | 2026-12-15 | [tvb-anywhere.yaml](./tvb-anywhere/tvb-anywhere.yaml) · [tvb-anywhere_domain.txt](./tvb-anywhere/tvb-anywhere_domain.txt) |
 | [TVer](./tver/) | 日本免费网络电视 TVer | 4 | 2026-12-15 | [tver.yaml](./tver/tver.yaml) · [tver_domain.txt](./tver/tver_domain.txt) |
-| [U-NEXT](./u-next/) | 日本流媒体 U-NEXT | 5 | 2026-12-15 | [u-next.yaml](./u-next/u-next.yaml) · [u-next_domain.txt](./u-next/u-next_domain.txt) |
+| [U-NEXT](./u-next/) | 日本流媒体 U-NEXT | 5 | 2026-12-16 | [u-next.yaml](./u-next/u-next.yaml) · [u-next_domain.txt](./u-next/u-next_domain.txt) |
 | [Viu](./viu/) | 亚洲流媒体 Viu（viu.com） | 7 | 2026-12-10 | [viu.yaml](./viu/viu.yaml) · [viu_domain.txt](./viu/viu_domain.txt) |
 | [ViuTV](./viutv/) | 香港 ViuTV 直播与点播 | 3 | 2026-12-10 | [viutv.yaml](./viutv/viutv.yaml) · [viutv_domain.txt](./viutv/viutv_domain.txt) |
 | [WeTV](./wetv/) | 腾讯视频海外版 WeTV | 6 | 2026-12-15 | [wetv.yaml](./wetv/wetv.yaml) · [wetv_domain.txt](./wetv/wetv_domain.txt) |
@@ -72,8 +72,8 @@
 | [哔哩哔哩国际（BStation）](./bilibili-intl/) | B 站海外版 bilibili.tv（BStation） | 9 | 2026-12-10 | [bilibili-intl.yaml](./bilibili-intl/bilibili-intl.yaml) · [bilibili-intl_domain.txt](./bilibili-intl/bilibili-intl_domain.txt) |
 | [四季线上 4gTV](./4gtv/) | 台湾四季线上 4gTV | 2 | 2026-12-15 | [4gtv.yaml](./4gtv/4gtv.yaml) · [4gtv_domain.txt](./4gtv/4gtv_domain.txt) |
 | [央视频 / CCTV](./cctv/) | 央视网、央视频 | 42 | 2026-12-15 | [cctv.yaml](./cctv/cctv.yaml) · [cctv_domain.txt](./cctv/cctv_domain.txt) |
-| [巴哈姆特](./bahamut/) | 巴哈姆特论坛与动画疯 | 8 | 2026-12-09 | [bahamut.yaml](./bahamut/bahamut.yaml) · [bahamut_domain.txt](./bahamut/bahamut_domain.txt) |
-| [有线 Fantv](./fantv/) | 香港有线 Fantv | 1 | 2026-12-15 | [fantv.yaml](./fantv/fantv.yaml) · [fantv_domain.txt](./fantv/fantv_domain.txt) |
+| [巴哈姆特](./bahamut/) | 巴哈姆特论坛与动画疯 | 8 | 2026-12-16 | [bahamut.yaml](./bahamut/bahamut.yaml) · [bahamut_domain.txt](./bahamut/bahamut_domain.txt) |
+| [有线 Fantv](./fantv/) | 香港有线 Fantv | 2 | 2026-12-16 | [fantv.yaml](./fantv/fantv.yaml) · [fantv_domain.txt](./fantv/fantv_domain.txt) |
 | [爱奇艺](./iqiyi/) | 爱奇艺中国大陆版 | 19 | 2026-12-15 | [iqiyi.yaml](./iqiyi/iqiyi.yaml) · [iqiyi_domain.txt](./iqiyi/iqiyi_domain.txt) |
 | [爱奇艺国际版（iQIYI）](./iqiyi-intl/) | 爱奇艺海外版 iq.com | 6 | 2026-12-15 | [iqiyi-intl.yaml](./iqiyi-intl/iqiyi-intl.yaml) · [iqiyi-intl_domain.txt](./iqiyi-intl/iqiyi-intl_domain.txt) |
 | [腾讯视频](./tencent-video/) | 腾讯视频 | 10 | 2026-12-15 | [tencent-video.yaml](./tencent-video/tencent-video.yaml) · [tencent-video_domain.txt](./tencent-video/tencent-video_domain.txt) |
@@ -83,19 +83,19 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [17LIVE](./17live/) | 直播平台 17LIVE | 3 | 2026-12-15 | [17live.yaml](./17live/17live.yaml) · [17live_domain.txt](./17live/17live_domain.txt) |
+| [17LIVE](./17live/) | 直播平台 17LIVE | 3 | 2026-12-16 | [17live.yaml](./17live/17live.yaml) · [17live_domain.txt](./17live/17live_domain.txt) |
 | [BIGO LIVE](./bigo-live/) | 直播平台 BIGO LIVE | 5 | 2026-12-15 | [bigo-live.yaml](./bigo-live/bigo-live.yaml) · [bigo-live_domain.txt](./bigo-live/bigo-live_domain.txt) |
-| [CHZZK（치지직）](./chzzk/) | 韩国 Naver 直播平台 CHZZK | 1 | 2026-12-15 | [chzzk.yaml](./chzzk/chzzk.yaml) · [chzzk_domain.txt](./chzzk/chzzk_domain.txt) |
-| [Kick](./kick/) | 直播平台 Kick | 1 | 2026-12-15 | [kick.yaml](./kick/kick.yaml) · [kick_domain.txt](./kick/kick_domain.txt) |
-| [PandaTV（팬더티비）](./pandatv/) | 韩国直播平台 PandaTV | 1 | 2026-12-15 | [pandatv.yaml](./pandatv/pandatv.yaml) · [pandatv_domain.txt](./pandatv/pandatv_domain.txt) |
-| [SHOWROOM](./showroom/) | 日本直播平台 SHOWROOM | 2 | 2026-12-15 | [showroom.yaml](./showroom/showroom.yaml) · [showroom_domain.txt](./showroom/showroom_domain.txt) |
+| [CHZZK（치지직）](./chzzk/) | 韩国 Naver 直播平台 CHZZK | 10 | 2026-12-16 | [chzzk.yaml](./chzzk/chzzk.yaml) · [chzzk_domain.txt](./chzzk/chzzk_domain.txt) |
+| [Kick](./kick/) | 直播平台 Kick | 2 | 2026-12-16 | [kick.yaml](./kick/kick.yaml) · [kick_domain.txt](./kick/kick_domain.txt) |
+| [PandaTV（팬더티비）](./pandatv/) | 韩国直播平台 PandaTV | 2 | 2026-12-16 | [pandatv.yaml](./pandatv/pandatv.yaml) · [pandatv_domain.txt](./pandatv/pandatv_domain.txt) |
+| [SHOWROOM](./showroom/) | 日本直播平台 SHOWROOM | 2 | 2026-12-16 | [showroom.yaml](./showroom/showroom.yaml) · [showroom_domain.txt](./showroom/showroom_domain.txt) |
 | [SOOP（原 AfreecaTV）](./soop/) | 韩国直播平台 SOOP（原 AfreecaTV） | 4 | 2026-12-15 | [soop.yaml](./soop/soop.yaml) · [soop_domain.txt](./soop/soop_domain.txt) |
-| [TwitCasting](./twitcasting/) | 日本直播平台 TwitCasting | 1 | 2026-12-15 | [twitcasting.yaml](./twitcasting/twitcasting.yaml) · [twitcasting_domain.txt](./twitcasting/twitcasting_domain.txt) |
+| [TwitCasting](./twitcasting/) | 日本直播平台 TwitCasting | 2 | 2026-12-16 | [twitcasting.yaml](./twitcasting/twitcasting.yaml) · [twitcasting_domain.txt](./twitcasting/twitcasting_domain.txt) |
 | [Twitch](./twitch/) | 直播平台 Twitch | 36 | 2026-12-15 | [twitch.yaml](./twitch/twitch.yaml) · [twitch_domain.txt](./twitch/twitch_domain.txt) |
 | [YY 直播](./yy/) | YY 直播 | 6 | 2026-12-15 | [yy.yaml](./yy/yy.yaml) · [yy_domain.txt](./yy/yy_domain.txt) |
 | [斗鱼](./douyu/) | 斗鱼直播 | 11 | 2026-12-10 | [douyu.yaml](./douyu/douyu.yaml) · [douyu_domain.txt](./douyu/douyu_domain.txt) |
 | [网易 CC 直播](./cc-live/) | 网易 CC 直播 | 2 | 2026-12-15 | [cc-live.yaml](./cc-live/cc-live.yaml) · [cc-live_domain.txt](./cc-live/cc-live_domain.txt) |
-| [虎牙](./huya/) | 虎牙直播 | 6 | 2026-12-10 | [huya.yaml](./huya/huya.yaml) · [huya_domain.txt](./huya/huya_domain.txt) |
+| [虎牙](./huya/) | 虎牙直播 | 6 | 2026-12-16 | [huya.yaml](./huya/huya.yaml) · [huya_domain.txt](./huya/huya_domain.txt) |
 
 ## 音乐
 
@@ -115,28 +115,28 @@
 | [Facebook](./facebook/) | Facebook，含 Messenger | 30 | 2026-12-09 | [facebook.yaml](./facebook/facebook.yaml) · [facebook_domain.txt](./facebook/facebook_domain.txt) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | 2026-12-09 | [instagram.yaml](./instagram/instagram.yaml) · [instagram_domain.txt](./instagram/instagram_domain.txt) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 6 | 2026-12-09 | [messenger.yaml](./messenger/messenger.yaml) · [messenger_domain.txt](./messenger/messenger_domain.txt) |
-| [Meta AI](./meta-ai/) | Meta AI 助手、Muse 智能体、Vibes、Llama | 13 | 2026-12-09 | [meta-ai.yaml](./meta-ai/meta-ai.yaml) · [meta-ai_domain.txt](./meta-ai/meta-ai_domain.txt) |
+| [Meta AI](./meta-ai/) | Meta AI 助手、Muse 智能体、Vibes、Llama | 13 | 2026-12-16 | [meta-ai.yaml](./meta-ai/meta-ai.yaml) · [meta-ai_domain.txt](./meta-ai/meta-ai_domain.txt) |
 | [Quest](./quest/) | Meta Quest 头显、商店与下载 | 7 | 2026-12-09 | [quest.yaml](./quest/quest.yaml) · [quest_domain.txt](./quest/quest_domain.txt) |
-| [Reddit](./reddit/) | Reddit 网页与 App | 12 | 2026-12-14 | [reddit.yaml](./reddit/reddit.yaml) · [reddit_domain.txt](./reddit/reddit_domain.txt) |
+| [Reddit](./reddit/) | Reddit 网页与 App | 12 | 2026-12-16 | [reddit.yaml](./reddit/reddit.yaml) · [reddit_domain.txt](./reddit/reddit_domain.txt) |
 | [Telegram](./telegram/) | Telegram 客户端、网页版与官方 IP 段 | 40 | 2026-12-09 | [telegram.yaml](./telegram/telegram.yaml) · [telegram_domain.txt](./telegram/telegram_domain.txt) · [telegram_ipcidr.txt](./telegram/telegram_ipcidr.txt) |
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | 2026-12-09 | [threads.yaml](./threads/threads.yaml) · [threads_domain.txt](./threads/threads_domain.txt) |
 | [TikTok](./tiktok/) | TikTok 国际版与字节海外基础设施 | 61 | 2026-12-09 | [tiktok.yaml](./tiktok/tiktok.yaml) · [tiktok_domain.txt](./tiktok/tiktok_domain.txt) |
 | [WhatsApp](./whatsapp/) | WhatsApp 消息、通话、媒体文件与网页版 | 11 | 2026-12-09 | [whatsapp.yaml](./whatsapp/whatsapp.yaml) · [whatsapp_domain.txt](./whatsapp/whatsapp_domain.txt) |
 | [X（Twitter）](./x/) | X（Twitter）网页、App、API 与 CDN | 43 | 2026-12-10 | [x.yaml](./x/x.yaml) · [x_domain.txt](./x/x_domain.txt) · [x_ipcidr.txt](./x/x_ipcidr.txt) |
-| [抖音](./douyin/) | 抖音中国大陆版与字节国内基础设施 | 84 | 2026-12-09 | [douyin.yaml](./douyin/douyin.yaml) · [douyin_domain.txt](./douyin/douyin_domain.txt) |
+| [抖音](./douyin/) | 抖音中国大陆版与字节国内基础设施 | 84 | 2026-12-16 | [douyin.yaml](./douyin/douyin.yaml) · [douyin_domain.txt](./douyin/douyin_domain.txt) |
 
 ## AI
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Anthropic](./anthropic/) | Claude、Claude Code、Claude API | 30 | 2026-12-10 | [anthropic.yaml](./anthropic/anthropic.yaml) · [anthropic_domain.txt](./anthropic/anthropic_domain.txt) · [anthropic_ipcidr.txt](./anthropic/anthropic_ipcidr.txt) |
+| [Anthropic](./anthropic/) | Claude、Claude Code、Claude API | 30 | 2026-12-16 | [anthropic.yaml](./anthropic/anthropic.yaml) · [anthropic_domain.txt](./anthropic/anthropic_domain.txt) · [anthropic_ipcidr.txt](./anthropic/anthropic_ipcidr.txt) |
 | [Apple Intelligence](./apple-intelligence/) | Apple Intelligence 私有云计算中继 | 6 | 2026-12-10 | [apple-intelligence.yaml](./apple-intelligence/apple-intelligence.yaml) · [apple-intelligence_domain.txt](./apple-intelligence/apple-intelligence_domain.txt) |
 | [GitHub Copilot](./github-copilot/) | Copilot 代码补全、Chat、CLI 与编码智能体 | 10 | 2026-12-10 | [github-copilot.yaml](./github-copilot/github-copilot.yaml) · [github-copilot_domain.txt](./github-copilot/github-copilot_domain.txt) |
 | [Google AI](./google-ai/) | Gemini、AI Studio、Vertex AI、NotebookLM 等 Google 全部 AI 服务 | 97 | 2026-12-10 | [google-ai.yaml](./google-ai/google-ai.yaml) · [google-ai_domain.txt](./google-ai/google-ai_domain.txt) |
 | [Microsoft Copilot](./microsoft-copilot/) | Copilot 个人版、Microsoft 365 Copilot、Designer | 13 | 2026-12-11 | [microsoft-copilot.yaml](./microsoft-copilot/microsoft-copilot.yaml) · [microsoft-copilot_domain.txt](./microsoft-copilot/microsoft-copilot_domain.txt) |
 | [OpenAI](./openai/) | ChatGPT、Codex、Sora、OpenAI API | 38 | 2026-12-10 | [openai.yaml](./openai/openai.yaml) · [openai_domain.txt](./openai/openai_domain.txt) · [openai_ipcidr.txt](./openai/openai_ipcidr.txt) |
 | [OpenRouter](./openrouter/) | OpenRouter 网页版与模型 API | 1 | 2026-12-10 | [openrouter.yaml](./openrouter/openrouter.yaml) · [openrouter_domain.txt](./openrouter/openrouter_domain.txt) |
-| [Perplexity](./perplexity/) | Perplexity 网页版、App、Comet、Sonar API | 8 | 2026-12-10 | [perplexity.yaml](./perplexity/perplexity.yaml) · [perplexity_domain.txt](./perplexity/perplexity_domain.txt) |
+| [Perplexity](./perplexity/) | Perplexity 网页版、App、Comet、Sonar API | 10 | 2026-12-16 | [perplexity.yaml](./perplexity/perplexity.yaml) · [perplexity_domain.txt](./perplexity/perplexity_domain.txt) |
 | [xAI](./xai/) | Grok、xAI API 与 Grok Build（原 Cursor） | 21 | 2026-12-10 | [xai.yaml](./xai/xai.yaml) · [xai_domain.txt](./xai/xai_domain.txt) |
 
 ## 游戏
@@ -150,7 +150,7 @@
 | [Steam 游戏下载](./steam-download/) | Steam 游戏下载（国内有节点，建议直连） | 16 | 2026-12-11 | [steam-download.yaml](./steam-download/steam-download.yaml) · [steam-download_domain.txt](./steam-download/steam-download_domain.txt) |
 | [Xbox](./xbox/) | Xbox 网络、商店、Game Pass、云游戏 | 12 | 2026-12-11 | [xbox.yaml](./xbox/xbox.yaml) · [xbox_domain.txt](./xbox/xbox_domain.txt) |
 | [蒸汽平台](./steam-china/) | 蒸汽平台与 CS2 / Dota 2 国服 | 4 | 2026-12-11 | [steam-china.yaml](./steam-china/steam-china.yaml) · [steam-china_domain.txt](./steam-china/steam-china_domain.txt) |
-| [蔚蓝档案 国际服](./blue-archive-global/) | 蔚蓝档案国际服（Nexon） | 21 | 2026-12-09 | [blue-archive-global.yaml](./blue-archive-global/blue-archive-global.yaml) · [blue-archive-global_domain.txt](./blue-archive-global/blue-archive-global_domain.txt) |
+| [蔚蓝档案 国际服](./blue-archive-global/) | 蔚蓝档案国际服（Nexon） | 21 | 2026-12-16 | [blue-archive-global.yaml](./blue-archive-global/blue-archive-global.yaml) · [blue-archive-global_domain.txt](./blue-archive-global/blue-archive-global_domain.txt) |
 | [蔚蓝档案 日服](./blue-archive-jp/) | 蔚蓝档案日服（Yostar） | 4 | 2026-12-09 | [blue-archive-jp.yaml](./blue-archive-jp/blue-archive-jp.yaml) · [blue-archive-jp_domain.txt](./blue-archive-jp/blue-archive-jp_domain.txt) |
 
 ## 网盘
@@ -184,7 +184,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.yaml](./paypal/paypal.yaml) · [paypal_domain.txt](./paypal/paypal_domain.txt) · [paypal_ipcidr.txt](./paypal/paypal_ipcidr.txt) |
+| [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 32 | 2026-12-16 | [paypal.yaml](./paypal/paypal.yaml) · [paypal_domain.txt](./paypal/paypal_domain.txt) · [paypal_ipcidr.txt](./paypal/paypal_ipcidr.txt) |
 | [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 211 | 2026-12-14 | [crypto.yaml](./crypto/crypto.yaml) · [crypto_domain.txt](./crypto/crypto_domain.txt) |
 
 ## 通信
@@ -200,7 +200,7 @@
 | --- | --- | --- | --- | --- |
 | [IP 查询与检测（国内）](./ip-check-cn/) | ip138、ipw.cn 等国内 IP 查询，建议直连 | 54 | 2026-12-14 | [ip-check-cn.yaml](./ip-check-cn/ip-check-cn.yaml) · [ip-check-cn_domain.txt](./ip-check-cn/ip-check-cn_domain.txt) |
 | [IP 查询与检测（国外）](./ip-check/) | ipinfo、ping0 等国外 IP 查询与检测 | 1632 | 2026-12-14 | [ip-check.yaml](./ip-check/ip-check.yaml) · [ip-check_domain.txt](./ip-check/ip-check_domain.txt) · [ip-check_domain.mrs](./ip-check/ip-check_domain.mrs) |
-| [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 21 | 2026-12-14 | [speedtest-cn.yaml](./speedtest-cn/speedtest-cn.yaml) · [speedtest-cn_domain.txt](./speedtest-cn/speedtest-cn_domain.txt) |
+| [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 48 | 2026-12-16 | [speedtest-cn.yaml](./speedtest-cn/speedtest-cn.yaml) · [speedtest-cn_domain.txt](./speedtest-cn/speedtest-cn_domain.txt) |
 | [测速（国外）](./speedtest/) | Speedtest、Cloudflare 等国外测速 | 307 | 2026-12-14 | [speedtest.yaml](./speedtest/speedtest.yaml) · [speedtest_domain.txt](./speedtest/speedtest_domain.txt) |
 | [翻墙与隐私工具](./anticensorship/) | Tor、各类代理客户端与 VPN 服务商官网 | 168 | 2026-12-14 | [anticensorship.yaml](./anticensorship/anticensorship.yaml) · [anticensorship_domain.txt](./anticensorship/anticensorship_domain.txt) |
 
@@ -226,13 +226,13 @@
 | [iCloud](./icloud/) | iCloud 同步、照片、云盘、邮件、查找 | 16 | 2026-12-10 | [icloud.yaml](./icloud/icloud.yaml) · [icloud_domain.txt](./icloud/icloud_domain.txt) |
 | [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 75 | 2026-12-11 | [microsoft-365.yaml](./microsoft-365/microsoft-365.yaml) · [microsoft-365_domain.txt](./microsoft-365/microsoft-365_domain.txt) · [microsoft-365_ipcidr.txt](./microsoft-365/microsoft-365_ipcidr.txt) |
 | [OneDrive](./onedrive/) | OneDrive 个人版同步与分享 | 14 | 2026-12-11 | [onedrive.yaml](./onedrive/onedrive.yaml) · [onedrive_domain.txt](./onedrive/onedrive_domain.txt) |
-| [TestFlight](./testflight/) | TestFlight 测试版分发 | 2 | 2026-12-10 | [testflight.yaml](./testflight/testflight.yaml) · [testflight_domain.txt](./testflight/testflight_domain.txt) |
+| [TestFlight](./testflight/) | TestFlight 测试版分发 | 2 | 2026-12-16 | [testflight.yaml](./testflight/testflight.yaml) · [testflight_domain.txt](./testflight/testflight_domain.txt) |
 | [vivo](./vivo/) | vivo / iQOO 官网、账号与系统服务（含海外） | 11 | 2026-12-11 | [vivo.yaml](./vivo/vivo.yaml) · [vivo_domain.txt](./vivo/vivo_domain.txt) |
 | [Wikipedia](./wikipedia/) | 维基百科与维基媒体全部项目 | 37 | 2026-12-14 | [wikipedia.yaml](./wikipedia/wikipedia.yaml) · [wikipedia_domain.txt](./wikipedia/wikipedia_domain.txt) · [wikipedia_ipcidr.txt](./wikipedia/wikipedia_ipcidr.txt) |
 | [Windows 更新与微软下载](./windows-update/) | Windows 更新、商店与游戏下载、Office 安装包 | 25 | 2026-12-11 | [windows-update.yaml](./windows-update/windows-update.yaml) · [windows-update_domain.txt](./windows-update/windows-update_domain.txt) |
 | [微软中国](./microsoft-cn/) | 必应国内版、世纪互联 Azure / Microsoft 365 | 90 | 2026-12-11 | [microsoft-cn.yaml](./microsoft-cn/microsoft-cn.yaml) · [microsoft-cn_domain.txt](./microsoft-cn/microsoft-cn_domain.txt) |
 | [必应](./bing/) | 必应国际版搜索与 CDN | 11 | 2026-12-11 | [bing.yaml](./bing/bing.yaml) · [bing_domain.txt](./bing/bing_domain.txt) |
-| [特斯拉](./tesla/) | 特斯拉国际站、账号与 App 接口 | 11 | 2026-12-09 | [tesla.yaml](./tesla/tesla.yaml) · [tesla_domain.txt](./tesla/tesla_domain.txt) |
+| [特斯拉](./tesla/) | 特斯拉国际站、账号与 App 接口 | 11 | 2026-12-16 | [tesla.yaml](./tesla/tesla.yaml) · [tesla_domain.txt](./tesla/tesla_domain.txt) |
 | [特斯拉 中国](./tesla-cn/) | 特斯拉中国站、账号与 App 接口 | 5 | 2026-12-09 | [tesla-cn.yaml](./tesla-cn/tesla-cn.yaml) · [tesla-cn_domain.txt](./tesla-cn/tesla-cn_domain.txt) |
 | [邮件收发](./mail/) | Gmail、Outlook 等邮箱的客户端收发 | 49 | 2026-12-14 | [mail.yaml](./mail/mail.yaml) · [mail_domain.txt](./mail/mail_domain.txt) |
 

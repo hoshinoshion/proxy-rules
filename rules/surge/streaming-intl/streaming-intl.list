@@ -2,13 +2,13 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: netflix, disney-plus, hbo-max, prime-video, hulu, hulu-jp, apple-tv, youtube, viu, viutv, bahamut, dmm, bilibili-intl, paramount-plus, peacock, tubi, pluto-tv, discovery-plus, fox, crunchyroll, dazn, iqiyi-intl, wetv, bbc-iplayer, itvx, channel-4, hayu, abema, tver, u-next, niconico, nhk, mytv-super, tvb-anywhere, now-tv, fantv, kktv, litv, friday-video, 4gtv, hami-video, 9now, foxtel, stan, globoplay, twitch, soop, chzzk, pandatv, kick, 17live, bigo-live, twitcasting, showroom
 # ASN: AS2906, AS40027, AS55095
-# DOMAIN: 151
-# DOMAIN-SUFFIX: 409
+# DOMAIN: 163
+# DOMAIN-SUFFIX: 414
 # DOMAIN-KEYWORD: 8
 # IP-CIDR: 16
 # IP-CIDR6: 7
 # PROCESS-NAME: 35
-# TOTAL: 626
+# TOTAL: 643
 DOMAIN,h-netflix.online-metrix.net
 DOMAIN,e13252.dscg.akamaiedge.net
 DOMAIN,cdn.registerdisney.go.com
@@ -20,6 +20,7 @@ DOMAIN,disney-portal.my.onetrust.com
 DOMAIN,hbo.map.fastly.net
 DOMAIN,hbomax-images.warnermediacdn.com
 DOMAIN,wmff.warnermediacdn.com
+DOMAIN,eus-prod-cc-hbomax-webapp.azurewebsites.net
 DOMAIN,bcbolthboa-a.akamaihd.net
 DOMAIN,hboasia1-i.akamaihd.net
 DOMAIN,hboasia2-i.akamaihd.net
@@ -28,8 +29,6 @@ DOMAIN,hboasia4-i.akamaihd.net
 DOMAIN,hboasia5-i.akamaihd.net
 DOMAIN,hboasialive.akamaized.net
 DOMAIN,hbogoprod-vod.akamaized.net
-DOMAIN,hbomaxdash.s.llnwi.net
-DOMAIN,hbounify-prod.evergent.com
 DOMAIN,avodmp4s3ww-a.akamaihd.net
 DOMAIN,d1v5ir2lpwr8os.cloudfront.net
 DOMAIN,d22qjgkvxw22r6.cloudfront.net
@@ -71,9 +70,8 @@ DOMAIN,cbsi.live.ott.irdeto.com
 DOMAIN,cbsplaylistserver.aws.syncbak.com
 DOMAIN,cbsservice.aws.syncbak.com
 DOMAIN,geolocation.digitalsvc.apps.nbcuni.com
-DOMAIN,dplus-northamerica-cloudfront-gcs.prod-vod.h264.io
-DOMAIN,dplus-northamerica.media-edge.prod-vod.h264.io
 DOMAIN,discovery-us.conax.cloud
+DOMAIN,discoveryplus.zendesk.com
 DOMAIN,x-live-fox-stgec.uplynk.com
 DOMAIN,d151l6v8er5bdm.cloudfront.net
 DOMAIN,d1sgwhnao7452x.cloudfront.net
@@ -108,6 +106,7 @@ DOMAIN,psg.cdn.hgc.com.hk
 DOMAIN,mytvsuperlimited.hb.omtrdc.net
 DOMAIN,mytvsuperlimited.sc.omtrdc.net
 DOMAIN,bcbolt446c5271-a.akamaihd.net
+DOMAIN,icable-prod.s3.ap-southeast-1.amazonaws.com
 DOMAIN,theater-kktv.cdn.hinet.net
 DOMAIN,ntdfreemobile-tgc.cdn.hinet.net
 DOMAIN,ntdfreepc-tgc.cdn.hinet.net
@@ -132,6 +131,8 @@ DOMAIN,tlmr-hamivideo2.cdn.hinet.net
 DOMAIN,weblivea-hamivideo.cdn.hinet.net
 DOMAIN,webvodad-hamivideo.cdn.hinet.net
 DOMAIN,login.nine.com.au
+DOMAIN,9now.app.link
+DOMAIN,9now.zendesk.com
 DOMAIN,cloud-jarvis.globo.com
 DOMAIN,d1g1f25tn8m2e6.cloudfront.net
 DOMAIN,d1m7jfoe9zdc1j.cloudfront.net
@@ -160,6 +161,17 @@ DOMAIN,dgeft87wbj63p.cloudfront.net
 DOMAIN,dqrpb9wgowsf5.cloudfront.net
 DOMAIN,ds0h3roq6wcgc.cloudfront.net
 DOMAIN,dykkng5hnh52u.cloudfront.net
+DOMAIN,chzzk-web-config.io.naver.com
+DOMAIN,comm-api.game.naver.com
+DOMAIN,routing.chat.naver.com
+DOMAIN,kr-ss1.chat.naver.com
+DOMAIN,kr-ss2.chat.naver.com
+DOMAIN,kr-ss3.chat.naver.com
+DOMAIN,kr-ss4.chat.naver.com
+DOMAIN,kr-ss5.chat.naver.com
+DOMAIN,w-kr-ss1.chat.naver.com
+DOMAIN,kickproduction.api.useinsider.com
+DOMAIN,img-twitcasting.s3-us-west-1.amazonaws.com
 DOMAIN-SUFFIX,netflix.com
 DOMAIN-SUFFIX,netflix.net
 DOMAIN-SUFFIX,netflix.ca
@@ -441,6 +453,7 @@ DOMAIN-SUFFIX,discoveryplus.se
 DOMAIN-SUFFIX,discoveryplus.no
 DOMAIN-SUFFIX,disco-api.com
 DOMAIN-SUFFIX,dnitv.com
+DOMAIN-SUFFIX,h264.io
 DOMAIN-SUFFIX,foxone.com
 DOMAIN-SUFFIX,fox.com
 DOMAIN-SUFFIX,foxdcg.com
@@ -466,6 +479,7 @@ DOMAIN-SUFFIX,daznplayer.com
 DOMAIN-SUFFIX,daznservices.com
 DOMAIN-SUFFIX,indazn.com
 DOMAIN-SUFFIX,indaznlab.com
+DOMAIN-SUFFIX,daznedge.net
 DOMAIN-SUFFIX,dazndn.com
 DOMAIN-SUFFIX,dcalivedazn.akamaized.net
 DOMAIN-SUFFIX,dcblivedazn.akamaized.net
@@ -515,6 +529,7 @@ DOMAIN-SUFFIX,nhk
 DOMAIN-SUFFIX,nhk.jp
 DOMAIN-SUFFIX,nhk.or.jp
 DOMAIN-SUFFIX,nhkworld.jp
+DOMAIN-SUFFIX,nhk-cs.jp
 DOMAIN-SUFFIX,mytvsuper.com
 DOMAIN-SUFFIX,tvb.com
 DOMAIN-SUFFIX,tvbanywhere.com
@@ -543,6 +558,7 @@ DOMAIN-SUFFIX,binge.com.au
 DOMAIN-SUFFIX,hubbl.com.au
 DOMAIN-SUFFIX,streamotion.com.au
 DOMAIN-SUFFIX,stan.com.au
+DOMAIN-SUFFIX,stan.video
 DOMAIN-SUFFIX,globoplay.com
 DOMAIN-SUFFIX,globoplay.com.br
 DOMAIN-SUFFIX,globoplay.globo.com
@@ -560,6 +576,7 @@ DOMAIN-SUFFIX,sooplive.com
 DOMAIN-SUFFIX,afreecatv.com
 DOMAIN-SUFFIX,chzzk.naver.com
 DOMAIN-SUFFIX,pandalive.co.kr
+DOMAIN-SUFFIX,bktv.kr
 DOMAIN-SUFFIX,kick.com
 DOMAIN-SUFFIX,17.live
 DOMAIN-SUFFIX,17app.co

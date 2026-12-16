@@ -8,7 +8,7 @@ Naver 旗下的游戏直播平台 CHZZK（치지직）：网页与 App 接口
 | --- | --- |
 | 分类 | 直播 |
 | 官网 | https://chzzk.naver.com |
-| 探索时间 | 2026-12-15 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/chzzk.txt`](../../../data/services/chzzk.txt) |
 
@@ -16,14 +16,15 @@ Naver 旗下的游戏直播平台 CHZZK（치지직）：网页与 App 接口
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 9 |
 | DOMAIN-SUFFIX | 1 |
-| **合计** | **1** |
+| **合计** | **10** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [chzzk.list](./chzzk.list) | RULE-SET | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/chzzk/chzzk.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/chzzk/chzzk.list) |
+| [chzzk.list](./chzzk.list) | RULE-SET | 10 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/chzzk/chzzk.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/chzzk/chzzk.list) |
 
 ## 使用
 
@@ -38,9 +39,9 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 注意事项
 
 - CHZZK 的直播海外也能看，**一般选延迟低的节点即可**；遇到地区限制时把本规则指向韩国节点。
-- 只收 `chzzk.naver.com`。登录、聊天、直播视频流用到的 `apis.naver.com`、`naver.com`、`pstatic.net` 等是 Naver 各服务共用的域名，不收。
+- 只收 `chzzk.naver.com`、网页版配置与关注接口，以及直播聊天服务器（`*.chat.naver.com` 中 CHZZK 用到的几台）。登录、直播视频流用到的 `apis.naver.com`、`naver.com`、`pstatic.net` 等是 Naver 各服务共用的域名，不收。
 
 ## 数据来源
 
 - 社区工具：[yt-dlp 的 CHZZK 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/chzzk.py)、[streamlink 的 CHZZK 插件](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/chzzk.py)
-- 官方网页版：[chzzk.naver.com/](https://chzzk.naver.com/)
+- 官方网页版：[chzzk.naver.com/](https://chzzk.naver.com/)、[chzzk.naver.com/lives](https://chzzk.naver.com/lives)（并顺着页面链接读帮助、支持设备等子页面）

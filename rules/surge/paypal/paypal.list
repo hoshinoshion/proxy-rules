@@ -2,9 +2,9 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # ASN: AS17012, AS1449
 # DOMAIN-SUFFIX: 12
-# IP-CIDR: 20
+# IP-CIDR: 19
 # IP-CIDR6: 1
-# TOTAL: 33
+# TOTAL: 32
 DOMAIN-SUFFIX,paypal.com
 DOMAIN-SUFFIX,paypalobjects.com
 DOMAIN-SUFFIX,paypal.me
@@ -17,8 +17,7 @@ DOMAIN-SUFFIX,paypalcorp.com
 DOMAIN-SUFFIX,braintreegateway.com
 DOMAIN-SUFFIX,braintree-api.com
 DOMAIN-SUFFIX,braintreepayments.com
-IP-CIDR,43.230.180.0/23,no-resolve
-IP-CIDR,43.230.182.0/24,no-resolve
+IP-CIDR,43.230.180.0/22,no-resolve
 IP-CIDR,64.4.240.0/21,no-resolve
 IP-CIDR,64.4.248.0/22,no-resolve
 IP-CIDR,66.211.168.0/22,no-resolve

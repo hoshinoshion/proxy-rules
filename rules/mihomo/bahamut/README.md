@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.gamer.com.tw |
-| 探索时间 | 2026-12-09 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/bahamut.txt`](../../../data/services/bahamut.txt) |
 

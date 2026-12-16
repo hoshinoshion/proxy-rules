@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.dazn.com |
-| 探索时间 | 2026-12-15 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/dazn.txt`](../../../data/services/dazn.txt) |
 
@@ -17,17 +17,17 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 2 |
-| DOMAIN-SUFFIX | 10 |
+| DOMAIN-SUFFIX | 11 |
 | DOMAIN-KEYWORD | 1 |
 | PROCESS-NAME | 1 |
-| **合计** | **14** |
+| **合计** | **15** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [dazn.yaml](./dazn.yaml) | classical | 14 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/dazn/dazn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/dazn/dazn.yaml) |
-| [dazn_domain.txt](./dazn_domain.txt) | domain | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/dazn/dazn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/dazn/dazn_domain.txt) |
+| [dazn.yaml](./dazn.yaml) | classical | 15 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/dazn/dazn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/dazn/dazn.yaml) |
+| [dazn_domain.txt](./dazn_domain.txt) | domain | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/dazn/dazn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/dazn/dazn_domain.txt) |
 
 ## 使用
 
@@ -76,4 +76,4 @@ rules:
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/dazn)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/DAZN)（人工筛选）
 - [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/DAZN.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`DAZN`）
 - 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（DAZN 地区检测）
-- 官方网页版：[www.dazn.com/](https://www.dazn.com/)
+- 官方网页版：[www.dazn.com/](https://www.dazn.com/)（并顺着页面链接读帮助、支持设备等子页面）

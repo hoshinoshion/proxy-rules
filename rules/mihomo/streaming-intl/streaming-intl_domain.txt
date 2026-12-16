@@ -2,9 +2,9 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: netflix, disney-plus, hbo-max, prime-video, hulu, hulu-jp, apple-tv, youtube, viu, viutv, bahamut, dmm, bilibili-intl, paramount-plus, peacock, tubi, pluto-tv, discovery-plus, fox, crunchyroll, dazn, iqiyi-intl, wetv, bbc-iplayer, itvx, channel-4, hayu, abema, tver, u-next, niconico, nhk, mytv-super, tvb-anywhere, now-tv, fantv, kktv, litv, friday-video, 4gtv, hami-video, 9now, foxtel, stan, globoplay, twitch, soop, chzzk, pandatv, kick, 17live, bigo-live, twitcasting, showroom
 # ASN: AS2906, AS40027, AS55095
-# DOMAIN: 151
-# DOMAIN-SUFFIX: 409
-# TOTAL: 560
+# DOMAIN: 163
+# DOMAIN-SUFFIX: 414
+# TOTAL: 577
 h-netflix.online-metrix.net
 e13252.dscg.akamaiedge.net
 cdn.registerdisney.go.com
@@ -16,6 +16,7 @@ disney-portal.my.onetrust.com
 hbo.map.fastly.net
 hbomax-images.warnermediacdn.com
 wmff.warnermediacdn.com
+eus-prod-cc-hbomax-webapp.azurewebsites.net
 bcbolthboa-a.akamaihd.net
 hboasia1-i.akamaihd.net
 hboasia2-i.akamaihd.net
@@ -24,8 +25,6 @@ hboasia4-i.akamaihd.net
 hboasia5-i.akamaihd.net
 hboasialive.akamaized.net
 hbogoprod-vod.akamaized.net
-hbomaxdash.s.llnwi.net
-hbounify-prod.evergent.com
 avodmp4s3ww-a.akamaihd.net
 d1v5ir2lpwr8os.cloudfront.net
 d22qjgkvxw22r6.cloudfront.net
@@ -67,9 +66,8 @@ cbsi.live.ott.irdeto.com
 cbsplaylistserver.aws.syncbak.com
 cbsservice.aws.syncbak.com
 geolocation.digitalsvc.apps.nbcuni.com
-dplus-northamerica-cloudfront-gcs.prod-vod.h264.io
-dplus-northamerica.media-edge.prod-vod.h264.io
 discovery-us.conax.cloud
+discoveryplus.zendesk.com
 x-live-fox-stgec.uplynk.com
 d151l6v8er5bdm.cloudfront.net
 d1sgwhnao7452x.cloudfront.net
@@ -104,6 +102,7 @@ psg.cdn.hgc.com.hk
 mytvsuperlimited.hb.omtrdc.net
 mytvsuperlimited.sc.omtrdc.net
 bcbolt446c5271-a.akamaihd.net
+icable-prod.s3.ap-southeast-1.amazonaws.com
 theater-kktv.cdn.hinet.net
 ntdfreemobile-tgc.cdn.hinet.net
 ntdfreepc-tgc.cdn.hinet.net
@@ -128,6 +127,8 @@ tlmr-hamivideo2.cdn.hinet.net
 weblivea-hamivideo.cdn.hinet.net
 webvodad-hamivideo.cdn.hinet.net
 login.nine.com.au
+9now.app.link
+9now.zendesk.com
 cloud-jarvis.globo.com
 d1g1f25tn8m2e6.cloudfront.net
 d1m7jfoe9zdc1j.cloudfront.net
@@ -156,6 +157,17 @@ dgeft87wbj63p.cloudfront.net
 dqrpb9wgowsf5.cloudfront.net
 ds0h3roq6wcgc.cloudfront.net
 dykkng5hnh52u.cloudfront.net
+chzzk-web-config.io.naver.com
+comm-api.game.naver.com
+routing.chat.naver.com
+kr-ss1.chat.naver.com
+kr-ss2.chat.naver.com
+kr-ss3.chat.naver.com
+kr-ss4.chat.naver.com
+kr-ss5.chat.naver.com
+w-kr-ss1.chat.naver.com
+kickproduction.api.useinsider.com
+img-twitcasting.s3-us-west-1.amazonaws.com
 +.netflix.com
 +.netflix.net
 +.netflix.ca
@@ -437,6 +449,7 @@ dykkng5hnh52u.cloudfront.net
 +.discoveryplus.no
 +.disco-api.com
 +.dnitv.com
++.h264.io
 +.foxone.com
 +.fox.com
 +.foxdcg.com
@@ -462,6 +475,7 @@ dykkng5hnh52u.cloudfront.net
 +.daznservices.com
 +.indazn.com
 +.indaznlab.com
++.daznedge.net
 +.dazndn.com
 +.dcalivedazn.akamaized.net
 +.dcblivedazn.akamaized.net
@@ -511,6 +525,7 @@ dykkng5hnh52u.cloudfront.net
 +.nhk.jp
 +.nhk.or.jp
 +.nhkworld.jp
++.nhk-cs.jp
 +.mytvsuper.com
 +.tvb.com
 +.tvbanywhere.com
@@ -539,6 +554,7 @@ dykkng5hnh52u.cloudfront.net
 +.hubbl.com.au
 +.streamotion.com.au
 +.stan.com.au
++.stan.video
 +.globoplay.com
 +.globoplay.com.br
 +.globoplay.globo.com
@@ -556,6 +572,7 @@ dykkng5hnh52u.cloudfront.net
 +.afreecatv.com
 +.chzzk.naver.com
 +.pandalive.co.kr
++.bktv.kr
 +.kick.com
 +.17.live
 +.17app.co

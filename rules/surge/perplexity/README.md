@@ -8,23 +8,23 @@ Perplexity 网页版、App、桌面版、Comet 浏览器的 Perplexity 功能、
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://www.perplexity.ai |
-| 探索时间 | 2026-12-10 |
+| 探索时间 | 2026-12-16 |
 | 源文件 | [`data/services/perplexity.txt`](../../../data/services/perplexity.txt) |
 
 ## 规则统计
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
+| DOMAIN | 4 |
 | DOMAIN-SUFFIX | 3 |
 | PROCESS-NAME | 3 |
-| **合计** | **8** |
+| **合计** | **10** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [perplexity.list](./perplexity.list) | RULE-SET | 8 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/perplexity/perplexity.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/perplexity/perplexity.list) |
+| [perplexity.list](./perplexity.list) | RULE-SET | 10 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/perplexity/perplexity.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/perplexity/perplexity.list) |
 
 ## 使用
 
@@ -47,4 +47,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - 官方：[Perplexity 帮助中心](https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer)、[API 文档](https://docs.perplexity.ai/)
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/perplexity)
 - [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/perplexity.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对）
-- 官方网页版：[www.perplexity.ai](https://www.perplexity.ai/)
+- 官方网页版：[docs.perplexity.ai/](https://docs.perplexity.ai/)（并顺着页面链接读帮助、支持设备等子页面）

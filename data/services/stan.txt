@@ -4,11 +4,12 @@
 @desc: 澳大利亚 Nine 旗下的付费流媒体 Stan：网页、App 接口与视频
 @summary: 澳大利亚 Stan
 @url: https://www.stan.com.au
-@explored: 2026-12-15
+@explored: 2026-12-16
 @note: **Stan 只允许澳大利亚 IP 观看，请把本规则指向澳大利亚节点。**
-@note: 目前没有专门的规则仓库收录 Stan，只收主域名；每周审计会对照官方网页版继续找接口和视频 CDN 域名。
 @source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Stan 地区检测用的 `api.stan.com.au`）
-@source: 官方网页版：[www.stan.com.au/](https://www.stan.com.au/)
+@source: 流量识别库：[Netify：Stan Video](https://www.netify.ai/resources/applications/stan-video)（人工核对，列出自有域名 `stan.com.au`、`stan.video`）
+@source: 官方网页版：[play.stan.com.au/](https://play.stan.com.au/)、[www.stan.com.au/](https://www.stan.com.au/)（并顺着页面链接读帮助、支持设备等子页面）
 
 # 主站 / 网页版 / App 接口 / 视频
 suffix,stan.com.au
+suffix,stan.video

@@ -8,7 +8,7 @@ Claude（网页版、桌面版、App、Claude Code、Cowork、Artifacts 与 MCP 
 | --- | --- |
 | 分类 | AI |
 | 官网 | https://www.anthropic.com |
-| 探索时间 | 2026-12-10 |
+| 探索时间 | 2026-12-16 |
 | ASN | AS399358 |
 | 源文件 | [`data/services/anthropic.txt`](../../../data/services/anthropic.txt) |
 
@@ -52,4 +52,3 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/anthropic)（不收其中的第三方统计主机）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Claude)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Claude.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)、[VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/anthropic.list)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（交叉核对；不收其中的共用服务）
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS399358，登记为 Anthropic PBC）
-- 官方网页版：[claude.ai](https://claude.ai/login)

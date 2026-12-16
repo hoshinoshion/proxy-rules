@@ -4,14 +4,14 @@
 @desc: 华纳兄弟探索旗下的 Discovery+ 网页、App 接口与视频 CDN
 @summary: Discovery+
 @url: https://www.discoveryplus.com
-@explored: 2026-12-15
+@explored: 2026-12-16
 @note: **请把本规则指向你订阅 Discovery+ 的地区的节点**：Discovery+ 按 IP 判断地区。2026 年仍在美国、印度、意大利、瑞典等地单独运营，欧洲多数国家、巴西、加拿大等地已并入 HBO Max（见 [HBO Max](../hbo-max/) 规则）。
 @note: 不收 Discovery 频道官网和其他 App（`discovery.com`、`go.discovery.com` 等），也不收 Verizon 的共用视频平台 `uplynk.com`，以及 New Relic、Blueshift、FreeWheel 等共用统计和广告服务。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/discoveryplus)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/DiscoveryPlus)（人工筛选）
 @source: [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/DiscoveryPlus.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`Discovery+`）、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`discoveryplus`）
 @source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Discovery+ 地区检测）、[yt-dlp 的 Dplay 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/dplay.py)（各地区网址与接口）
 @source: 产品现状：[Wikipedia：Discovery+](https://en.wikipedia.org/wiki/Discovery%2B)（各地区并入 HBO Max 的时间）
-@source: 官方网页版：[www.discoveryplus.com/](https://www.discoveryplus.com/)
+@source: 官方网页版：[help.discoveryplus.com/](https://help.discoveryplus.com/)（并顺着页面链接读帮助、支持设备等子页面）
 
 # 主站 / 网页版 / 各地区站点
 suffix,discoveryplus.com
@@ -24,9 +24,10 @@ suffix,discoveryplus.no
 # App 接口 / 视频 CDN / 播放授权
 suffix,disco-api.com
 suffix,dnitv.com
-domain,dplus-northamerica-cloudfront-gcs.prod-vod.h264.io
-domain,dplus-northamerica.media-edge.prod-vod.h264.io
+suffix,h264.io
 domain,discovery-us.conax.cloud
+# 客服中心
+domain,discoveryplus.zendesk.com
 
 # 进程（Android 包名）
 process,com.discovery.discoveryplus.mobile
