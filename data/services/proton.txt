@@ -1,0 +1,36 @@
+# Proton
+@name: Proton
+@category: 其他
+@desc: Proton 全部服务：Proton 账号、Mail、Calendar、Drive、Pass、VPN、Wallet、Lumo（AI 助手），以及旗下的 SimpleLogin 与 Standard Notes
+@summary: Proton Mail、Drive、VPN、Pass 等全部服务
+@url: https://proton.me
+@explored: 2026-12-16
+@note: Proton 在中国大陆无法直连，**需要走代理**。
+@note: IP 规则用 Proton 官方说明里的 AS62371（Proton AG）。不收 Proton VPN 的 VPN 服务器网段：连 VPN 本身不该再经过代理。
+@note: 「邮件收发」规则也整站收录了 `proton.me`、`protonmail.com`、`protonmail.ch`，两个规则一起使用时谁写在前面都可以。
+@source: 官方文档：[Proton Pass 防火墙设置](https://proton.me/support/pass-deploy-behind-firewall)（`account.proton.me`、`account-api.proton.me`、`pass-api.proton.me`，IP 以 AS62371 为准）
+@source: 社区工具：[rclone Proton Drive 后端](https://github.com/rclone/rclone/tree/master/backend/protondrive)、[OpenList Proton Drive 驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/proton_drive)（`drive.proton.me`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/protonmail)（`protonmail`）
+@source: ASN：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS62371）
+@source: 官方网页版：[proton.me/](https://proton.me/)、[account.proton.me/](https://account.proton.me/)、[proton.me/drive/download](https://proton.me/drive/download)、[proton.me/mail/download](https://proton.me/mail/download)
+
+# 主站 / 账号 / Mail / Calendar / Drive / Pass / Wallet / Lumo 网页版与接口
+suffix,proton.me
+suffix,pm.me
+# Proton Mail 旧域名
+suffix,protonmail.com
+suffix,protonmail.ch
+# Proton VPN 官网与接口
+suffix,protonvpn.com
+suffix,protonvpn.ch
+# 状态页 / 公司域名
+suffix,protonstatus.com
+suffix,protontech.ch
+suffix,protonweb.com
+# SimpleLogin（邮件别名）
+suffix,simplelogin.io
+suffix,simplelogin.com
+# Standard Notes（笔记）
+suffix,standardnotes.com
+
+asn,62371

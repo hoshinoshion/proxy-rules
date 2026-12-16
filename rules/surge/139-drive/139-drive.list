@@ -1,0 +1,6 @@
+# NAME: 中国移动云盘
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 2
+# TOTAL: 2
+DOMAIN-SUFFIX,yun.139.com
+DOMAIN-SUFFIX,caiyun.feixin.10086.cn

@@ -651,3 +651,12 @@ u-next,account.yumobile.jp  # y.u mobile（U-NEXT 旗下的手机通信服务）
 foxtel,foxsports.com.au  # Fox Sports 澳大利亚体育新闻网站，不是 Foxtel / Kayo 的播放服务；不复查
 pandatv,local.livetv.ooh.co.kr  # 合作网盘站（ooh.co.kr）嵌入 PandaTV 的入口，CNAME 到 bktv.kr，本身已被 bktv.kr 覆盖；不复查
 pandatv,local.mlivetv.ooh.co.kr  # 同上（移动版）；不复查
+# 网盘规则（2026-12-16 新增时的审计结果）
+lanzou,lanzous.com  # 域名已停放（parklogic），不复查
+lanzou,wwentua.com  # 域名已停放（afternic），不复查
+dropbox,remotely-curious.com  # Dropbox 播客站，只跳转到 experience.dropbox.com
+yandex,yandexadexchange.net  # 广告平台，在 ads 规则；不复查
+yandex,yandexcloud.net  # Yandex Cloud 客户的存储桶和应用；子域名已复查：ui-cdn（已单独收录）
+yandex,adfox.ru  # 广告平台；不复查
+yandex,360org.ru  # 只跳转到 360.yandex.ru
+baidu-netdisk,hm.baidu.com  # 百度统计，多家网站共用；不复查

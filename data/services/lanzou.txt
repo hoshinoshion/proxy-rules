@@ -1,0 +1,51 @@
+# 蓝奏云
+@name: 蓝奏云
+@category: 网盘
+@desc: 蓝奏云与蓝奏云优享版：网页版、上传下载，以及分享链接用的大量 lanzou*.com 等域名
+@summary: 蓝奏云网页版、上传下载与分享链接
+@url: https://www.lanzou.com
+@explored: 2026-12-16
+@note: 蓝奏云是中国大陆服务，**一般设为直连**；在海外使用时可指向中国大陆节点。
+@note: 蓝奏云经常换分享域名，新域名依靠每周审计补充。
+@source: 社区工具：[OpenList 蓝奏云驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/lanzou)（网页版与上传 `pc.woozooo.com`、`up.woozooo.com`）、[OpenList 蓝奏云优享版驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/ilanzou)（`ilanzou.com`、`feijipan.com`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/lanzou)
+@source: [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/LanZouYun)（`LanZouYun`）
+@source: 官方网页版：[www.lanzou.com/](https://www.lanzou.com/)、[pc.woozooo.com/](https://pc.woozooo.com/)、[www.ilanzou.com/](https://www.ilanzou.com/)
+
+# 网页版 / 上传 / 后台
+suffix,woozooo.com
+suffix,lanzou.com
+# 分享链接域名
+suffix,lanzoub.com
+suffix,lanzouc.com
+suffix,lanzoue.com
+suffix,lanzouf.com
+suffix,lanzoug.com
+suffix,lanzouh.com
+suffix,lanzoui.com
+suffix,lanzouj.com
+suffix,lanzouk.com
+suffix,lanzoul.com
+suffix,lanzoum.com
+suffix,lanzouo.com
+suffix,lanzoup.com
+suffix,lanzouq.com
+suffix,lanzout.com
+suffix,lanzouu.com
+suffix,lanzouv.com
+suffix,lanzouw.com
+suffix,lanzoux.com
+suffix,lanzouy.com
+suffix,lanzov.com
+suffix,lanzn.com
+suffix,lanpv.com
+suffix,lanpw.com
+suffix,ulanzou.com
+suffix,baidupan.com
+suffix,lanosso.com
+suffix,lanrar.com
+suffix,webgetstore.com
+suffix,bakstotre.com
+# 蓝奏云优享版
+suffix,ilanzou.com
+suffix,feijipan.com

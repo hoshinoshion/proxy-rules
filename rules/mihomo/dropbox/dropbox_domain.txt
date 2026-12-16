@@ -1,0 +1,33 @@
+# NAME: Dropbox
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# ASN: AS19679
+# DOMAIN: 4
+# DOMAIN-SUFFIX: 23
+# TOTAL: 27
+paper-attachments.s3.amazonaws.com
+dropbox.zendesk.com
+dropbox-api.arkoselabs.com
+dropboxproductionpmlw0l3v.org.coveo.com
++.dropbox.com
++.dropboxapi.com
++.dropboxusercontent.com
++.dropboxstatic.com
++.db.tt
++.getdropbox.com
++.addtodropbox.com
++.dropbox-dns.com
++.dropboxcaptcha.com
++.dropboxexperiment.com
++.dropboxbusiness.com
++.dropboxteam.com
++.dropboxforum.com
++.dropboxforums.com
++.dropboxinsiders.com
++.dropboxpartners.com
++.dropboxmail.com
++.dropboxlegal.com
++.dropbox.tech
++.dash.ai
++.docsend.com
++.hellosign.com
++.hellofax.com

@@ -1,0 +1,5 @@
+# NAME: MediaFire
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 1
+# TOTAL: 1
++.mediafire.com

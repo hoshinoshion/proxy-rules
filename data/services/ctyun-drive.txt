@@ -1,0 +1,17 @@
+# 天翼云盘
+@name: 天翼云盘
+@category: 网盘
+@desc: 天翼云盘（中国电信）：网页版、客户端接口、上传下载、分享链接，以及登录用的天翼账号主机
+@summary: 天翼云盘网页版、客户端与上传下载
+@url: https://cloud.189.cn
+@explored: 2026-12-16
+@note: 天翼云盘是中国大陆服务，**一般设为直连**；在海外使用时可指向中国大陆节点。
+@note: 只收天翼云盘和天翼账号登录的主机，不收整个 `189.cn`（中国电信网上营业厅等）和天翼云（`ctyun.cn`，企业云计算）。
+@source: 社区工具：[OpenList 天翼云盘驱动](https://github.com/OpenListTeam/OpenList/tree/main/drivers/189pc)（`cloud.189.cn`、`api.cloud.189.cn`、`upload.cloud.189.cn`、登录 `open.e.189.cn`）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-netdisk-cn)（`category-netdisk-cn` 的 `cloud.189.cn`）
+@source: 官方网页版：[cloud.189.cn/](https://cloud.189.cn/)、[cloud.189.cn/web/main/](https://cloud.189.cn/web/main/)、[cloud.189.cn/web/download/](https://cloud.189.cn/web/download/)
+
+# 网页版 / 接口 / 上传下载 / 分享
+suffix,cloud.189.cn
+# 天翼账号登录
+domain,open.e.189.cn

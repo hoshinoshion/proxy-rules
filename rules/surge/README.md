@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。「地区」分类的大型规则改为提供 `<规则>.txt`，用 `DOMAIN-SET` 引用。
 
-共 147 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 163 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -150,10 +150,23 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [115 网盘](./115/) | 115 网盘网页版、客户端与云下载 | 15 | 2026-12-11 | [115.list](./115/115.list) |
+| [123 云盘](./123pan/) | 123 云盘网页版、客户端、下载与分享 | 17 | 2026-12-16 | [123pan.list](./123pan/123pan.list) |
+| [Box](./box/) | Box 网页版、客户端、上传下载与分享 | 10 | 2026-12-16 | [box.list](./box/box.list) |
+| [Dropbox](./dropbox/) | Dropbox 网页版、客户端、同步与分享 | 32 | 2026-12-16 | [dropbox.list](./dropbox/dropbox.list) |
+| [MediaFire](./mediafire/) | MediaFire 网页版、下载与分享 | 1 | 2026-12-16 | [mediafire.list](./mediafire/mediafire.list) |
+| [MEGA](./mega/) | MEGA 网页版、客户端、下载与分享 | 30 | 2026-12-16 | [mega.list](./mega/mega.list) |
+| [pCloud](./pcloud/) | pCloud 网页版、客户端、下载与分享 | 2 | 2026-12-16 | [pcloud.list](./pcloud/pcloud.list) |
 | [PikPak](./pikpak/) | PikPak 网盘网页版、App 与下载 | 10 | 2026-12-11 | [pikpak.list](./pikpak/pikpak.list) |
+| [TeraBox](./terabox/) | TeraBox 网页版、客户端与分享链接 | 17 | 2026-12-16 | [terabox.list](./terabox/terabox.list) |
+| [中国移动云盘](./139-drive/) | 中国移动云盘网页版、客户端与上传下载 | 2 | 2026-12-16 | [139-drive.list](./139-drive/139-drive.list) |
+| [天翼云盘](./ctyun-drive/) | 天翼云盘网页版、客户端与上传下载 | 2 | 2026-12-16 | [ctyun-drive.list](./ctyun-drive/ctyun-drive.list) |
+| [夸克网盘](./quark-drive/) | 夸克网盘网页版、客户端与上传下载 | 3 | 2026-12-16 | [quark-drive.list](./quark-drive/quark-drive.list) |
+| [百度网盘](./baidu-netdisk/) | 百度网盘网页版、客户端与上传下载 | 9 | 2026-12-16 | [baidu-netdisk.list](./baidu-netdisk/baidu-netdisk.list) |
 | [群晖 DDNS](./synology-ddns/) | 群晖官方 DDNS 域名（访问自己的 NAS） | 13 | 2026-12-11 | [synology-ddns.list](./synology-ddns/synology-ddns.list) |
 | [群晖 Synology](./synology/) | 群晖国际站、账户、套件更新、QuickConnect | 5 | 2026-12-11 | [synology.list](./synology/synology.list) |
 | [群晖 中国](./synology-cn/) | 群晖中国站、账户与 QuickConnect 中国区 | 2 | 2026-12-11 | [synology-cn.list](./synology-cn/synology-cn.list) |
+| [蓝奏云](./lanzou/) | 蓝奏云网页版、上传下载与分享链接 | 34 | 2026-12-16 | [lanzou.list](./lanzou/lanzou.list) |
+| [阿里云盘](./aliyun-drive/) | 阿里云盘网页版、客户端与上传下载 | 4 | 2026-12-16 | [aliyun-drive.list](./aliyun-drive/aliyun-drive.list) |
 
 ## 下载
 
@@ -164,6 +177,7 @@
 | [教育网 PT 站](./pt-edu/) | 北邮人、TJUPT 等教育网 PT | 10 | 2026-12-14 | [pt-edu.list](./pt-edu/pt-edu.list) |
 | [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 372 | 2026-12-14 | [pt-intl.list](./pt-intl/pt-intl.list) |
 | [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 129 | 2026-12-14 | [torrent-sites.list](./torrent-sites/torrent-sites.list) |
+| [迅雷](./xunlei/) | 迅雷下载、迅雷云盘与迅雷旗下服务 | 41 | 2026-12-16 | [xunlei.list](./xunlei/xunlei.list) |
 
 ## 新闻
 
@@ -218,10 +232,12 @@
 | [iCloud](./icloud/) | iCloud 同步、照片、云盘、邮件、查找 | 16 | 2026-12-10 | [icloud.list](./icloud/icloud.list) |
 | [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 75 | 2026-12-11 | [microsoft-365.list](./microsoft-365/microsoft-365.list) |
 | [OneDrive](./onedrive/) | OneDrive 个人版同步与分享 | 14 | 2026-12-11 | [onedrive.list](./onedrive/onedrive.list) |
+| [Proton](./proton/) | Proton Mail、Drive、VPN、Pass 等全部服务 | 25 | 2026-12-16 | [proton.list](./proton/proton.list) |
 | [TestFlight](./testflight/) | TestFlight 测试版分发 | 2 | 2026-12-16 | [testflight.list](./testflight/testflight.list) |
 | [vivo](./vivo/) | vivo / iQOO 官网、账号与系统服务（含海外） | 11 | 2026-12-11 | [vivo.list](./vivo/vivo.list) |
 | [Wikipedia](./wikipedia/) | 维基百科与维基媒体全部项目 | 37 | 2026-12-14 | [wikipedia.list](./wikipedia/wikipedia.list) |
 | [Windows 更新与微软下载](./windows-update/) | Windows 更新、商店与游戏下载、Office 安装包 | 25 | 2026-12-11 | [windows-update.list](./windows-update/windows-update.list) |
+| [Yandex](./yandex/) | Yandex 搜索、邮件、云盘与旗下全部服务 | 132 | 2026-12-16 | [yandex.list](./yandex/yandex.list) |
 | [微软中国](./microsoft-cn/) | 必应国内版、世纪互联 Azure / Microsoft 365 | 90 | 2026-12-11 | [microsoft-cn.list](./microsoft-cn/microsoft-cn.list) |
 | [必应](./bing/) | 必应国际版搜索与 CDN | 11 | 2026-12-11 | [bing.list](./bing/bing.list) |
 | [特斯拉](./tesla/) | 特斯拉国际站、账号与 App 接口 | 11 | 2026-12-16 | [tesla.list](./tesla/tesla.list) |

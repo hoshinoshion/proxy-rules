@@ -1,0 +1,7 @@
+# NAME: 天翼云盘
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 1
+# TOTAL: 2
+DOMAIN,open.e.189.cn
+DOMAIN-SUFFIX,cloud.189.cn

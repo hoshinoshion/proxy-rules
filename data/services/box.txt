@@ -1,0 +1,30 @@
+# Box
+@name: Box
+@category: 网盘
+@desc: Box：网页版、Box Drive 与手机客户端、上传下载与分享链接、Box Notes、Box Sign、各地区数据区（Box Zones）与开发者接口
+@summary: Box 网页版、客户端、上传下载与分享
+@url: https://www.box.com
+@explored: 2026-12-16
+@note: Box 在中国大陆访问不稳定，**一般走代理**。
+@note: 收录官方防火墙说明里的 Box 专用第三方主机（Zendesk 帮助中心、Adobe 统计、Sentry 错误上报）；Office 在线预览、字体、jsDelivr 等多家共用的主机不收。Box 的 AS33011 没有对外宣告网段，不加 IP 规则。
+@source: 官方文档：[Box 防火墙设置](https://support.box.com/hc/en-us/articles/33552262497683-Configuring-A-Firewall-For-Box-Applications-and-Services)、[Box Zones 新域名](https://support.box.com/hc/en-us/articles/16726358708371-New-Box-Zones-Domains)
+@source: 社区工具：[rclone Box 后端](https://github.com/rclone/rclone/tree/master/backend/box)（`api.box.com`、`upload.box.com`、`app.box.com`）
+@source: 第三方分析：[Netify Box](https://www.netify.ai/resources/applications/box-net)（人工核对）
+@source: 官方网页版：[www.box.com/](https://www.box.com/)、[app.box.com/login](https://app.box.com/login)
+
+# 主站 / 网页版 / 接口 / 上传 / 分享链接
+suffix,box.com
+suffix,box.net
+# 静态资源 / 人机验证
+suffix,boxcdn.net
+# 下载与各地区数据区
+suffix,boxcloud.com
+# 测试与预发布环境（官方防火墙说明要求放行）
+suffix,box-test.com
+# Box.org（Box 公益项目，证书与 www2.box.com 共用）
+suffix,box.org
+# Box 专用的第三方主机（帮助中心、Adobe 统计、错误上报）
+domain,box.zendesk.com
+domain,box.demdex.net
+domain,boxinc.tt.omtrdc.net
+domain,o209747.ingest.us.sentry.io

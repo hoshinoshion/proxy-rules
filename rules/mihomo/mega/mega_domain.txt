@@ -1,0 +1,12 @@
+# NAME: MEGA
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# ASN: AS205809, AS152880
+# DOMAIN-SUFFIX: 7
+# TOTAL: 7
++.mega.nz
++.mega.co.nz
++.mega.io
++.megapay.nz
++.megaad.nz
++.megas4.com
++.transfer.it

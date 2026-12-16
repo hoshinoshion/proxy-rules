@@ -1,0 +1,15 @@
+# NAME: Box
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 4
+# DOMAIN-SUFFIX: 6
+# TOTAL: 10
+box.zendesk.com
+box.demdex.net
+boxinc.tt.omtrdc.net
+o209747.ingest.us.sentry.io
++.box.com
++.box.net
++.boxcdn.net
++.boxcloud.com
++.box-test.com
++.box.org

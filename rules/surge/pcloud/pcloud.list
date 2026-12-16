@@ -1,0 +1,6 @@
+# NAME: pCloud
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 2
+# TOTAL: 2
+DOMAIN-SUFFIX,pcloud.com
+DOMAIN-SUFFIX,pcloud.link
