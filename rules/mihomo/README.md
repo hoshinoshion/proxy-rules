@@ -12,7 +12,7 @@
 | `<规则>.mrs` | `domain` | 仅域名的二进制格式，只有「地区」分类的大型规则提供（它们不提供 classical） |
 | `<规则>_domain.mrs`、`<规则>_ipcidr.mrs` | `domain`、`ipcidr` | 与对应 txt 内容相同的二进制格式，只有条目上千的规则提供 |
 
-共 145 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 147 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -186,6 +186,13 @@
 | --- | --- | --- | --- | --- |
 | [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.yaml](./paypal/paypal.yaml) · [paypal_domain.txt](./paypal/paypal_domain.txt) · [paypal_ipcidr.txt](./paypal/paypal_ipcidr.txt) |
 | [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 211 | 2026-12-14 | [crypto.yaml](./crypto/crypto.yaml) · [crypto_domain.txt](./crypto/crypto_domain.txt) |
+
+## 通信
+
+| 名称 | 说明 | 规则数 | 探索时间 | 文件 |
+| --- | --- | --- | --- | --- |
+| [Red Pocket](./redpocket/) | 美国运营商 Red Pocket（含 Wi-Fi Calling） | 8 | 2026-12-16 | [redpocket.yaml](./redpocket/redpocket.yaml) · [redpocket_domain.txt](./redpocket/redpocket_domain.txt) · [redpocket_ipcidr.txt](./redpocket/redpocket_ipcidr.txt) |
+| [Ultra Mobile](./ultra-mobile/) | 美国运营商 Ultra Mobile（含 Wi-Fi Calling） | 6 | 2026-12-16 | [ultra-mobile.yaml](./ultra-mobile/ultra-mobile.yaml) · [ultra-mobile_domain.txt](./ultra-mobile/ultra-mobile_domain.txt) · [ultra-mobile_ipcidr.txt](./ultra-mobile/ultra-mobile_ipcidr.txt) |
 
 ## 网络工具
 

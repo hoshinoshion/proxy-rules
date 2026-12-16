@@ -1,0 +1,30 @@
+# Red Pocket Mobile
+@name: Red Pocket
+@category: 通信
+@desc: 美国虚拟运营商 Red Pocket Mobile：官网、网上营业厅与 App、SIM / eSIM 激活、帮助中心，以及 Wi-Fi Calling 用到的 AT&T、T-Mobile 网关
+@summary: 美国运营商 Red Pocket（含 Wi-Fi Calling）
+@url: https://www.redpocket.com
+@explored: 2026-12-16
+@note: 官方说明 SIM / eSIM 激活只能在美国进行，激活、转号时请指向美国节点。
+@note: Red Pocket 的 Wi-Fi Calling 只支持 GSMA（AT&T 网络）和 GSMT（T-Mobile 网络），本规则收了这两张网的 ePDG 网关和 E911 地址设置服务器；CDMA（Verizon 网络）不支持 Wi-Fi Calling。
+@note: Wi-Fi Calling 走 UDP 500 / 4500（IPsec），节点需要支持 UDP；第一次开启和填写 E911 地址时需要美国 IP。ePDG 只能靠域名匹配时，需要在 TUN 或 fake-ip 模式下才能匹配到 IPsec 流量；T-Mobile 的 ePDG 另外收了 IP 段。
+@note: T-Mobile 的 Wi-Fi Calling 主机和 IP 段与 [Ultra Mobile](../ultra-mobile/) 规则相同，两条规则可以单独使用。
+@source: 官方：[Red Pocket 帮助中心：eSIM 激活](https://help.redpocket.com/how-to-activate-your-esim)、[Wi-Fi Calling 支持的网络](https://help.redpocket.com/what-is-wifi-calling-and-can-i-use-it-with-my-red-pocket-service)
+@source: Wi-Fi Calling 主机：[河马：美国运营商 Wi-Fi Calling 所需端口和域名](https://www.iamhippo.com/2022-10/1776.html)、[MCNC：Allowing WiFi Calling](https://cne.mcnc.org/posts/allowing-wifi-calling/)；ePDG 主机名按 3GPP TS 23.003 由 MCC / MNC 组成（T-Mobile 310-260）
+@source: [Netify](https://www.netify.ai/resources/hostnames/epdg.epc.mnc260.mcc310.pub.3gppnetwork.org)（T-Mobile ePDG 解析出的 IP，人工核对）；T-Mobile IP 段：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（AS21928 宣告的 208.54.0.0/17、208.54.128.0/19）
+@source: 官方网页版：[www.redpocket.com](https://www.redpocket.com/)
+
+# 官网 / 网上营业厅（my）/ 激活 / 帮助中心 / 隐私页 / App 接口
+suffix,redpocket.com
+
+# Wi-Fi Calling：AT&T（GSMA）
+domain,epdg.epc.att.net
+domain,sentitlement2.mobile.att.net
+
+# Wi-Fi Calling：T-Mobile（GSMT）ePDG 与 E911 地址设置
+suffix,epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
+domain,ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
+domain,eas3.msg.t-mobile.com
+# T-Mobile ePDG 所在网段（AS21928）
+ip-cidr,208.54.0.0/17
+ip-cidr,208.54.128.0/19

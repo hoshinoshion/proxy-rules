@@ -1,0 +1,9 @@
+# NAME: Ultra Mobile
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 2
+# TOTAL: 4
+ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
+eas3.msg.t-mobile.com
++.ultramobile.com
++.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
