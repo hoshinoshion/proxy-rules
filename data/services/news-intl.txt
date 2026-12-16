@@ -4,6 +4,7 @@
 @desc: 中文以外的国际新闻与科技媒体：纽约时报、华尔街日报、华盛顿邮报、BBC、CNN、路透社、美联社、彭博、金融时报、经济学人、卫报、德国之声、法广、半岛电视台、NHK、日经、朝日、自由欧洲电台，以及 The Verge、Wired、Medium、Hacker News 等科技媒体
 @summary: NYT、BBC、路透、彭博等外文媒体
 @url: https://www.nytimes.com
+@mrs: yes
 @explored: 2026-12-14
 @note: 中文媒体在 [国际中文媒体](../news-intl-zh/)。
 @note: 按 v2fly 整组收录媒体集团的域名，但不含旗下的流媒体（Paramount+、Peacock、Tubi、FOX、Globoplay、9Now、Foxtel 等）和 BBC iPlayer 的英国视频流主机，它们有各自的规则，见[海外流媒体](../streaming-intl/)合集。BBC iPlayer 的网页和新闻同在 `bbc.co.uk`，仍随本规则；`fox.com`、`cbsi.com`、`nine.com.au`、`globo.com`、NHK 等少数域名两边都有，流媒体规则要写在本规则前面。

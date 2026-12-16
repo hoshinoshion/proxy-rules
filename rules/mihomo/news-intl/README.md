@@ -25,6 +25,7 @@
 | --- | --- | --- | --- |
 | [news-intl.yaml](./news-intl.yaml) | classical | 1147 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl/news-intl.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl/news-intl.yaml) |
 | [news-intl_domain.txt](./news-intl_domain.txt) | domain | 1147 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl/news-intl_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl/news-intl_domain.txt) |
+| [news-intl_domain.mrs](./news-intl_domain.mrs) | domain（mrs） | 1147 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/news-intl/news-intl_domain.mrs) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/news-intl/news-intl_domain.mrs) |
 
 ## 使用
 
@@ -59,6 +60,8 @@ rule-providers:
 rules:
   - RULE-SET,news-intl-domain,国际外文媒体
 ```
+
+也可以用 mrs 二进制格式（内容与 txt 相同，体积更小、加载更快）：把 `format` 改成 `mrs`，链接和路径里的 `.txt` 换成 `.mrs`。
 
 - 示例里的 `国际外文媒体` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 

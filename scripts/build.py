@@ -25,7 +25,7 @@ RAW = "https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules"
 CDN = "https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules"
 
 RULE_TYPES = ("domain", "suffix", "keyword", "ip-cidr", "asn", "ip-list", "domain-list", "process", "include")
-META_KEYS = ("name", "category", "desc", "summary", "url", "policy", "explored", "note", "source")
+META_KEYS = ("name", "category", "desc", "summary", "url", "policy", "explored", "mrs", "note", "source")
 CATEGORY_ORDER = ["广告", "流媒体", "直播", "音乐", "社交", "AI", "游戏", "网盘", "下载", "新闻", "金融", "网络工具", "地区", "其他"]
 
 GENERATED = "<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->"
@@ -44,6 +44,9 @@ class Service:
     summary: str = ""  # 总览页用的简短说明，不写时用 desc
     url: str = ""
     policy: str = ""   # 配置示例里的策略，默认用 name 作策略组名
+    # @mrs: yes：mihomo 额外提供 mrs 二进制格式（<规则>_domain.mrs，有 IP 时还有 <规则>_ipcidr.mrs）。
+    # 只给条目上千的规则手动加，不按数量自动增减，免得链接随条目数变化而失效
+    mrs: str = ""
     explored: str = ""  # 最近一次人工探索（新增规则或重新探索来源 / 域名）的日期，YYYY-MM-DD，北京时间
     notes: list[str] = field(default_factory=list)
     sources: list[str] = field(default_factory=list)
@@ -166,6 +169,10 @@ def parse(path: Path) -> Service:
             errors.append(f"{where}: {e}")
     if not svc.name:
         errors.append(f"{rel}: 缺少 @name")
+    if svc.mrs not in ("", "yes"):
+        errors.append(f"{rel}: @mrs 只能写 yes，现在是 {svc.mrs!r}")
+    elif svc.mrs and svc.domain_lists:
+        errors.append(f"{rel}: 含 domain-list 的大型规则本来就提供 mrs，不用写 @mrs")
     if not svc.explored:
         errors.append(f"{rel}: 缺少 @explored（最近一次探索该规则的日期，如 @explored: 2026-12-11）")
     else:
@@ -425,6 +432,7 @@ class Mihomo(Target):
         "| `<规则>_domain.txt` | `domain` | 仅域名，匹配最快，但不含关键词规则 |",
         "| `<规则>_ipcidr.txt` | `ipcidr` | 仅 IP 段，规则有 IP 时才提供 |",
         "| `<规则>.mrs` | `domain` | 仅域名的二进制格式，只有「地区」分类的大型规则提供（它们不提供 classical） |",
+        "| `<规则>_domain.mrs`、`<规则>_ipcidr.mrs` | `domain`、`ipcidr` | 与对应 txt 内容相同的二进制格式，只有条目上千的规则提供 |",
     ]
 
     def files(self, s: Service) -> list[RuleFile]:
@@ -444,6 +452,9 @@ class Mihomo(Target):
             ips = s.ip4 + s.ip6
             out.append(RuleFile(f"{s.id}_ipcidr.txt", "ipcidr", len(ips), "\n".join(
                 header(s, {"IP-CIDR": len(s.ip4), "IP-CIDR6": len(s.ip6)}) + ips) + "\n"))
+        if s.mrs:
+            out += [RuleFile(f.filename.removesuffix(".txt") + ".mrs", f"{f.kind}（mrs）", f.count, None)
+                    for f in out if f.kind in ("domain", "ipcidr")]
         return out
 
     def usage(self, s: Service, files: list[RuleFile]) -> list[str]:
@@ -473,6 +484,9 @@ class Mihomo(Target):
             for x in split:
                 out.append(f"  - RULE-SET,{s.id}-{x.kind},{s.policy or s.name}" + (",no-resolve" if x.kind == "ipcidr" else ""))
             out.append("```")
+            if s.mrs:
+                out += ["", "也可以用 mrs 二进制格式（内容与 txt 相同，体积更小、加载更快）：把 `format` 改成 `mrs`，"
+                        "链接和路径里的 `.txt` 换成 `.mrs`。"]
         return out
 
 
@@ -509,6 +523,8 @@ def audit_coverage(services: dict[str, Service]) -> list[str]:
     cfg = json.loads((ROOT / "data" / "audit" / "upstreams.json").read_text(encoding="utf-8"))["services"]
     errors = []
     for sid, s in services.items():
+        if s.mrs and not (s.domain or s.suffix or s.has_ip):
+            errors.append(f"{sid}：写了 @mrs，但没有域名或 IP，生成不了 mrs")
         c = cfg.get(sid)
         if c is None:
             errors.append(f"{sid}：没有写进 data/audit/upstreams.json，每周审计不会检查它")

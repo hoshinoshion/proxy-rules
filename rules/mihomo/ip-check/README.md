@@ -25,6 +25,7 @@
 | --- | --- | --- | --- |
 | [ip-check.yaml](./ip-check.yaml) | classical | 1632 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check/ip-check.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check/ip-check.yaml) |
 | [ip-check_domain.txt](./ip-check_domain.txt) | domain | 1632 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check/ip-check_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check/ip-check_domain.txt) |
+| [ip-check_domain.mrs](./ip-check_domain.mrs) | domain（mrs） | 1632 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check/ip-check_domain.mrs) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check/ip-check_domain.mrs) |
 
 ## 使用
 
@@ -59,6 +60,8 @@ rule-providers:
 rules:
   - RULE-SET,ip-check-domain,IP 查询与检测（国外）
 ```
+
+也可以用 mrs 二进制格式（内容与 txt 相同，体积更小、加载更快）：把 `format` 改成 `mrs`，链接和路径里的 `.txt` 换成 `.mrs`。
 
 - 示例里的 `IP 查询与检测（国外）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
