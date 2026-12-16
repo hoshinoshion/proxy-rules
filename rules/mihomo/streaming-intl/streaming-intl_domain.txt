@@ -3,8 +3,8 @@
 # INCLUDES: netflix, disney-plus, hbo-max, prime-video, hulu, hulu-jp, apple-tv, youtube, viu, viutv, bahamut, dmm, bilibili-intl, paramount-plus, peacock, tubi, pluto-tv, discovery-plus, fox, crunchyroll, dazn, iqiyi-intl, wetv, bbc-iplayer, itvx, channel-4, hayu, abema, tver, u-next, niconico, nhk, mytv-super, tvb-anywhere, now-tv, fantv, kktv, litv, friday-video, 4gtv, hami-video, 9now, foxtel, stan, globoplay, twitch, soop, chzzk, pandatv, kick, 17live, bigo-live, twitcasting, showroom
 # ASN: AS2906, AS40027, AS55095
 # DOMAIN: 151
-# DOMAIN-SUFFIX: 409
-# TOTAL: 560
+# DOMAIN-SUFFIX: 410
+# TOTAL: 561
 h-netflix.online-metrix.net
 e13252.dscg.akamaiedge.net
 cdn.registerdisney.go.com
@@ -539,6 +539,7 @@ dykkng5hnh52u.cloudfront.net
 +.hubbl.com.au
 +.streamotion.com.au
 +.stan.com.au
++.stan.video
 +.globoplay.com
 +.globoplay.com.br
 +.globoplay.globo.com

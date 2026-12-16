@@ -762,7 +762,12 @@
           "page": "https://www.hbomax.com/",
           "url": "https://www.hbomax.com/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://help.hbomax.com/",
+            "https://play.hbomax.com/"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -1693,7 +1698,11 @@
           "page": "https://www.perplexity.ai/",
           "url": "https://www.perplexity.ai/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://docs.perplexity.ai/"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "owner": [
@@ -2032,6 +2041,24 @@
         "macbook",
         "appstore",
         "applestore"
+      ],
+      "extra": [
+        {
+          "title": "Apple 官方：在企业网络中使用 Apple 产品",
+          "page": "https://support.apple.com/en-us/101555",
+          "url": "https://support.apple.com/en-us/101555",
+          "format": "text",
+          "family": "apple-official",
+          "match": "testflight"
+        },
+        {
+          "title": "官方网页版（developer.apple.com/testflight）",
+          "page": "https://developer.apple.com/testflight/",
+          "url": "https://developer.apple.com/testflight/",
+          "format": "web",
+          "family": "official-web",
+          "scripts": "testflight|apple\\.com"
+        }
       ]
     },
     "apple-music": {
@@ -3316,7 +3343,42 @@
       "mode": "category",
       "sources": {
         "v2fly": "category-speedtest@cn"
-      }
+      },
+      "extra": [
+        {
+          "title": "spiritLHLS/speedtest.cn-CN-ID（测速网节点，全部）",
+          "page": "https://github.com/spiritLHLS/speedtest.cn-CN-ID",
+          "url": "https://raw.githubusercontent.com/spiritLHLS/speedtest.cn-CN-ID/main/CN.csv",
+          "format": "text",
+          "match": "[a-z]",
+          "family": "speedtest-cn-nodes"
+        },
+        {
+          "title": "spiritLHLS/speedtest.cn-CN-ID（测速网节点，移动）",
+          "page": "https://github.com/spiritLHLS/speedtest.cn-CN-ID",
+          "url": "https://raw.githubusercontent.com/spiritLHLS/speedtest.cn-CN-ID/main/mobile.csv",
+          "format": "text",
+          "match": "[a-z]",
+          "family": "speedtest-cn-nodes"
+        },
+        {
+          "title": "spiritLHLS/speedtest.cn-CN-ID（测速网节点，电信）",
+          "page": "https://github.com/spiritLHLS/speedtest.cn-CN-ID",
+          "url": "https://raw.githubusercontent.com/spiritLHLS/speedtest.cn-CN-ID/main/telecom.csv",
+          "format": "text",
+          "match": "[a-z]",
+          "family": "speedtest-cn-nodes"
+        },
+        {
+          "title": "spiritLHLS/speedtest.cn-CN-ID（测速网节点，联通）",
+          "page": "https://github.com/spiritLHLS/speedtest.cn-CN-ID",
+          "url": "https://raw.githubusercontent.com/spiritLHLS/speedtest.cn-CN-ID/main/unicom.csv",
+          "format": "text",
+          "match": "[a-z]",
+          "family": "speedtest-cn-nodes"
+        }
+      ],
+      "trusted": ["speedtest-cn-nodes"]
     },
     "ip-check": {
       "mode": "category",
@@ -3755,7 +3817,11 @@
           "page": "https://www.discoveryplus.com/",
           "url": "https://www.discoveryplus.com/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://help.discoveryplus.com/"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -3865,7 +3931,11 @@
           "page": "https://www.dazn.com/",
           "url": "https://www.dazn.com/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://www.dazn.com/en-US/help"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4053,7 +4123,11 @@
           "page": "https://www.itv.com/",
           "url": "https://www.itv.com/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://www.itv.com/watch"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4110,7 +4184,12 @@
           "page": "https://www.hayu.com/",
           "url": "https://www.hayu.com/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://get.hayu.com/welcome",
+            "https://support.hayu.com/"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4224,7 +4303,11 @@
           "page": "https://video.unext.jp/",
           "url": "https://video.unext.jp/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://help.unext.jp/"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4304,7 +4387,12 @@
           "page": "https://www.nhk.jp/",
           "url": "https://www.nhk.jp/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://www.nhk.or.jp/",
+            "https://plus.nhk.jp/"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4433,7 +4521,11 @@
           "page": "https://www.fantv.hk/",
           "url": "https://www.fantv.hk/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://www.i-cable.com/"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4466,7 +4558,12 @@
           "page": "https://www.kktv.me/",
           "url": "https://www.kktv.me/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://help.kktv.me/",
+            "https://kktv.me/"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4630,7 +4727,11 @@
           "page": "https://www.9now.com.au/",
           "url": "https://www.9now.com.au/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://www.9now.com.au/live"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4657,7 +4758,14 @@
           "page": "https://www.foxtel.com.au/",
           "url": "https://www.foxtel.com.au/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://kayosports.com.au/",
+            "https://binge.com.au/",
+            "https://hubbl.com.au/",
+            "https://www.foxtel.com.au/help.html"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4686,7 +4794,12 @@
           "page": "https://www.stan.com.au/",
           "url": "https://www.stan.com.au/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://help.stan.com.au/",
+            "https://play.stan.com.au/"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4799,7 +4912,11 @@
           "page": "https://chzzk.naver.com/",
           "url": "https://chzzk.naver.com/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://chzzk.naver.com/lives"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4832,7 +4949,11 @@
           "page": "https://www.pandalive.co.kr/",
           "url": "https://www.pandalive.co.kr/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://www.pandalive.co.kr/live"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4869,7 +4990,11 @@
           "page": "https://kick.com/",
           "url": "https://kick.com/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://kick.com/browse"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4902,7 +5027,12 @@
           "page": "https://17.live/",
           "url": "https://17.live/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://17.live/en",
+            "https://17.live/ja"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4982,7 +5112,12 @@
           "page": "https://twitcasting.tv/",
           "url": "https://twitcasting.tv/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://twitcasting.tv/indexsupport.php",
+            "https://en.twitcasting.tv/"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -5017,7 +5152,11 @@
           "page": "https://www.showroom-live.com/",
           "url": "https://www.showroom-live.com/",
           "format": "web",
-          "family": "official-web"
+          "family": "official-web",
+          "more": [
+            "https://www.showroom-live.com/onlive"
+          ],
+          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [

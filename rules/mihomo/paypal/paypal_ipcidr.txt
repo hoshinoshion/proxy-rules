@@ -1,11 +1,10 @@
 # NAME: PayPal
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # ASN: AS17012, AS1449
-# IP-CIDR: 20
+# IP-CIDR: 19
 # IP-CIDR6: 1
-# TOTAL: 21
-43.230.180.0/23
-43.230.182.0/24
+# TOTAL: 20
+43.230.180.0/22
 64.4.240.0/21
 64.4.248.0/22
 66.211.168.0/22

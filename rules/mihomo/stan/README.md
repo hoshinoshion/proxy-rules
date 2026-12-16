@@ -16,15 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 1 |
-| **合计** | **1** |
+| DOMAIN-SUFFIX | 2 |
+| **合计** | **2** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [stan.yaml](./stan.yaml) | classical | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/stan/stan.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/stan/stan.yaml) |
-| [stan_domain.txt](./stan_domain.txt) | domain | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/stan/stan_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/stan/stan_domain.txt) |
+| [stan.yaml](./stan.yaml) | classical | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/stan/stan.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/stan/stan.yaml) |
+| [stan_domain.txt](./stan_domain.txt) | domain | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/stan/stan_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/stan/stan_domain.txt) |
 
 ## 使用
 
@@ -66,9 +66,9 @@ rules:
 ## 注意事项
 
 - **Stan 只允许澳大利亚 IP 观看，请把本规则指向澳大利亚节点。**
-- 目前没有专门的规则仓库收录 Stan，只收主域名；每周审计会对照官方网页版继续找接口和视频 CDN 域名。
 
 ## 数据来源
 
 - 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Stan 地区检测用的 `api.stan.com.au`）
-- 官方网页版：[www.stan.com.au/](https://www.stan.com.au/)
+- 流量识别库：[Netify：Stan Video](https://www.netify.ai/resources/applications/stan-video)（人工核对，列出自有域名 `stan.com.au`、`stan.video`）
+- 官方网页版：[www.stan.com.au/](https://www.stan.com.au/)、[帮助中心](https://help.stan.com.au/)、[网页播放器](https://play.stan.com.au/)

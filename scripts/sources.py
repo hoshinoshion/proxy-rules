@@ -64,6 +64,7 @@ class RuleSet:
     keyword: set[str] = field(default_factory=set)
     nets: list = field(default_factory=list)
     note: str = ""  # 给报告看的说明（如网页来源下载了几个脚本）
+    warnings: list = field(default_factory=list)  # 部分失败（如网页来源的某个子页面读不到），整体仍可用
 
     def add(self, kind: str, value: str) -> None:
         value = value.strip().strip(".").lower()
@@ -197,6 +198,7 @@ FORMATS = {
 SCRIPT_RE = re.compile(r"""<script[^>]+src\s*=\s*["']([^"']+)["']|<link[^>]+href\s*=\s*["']([^"']+\.js(?:\?[^"']*)?)["']""", re.I)
 WEB_MAX_SCRIPTS = 40          # 每个来源最多下载几个脚本（同站点的优先）
 WEB_BUDGET = 120              # 每个来源最多花几秒下载脚本
+WEB_FOLLOW_MAX = 8            # follow 时最多再读几个同站子页面
 WEB_MAX_BYTES = 20_000_000    # 单个脚本最多读多少字节（Discord 的网页版脚本有十几 MB）
 WEB_SKIP_SUFFIX = (".js", ".css", ".json", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".woff", ".woff2",
                    ".ttf", ".map", ".mp4", ".webm", ".ico", ".html", ".php", ".txt", ".xml", ".wasm")
@@ -205,6 +207,7 @@ WEB_SKIP_SUFFIX = (".js", ".css", ".json", ".png", ".jpg", ".jpeg", ".gif", ".sv
 # 只取写在字符串、URL 里的主机名（前面是引号、斜杠或 @，可带一个前导点，如 ".discord.media"）。
 # 压缩后的脚本里到处是 e.default、t.style 这种「看起来像域名」的代码，不在字符串里的一律不要
 WEB_HOST_RE = re.compile(r"(?:[\"'`/@]|\\u002[fF])\.?((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63})(?![\w-])", re.I)
+LINK_RE = re.compile(r"""<a[^>]+href\s*=\s*["']([^"']+)["']""", re.I)
 _PSL: list = []
 
 
@@ -233,11 +236,18 @@ def load_web(item: dict) -> RuleSet:
     这里不做筛选：结果里大量是第三方域名（统计、支付、嵌入的视频等），由审计的单一来源验证逐个确认归属，
     确认不了的不列进「待你决定」（见 docs/audit.md）。可选 item["scripts"] 正则：只下载 URL 匹配的脚本。"""
     want = re.compile(item["scripts"]) if item.get("scripts") else None
+    follow = re.compile(item["follow"], re.I) if item.get("follow") else None
+    psl = _web_psl()
     texts: list[str] = []
     pages = [item["url"], *item.get("more", [])]
+    site = {psl.registrable(urllib.parse.urlsplit(p).hostname or "") for p in pages}
     script_urls: list[str] = []
     errors = []
-    for page in pages:
+    followed = 0
+    i = 0
+    while i < len(pages):
+        page = pages[i]
+        i += 1
         got_page = None
         for attempt in range(2):  # 偶尔超时 / 断开就隔几秒再试一次；4xx（网站拒绝）不重试
             try:
@@ -257,11 +267,20 @@ def load_web(item: dict) -> RuleSet:
             u = urllib.parse.urljoin(final, (a or b).replace("&amp;", "&"))
             if u.startswith("http") and u not in script_urls and (not want or want.search(u)):
                 script_urls.append(u)
+        # follow：顺着页面里的同站链接再读几个子页面（帮助中心、支持设备、下载页等），路径要匹配 follow 正则
+        if follow:
+            for href in LINK_RE.findall(html):
+                if followed >= item.get("follow_max", WEB_FOLLOW_MAX):
+                    break
+                u = urllib.parse.urljoin(final, href.replace("&amp;", "&")).split("#", 1)[0]
+                parts = urllib.parse.urlsplit(u)
+                if (parts.scheme in ("http", "https") and u not in pages and follow.search(parts.path + "?" + parts.query)
+                        and psl.registrable(parts.hostname or "") in site):
+                    pages.append(u)
+                    followed += 1
     if not texts:
         raise FetchError("；".join(errors))
     got = 0
-    psl = _web_psl()
-    site = {psl.registrable(urllib.parse.urlsplit(p).hostname or "") for p in pages}
     script_urls.sort(key=lambda u: psl.registrable(urllib.parse.urlsplit(u).hostname or "") not in site)  # 同站点的先下
     deadline = time.time() + WEB_BUDGET
     for u in script_urls[:WEB_MAX_SCRIPTS]:
@@ -279,7 +298,9 @@ def load_web(item: dict) -> RuleSet:
             if h.endswith(WEB_SKIP_SUFFIX) or not psl.known_suffix(h) or not psl.registrable(h, icann_only=True):
                 continue
             rs.add("domain", h)
-    rs.note = f"页面 {len(texts) - got} 个、脚本 {got}/{len(script_urls)} 个"
+    rs.note = f"页面 {len(texts) - got}/{len(pages)} 个、脚本 {got}/{len(script_urls)} 个"
+    if len(texts) - got < len(pages):
+        rs.warnings.append("部分页面读取失败：" + "；".join(errors))
     return rs
 
 

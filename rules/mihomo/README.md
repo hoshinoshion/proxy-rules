@@ -25,7 +25,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [国内流媒体](./streaming-cn/)（合集） | 国内流媒体与直播合集，建议直连 | 173 | 2026-12-15 | [streaming-cn.yaml](./streaming-cn/streaming-cn.yaml) · [streaming-cn_domain.txt](./streaming-cn/streaming-cn_domain.txt) |
-| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 626 | 2026-12-15 | [streaming-intl.yaml](./streaming-intl/streaming-intl.yaml) · [streaming-intl_domain.txt](./streaming-intl/streaming-intl_domain.txt) · [streaming-intl_ipcidr.txt](./streaming-intl/streaming-intl_ipcidr.txt) |
+| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 627 | 2026-12-15 | [streaming-intl.yaml](./streaming-intl/streaming-intl.yaml) · [streaming-intl_domain.txt](./streaming-intl/streaming-intl_domain.txt) · [streaming-intl_ipcidr.txt](./streaming-intl/streaming-intl_ipcidr.txt) |
 | [9Now](./9now/) | 澳大利亚 9Now | 2 | 2026-12-15 | [9now.yaml](./9now/9now.yaml) · [9now_domain.txt](./9now/9now_domain.txt) |
 | [ABEMA](./abema/) | 日本网络电视 ABEMA | 16 | 2026-12-15 | [abema.yaml](./abema/abema.yaml) · [abema_domain.txt](./abema/abema_domain.txt) |
 | [Apple TV](./apple-tv/) | Apple TV App 与网页版的播放接口 | 9 | 2026-12-10 | [apple-tv.yaml](./apple-tv/apple-tv.yaml) · [apple-tv_domain.txt](./apple-tv/apple-tv_domain.txt) |
@@ -57,7 +57,7 @@
 | [Peacock](./peacock/) | 美国 Peacock | 4 | 2026-12-15 | [peacock.yaml](./peacock/peacock.yaml) · [peacock_domain.txt](./peacock/peacock_domain.txt) |
 | [Pluto TV](./pluto-tv/) | 免费流媒体 Pluto TV | 3 | 2026-12-15 | [pluto-tv.yaml](./pluto-tv/pluto-tv.yaml) · [pluto-tv_domain.txt](./pluto-tv/pluto-tv_domain.txt) |
 | [Prime Video](./prime-video/) | 亚马逊 Prime Video | 22 | 2026-12-10 | [prime-video.yaml](./prime-video/prime-video.yaml) · [prime-video_domain.txt](./prime-video/prime-video_domain.txt) |
-| [Stan](./stan/) | 澳大利亚 Stan | 1 | 2026-12-15 | [stan.yaml](./stan/stan.yaml) · [stan_domain.txt](./stan/stan_domain.txt) |
+| [Stan](./stan/) | 澳大利亚 Stan | 2 | 2026-12-15 | [stan.yaml](./stan/stan.yaml) · [stan_domain.txt](./stan/stan_domain.txt) |
 | [Tubi](./tubi/) | 免费流媒体 Tubi | 5 | 2026-12-15 | [tubi.yaml](./tubi/tubi.yaml) · [tubi_domain.txt](./tubi/tubi_domain.txt) |
 | [TVB Anywhere](./tvb-anywhere/) | TVB 海外版 TVB Anywhere、encoreTVB | 4 | 2026-12-15 | [tvb-anywhere.yaml](./tvb-anywhere/tvb-anywhere.yaml) · [tvb-anywhere_domain.txt](./tvb-anywhere/tvb-anywhere_domain.txt) |
 | [TVer](./tver/) | 日本免费网络电视 TVer | 4 | 2026-12-15 | [tver.yaml](./tver/tver.yaml) · [tver_domain.txt](./tver/tver_domain.txt) |
@@ -184,7 +184,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 33 | 2026-12-11 | [paypal.yaml](./paypal/paypal.yaml) · [paypal_domain.txt](./paypal/paypal_domain.txt) · [paypal_ipcidr.txt](./paypal/paypal_ipcidr.txt) |
+| [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 32 | 2026-12-11 | [paypal.yaml](./paypal/paypal.yaml) · [paypal_domain.txt](./paypal/paypal_domain.txt) · [paypal_ipcidr.txt](./paypal/paypal_ipcidr.txt) |
 | [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 211 | 2026-12-14 | [crypto.yaml](./crypto/crypto.yaml) · [crypto_domain.txt](./crypto/crypto_domain.txt) |
 
 ## 通信
@@ -200,7 +200,7 @@
 | --- | --- | --- | --- | --- |
 | [IP 查询与检测（国内）](./ip-check-cn/) | ip138、ipw.cn 等国内 IP 查询，建议直连 | 54 | 2026-12-14 | [ip-check-cn.yaml](./ip-check-cn/ip-check-cn.yaml) · [ip-check-cn_domain.txt](./ip-check-cn/ip-check-cn_domain.txt) |
 | [IP 查询与检测（国外）](./ip-check/) | ipinfo、ping0 等国外 IP 查询与检测 | 1632 | 2026-12-14 | [ip-check.yaml](./ip-check/ip-check.yaml) · [ip-check_domain.txt](./ip-check/ip-check_domain.txt) · [ip-check_domain.mrs](./ip-check/ip-check_domain.mrs) |
-| [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 21 | 2026-12-14 | [speedtest-cn.yaml](./speedtest-cn/speedtest-cn.yaml) · [speedtest-cn_domain.txt](./speedtest-cn/speedtest-cn_domain.txt) |
+| [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 59 | 2026-12-14 | [speedtest-cn.yaml](./speedtest-cn/speedtest-cn.yaml) · [speedtest-cn_domain.txt](./speedtest-cn/speedtest-cn_domain.txt) |
 | [测速（国外）](./speedtest/) | Speedtest、Cloudflare 等国外测速 | 307 | 2026-12-14 | [speedtest.yaml](./speedtest/speedtest.yaml) · [speedtest_domain.txt](./speedtest/speedtest_domain.txt) |
 | [翻墙与隐私工具](./anticensorship/) | Tor、各类代理客户端与 VPN 服务商官网 | 168 | 2026-12-14 | [anticensorship.yaml](./anticensorship/anticensorship.yaml) · [anticensorship_domain.txt](./anticensorship/anticensorship_domain.txt) |
 

@@ -38,3 +38,4 @@ suffix,braintreepayments.com
 # IP（PayPal 自有 ASN）
 asn,17012
 asn,1449
+ip-cidr,43.230.180.0/22  # PayPal 亚太网段（Netify 显示由 AS1449 宣告，ipverse 前缀列表暂未收录）

@@ -130,6 +130,8 @@ jobs:
         if: always()
         run: |
           if [ -f "$RUNNER_TEMP/audit-full.md" ]; then cat "$RUNNER_TEMP/audit-full.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          # 试运行时完整报告也打印到日志：运行摘要页只能在网页上看，日志可以用 API 下载
+          if [ "${{ inputs.dry_run }}" = "true" ] && [ -f "$RUNNER_TEMP/audit-full.md" ]; then cat "$RUNNER_TEMP/audit-full.md"; fi
           git status --short
           git diff -- data
       - name: 推送到 auto/weekly-audit 并开 PR（等你审核，不会自动合并）

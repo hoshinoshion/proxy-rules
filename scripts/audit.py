@@ -271,6 +271,7 @@ def fetch_families(cfg: dict, f: Finding) -> dict[str, RuleSet]:
             continue
         if rs.note:
             print(f"  {title}：{rs.note}，{len(rs.hosts())} 个主机名", file=sys.stderr)
+        f.errors += [f"{title}（{name}）{w}" for w in rs.warnings]
         UPSTREAM_HOSTS.update(rs.hosts())
         fam = fams.setdefault(family, RuleSet())
         fam.domain |= rs.domain
