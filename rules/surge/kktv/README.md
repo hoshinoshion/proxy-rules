@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.kktv.me |
-| 探索时间 | 2026-12-15 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/kktv.txt`](../../../data/services/kktv.txt) |
 
@@ -47,4 +47,3 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/kktv)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/KKTV)
 - [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/KKTV.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`KKTV`）
 - 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（KKTV 地区检测）
-- 官方网页版：[www.kktv.me/](https://www.kktv.me/)

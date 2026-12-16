@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.itv.com |
-| 探索时间 | 2026-12-15 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/itvx.txt`](../../../data/services/itvx.txt) |
 
@@ -45,4 +45,3 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/ITV)、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/ITV.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（`ITV`）
 - 社区工具：[yt-dlp 的 ITV 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/itv.py)、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（ITVX 地区检测）
-- 官方网页版：[www.itv.com/](https://www.itv.com/)

@@ -8,7 +8,7 @@ Meta AI 助手、Muse 个人 AI 智能体（muse.ai、智能体云端沙盒、Mu
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.meta.ai |
-| 探索时间 | 2026-12-09 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [Meta](../meta/) |
 | 源文件 | [`data/services/meta-ai.txt`](../../../data/services/meta-ai.txt) |
 

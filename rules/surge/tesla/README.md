@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 其他 |
 | 官网 | https://www.tesla.com |
-| 探索时间 | 2026-12-09 |
+| 探索时间 | 2026-12-16 |
 | 源文件 | [`data/services/tesla.txt`](../../../data/services/tesla.txt) |
 
 ## 规则统计

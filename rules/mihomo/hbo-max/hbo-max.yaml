@@ -1,13 +1,14 @@
 # NAME: HBO Max
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 13
+# DOMAIN: 12
 # DOMAIN-SUFFIX: 16
 # PROCESS-NAME: 1
-# TOTAL: 30
+# TOTAL: 29
 payload:
   - DOMAIN,hbo.map.fastly.net
   - DOMAIN,hbomax-images.warnermediacdn.com
   - DOMAIN,wmff.warnermediacdn.com
+  - DOMAIN,eus-prod-cc-hbomax-webapp.azurewebsites.net
   - DOMAIN,bcbolthboa-a.akamaihd.net
   - DOMAIN,hboasia1-i.akamaihd.net
   - DOMAIN,hboasia2-i.akamaihd.net
@@ -16,8 +17,6 @@ payload:
   - DOMAIN,hboasia5-i.akamaihd.net
   - DOMAIN,hboasialive.akamaized.net
   - DOMAIN,hbogoprod-vod.akamaized.net
-  - DOMAIN,hbomaxdash.s.llnwi.net
-  - DOMAIN,hbounify-prod.evergent.com
   - DOMAIN-SUFFIX,hbomax.com
   - DOMAIN-SUFFIX,max.com
   - DOMAIN-SUFFIX,hbo.com

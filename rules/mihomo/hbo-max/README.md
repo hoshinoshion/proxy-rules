@@ -8,7 +8,7 @@ HBO Max（2023～2025 年间叫 Max）网页、App 接口与视频 CDN，含 HBO
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.hbomax.com |
-| 探索时间 | 2026-12-10 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/hbo-max.txt`](../../../data/services/hbo-max.txt) |
 
@@ -16,17 +16,17 @@ HBO Max（2023～2025 年间叫 Max）网页、App 接口与视频 CDN，含 HBO
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 13 |
+| DOMAIN | 12 |
 | DOMAIN-SUFFIX | 16 |
 | PROCESS-NAME | 1 |
-| **合计** | **30** |
+| **合计** | **29** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [hbo-max.yaml](./hbo-max.yaml) | classical | 30 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hbo-max/hbo-max.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hbo-max/hbo-max.yaml) |
-| [hbo-max_domain.txt](./hbo-max_domain.txt) | domain | 29 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hbo-max/hbo-max_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hbo-max/hbo-max_domain.txt) |
+| [hbo-max.yaml](./hbo-max.yaml) | classical | 29 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hbo-max/hbo-max.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hbo-max/hbo-max.yaml) |
+| [hbo-max_domain.txt](./hbo-max_domain.txt) | domain | 28 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/hbo-max/hbo-max_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/hbo-max/hbo-max_domain.txt) |
 
 ## 使用
 
@@ -80,4 +80,4 @@ rules:
 - 公司域名归属：[DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar/blob/main/entities/Warner%20Bros.%20Discovery%2C%20Inc..json)（只取 HBO / Max 部分）
 - 主机名参考（人工查看）：[Netify：hbomax.com](https://www.netify.ai/resources/domains/hbomax.com)、[Netify：max.com](https://www.netify.ai/resources/domains/max.com)（按流量统计的主机名，确认 `max.com` 仍承载视频）
 - 官方：[华纳兄弟探索新闻稿](https://press.wbd.com/us/media-release/hbo-max-goes-live-eight-new-countries-including-germany-and-italy-highly-anticipated)（2026 年上线地区）
-- 官方网页版：[www.hbomax.com/](https://www.hbomax.com/)
+- 官方网页版：[help.hbomax.com/](https://help.hbomax.com/)（并顺着页面链接读帮助、支持设备等子页面）

@@ -646,3 +646,6 @@ mgtv,hnbntv.com  # 湖南有线，运营商；不复查
 mgtv,hunaniptv.com  # 湖南 IPTV，运营商；不复查
 cctv,cri.cn  # 中国国际广播电台，不是央视网；不复查
 cctv,cmgadx.com  # 总台广告平台；不复查
+u-next,unext.dev  # U-NEXT 的开发环境域名；不复查
+u-next,account.yumobile.jp  # y.u mobile（U-NEXT 旗下的手机通信服务），不是视频服务；不复查
+foxtel,foxsports.com.au  # Fox Sports 澳大利亚体育新闻网站，不是 Foxtel / Kayo 的播放服务；不复查

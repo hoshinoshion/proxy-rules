@@ -5,7 +5,7 @@
 @summary: 国内测速网站，建议直连
 @url: https://www.speedtest.cn
 @policy: DIRECT
-@explored: 2026-12-14
+@explored: 2026-12-16
 @note: 建议直连。要写在 [测速（国外）](../speedtest/) 之前。
 @note: 也收录了测速网和 Speedtest（Ookla）在国内的运营商测速节点，节点列表每周随审计更新。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-speedtest)（`category-speedtest` 中带 `@cn` 的条目）
@@ -40,8 +40,6 @@ suffix,boce.com
 # 测速网（speedtest.cn）的测速节点（spiritLHLS/speedtest.cn-CN-ID 每日更新的节点列表）
 domain,4gsuzhou1.speedtest.jsinfo.net
 domain,4gsuzhou1.speedtest.jsinfo.net.prod.hosts.ooklaserver.net
-domain,5g.shunicomtest.com
-domain,5g.shunicomtest.com.prod.hosts.ooklaserver.net
 domain,5gnanjing.speedtest.jsinfo.net
 domain,5gzhenjiang.speedtest.jsinfo.net
 domain,5gzhenjiang.speedtest.jsinfo.net.prod.hosts.ooklaserver.net
@@ -53,16 +51,8 @@ domain,cesu-nb.zjtelecom.com.cn
 domain,cesu-nb.zjtelecom.com.cn.prod.hosts.ooklaserver.net
 domain,csfw.fj.chinamobile.com
 domain,csfw.fj.chinamobile.com.prod.hosts.ooklaserver.net
-domain,cuscspeed.169ol.com
 domain,cuscspeed.169ol.com.prod.hosts.ooklaserver.net
 domain,hntelecom5g.cn
-domain,mobile.shunicomtest.com
-domain,mobile.shunicomtest.com.prod.hosts.ooklaserver.net
-domain,mycuspeed.169ol.com
-domain,mycuspeed.169ol.com.prod.hosts.ooklaserver.net
-domain,server-24447.prod.hosts.ooklaserver.net
-domain,speedtest.139play.com
-domain,speedtest.139play.com.prod.hosts.ooklaserver.net
 domain,speedtest.dukekunshan.edu.cn
 domain,speedtest.jsqiuying.com
 domain,speedtest.jsqiuying.com.prod.hosts.ooklaserver.net
@@ -73,6 +63,5 @@ domain,speedtest1.cqccn.com.prod.hosts.ooklaserver.net
 domain,speedtest1.online.sh.cn
 domain,speedtest1.sc.189.cn
 domain,speedtest1.sc.189.cn.prod.hosts.ooklaserver.net
-domain,speedtest1.sc.chinamobile.com
 domain,speedtest3.online.tj.cn
 domain,vipspeedtest8.wuhan.net.cn

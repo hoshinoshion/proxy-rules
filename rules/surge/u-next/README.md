@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://video.unext.jp |
-| 探索时间 | 2026-12-15 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/u-next.txt`](../../../data/services/u-next.txt) |
 
@@ -44,4 +44,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/unext)
 - 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（U-NEXT 地区检测）
-- 官方网页版：[video.unext.jp/](https://video.unext.jp/)
+- 官方网页版：[video.unext.jp/](https://video.unext.jp/)、[help.unext.jp/](https://help.unext.jp/)（并顺着页面链接读帮助、支持设备等子页面）

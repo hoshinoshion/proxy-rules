@@ -1,7 +1,9 @@
 # NAME: 9Now
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 1
+# DOMAIN: 3
 # DOMAIN-SUFFIX: 1
-# TOTAL: 2
+# TOTAL: 4
 DOMAIN,login.nine.com.au
+DOMAIN,9now.app.link
+DOMAIN,9now.zendesk.com
 DOMAIN-SUFFIX,9now.com.au

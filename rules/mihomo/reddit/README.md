@@ -8,7 +8,7 @@ Reddit 网页版与 App：主站、图片与视频（redd.it）、静态资源�
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://www.reddit.com |
-| 探索时间 | 2026-12-14 |
+| 探索时间 | 2026-12-16 |
 | 源文件 | [`data/services/reddit.txt`](../../../data/services/reddit.txt) |
 
 ## 规则统计

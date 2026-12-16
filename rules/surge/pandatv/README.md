@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 直播 |
 | 官网 | https://www.pandalive.co.kr |
-| 探索时间 | 2026-12-15 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/pandatv.txt`](../../../data/services/pandatv.txt) |
 
@@ -16,14 +16,14 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 1 |
-| **合计** | **1** |
+| DOMAIN-SUFFIX | 2 |
+| **合计** | **2** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pandatv.list](./pandatv.list) | RULE-SET | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pandatv/pandatv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pandatv/pandatv.list) |
+| [pandatv.list](./pandatv.list) | RULE-SET | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pandatv/pandatv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pandatv/pandatv.list) |
 
 ## 使用
 
@@ -38,9 +38,9 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 注意事项
 
 - PandaTV 面向韩国用户，**建议指向韩国节点**，延迟最低；遇到地区限制时也要用韩国节点。
-- 目前没有专门的规则仓库收录 PandaTV，只收主域名；每周审计会对照官方网页版继续找视频 CDN 域名。
+- 目前没有专门的规则仓库收录 PandaTV。网页版的接口、聊天和统计在 `bktv.kr` 下（2026-12-16 从网页版脚本中找到）。
 
 ## 数据来源
 
 - 社区工具：[yt-dlp 的 PandaTV 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/pandatv.py)、[streamlink 的 PandaLive 插件](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/pandalive.py)
-- 官方网页版：[www.pandalive.co.kr/](https://www.pandalive.co.kr/)
+- 官方网页版：[www.pandalive.co.kr/](https://www.pandalive.co.kr/)、[www.pandalive.co.kr/live](https://www.pandalive.co.kr/live)（并顺着页面链接读帮助、支持设备等子页面）

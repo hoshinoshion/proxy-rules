@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 直播 |
 | 官网 | https://17.live |
-| 探索时间 | 2026-12-15 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/17live.txt`](../../../data/services/17live.txt) |
 
@@ -71,4 +71,3 @@ rules:
 ## 数据来源
 
 - 社区工具：[yt-dlp 的 17LIVE 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/ichinanalive.py)、[wbt5/real-url](https://github.com/wbt5/real-url/blob/master/17live.py)（17LIVE 直播源）
-- 官方网页版：[17.live/](https://17.live/)

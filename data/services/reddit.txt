@@ -4,7 +4,7 @@
 @desc: Reddit 网页版与 App：主站、图片与视频（redd.it）、静态资源、媒体上传、帮助中心、状态页与 Reddit 公司网站
 @summary: Reddit 网页与 App
 @url: https://www.reddit.com
-@explored: 2026-12-14
+@explored: 2026-12-16
 @note: Reddit 会拦截部分机房和代理 IP，被拦时换个节点。Reddit 没有自有 IP 段，只有域名规则。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/reddit)（`reddit`）、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Reddit)（`Reddit`，不收其中挂在 Behance、Dropbox CDN 下的旧条目）
 

@@ -1,5 +1,15 @@
 # NAME: CHZZK（치지직）
 # REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 9
 # DOMAIN-SUFFIX: 1
-# TOTAL: 1
+# TOTAL: 10
+chzzk-web-config.io.naver.com
+comm-api.game.naver.com
+routing.chat.naver.com
+kr-ss1.chat.naver.com
+kr-ss2.chat.naver.com
+kr-ss3.chat.naver.com
+kr-ss4.chat.naver.com
+kr-ss5.chat.naver.com
+w-kr-ss1.chat.naver.com
 +.chzzk.naver.com

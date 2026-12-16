@@ -4,14 +4,17 @@
 @desc: 澳大利亚 Nine 电视网的免费流媒体 9Now：网页、App 接口与登录
 @summary: 澳大利亚 9Now
 @url: https://www.9now.com.au
-@explored: 2026-12-15
+@explored: 2026-12-16
 @note: **9Now 只允许澳大利亚 IP 观看，请把本规则指向澳大利亚节点。**
 @note: Nine 账号登录 `login.nine.com.au` 一并收录；`nine.com.au` 其他部分是 Nine 的新闻网站，在[国际外文媒体](../news-intl/)规则里，两者指向不同节点时把本规则写在前面。同属 Nine 的付费流媒体 Stan 见 [Stan](../stan/) 规则。
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-media)（`9now.com.au`）
 @source: 社区工具：[yt-dlp 的 9Now 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/ninenow.py)、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（9Now 地区检测）
-@source: 官方网页版：[www.9now.com.au/](https://www.9now.com.au/)
+@source: 官方网页版：[www.9now.com.au/](https://www.9now.com.au/)、[www.9now.com.au/live](https://www.9now.com.au/live)（并顺着页面链接读帮助、支持设备等子页面）
 
 # 主站 / 网页版 / App 接口
 suffix,9now.com.au
 # Nine 账号登录
 domain,login.nine.com.au
+# App 深度链接与客服中心
+domain,9now.app.link
+domain,9now.zendesk.com

@@ -758,16 +758,13 @@
           "family": "region-check"
         },
         {
-          "title": "官方网页版（www.hbomax.com）",
-          "page": "https://www.hbomax.com/",
-          "url": "https://www.hbomax.com/",
+          "title": "官方网页版（help.hbomax.com）",
+          "page": "https://help.hbomax.com/",
+          "url": "https://help.hbomax.com/",
           "format": "web",
           "family": "official-web",
-          "more": [
-            "https://help.hbomax.com/",
-            "https://play.hbomax.com/"
-          ],
-          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
+          "more": [],
+          "follow": "/hc/|/articles?/"
         }
       ],
       "brands": [
@@ -1496,13 +1493,6 @@
           "format": "text",
           "family": "anthropic-official",
           "match": "(^|\\.)(anthropic\\.com|claude\\.com|claude\\.ai)$"
-        },
-        {
-          "title": "官方网页版（claude.ai）",
-          "page": "https://claude.ai/login",
-          "url": "https://claude.ai/login",
-          "format": "web",
-          "family": "official-web"
         }
       ],
       "asn_owner": [
@@ -1694,14 +1684,12 @@
           "match": "(^|\\.)(perplexity\\.(ai|com)|pplx\\.ai)$|^pplx-res\\.cloudinary\\.com$|^ppl-ai-[a-z0-9-]+\\.s3\\.amazonaws\\.com$"
         },
         {
-          "title": "官方网页版（www.perplexity.ai）",
-          "page": "https://www.perplexity.ai/",
-          "url": "https://www.perplexity.ai/",
+          "title": "官方网页版（docs.perplexity.ai）",
+          "page": "https://docs.perplexity.ai/",
+          "url": "https://docs.perplexity.ai/",
           "format": "web",
           "family": "official-web",
-          "more": [
-            "https://docs.perplexity.ai/"
-          ],
+          "more": [],
           "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
@@ -3813,15 +3801,13 @@
           "family": "yt-dlp"
         },
         {
-          "title": "官方网页版（www.discoveryplus.com）",
-          "page": "https://www.discoveryplus.com/",
-          "url": "https://www.discoveryplus.com/",
+          "title": "官方网页版（help.discoveryplus.com）",
+          "page": "https://help.discoveryplus.com/",
+          "url": "https://help.discoveryplus.com/",
           "format": "web",
           "family": "official-web",
-          "more": [
-            "https://help.discoveryplus.com/"
-          ],
-          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
+          "more": [],
+          "follow": "/hc/|/articles?/"
         }
       ],
       "brands": [
@@ -3932,10 +3918,8 @@
           "url": "https://www.dazn.com/",
           "format": "web",
           "family": "official-web",
-          "more": [
-            "https://www.dazn.com/en-US/help"
-          ],
-          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
+          "more": [],
+          "follow": "/help(/|$)"
         }
       ],
       "brands": [
@@ -4117,17 +4101,6 @@
           "format": "text",
           "match": "itv",
           "family": "region-check"
-        },
-        {
-          "title": "官方网页版（www.itv.com）",
-          "page": "https://www.itv.com/",
-          "url": "https://www.itv.com/",
-          "format": "web",
-          "family": "official-web",
-          "more": [
-            "https://www.itv.com/watch"
-          ],
-          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4517,13 +4490,13 @@
           "family": "v2fly"
         },
         {
-          "title": "官方网页版（www.fantv.hk）",
-          "page": "https://www.fantv.hk/",
-          "url": "https://www.fantv.hk/",
+          "title": "官方网页版（www.i-cable.com）",
+          "page": "https://www.i-cable.com/",
+          "url": "https://www.i-cable.com/",
           "format": "web",
           "family": "official-web",
           "more": [
-            "https://www.i-cable.com/"
+            "https://www.fantv.hk/"
           ],
           "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
@@ -4552,18 +4525,6 @@
           "format": "text",
           "match": "kktv",
           "family": "region-check"
-        },
-        {
-          "title": "官方网页版（www.kktv.me）",
-          "page": "https://www.kktv.me/",
-          "url": "https://www.kktv.me/",
-          "format": "web",
-          "family": "official-web",
-          "more": [
-            "https://help.kktv.me/",
-            "https://kktv.me/"
-          ],
-          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [
@@ -4754,16 +4715,15 @@
           "family": "region-check"
         },
         {
-          "title": "官方网页版（www.foxtel.com.au）",
-          "page": "https://www.foxtel.com.au/",
-          "url": "https://www.foxtel.com.au/",
+          "title": "官方网页版（kayosports.com.au）",
+          "page": "https://kayosports.com.au/",
+          "url": "https://kayosports.com.au/",
           "format": "web",
           "family": "official-web",
           "more": [
-            "https://kayosports.com.au/",
+            "https://www.foxtel.com.au/",
             "https://binge.com.au/",
-            "https://hubbl.com.au/",
-            "https://www.foxtel.com.au/help.html"
+            "https://hubbl.com.au/"
           ],
           "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
@@ -4790,14 +4750,13 @@
           "family": "region-check"
         },
         {
-          "title": "官方网页版（www.stan.com.au）",
-          "page": "https://www.stan.com.au/",
-          "url": "https://www.stan.com.au/",
+          "title": "官方网页版（play.stan.com.au）",
+          "page": "https://play.stan.com.au/",
+          "url": "https://play.stan.com.au/",
           "format": "web",
           "family": "official-web",
           "more": [
-            "https://help.stan.com.au/",
-            "https://play.stan.com.au/"
+            "https://www.stan.com.au/"
           ],
           "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
@@ -5021,18 +4980,6 @@
           "format": "text",
           "match": "17\\.live|17app",
           "family": "real-url"
-        },
-        {
-          "title": "官方网页版（17.live）",
-          "page": "https://17.live/",
-          "url": "https://17.live/",
-          "format": "web",
-          "family": "official-web",
-          "more": [
-            "https://17.live/en",
-            "https://17.live/ja"
-          ],
-          "follow": "help|support|faq|device|download|/apps?\\b|/live|/watch|/browse|/tv"
         }
       ],
       "brands": [

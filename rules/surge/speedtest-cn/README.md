@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 网络工具 |
 | 官网 | https://www.speedtest.cn |
-| 探索时间 | 2026-12-14 |
+| 探索时间 | 2026-12-16 |
 | 建议策略 | `DIRECT` |
 | 源文件 | [`data/services/speedtest-cn.txt`](../../../data/services/speedtest-cn.txt) |
 
@@ -16,15 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 38 |
+| DOMAIN | 27 |
 | DOMAIN-SUFFIX | 21 |
-| **合计** | **59** |
+| **合计** | **48** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [speedtest-cn.list](./speedtest-cn.list) | RULE-SET | 59 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/speedtest-cn/speedtest-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/speedtest-cn/speedtest-cn.list) |
+| [speedtest-cn.list](./speedtest-cn.list) | RULE-SET | 48 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/speedtest-cn/speedtest-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/speedtest-cn/speedtest-cn.list) |
 
 ## 使用
 

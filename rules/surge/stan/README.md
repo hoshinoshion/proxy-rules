@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.stan.com.au |
-| 探索时间 | 2026-12-15 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/stan.txt`](../../../data/services/stan.txt) |
 
@@ -43,4 +43,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（Stan 地区检测用的 `api.stan.com.au`）
 - 流量识别库：[Netify：Stan Video](https://www.netify.ai/resources/applications/stan-video)（人工核对，列出自有域名 `stan.com.au`、`stan.video`）
-- 官方网页版：[www.stan.com.au/](https://www.stan.com.au/)、[帮助中心](https://help.stan.com.au/)、[网页播放器](https://play.stan.com.au/)
+- 官方网页版：[play.stan.com.au/](https://play.stan.com.au/)、[www.stan.com.au/](https://www.stan.com.au/)（并顺着页面链接读帮助、支持设备等子页面）

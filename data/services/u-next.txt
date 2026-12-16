@@ -4,11 +4,11 @@
 @desc: 日本流媒体 U-NEXT（2023 年合并 Paravi）：网页、App 接口与视频 CDN
 @summary: 日本流媒体 U-NEXT
 @url: https://video.unext.jp
-@explored: 2026-12-15
+@explored: 2026-12-16
 @note: **U-NEXT 只允许日本 IP 观看，请把本规则指向日本节点。**
 @source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/unext)
 @source: 社区工具：[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（U-NEXT 地区检测）
-@source: 官方网页版：[video.unext.jp/](https://video.unext.jp/)
+@source: 官方网页版：[video.unext.jp/](https://video.unext.jp/)、[help.unext.jp/](https://help.unext.jp/)（并顺着页面链接读帮助、支持设备等子页面）
 
 # 主站 / 网页版 / App 接口 / 视频 CDN
 suffix,unext.jp

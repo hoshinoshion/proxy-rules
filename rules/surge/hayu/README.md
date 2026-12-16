@@ -8,7 +8,7 @@ NBC 环球旗下的真人秀流媒体 hayu：网页与 App 接口
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.hayu.com |
-| 探索时间 | 2026-12-15 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/hayu.txt`](../../../data/services/hayu.txt) |
 
@@ -38,9 +38,9 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 注意事项
 
 - **请把本规则指向 hayu 提供服务的地区的节点**：hayu 在英国、爱尔兰、澳大利亚、加拿大、北欧、部分欧洲国家和亚洲部分地区（如香港、新加坡、菲律宾）提供，按 IP 判断地区。
-- 目前没有专门的规则仓库收录 hayu，只收主域名；每周审计会对照官方网页版继续找接口和视频 CDN 域名。
+- 目前没有专门的规则仓库收录 hayu。2026-12-16 补查了官网、帮助中心和网页版脚本，没有发现 `hayu.com` 以外的自有域名。
 
 ## 数据来源
 
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/nbcuniversal)（只取 `hayu.com`）
-- 官方网页版：[www.hayu.com/](https://www.hayu.com/)；服务地区参考 [Wikipedia：Hayu](https://en.wikipedia.org/wiki/Hayu_(service))
+- 官方网页版：[www.hayu.com/](https://www.hayu.com/)、[get.hayu.com/welcome](https://get.hayu.com/welcome)、[support.hayu.com/](https://support.hayu.com/)（并顺着页面链接读帮助、支持设备等子页面）；服务地区参考 [Wikipedia：Hayu](https://en.wikipedia.org/wiki/Hayu_(service))

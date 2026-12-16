@@ -8,7 +8,7 @@
 | --- | --- |
 | 分类 | 直播 |
 | 官网 | https://www.huya.com |
-| 探索时间 | 2026-12-10 |
+| 探索时间 | 2026-12-16 |
 | 被包含于 | [国内流媒体](../streaming-cn/) |
 | 源文件 | [`data/services/huya.txt`](../../../data/services/huya.txt) |
 
