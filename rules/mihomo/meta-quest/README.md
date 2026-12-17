@@ -1,6 +1,6 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# Quest
+# Meta Quest
 
 Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载
 
@@ -10,7 +10,7 @@ Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载
 | 官网 | https://www.meta.com/quest/ |
 | 探索时间 | 2026-12-09 |
 | 被包含于 | [Meta](../meta/) |
-| 源文件 | [`data/services/quest.txt`](../../../data/services/quest.txt) |
+| 源文件 | [`data/services/meta-quest.txt`](../../../data/services/meta-quest.txt) |
 
 ## 规则统计
 
@@ -25,8 +25,8 @@ Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [quest.yaml](./quest.yaml) | classical | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/quest/quest.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/quest/quest.yaml) |
-| [quest_domain.txt](./quest_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/quest/quest_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/quest/quest_domain.txt) |
+| [meta-quest.yaml](./meta-quest.yaml) | classical | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/meta-quest/meta-quest.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/meta-quest/meta-quest.yaml) |
+| [meta-quest_domain.txt](./meta-quest_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/meta-quest/meta-quest_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/meta-quest/meta-quest_domain.txt) |
 
 ## 使用
 
@@ -34,35 +34,35 @@ Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载
 
 ```yaml
 rule-providers:
-  quest:
+  meta-quest:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/quest/quest.yaml
-    path: ./rules/quest.yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/meta-quest/meta-quest.yaml
+    path: ./rules/meta-quest.yaml
     interval: 86400
 
 rules:
-  - RULE-SET,quest,Quest
+  - RULE-SET,meta-quest,Meta Quest
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集（注意：会少掉进程规则）：
 
 ```yaml
 rule-providers:
-  quest-domain:
+  meta-quest-domain:
     type: http
     behavior: domain
     format: text
-    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/quest/quest_domain.txt
-    path: ./rules/quest_domain.txt
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/meta-quest/meta-quest_domain.txt
+    path: ./rules/meta-quest_domain.txt
     interval: 86400
 
 rules:
-  - RULE-SET,quest-domain,Quest
+  - RULE-SET,meta-quest-domain,Meta Quest
 ```
 
-- 示例里的 `Quest` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Meta Quest` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 - 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前。
 
 ## 注意事项

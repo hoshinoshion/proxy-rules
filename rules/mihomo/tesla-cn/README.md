@@ -1,6 +1,6 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# 特斯拉 中国
+# 特斯拉（中国）
 
 特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区
 
@@ -40,7 +40,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,tesla-cn,特斯拉 中国
+  - RULE-SET,tesla-cn,特斯拉（中国）
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -56,10 +56,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,tesla-cn-domain,特斯拉 中国
+  - RULE-SET,tesla-cn-domain,特斯拉（中国）
 ```
 
-- 示例里的 `特斯拉 中国` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `特斯拉（中国）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

@@ -36,7 +36,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 注意事项
 
 - 这些域名解析到**你自己 NAS 的公网 IP**，不是群晖的服务器，**一般设为直连**：走代理时，NAS 在家里内网的话反而连不上，或者绕远路。只有在外面访问、且本地网络连不上家里时才需要指向特定节点。
-- 和「群晖 Synology」「群晖 中国」规则没有重叠的域名，写在哪里都可以；Apple 合集等直连规则也不包含它们。
+- 和「群晖」「群晖（中国）」规则没有重叠的域名，写在哪里都可以；Apple 合集等直连规则也不包含它们。
 - QuickConnect 地址（`xxx.quickconnect.to` / `.cn`）不在这里，它们在群晖规则里。
 
 ## 数据来源

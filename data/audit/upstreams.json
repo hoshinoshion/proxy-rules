@@ -197,7 +197,7 @@
         }
       ]
     },
-    "quest": {
+    "meta-quest": {
       "sources": {
         "v2fly": "oculus",
         "metacubex": "oculus"
@@ -5544,7 +5544,7 @@
         }
       ]
     },
-    "redpocket": {
+    "red-pocket": {
       "extra": [
         {
           "title": "Red Pocket 帮助中心（eSIM 激活）",

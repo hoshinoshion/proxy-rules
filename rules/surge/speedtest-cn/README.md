@@ -36,7 +36,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 注意事项
 
-- 建议直连。要写在 [测速（国外）](../speedtest/) 之前。
+- 建议直连。要写在 [测速（海外）](../speedtest/) 之前。
 - 也收录了测速网和 Speedtest（Ookla）在国内的运营商测速节点，节点列表每周随审计更新。
 
 ## 数据来源

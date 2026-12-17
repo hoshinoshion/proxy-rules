@@ -101,7 +101,7 @@ FINAL,PROXY
 | --- | --- | --- |
 | [国内流媒体](rules/mihomo/streaming-cn/) | 哔哩哔哩、爱奇艺、优酷、腾讯视频、芒果TV、斗鱼、虎牙等国内平台 | 只写合集并设为 `DIRECT`；在海外看国内限定内容时指向回国节点 |
 | [海外流媒体](rules/mihomo/streaming-intl/) | Netflix、Disney+、BBC iPlayer、ABEMA 等所有需要代理的流媒体与直播平台 | 只写合集；限定地区的服务（如 BBC iPlayer、ABEMA）要走对应地区节点时，把它们的规则写在合集前面。同时用国内流媒体合集时，海外合集写在前面 |
-| [Meta](rules/mihomo/meta/) | Facebook（含 Messenger）、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Quest | 只写 Meta；某个产品要单独走节点时把它写在 Meta 前面 |
+| [Meta](rules/mihomo/meta/) | Facebook（含 Messenger）、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Meta Quest | 只写 Meta；某个产品要单独走节点时把它写在 Meta 前面 |
 | [Google](rules/mihomo/google/) | YouTube、Google AI | AI 服务常要指定地区：`Google AI` → `YouTube` → `Google`。YouTube、Google AI 离不开 Google 的共用域名（登录、`gstatic.com` 等），所以 Google 合集本身也要走代理 |
 | [GitHub](rules/mihomo/github/) | GitHub Copilot | `GitHub Copilot` → `GitHub`；Copilot 也要用 GitHub 的登录和 `api.github.com`，GitHub 本身同样要能连通 |
 | [Apple](rules/mihomo/apple/) | Apple Intelligence、Apple News、Apple TV、TestFlight、Apple Music、Apple Podcasts、App Store、iCloud、系统更新与下载、推送通知 | **反过来用**：需要代理的子规则写在前面，Apple 合集放在最后设为 `DIRECT`（Apple 在国内有 CDN，国区 iCloud 必须直连）。见下例 |

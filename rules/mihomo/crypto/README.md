@@ -1,6 +1,6 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# 加密货币交易所和钱包
+# 加密货币交易所与钱包
 
 加密货币交易所（币安、OKX、Bybit、Coinbase、Kraken、Gate、HTX、KuCoin、Bitget、MEXC 等）、去中心化交易所（Uniswap、PancakeSwap、Hyperliquid、dYdX 等）、OpenSea、Polymarket、钱包（MetaMask、Trust Wallet、Phantom、OKX / Bitget 钱包、imToken、TokenPocket、Ledger、Trezor、OneKey、SafePal 等）、钱包连接与节点服务（WalletConnect / Reown、Infura 等），以及 RedotPay 等加密货币卡
 
@@ -41,7 +41,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,crypto,加密货币交易所和钱包
+  - RULE-SET,crypto,加密货币交易所与钱包
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -57,10 +57,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,crypto-domain,加密货币交易所和钱包
+  - RULE-SET,crypto-domain,加密货币交易所与钱包
 ```
 
-- 示例里的 `加密货币交易所和钱包` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `加密货币交易所与钱包` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

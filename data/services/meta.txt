@@ -1,7 +1,7 @@
 # Meta
 @name: Meta
 @category: 社交
-@desc: Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse 智能体）、Quest（Oculus）与 Meta 自有 IP 段
+@desc: Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse 智能体）、Meta Quest（Oculus）与 Meta 自有 IP 段
 @summary: Meta 全家合集，含 Meta 自有 IP 段
 @url: https://about.meta.com
 @explored: 2026-12-09
@@ -16,7 +16,7 @@ include,instagram
 include,whatsapp
 include,threads
 include,meta-ai
-include,quest
+include,meta-quest
 
 # Meta 品牌 / 账号中心
 suffix,meta.com

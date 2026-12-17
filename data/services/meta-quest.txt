@@ -1,5 +1,5 @@
-# Quest
-@name: Quest
+# Meta Quest
+@name: Meta Quest
 @category: 社交
 @desc: Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载
 @summary: Meta Quest 头显、商店与下载

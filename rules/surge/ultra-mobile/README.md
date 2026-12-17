@@ -41,7 +41,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - Ultra Mobile 与 Mint Mobile 同属 T-Mobile，但网站和 App 是分开的，本规则不收 Mint Mobile。
 - Ultra Mobile 使用 T-Mobile 网络，Wi-Fi Calling 连的是 T-Mobile 的 ePDG 网关，本规则收了这些主机和它们所在的 IP 段，以及 E911 地址设置服务器。
 - Wi-Fi Calling 走 UDP 500 / 4500（IPsec），节点需要支持 UDP；第一次开启和填写 E911 地址时需要美国 IP。ePDG 只能靠域名匹配时，需要在 TUN 或 fake-ip 模式下才能匹配到 IPsec 流量；本规则另外收了 T-Mobile ePDG 的 IP 段。
-- T-Mobile 的 Wi-Fi Calling 主机、IP 段和 eSIM 下载服务器与 [Red Pocket](../redpocket/) 规则相同，两条规则可以单独使用。
+- T-Mobile 的 Wi-Fi Calling 主机、IP 段和 eSIM 下载服务器与 [Red Pocket](../red-pocket/) 规则相同，两条规则可以单独使用。
 
 ## 数据来源
 

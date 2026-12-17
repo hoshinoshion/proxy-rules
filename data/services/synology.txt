@@ -1,11 +1,11 @@
 # 群晖
-@name: 群晖 Synology
+@name: 群晖
 @category: 网盘
 @desc: 群晖国际站：官网与帮助中心、Synology 账户、套件与 DSM 系统更新下载、QuickConnect 中继、C2 云服务、文件分享链接
 @summary: 群晖国际站、账户、套件更新、QuickConnect
 @url: https://www.synology.com
 @explored: 2026-12-11
-@note: 中国大陆版（群晖中国，`synology.cn`、`quickconnect.cn`）见「群晖 中国」规则，两个规则没有重叠的域名。
+@note: 中国大陆版（群晖中国，`synology.cn`、`quickconnect.cn`）见「群晖（中国）」规则，两个规则没有重叠的域名。
 @note: DDNS 域名（`synology.me`、`myds.me` 等）解析到你自己 NAS 的 IP，单独放在「群晖 DDNS」规则里（一般直连），本规则不含。
 @note: QuickConnect 地址（`xxx.quickconnect.to`）会先尝试直连 NAS，失败才走群晖中继；本规则把它整个交给同一个策略，NAS 在家里内网时建议设为直连。
 @source: 官方：[群晖知识中心：NAS 运行服务和更新软件时会连接哪些网站](https://kb.synology.com/en-global/DSM/tutorial/What_websites_does_Synology_NAS_connect_to_when_running_services_or_updating_software)（人工核对；页面由脚本渲染，审计读取不了）

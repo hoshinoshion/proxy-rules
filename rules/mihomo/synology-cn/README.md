@@ -1,6 +1,6 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# 群晖 中国
+# 群晖（中国）
 
 群晖中国（中国大陆版）：synology.cn 官网与群晖中国账户、中国区套件与系统更新、QuickConnect 中国区中继
 
@@ -40,7 +40,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,synology-cn,群晖 中国
+  - RULE-SET,synology-cn,群晖（中国）
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -56,14 +56,14 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,synology-cn-domain,群晖 中国
+  - RULE-SET,synology-cn-domain,群晖（中国）
 ```
 
-- 示例里的 `群晖 中国` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `群晖（中国）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
-- 中国大陆版 NAS 和群晖中国账户用这些域名，**一般设为直连**。国际站见「群晖 Synology」规则，两个规则没有重叠的域名。
+- 中国大陆版 NAS 和群晖中国账户用这些域名，**一般设为直连**。国际站见「群晖」规则，两个规则没有重叠的域名。
 - DDNS 域名见「群晖 DDNS」规则（一般直连）。
 
 ## 数据来源

@@ -1,5 +1,5 @@
-# 特斯拉 中国
-@name: 特斯拉 中国
+# 特斯拉（中国）
+@name: 特斯拉（中国）
 @category: 其他
 @desc: 特斯拉中国大陆：tesla.cn 官网、中国区账号登录、Tesla App 中国区接口与 Fleet API 中国区
 @summary: 特斯拉中国站、账号与 App 接口

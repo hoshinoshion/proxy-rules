@@ -1,8 +1,8 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# 公共 Tracker
+# 公开 Tracker
 
-公开 BT Tracker 服务器：opentrackr、Stealth.si、demonii、torrent.eu.org、itzmx 等，以及各大公共 Tracker 列表里常年可用的 Tracker 主机
+公开 BT Tracker 服务器：opentrackr、Stealth.si、demonii、torrent.eu.org、itzmx 等，以及各大公开 Tracker 列表里常年可用的 Tracker 主机
 
 | 项目 | 内容 |
 | --- | --- |
@@ -29,10 +29,10 @@
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/public-tracker/public-tracker.list,公共 Tracker
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/public-tracker/public-tracker.list,公开 Tracker
 ```
 
-- 示例里的 `公共 Tracker` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `公开 Tracker` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
@@ -41,6 +41,6 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 数据来源
 
-- [ngosang/trackerslist](https://github.com/ngosang/trackerslist)（`trackers_all.txt`，每天测试可用性的公共 Tracker 列表）
+- [ngosang/trackerslist](https://github.com/ngosang/trackerslist)（`trackers_all.txt`，每天测试可用性的公开 Tracker 列表）
 - [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection)（`all.txt`）
-- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-public-tracker)（`category-public-tracker`）、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PrivateTracker)（`PrivateTracker` 中的公共 Tracker 主机）
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-public-tracker)（`category-public-tracker`）、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PrivateTracker)（`PrivateTracker` 中的公开 Tracker 主机）

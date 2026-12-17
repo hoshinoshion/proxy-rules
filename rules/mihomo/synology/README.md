@@ -1,6 +1,6 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# 群晖 Synology
+# 群晖
 
 群晖国际站：官网与帮助中心、Synology 账户、套件与 DSM 系统更新下载、QuickConnect 中继、C2 云服务、文件分享链接
 
@@ -40,7 +40,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,synology,群晖 Synology
+  - RULE-SET,synology,群晖
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -56,14 +56,14 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,synology-domain,群晖 Synology
+  - RULE-SET,synology-domain,群晖
 ```
 
-- 示例里的 `群晖 Synology` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `群晖` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
-- 中国大陆版（群晖中国，`synology.cn`、`quickconnect.cn`）见「群晖 中国」规则，两个规则没有重叠的域名。
+- 中国大陆版（群晖中国，`synology.cn`、`quickconnect.cn`）见「群晖（中国）」规则，两个规则没有重叠的域名。
 - DDNS 域名（`synology.me`、`myds.me` 等）解析到你自己 NAS 的 IP，单独放在「群晖 DDNS」规则里（一般直连），本规则不含。
 - QuickConnect 地址（`xxx.quickconnect.to`）会先尝试直连 NAS，失败才走群晖中继；本规则把它整个交给同一个策略，NAS 在家里内网时建议设为直连。
 

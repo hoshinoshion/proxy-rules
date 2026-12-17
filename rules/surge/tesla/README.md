@@ -36,8 +36,8 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 注意事项
 
-- **只含国际站**。中国大陆的特斯拉账号、App 接口和官网都在 `tesla.cn` 上，见「特斯拉 中国」规则，两个规则没有重叠的域名。
-- 建议：中国大陆账号 → 「特斯拉 中国」直连；海外账号（如在港澳台、海外买的车，或用海外账号登录 App）→ 本规则走代理。车辆本身联网不经过手机或电脑上的代理工具，不受影响。
+- **只含国际站**。中国大陆的特斯拉账号、App 接口和官网都在 `tesla.cn` 上，见「特斯拉（中国）」规则，两个规则没有重叠的域名。
+- 建议：中国大陆账号 → 「特斯拉（中国）」直连；海外账号（如在港澳台、海外买的车，或用海外账号登录 App）→ 本规则走代理。车辆本身联网不经过手机或电脑上的代理工具，不受影响。
 - `tesla.services`、`teslaenergy.services` 是车辆、充电桩和 Powerwall 连接的云端服务（如官方文档里 Wall Connector 要放行的 `*.sn.tesla.services`）。
 
 ## 数据来源
