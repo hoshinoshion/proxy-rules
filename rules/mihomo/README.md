@@ -12,7 +12,7 @@
 | `<规则>.mrs` | `domain` | 仅域名的二进制格式，只有「地区」分类的大型规则提供（它们不提供 classical） |
 | `<规则>_domain.mrs`、`<规则>_ipcidr.mrs` | `domain`、`ipcidr` | 与对应 txt 内容相同的二进制格式，只有条目上千的规则提供 |
 
-共 164 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 163 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -180,9 +180,8 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 157 | 2026-12-14 | [pt-zh.yaml](./pt-zh/pt-zh.yaml) · [pt-zh_domain.txt](./pt-zh/pt-zh_domain.txt) |
+| [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 167 | 2026-12-14 | [pt-zh.yaml](./pt-zh/pt-zh.yaml) · [pt-zh_domain.txt](./pt-zh/pt-zh_domain.txt) |
 | [公共 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 286 | 2026-12-14 | [public-tracker.yaml](./public-tracker/public-tracker.yaml) · [public-tracker_domain.txt](./public-tracker/public-tracker_domain.txt) |
-| [教育网 PT 站](./pt-edu/) | 北邮人、TJUPT 等教育网 PT | 10 | 2026-12-14 | [pt-edu.yaml](./pt-edu/pt-edu.yaml) · [pt-edu_domain.txt](./pt-edu/pt-edu_domain.txt) |
 | [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 372 | 2026-12-14 | [pt-intl.yaml](./pt-intl/pt-intl.yaml) · [pt-intl_domain.txt](./pt-intl/pt-intl_domain.txt) |
 | [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 129 | 2026-12-14 | [torrent-sites.yaml](./torrent-sites/torrent-sites.yaml) · [torrent-sites_domain.txt](./torrent-sites/torrent-sites_domain.txt) |
 | [迅雷](./xunlei/) | 迅雷下载、迅雷云盘与迅雷旗下服务 | 41 | 2026-12-16 | [xunlei.yaml](./xunlei/xunlei.yaml) · [xunlei_domain.txt](./xunlei/xunlei_domain.txt) |

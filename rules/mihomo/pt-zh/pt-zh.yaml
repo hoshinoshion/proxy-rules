@@ -1,7 +1,7 @@
 # NAME: 中文 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 157
-# TOTAL: 157
+# DOMAIN-SUFFIX: 167
+# TOTAL: 167
 payload:
   - DOMAIN-SUFFIX,52dic.vip
   - DOMAIN-SUFFIX,52pt.site
@@ -160,3 +160,13 @@ payload:
   - DOMAIN-SUFFIX,pt.xzt.me
   - DOMAIN-SUFFIX,pt.yinghuapt.top
   - DOMAIN-SUFFIX,wiiii.dpdns.org
+  - DOMAIN-SUFFIX,bt.byr.cn
+  - DOMAIN-SUFFIX,byr.pt
+  - DOMAIN-SUFFIX,tju.pt
+  - DOMAIN-SUFFIX,tjupt.org
+  - DOMAIN-SUFFIX,hudbt.hust.edu.cn
+  - DOMAIN-SUFFIX,pt.sjtu.edu.cn
+  - DOMAIN-SUFFIX,pt.xauat.edu.cn
+  - DOMAIN-SUFFIX,nanyangpt.com
+  - DOMAIN-SUFFIX,bitpt.cn
+  - DOMAIN-SUFFIX,pt.zhixing.bjtu.edu.cn

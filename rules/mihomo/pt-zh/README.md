@@ -2,7 +2,7 @@
 
 # 中文 PT 站
 
-中文私有 BT 站（PT 站）的网页与 Tracker：M-Team（馒头）、HDSky、CHDBits（彩虹岛）、OurBits、TTG、HDChina、春天、猫站、皇后、观众、海胆、朱雀、U2、天雪、红叶、青蛙、BTSchool 等
+中文私有 BT 站（PT 站）的网页与 Tracker：M-Team（馒头）、HDSky、CHDBits（彩虹岛）、OurBits、TTG、HDChina、春天、猫站、皇后、观众、海胆、朱雀、U2、天雪、红叶、青蛙、BTSchool 等，以及北邮人、TJUPT（北洋园）、葡萄（上海交大）等教育网 PT 站
 
 | 项目 | 内容 |
 | --- | --- |
@@ -16,15 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 157 |
-| **合计** | **157** |
+| DOMAIN-SUFFIX | 167 |
+| **合计** | **167** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pt-zh.yaml](./pt-zh.yaml) | classical | 157 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-zh/pt-zh.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-zh/pt-zh.yaml) |
-| [pt-zh_domain.txt](./pt-zh_domain.txt) | domain | 157 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-zh/pt-zh_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-zh/pt-zh_domain.txt) |
+| [pt-zh.yaml](./pt-zh.yaml) | classical | 167 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-zh/pt-zh.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-zh/pt-zh.yaml) |
+| [pt-zh_domain.txt](./pt-zh_domain.txt) | domain | 167 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pt-zh/pt-zh_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pt-zh/pt-zh_domain.txt) |
 
 ## 使用
 
@@ -65,10 +65,11 @@ rules:
 
 - 建议直连：Tracker 按来源 IP 记录地址，多数站点也不允许通过代理汇报。
 - 含各站的 Tracker，包括独立域名的（如观众的 `cinefiles.info`）。
+- 含教育网 PT 站，其中部分只对校园网开放。
 
 ## 数据来源
 
-- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-pt)（`category-pt` 中的中文站）
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-pt)（`category-pt` 中的中文站，含高校站点）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PrivateTracker)（`PrivateTracker` 中的中文站，补充 v2fly 未收录的站点）
 - [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers)（站点定义中的中文站）
 - [PT-depiler](https://github.com/pt-plugins/PT-depiler)（站点定义中的中文站，以及关站标记）
