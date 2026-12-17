@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。「地区」分类的大型规则改为提供 `<规则>.txt`，用 `DOMAIN-SET` 引用。
 
-共 163 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 164 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -17,7 +17,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [国内流媒体](./streaming-cn/)（合集） | 国内流媒体与直播合集，建议直连 | 173 | 2026-12-15 | [streaming-cn.list](./streaming-cn/streaming-cn.list) |
-| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 643 | 2026-12-15 | [streaming-intl.list](./streaming-intl/streaming-intl.list) |
+| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 644 | 2026-12-15 | [streaming-intl.list](./streaming-intl/streaming-intl.list) |
 | [9Now](./9now/) | 澳大利亚 9Now | 4 | 2026-12-16 | [9now.list](./9now/9now.list) |
 | [ABEMA](./abema/) | 日本网络电视 ABEMA | 16 | 2026-12-15 | [abema.list](./abema/abema.list) |
 | [Apple TV](./apple-tv/) | Apple TV App 与网页版的播放接口 | 9 | 2026-12-10 | [apple-tv.list](./apple-tv/apple-tv.list) |
@@ -79,7 +79,8 @@
 | [BIGO LIVE](./bigo-live/) | 直播平台 BIGO LIVE | 5 | 2026-12-15 | [bigo-live.list](./bigo-live/bigo-live.list) |
 | [CHZZK（치지직）](./chzzk/) | 韩国 Naver 直播平台 CHZZK | 10 | 2026-12-16 | [chzzk.list](./chzzk/chzzk.list) |
 | [Kick](./kick/) | 直播平台 Kick | 2 | 2026-12-16 | [kick.list](./kick/kick.list) |
-| [PandaTV（팬더티비）](./pandatv/) | 韩国直播平台 PandaTV | 2 | 2026-12-16 | [pandatv.list](./pandatv/pandatv.list) |
+| [PandaTV（日本）](./pandatv-jp/) | PandaTV 日本站（FANZA 内） | 1 | 2026-12-17 | [pandatv-jp.list](./pandatv-jp/pandatv-jp.list) |
+| [PandaTV（韩国）](./pandatv/) | 韩国直播平台 PandaTV（韩国站） | 2 | 2026-12-17 | [pandatv.list](./pandatv/pandatv.list) |
 | [SHOWROOM](./showroom/) | 日本直播平台 SHOWROOM | 2 | 2026-12-16 | [showroom.list](./showroom/showroom.list) |
 | [SOOP（原 AfreecaTV）](./soop/) | 韩国直播平台 SOOP（原 AfreecaTV） | 4 | 2026-12-15 | [soop.list](./soop/soop.list) |
 | [TwitCasting](./twitcasting/) | 日本直播平台 TwitCasting | 2 | 2026-12-16 | [twitcasting.list](./twitcasting/twitcasting.list) |

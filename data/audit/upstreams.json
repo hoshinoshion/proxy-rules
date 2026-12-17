@@ -4938,6 +4938,31 @@
         "Panda"
       ]
     },
+    "pandatv-jp": {
+      "extra": [
+        {
+          "title": "官方网页版（日本站 www.pandalive.co.jp）",
+          "page": "https://www.pandalive.co.jp/",
+          "url": "https://www.pandalive.co.jp/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://www.pandalive.co.jp/live",
+            "https://m.pandalive.co.jp/"
+          ],
+          "follow": "guide|faq|help|support|tutorial|/live"
+        }
+      ],
+      "brands": [
+        "panda",
+        "hibiki"
+      ],
+      "owner": [
+        "PandaTV",
+        "Panda",
+        "Hibikimedia"
+      ]
+    },
     "kick": {
       "sources": {
         "v2fly": "kick"

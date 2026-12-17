@@ -1,11 +1,12 @@
-# PandaTV（팬더티비）
-@name: PandaTV（팬더티비）
+# PandaTV（韩国）
+@name: PandaTV（韩国）
 @category: 直播
-@desc: 韩国直播平台 PandaTV（팬더티비，PandaLive）：网页、App 接口与静态资源
-@summary: 韩国直播平台 PandaTV
+@desc: 韩国直播平台 PandaTV（팬더티비，PandaLive）韩国站：网页、App 接口与静态资源，以及与日本站共用的 CDN、接口
+@summary: 韩国直播平台 PandaTV（韩国站）
 @url: https://www.pandalive.co.kr
-@explored: 2026-12-16
+@explored: 2026-12-17
 @note: PandaTV 面向韩国用户，**建议指向韩国节点**，延迟最低；遇到地区限制时也要用韩国节点。
+@note: 日本站（`pandalive.co.jp`）见「PandaTV（日本）」（`pandatv-jp`）。日本站也从本规则的 `cdn.pandalive.co.kr` 加载静态资源，共用的 CDN、接口只收在本规则里。
 @note: 目前没有专门的规则仓库收录 PandaTV。网页版的接口、聊天和统计在 `bktv.kr` 下（2026-12-16 从网页版脚本中找到）。
 @source: 社区工具：[yt-dlp 的 PandaTV 提取器](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/pandatv.py)、[streamlink 的 PandaLive 插件](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/pandalive.py)
 @source: 官方网页版：[www.pandalive.co.kr/](https://www.pandalive.co.kr/)、[www.pandalive.co.kr/live](https://www.pandalive.co.kr/live)（并顺着页面链接读帮助、支持设备等子页面）

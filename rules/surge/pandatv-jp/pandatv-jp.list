@@ -1,0 +1,5 @@
+# NAME: PandaTV（日本）
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 1
+# TOTAL: 1
+DOMAIN-SUFFIX,pandalive.co.jp
