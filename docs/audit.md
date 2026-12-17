@@ -40,7 +40,7 @@
 | 字段 | 含义 |
 | --- | --- |
 | `sources` | 来源名 → 该来源里的文件名 / 服务名。v2fly 的文件名可以带属性筛选：`category-speedtest@cn` 只取带 `@cn` 的条目，`category-speedtest@-cn` 只取不带 `@cn` 的条目（拆国内、国外两个规则时用）；多个文件用 `+` 连接取并集，如 `category-anticensorship+category-vpnservices`。可用来源见 `scripts/sources.py` 的 `SOURCES`。通用列表没有该服务时可以省略，只用 `extra` |
-| `extra` | 该服务专门的其他来源，任意 URL，每项含 `title`、`url`、`page`（给人看的页面）、`format`（`classical` / `mihomo-domain` / `hosts` / `plain-suffix` / `adblock` / `text` / `ip-list` / `web`）、`family`（来源组，默认用 `title`；同一批人维护或互相抄录的来源写同一个组）。`text` 格式从文档或代码里提取主机名，必须配 `match` 正则只保留相关的域名；`ip-list` 是每行一个 IP 段的列表（也可以是 Markdown 文档，不是 IP 段的行会被跳过）。任何格式都可以加 `section`：`["开始标记", "结束标记"]`，只取页面里两个标记之间的文本（如 Anthropic 文档里「入站 IP」一节，不要「出站 IP」）；找不到开始标记时这个来源报错，说明页面结构变了。服务官方发布的 IP 列表（如 Telegram 的 `cidr.txt`）加 `"official_ip": true`：其中本规则没覆盖的网段会写进审计 PR 的报告（其他来源的 IP 段只列在运行摘要里）。`web` 格式见下方「官方网页版」 |
+| `extra` | 该服务专门的其他来源，任意 URL，每项含 `title`、`url`、`page`（给人看的页面）、`format`（`classical` / `mihomo-domain` / `hosts` / `plain-suffix` / `adblock` / `text` / `ip-list` / `web`）、`family`（来源组，默认用 `title`；同一批人维护或互相抄录的来源写同一个组）。`text` 格式从文档或代码里提取主机名，必须配 `match` 正则只保留相关的域名；`ip-list` 是每行一个 IP 段的列表（也可以是 Markdown 文档，不是 IP 段的行会被跳过）。任何格式都可以加 `section`，只取页面里的一节：`["开始标记", "结束标记"]` 取两个标记之间的文本；只写开始标记且它是 Markdown 标题（如 `["## Inbound IP addresses"]`）时，取到下一个同级或更高级标题为止，不受各节先后顺序影响（Anthropic 文档把「出站 IP」挪到「入站 IP」前面后，旧写法曾把「已停用 IP」一节误当成入站 IP）。找不到任一标记时这个来源报错，说明页面结构变了。服务官方发布的 IP 列表（如 Telegram 的 `cidr.txt`）加 `"official_ip": true`：其中本规则没覆盖的网段会写进审计 PR 的报告（其他来源的 IP 段只列在运行摘要里）。`web` 格式见下方「官方网页版」 |
 | `owner` | RDAP 注册人里应包含的公司名（如 `Meta Platforms`），用于验证单一来源域名的归属。要写得够具体：TikTok 与抖音、特斯拉国际与中国分开维护，不要写共同的母公司名。子规则与所属合集共用 |
 | `asn_owner` | ASN 登记信息里应包含的关键词，不含时提示 ASN 可能易主 |
 | `min_votes` | 至少几个来源组收录就直接加入（仍需 DNS 能解析），默认 2；不足的走「单一来源验证」 |
