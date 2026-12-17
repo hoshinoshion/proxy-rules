@@ -7,7 +7,7 @@
 @explored: 2026-12-17
 @note: 日本站由 PandaTV 的日本子公司 Hibikimedia 运营，2026-08-18 在 FANZA 内上线，用 FANZA（DMM）账号登录、用 DMM 点数付费。DMM 大部分服务只允许日本 IP，**建议把本规则和「DMM」（`dmm`）规则一起指向日本节点**。
 @note: 本规则只含日本站自己的域名。日本站的图片等静态资源从韩国站的 `cdn.pandalive.co.kr` 加载，这类与韩国站共用的 CDN、接口留在「PandaTV（韩国）」（`pandatv`）规则里，跟着它走韩国节点。
-@note: 2026-12-17 只读到了日本站的页面，没能读取网页版脚本；日本站专用的接口域名由每周审计的官方网页版来源补充。
+@note: 2026-12-17 审计读取了日本站网页版的 40 个脚本，没有发现日本站专用的接口域名：接口、聊天与韩国站共用 `bktv.kr`。
 @source: 官方新闻稿：[FANZA 上线 PandaTV K-girl（value press）](https://www.value-press.com/pressrelease/378390)
 @source: 官方网页版：[www.pandalive.co.jp/](https://www.pandalive.co.jp/)、[m.pandalive.co.jp/](https://m.pandalive.co.jp/)（并顺着页面链接读使用指南、常见问题等子页面）
 
