@@ -8,7 +8,7 @@ DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，
 | --- | --- |
 | 分类 | 流媒体 |
 | 官网 | https://www.dmm.com |
-| 探索时间 | 2026-12-10 |
+| 探索时间 | 2026-12-17 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/dmm.txt`](../../../data/services/dmm.txt) |
 
@@ -16,14 +16,14 @@ DMM 全站：DMM TV、DMM GAMES（含 DMM GAME PLAYER）、电子书、通贩，
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 6 |
-| **合计** | **6** |
+| DOMAIN-SUFFIX | 7 |
+| **合计** | **7** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [dmm.list](./dmm.list) | RULE-SET | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/dmm/dmm.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/dmm/dmm.list) |
+| [dmm.list](./dmm.list) | RULE-SET | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/dmm/dmm.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/dmm/dmm.list) |
 
 ## 使用
 
@@ -47,4 +47,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/dmm)（含 `dmm-porn`，不收广告条目）
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/DMM)（人工筛选）、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/stream.ts)（交叉核对）
 - 社区工具：[fa0311/DMMGamePlayerFastLauncher](https://github.com/fa0311/DMMGamePlayerFastLauncher)（DMM GAME PLAYER 的开源启动器，用到的登录与游戏接口）、[lmc999/RegionRestrictionCheck](https://github.com/lmc999/RegionRestrictionCheck)（DMM、DMM TV 地区检测用的 `api.beacon.dmm.com`）
-- 官方网页版：[www.dmm.com/](https://www.dmm.com/)、[tv.dmm.com](https://tv.dmm.com/vod/)
+- 官方网页版：[www.dmm.com](https://www.dmm.com/) 及 DMM TV、GAMES、电子书、PC 游戏、通贩、帮助中心等子服务页面；[FANZA](https://www.dmm.co.jp/top/) 及 FANZA 动画、TV、GAMES、电子书、同人、Live Chat、通贩、[FANZA スタジオ](https://studio.fanza.jp/)、帮助中心
