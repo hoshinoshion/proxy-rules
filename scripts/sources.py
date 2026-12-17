@@ -313,11 +313,21 @@ def load_extra(item: dict) -> RuleSet:
         return load_web(item)
     text = fetch(item["url"])
     if section := item.get("section"):
-        # section: [开始标记, 结束标记]，只取两者之间的文本（如官方文档里「入站 IP」一节，不要「出站 IP」）
+        # section: [开始标记] 或 [开始标记, 结束标记]，只取一节的文本（如官方文档里「入站 IP」一节，不要「出站 IP」「已停用 IP」）。
+        # 只给开始标记且它是 Markdown 标题时，到下一个同级或更高级的标题为止，不受各节先后顺序影响
         start = text.find(section[0])
         if start < 0:
             raise ValueError(f"页面里找不到 {section[0]!r}，页面结构可能变了")
-        end = text.find(section[1], start + len(section[0])) if len(section) > 1 else -1
+        body = start + len(section[0])
+        if len(section) > 1:
+            end = text.find(section[1], body)
+            if end < 0:
+                raise ValueError(f"{section[0]!r} 之后找不到 {section[1]!r}，页面结构可能变了")
+        elif m := re.match(r"#+", section[0]):
+            hit = re.search(rf"^#{{1,{len(m.group())}}}\s", text[body:], re.M)
+            end = body + hit.start() if hit else -1
+        else:
+            end = -1
         text = text[start:end if end >= 0 else None]
     if item.get("format", "classical") == "text":
         return parse_text(text, item.get("match"))
