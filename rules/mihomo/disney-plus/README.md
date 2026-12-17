@@ -16,17 +16,17 @@ Disney+ 网页、App 接口与视频 CDN（Disney Streaming / BAMTech 基础设�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 6 |
+| DOMAIN | 5 |
 | DOMAIN-SUFFIX | 5 |
 | PROCESS-NAME | 1 |
-| **合计** | **12** |
+| **合计** | **11** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [disney-plus.yaml](./disney-plus.yaml) | classical | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/disney-plus/disney-plus.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/disney-plus/disney-plus.yaml) |
-| [disney-plus_domain.txt](./disney-plus_domain.txt) | domain | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/disney-plus/disney-plus_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/disney-plus/disney-plus_domain.txt) |
+| [disney-plus.yaml](./disney-plus.yaml) | classical | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/disney-plus/disney-plus.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/disney-plus/disney-plus.yaml) |
+| [disney-plus_domain.txt](./disney-plus_domain.txt) | domain | 10 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/disney-plus/disney-plus_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/disney-plus/disney-plus_domain.txt) |
 
 ## 使用
 

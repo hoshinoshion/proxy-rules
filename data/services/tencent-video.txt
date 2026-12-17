@@ -25,3 +25,7 @@ domain,video-vip-1258344701.shiply-cdn.qq.com
 
 # 进程（Android 包名）
 process,com.tencent.qqlive
+
+# 2026-12-17 审计待决定项，人工确认：腾讯视频网页版在用，证书含 v.qq.com
+domain,film.qq.com
+domain,puui.qpic.cn

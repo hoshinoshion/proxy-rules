@@ -1136,7 +1136,6 @@ suffix,myip.lv
 suffix,myip.ma
 suffix,myip.md
 suffix,myip.mk
-suffix,myip.mn
 suffix,myip.ms
 suffix,myip.mx
 suffix,myip.my

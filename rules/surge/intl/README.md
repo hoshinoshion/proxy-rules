@@ -17,14 +17,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 100 |
-| DOMAIN-SUFFIX | 26383 |
-| **合计** | **26483** |
+| DOMAIN-SUFFIX | 26385 |
+| **合计** | **26485** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [intl.txt](./intl.txt) | DOMAIN-SET | 26483 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/intl/intl.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/intl/intl.txt) |
+| [intl.txt](./intl.txt) | DOMAIN-SET | 26485 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/intl/intl.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/intl/intl.txt) |
 
 ## 使用
 

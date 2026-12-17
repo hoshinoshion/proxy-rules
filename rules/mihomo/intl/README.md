@@ -17,15 +17,15 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 100 |
-| DOMAIN-SUFFIX | 26383 |
-| **合计** | **26483** |
+| DOMAIN-SUFFIX | 26385 |
+| **合计** | **26485** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [intl.mrs](./intl.mrs) | domain（mrs） | 26483 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/intl/intl.mrs) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/intl/intl.mrs) |
-| [intl_domain.txt](./intl_domain.txt) | domain | 26483 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/intl/intl_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/intl/intl_domain.txt) |
+| [intl.mrs](./intl.mrs) | domain（mrs） | 26485 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/intl/intl.mrs) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/intl/intl.mrs) |
+| [intl_domain.txt](./intl_domain.txt) | domain | 26485 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/intl/intl_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/intl/intl_domain.txt) |
 
 ## 使用
 

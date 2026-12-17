@@ -1,8 +1,8 @@
 # NAME: 外文 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 369
-# TOTAL: 372
+# DOMAIN-SUFFIX: 370
+# TOTAL: 373
 payload:
   - DOMAIN,routing.bgp.technology
   - DOMAIN,ssl.empirehost.me
@@ -376,3 +376,4 @@ payload:
   - DOMAIN-SUFFIX,tracker.shakaw.com.br
   - DOMAIN-SUFFIX,rocket-hd.cc
   - DOMAIN-SUFFIX,cyclingarchive.club
+  - DOMAIN-SUFFIX,animecove.moe

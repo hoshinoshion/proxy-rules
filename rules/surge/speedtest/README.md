@@ -16,15 +16,15 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 2 |
-| DOMAIN-SUFFIX | 304 |
+| DOMAIN-SUFFIX | 303 |
 | DOMAIN-KEYWORD | 1 |
-| **合计** | **307** |
+| **合计** | **306** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [speedtest.list](./speedtest.list) | RULE-SET | 307 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/speedtest/speedtest.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/speedtest/speedtest.list) |
+| [speedtest.list](./speedtest.list) | RULE-SET | 306 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/speedtest/speedtest.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/speedtest/speedtest.list) |
 
 ## 使用
 

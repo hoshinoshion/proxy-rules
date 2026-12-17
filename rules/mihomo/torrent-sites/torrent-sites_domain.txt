@@ -1,8 +1,8 @@
 # NAME: 种子与磁力搜索站
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 126
-# TOTAL: 129
+# DOMAIN-SUFFIX: 136
+# TOTAL: 139
 dmhy.org
 www.dmhy.org
 share.dmhy.org
@@ -132,3 +132,13 @@ share.dmhy.org
 +.u003.25img.com
 +.u3c3u3c3.u3c3u3c3u3c3.com
 +.www7.torrent9.to
++.btmulu.beauty
++.btmulu.cfd
++.btmulu.cyou
++.btmulu.help
++.clmclm.com
++.magnetcatcat.com
++.i5s2o6zc.8800594.xyz
++.iwnczqz9.8800592.xyz
++.k1dmgrpo.8800593.xyz
++.u7ngg047.8800591.xyz

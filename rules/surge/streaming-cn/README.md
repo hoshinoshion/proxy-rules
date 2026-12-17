@@ -17,16 +17,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 7 |
+| DOMAIN | 14 |
 | DOMAIN-SUFFIX | 150 |
 | PROCESS-NAME | 16 |
-| **合计** | **173** |
+| **合计** | **180** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [streaming-cn.list](./streaming-cn.list) | RULE-SET | 173 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/streaming-cn/streaming-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/streaming-cn/streaming-cn.list) |
+| [streaming-cn.list](./streaming-cn.list) | RULE-SET | 180 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/streaming-cn/streaming-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/streaming-cn/streaming-cn.list) |
 
 ## 使用
 

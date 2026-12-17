@@ -2,13 +2,12 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: netflix, disney-plus, hbo-max, prime-video, hulu, hulu-jp, apple-tv, youtube, viu, viutv, bahamut, dmm, bilibili-intl, paramount-plus, peacock, tubi, pluto-tv, discovery-plus, fox, crunchyroll, dazn, iqiyi-intl, wetv, bbc-iplayer, itvx, channel-4, hayu, abema, tver, u-next, niconico, nhk, mytv-super, tvb-anywhere, now-tv, fantv, kktv, litv, friday-video, 4gtv, hami-video, 9now, foxtel, stan, globoplay, twitch, soop, chzzk, pandatv, pandatv-jp, kick, 17live, bigo-live, twitcasting, showroom
 # ASN: AS2906, AS40027, AS55095
-# DOMAIN: 163
-# DOMAIN-SUFFIX: 416
-# TOTAL: 579
+# DOMAIN: 167
+# DOMAIN-SUFFIX: 418
+# TOTAL: 585
 h-netflix.online-metrix.net
 e13252.dscg.akamaiedge.net
 cdn.registerdisney.go.com
-disney.my.sentry.io
 disney.demdex.net
 disneyplus.com.ssl.sc.omtrdc.net
 disneyplus.bn5x.net
@@ -66,9 +65,13 @@ cbsi.live.ott.irdeto.com
 cbsplaylistserver.aws.syncbak.com
 cbsservice.aws.syncbak.com
 geolocation.digitalsvc.apps.nbcuni.com
+avia.vtg.paramount.tech
 discovery-us.conax.cloud
 discoveryplus.zendesk.com
 x-live-fox-stgec.uplynk.com
+cr.etp-proto0.com
+cx.etp-proto0.com
+sa.etp-prod.com
 d151l6v8er5bdm.cloudfront.net
 d1sgwhnao7452x.cloudfront.net
 wetv.qq.com
@@ -157,6 +160,7 @@ dgeft87wbj63p.cloudfront.net
 dqrpb9wgowsf5.cloudfront.net
 ds0h3roq6wcgc.cloudfront.net
 dykkng5hnh52u.cloudfront.net
+afreeca.com
 chzzk-web-config.io.naver.com
 comm-api.game.naver.com
 routing.chat.naver.com
@@ -440,6 +444,7 @@ img-twitcasting.s3-us-west-1.amazonaws.com
 +.tubi.tv
 +.tubi.io
 +.tubi.video
++.adrise.tv
 +.pluto.tv
 +.plutotv.net
 +.discoveryplus.com
@@ -560,6 +565,7 @@ img-twitcasting.s3-us-west-1.amazonaws.com
 +.globoplay.com.br
 +.globoplay.globo.com
 +.video.globo.com
++.video.glbimg.com
 +.twitch.tv
 +.ext-twitch.tv
 +.twitchcon.com

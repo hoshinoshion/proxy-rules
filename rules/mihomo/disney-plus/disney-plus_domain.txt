@@ -1,10 +1,9 @@
 # NAME: Disney+
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 6
+# DOMAIN: 5
 # DOMAIN-SUFFIX: 5
-# TOTAL: 11
+# TOTAL: 10
 cdn.registerdisney.go.com
-disney.my.sentry.io
 disney.demdex.net
 disneyplus.com.ssl.sc.omtrdc.net
 disneyplus.bn5x.net

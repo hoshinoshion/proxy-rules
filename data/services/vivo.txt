@@ -31,3 +31,7 @@ suffix,budingscan.com
 # 其他 vivo 域名（证书含 vivo.com.cn，2026-12 实测在用）
 suffix,vivo.xyz
 suffix,vivotc.com
+
+# 2026-12-17 审计待决定项，人工确认：vivo 自有域名：ICP 备案与 vivo.com.cn 相同（粤ICP备17035209号），vsearch.club 是 vivo 的问卷平台
+suffix,vmic.xyz
+suffix,vsearch.club

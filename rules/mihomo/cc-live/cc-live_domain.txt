@@ -1,5 +1,7 @@
 # NAME: 网易 CC 直播
 # REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
 # DOMAIN-SUFFIX: 1
-# TOTAL: 1
+# TOTAL: 2
+dd.163.com
 +.cc.163.com

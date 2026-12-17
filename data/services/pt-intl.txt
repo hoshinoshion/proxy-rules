@@ -400,3 +400,6 @@ suffix,xbt.puntotorrent.com  # prowlarr
 suffix,tracker.shakaw.com.br  # prowlarr
 suffix,rocket-hd.cc  # prowlarr, pt-plugins
 suffix,cyclingarchive.club  # prowlarr
+
+# 自动发现 2026-12-17：多个独立来源一致收录，待审
+suffix,animecove.moe  # prowlarr

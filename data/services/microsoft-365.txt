@@ -67,3 +67,6 @@ suffix,whiteboard.ms
 suffix,yammer.com
 suffix,yammerusercontent.com
 suffix,assets-yammer.com
+
+# 2026-12-17 审计待决定项，人工确认：Office 加载项（Add-ins）托管与遥测，firstpartyapps 为微软自家加载项
+suffix,oaspapps.com

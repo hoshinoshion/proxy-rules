@@ -2,7 +2,7 @@
 # 由 scripts/update_region.py 生成，请勿手动编辑；要排除某个域名，写进 data/audit/ignore.txt
 # 来源：v2fly/domain-list-community geolocation-!cn（去掉 @cn）
 # 来源：gfwlist/gfwlist
-# 后缀 26383 条，完整域名 100 条；`+.` 开头为后缀（含所有子域名）
+# 后缀 26385 条，完整域名 100 条；`+.` 开头为后缀（含所有子域名）
 +.dell.ac
 +.easy.ac
 +.google.ac
@@ -130,6 +130,7 @@
 +.sokuresu.ai
 +.suno.ai
 +.syntx.ai
++.tabbit.ai
 +.tapnow.ai
 +.tenbin.ai
 +.tinkoff.ai
@@ -22222,6 +22223,7 @@ firstsearch.oclc.org
 +.onlynudes.org
 +.ooni.org
 +.openai.org
++.openaifoundation.org
 +.opencreate.org
 +.opendroneid.org
 +.opengraphprotocol.org

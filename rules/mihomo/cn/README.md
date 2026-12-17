@@ -17,15 +17,15 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 8 |
-| DOMAIN-SUFFIX | 110161 |
-| **合计** | **110169** |
+| DOMAIN-SUFFIX | 110251 |
+| **合计** | **110259** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [cn.mrs](./cn.mrs) | domain（mrs） | 110169 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/cn/cn.mrs) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/cn/cn.mrs) |
-| [cn_domain.txt](./cn_domain.txt) | domain | 110169 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/cn/cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/cn/cn_domain.txt) |
+| [cn.mrs](./cn.mrs) | domain（mrs） | 110259 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/cn/cn.mrs) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/cn/cn.mrs) |
+| [cn_domain.txt](./cn_domain.txt) | domain | 110259 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/cn/cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/cn/cn_domain.txt) |
 
 ## 使用
 

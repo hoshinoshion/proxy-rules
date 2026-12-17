@@ -17,3 +17,6 @@ suffix,plutotv.net
 
 # 进程（Android 包名）
 process,tv.pluto.android
+
+# 2026-12-17 审计待决定项，人工确认：Paramount 播放器统计（AVIA），证书含 cbsivideo.com，官方网页版在用
+domain,avia.vtg.paramount.tech

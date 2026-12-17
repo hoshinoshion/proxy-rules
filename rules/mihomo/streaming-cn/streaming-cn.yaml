@@ -1,18 +1,25 @@
 # NAME: 国内流媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: bilibili, douyu, huya, iqiyi, youku, tencent-video, mgtv, cctv, migu-video, yy, cc-live
-# DOMAIN: 7
+# DOMAIN: 14
 # DOMAIN-SUFFIX: 150
 # PROCESS-NAME: 16
-# TOTAL: 173
+# TOTAL: 180
 payload:
   - DOMAIN,upos-hz-mirrorakam.akamaized.net
   - DOMAIN,ykimg.alicdn.com
+  - DOMAIN,funtee.com
   - DOMAIN,v.streaming.qq.com
   - DOMAIN,ios.video.mpush.qq.com
   - DOMAIN,video-public-1258344701.shiply-cdn.qq.com
   - DOMAIN,video-search-1258344701.shiply-cdn.qq.com
   - DOMAIN,video-vip-1258344701.shiply-cdn.qq.com
+  - DOMAIN,film.qq.com
+  - DOMAIN,puui.qpic.cn
+  - DOMAIN,snet.tv
+  - DOMAIN,cdn.bigda.com
+  - DOMAIN,hdjs.bigda.com
+  - DOMAIN,dd.163.com
   - DOMAIN-SUFFIX,bilibili.com
   - DOMAIN-SUFFIX,bilibili.cn
   - DOMAIN-SUFFIX,bilibili.net

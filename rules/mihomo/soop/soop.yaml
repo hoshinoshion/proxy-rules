@@ -1,9 +1,11 @@
 # NAME: SOOP（原 AfreecaTV）
 # REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
 # DOMAIN-SUFFIX: 3
 # PROCESS-NAME: 1
-# TOTAL: 4
+# TOTAL: 5
 payload:
+  - DOMAIN,afreeca.com
   - DOMAIN-SUFFIX,sooplive.co.kr
   - DOMAIN-SUFFIX,sooplive.com
   - DOMAIN-SUFFIX,afreecatv.com

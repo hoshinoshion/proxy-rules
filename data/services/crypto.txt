@@ -133,7 +133,6 @@ suffix,huobi.com
 suffix,huobi.me
 suffix,huobi.pro
 suffix,huobi.sc
-suffix,huobiasia.vip
 suffix,huobigroup.com
 suffix,huobitoken.com
 # v2fly：kraken

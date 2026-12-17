@@ -16,16 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 5 |
+| DOMAIN | 7 |
 | DOMAIN-SUFFIX | 4 |
 | PROCESS-NAME | 1 |
-| **合计** | **10** |
+| **合计** | **12** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [tencent-video.list](./tencent-video.list) | RULE-SET | 10 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tencent-video/tencent-video.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/tencent-video/tencent-video.list) |
+| [tencent-video.list](./tencent-video.list) | RULE-SET | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tencent-video/tencent-video.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/tencent-video/tencent-video.list) |
 
 ## 使用
 

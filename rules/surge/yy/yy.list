@@ -1,8 +1,12 @@
 # NAME: YY 直播
 # REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 3
 # DOMAIN-SUFFIX: 5
 # PROCESS-NAME: 1
-# TOTAL: 6
+# TOTAL: 9
+DOMAIN,snet.tv
+DOMAIN,cdn.bigda.com
+DOMAIN,hdjs.bigda.com
 DOMAIN-SUFFIX,yy.com
 DOMAIN-SUFFIX,yystatic.com
 DOMAIN-SUFFIX,yyeshop.cn

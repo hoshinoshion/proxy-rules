@@ -27,3 +27,6 @@ suffix,kumiao.com
 
 # 进程（Android 包名）
 process,com.youku.phone
+
+# 2026-12-17 审计待决定项，人工确认：CNAME 到优酷接入网关 sg-aserver-ingress.base.youku.com，官方网页版在用
+domain,funtee.com

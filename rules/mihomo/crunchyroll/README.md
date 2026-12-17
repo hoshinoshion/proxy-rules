@@ -16,16 +16,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 3 |
 | DOMAIN-SUFFIX | 3 |
 | PROCESS-NAME | 1 |
-| **合计** | **4** |
+| **合计** | **7** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [crunchyroll.yaml](./crunchyroll.yaml) | classical | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/crunchyroll/crunchyroll.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/crunchyroll/crunchyroll.yaml) |
-| [crunchyroll_domain.txt](./crunchyroll_domain.txt) | domain | 3 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/crunchyroll/crunchyroll_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/crunchyroll/crunchyroll_domain.txt) |
+| [crunchyroll.yaml](./crunchyroll.yaml) | classical | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/crunchyroll/crunchyroll.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/crunchyroll/crunchyroll.yaml) |
+| [crunchyroll_domain.txt](./crunchyroll_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/crunchyroll/crunchyroll_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/crunchyroll/crunchyroll_domain.txt) |
 
 ## 使用
 

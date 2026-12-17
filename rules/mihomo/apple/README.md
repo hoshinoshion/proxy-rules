@@ -19,18 +19,18 @@ Apple 全家合集：Apple 账号、官网与在线商店、iCloud、系统更�
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 9 |
-| DOMAIN-SUFFIX | 46 |
+| DOMAIN-SUFFIX | 47 |
 | DOMAIN-KEYWORD | 1 |
 | IP-CIDR | 5 |
 | IP-CIDR6 | 5 |
-| **合计** | **66** |
+| **合计** | **67** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [apple.yaml](./apple.yaml) | classical | 66 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/apple/apple.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/apple/apple.yaml) |
-| [apple_domain.txt](./apple_domain.txt) | domain | 55 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/apple/apple_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/apple/apple_domain.txt) |
+| [apple.yaml](./apple.yaml) | classical | 67 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/apple/apple.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/apple/apple.yaml) |
+| [apple_domain.txt](./apple_domain.txt) | domain | 56 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/apple/apple_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/apple/apple_domain.txt) |
 | [apple_ipcidr.txt](./apple_ipcidr.txt) | ipcidr | 10 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/apple/apple_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/apple/apple_ipcidr.txt) |
 
 ## 使用

@@ -148,3 +148,12 @@ domain,download.tensorflow.google.com
 suffix,tfhub.dev
 suffix,openxla.org
 suffix,teachablemachine.withgoogle.com
+
+# 自动发现 2026-12-17：多个独立来源一致收录，待审
+suffix,g.ai  # v2fly, vpsdance
+domain,aicode.clients.google.com  # v2fly, vpsdance
+domain,aicode.clients6.google.com  # v2fly, vpsdance
+domain,alkalicore-pa.clients.google.com  # v2fly, vpsdance
+domain,alkalimakersuite-pa.clients.google.com  # v2fly, vpsdance
+domain,antigravity.static.usercontent.goog  # v2fly, vpsdance
+domain,webchannel-alkalimakersuite-pa.clients.google.com  # v2fly, vpsdance

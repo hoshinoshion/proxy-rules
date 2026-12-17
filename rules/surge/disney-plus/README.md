@@ -16,16 +16,16 @@ Disney+ 网页、App 接口与视频 CDN（Disney Streaming / BAMTech 基础设�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 6 |
+| DOMAIN | 5 |
 | DOMAIN-SUFFIX | 5 |
 | PROCESS-NAME | 1 |
-| **合计** | **12** |
+| **合计** | **11** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [disney-plus.list](./disney-plus.list) | RULE-SET | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/disney-plus/disney-plus.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/disney-plus/disney-plus.list) |
+| [disney-plus.list](./disney-plus.list) | RULE-SET | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/disney-plus/disney-plus.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/disney-plus/disney-plus.list) |
 
 ## 使用
 

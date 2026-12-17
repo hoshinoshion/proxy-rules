@@ -19,17 +19,17 @@ Apple 全家合集：Apple 账号、官网与在线商店、iCloud、系统更�
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 9 |
-| DOMAIN-SUFFIX | 46 |
+| DOMAIN-SUFFIX | 47 |
 | DOMAIN-KEYWORD | 1 |
 | IP-CIDR | 5 |
 | IP-CIDR6 | 5 |
-| **合计** | **66** |
+| **合计** | **67** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [apple.list](./apple.list) | RULE-SET | 66 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple/apple.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple/apple.list) |
+| [apple.list](./apple.list) | RULE-SET | 67 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/apple/apple.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/apple/apple.list) |
 
 ## 使用
 

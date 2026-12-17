@@ -51,7 +51,6 @@ domain,cesu-nb.zjtelecom.com.cn
 domain,cesu-nb.zjtelecom.com.cn.prod.hosts.ooklaserver.net
 domain,csfw.fj.chinamobile.com
 domain,csfw.fj.chinamobile.com.prod.hosts.ooklaserver.net
-domain,cuscspeed.169ol.com.prod.hosts.ooklaserver.net
 domain,hntelecom5g.cn
 domain,speedtest.dukekunshan.edu.cn
 domain,speedtest.jsqiuying.com

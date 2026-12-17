@@ -2,13 +2,14 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: facebook, instagram, whatsapp, threads, meta-ai, meta-quest
 # ASN: AS32934, AS63293, AS54115
-# DOMAIN: 1
+# DOMAIN: 2
 # DOMAIN-SUFFIX: 67
 # IP-CIDR: 81
 # IP-CIDR6: 45
 # PROCESS-NAME: 17
-# TOTAL: 211
+# TOTAL: 212
 payload:
+  - DOMAIN,fbcdn-a.akamaihd.net
   - DOMAIN,l.wl.co
   - DOMAIN-SUFFIX,meta.com
   - DOMAIN-SUFFIX,atmeta.com
@@ -184,7 +185,7 @@ payload:
   - IP-CIDR6,2a03:2887:ff4d::/48,no-resolve
   - IP-CIDR6,2a03:2887:ff4e::/47,no-resolve
   - IP-CIDR6,2a03:2887:ff51::/48,no-resolve
-  - IP-CIDR6,2a03:2887:ff53::/48,no-resolve
+  - IP-CIDR6,2a03:2887:ff52::/47,no-resolve
   - IP-CIDR6,2a03:2887:ff54::/46,no-resolve
   - IP-CIDR6,2a03:2887:ff58::/47,no-resolve
   - IP-CIDR6,2a03:2887:ff5a::/48,no-resolve

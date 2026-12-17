@@ -18,8 +18,8 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 28 |
-| DOMAIN-SUFFIX | 238 |
+| DOMAIN | 27 |
+| DOMAIN-SUFFIX | 239 |
 | IP-CIDR | 9 |
 | IP-CIDR6 | 20 |
 | **合计** | **295** |

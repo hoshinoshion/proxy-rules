@@ -1,8 +1,10 @@
 # NAME: Pluto TV
 # REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
 # DOMAIN-SUFFIX: 2
 # PROCESS-NAME: 1
-# TOTAL: 3
+# TOTAL: 4
+DOMAIN,avia.vtg.paramount.tech
 DOMAIN-SUFFIX,pluto.tv
 DOMAIN-SUFFIX,plutotv.net
 PROCESS-NAME,tv.pluto.android

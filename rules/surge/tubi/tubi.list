@@ -1,10 +1,11 @@
 # NAME: Tubi
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 4
+# DOMAIN-SUFFIX: 5
 # PROCESS-NAME: 1
-# TOTAL: 5
+# TOTAL: 6
 DOMAIN-SUFFIX,tubitv.com
 DOMAIN-SUFFIX,tubi.tv
 DOMAIN-SUFFIX,tubi.io
 DOMAIN-SUFFIX,tubi.video
+DOMAIN-SUFFIX,adrise.tv
 PROCESS-NAME,com.tubitv

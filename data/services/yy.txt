@@ -22,3 +22,8 @@ suffix,dwstatic.com
 
 # 进程（Android 包名）
 process,com.duowan.mobile
+
+# 2026-12-17 审计待决定项，人工确认：YY 网页版在用，证书含 yy.com
+domain,snet.tv
+domain,cdn.bigda.com
+domain,hdjs.bigda.com
