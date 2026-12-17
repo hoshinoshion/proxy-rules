@@ -19,3 +19,8 @@ suffix,crunchyrollsvc.com
 
 # 进程（Android 包名）
 process,com.crunchyroll.crunchyroid
+
+# 2026-12-17 审计待决定项，人工确认：Crunchyroll 自家平台（ETP）主机，证书含 crunchyroll.com，官方网页版在用
+domain,cr.etp-proto0.com
+domain,cx.etp-proto0.com
+domain,sa.etp-prod.com

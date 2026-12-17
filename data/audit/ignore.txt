@@ -124,7 +124,6 @@ blue-archive-jp,jp-sdk-api.bluearchive.help  # 社区翻译项目自建的代理
 blue-archive-global,nxm-asia-bagl.nexon.com  # 抓包教程中的示例地区，实测不存在
 blue-archive-global,nxm-global-bagl.nexon.com  # 同上
 blue-archive-global,nxm-na-bagl.nexon.com  # 同上
-facebook,fbcdn-a.akamaihd.net  # 旧的 Akamai 上的 Facebook CDN，2026-12 复查时已解析不到
 *,facebookbrand.net  # 品牌素材站，首页只跳转
 # Meta AI：AI 专门列表里同时收录的 Meta 账号 / 开发者站点，已由 Meta 合集覆盖，不放进 Meta AI 规则（2026-12 添加 Muse 时加入）
 meta-ai,atmeta.com  # Meta 内部 / 账号相关，见 Meta 合集
@@ -683,3 +682,25 @@ lan,www.asusrouter.com  # 同上；不复查
 lan,instant.arubanetworks.com  # 同上；不复查
 lan,setmeup.arubanetworks.com  # 同上；不复查
 lan,p.to  # 斐讯路由器管理页，公网域名已停放，路由器仍在局域网内拦截解析；不复查
+
+# 2026-12-17 审计待决定项，人工确认不收
+channel-4,channel4sales.com  # Channel 4 广告销售官网（B2B），不是观看流量；不复查
+soop,bizafreeca.com  # SOOP 广告业务（B2B）官网；不复查
+friday-video,visualon.info  # VisualOn 播放器 SDK 的授权与统计，多家共用；不复查
+globoplay,globoi.com  # Globo 集团内部域名（只见测试环境），与 globo.com 一样不放进 Globoplay；不复查
+globoplay,g.globo  # Globo 集团共用（A/B 测试），同上；不复查
+hami-video,cht.com.tw  # 中华电信官网、客服与购物，电信各业务共用；不复查
+icloud,cdn-apple.com  # Apple 各服务共用的 CDN，在 Apple 合集里；不复查
+litv,uidapi.com  # Unified ID 2.0 广告标识，多家网站共用；不复查
+microsoft,akadns.net  # Akamai 平台本身，多家共用；不复查
+microsoft,edgesuite.net  # 同上；不复查
+iqiyi,film.qq.com  # 腾讯视频的电影频道，已收进腾讯视频规则；不复查
+iqiyi-intl,nadou.ai  # 爱奇艺的 AI 影片制作平台 NadouPro，不是国际版视频服务；不复查
+tencent-video,qlogo.cn  # QQ 头像，腾讯各产品共用；不复查
+yy,rmzxb.com.cn  # 人民政协报，页脚外链；不复查
+migu-video,cmcc-vr.com  # 中国移动「移动云VR」，另一个应用，不是咪咕视频；不复查
+bilibili,corari.com  # 2026-12-17 首页为 BrandBucket 域名出售页，已不属于哔哩哔哩；不复查
+douyu,guguyuyin.com  # 咕咕语音（武汉鱼乐游），另一个应用，不是斗鱼直播；不复查
+douyu,oywtv.com  # 瓯越网视，斗鱼关联公司的另一个视频站；不复查
+huya,snapplay.com  # 虎牙旗下游戏《龙与家园》官网，已于 2025-12 停运；不复查
+synology,myds.com  # 现在跳转到 Datasport（瑞士赛事计时），已不属于群晖；不复查

@@ -22,3 +22,6 @@ suffix,video.globo.com
 
 # 进程（Android 包名）
 process,com.globo.globotv
+
+# 2026-12-17 审计待决定项，人工确认：Globoplay 视频缩略图，CNAME 到 img.video.globo.com（video.globo.com 已在本规则）
+suffix,video.glbimg.com

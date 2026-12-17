@@ -16,15 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 3 |
 | DOMAIN-SUFFIX | 3 |
 | PROCESS-NAME | 1 |
-| **合计** | **4** |
+| **合计** | **7** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [crunchyroll.list](./crunchyroll.list) | RULE-SET | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/crunchyroll/crunchyroll.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/crunchyroll/crunchyroll.list) |
+| [crunchyroll.list](./crunchyroll.list) | RULE-SET | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/crunchyroll/crunchyroll.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/crunchyroll/crunchyroll.list) |
 
 ## 使用
 

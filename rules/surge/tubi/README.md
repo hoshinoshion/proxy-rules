@@ -16,15 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 4 |
+| DOMAIN-SUFFIX | 5 |
 | PROCESS-NAME | 1 |
-| **合计** | **5** |
+| **合计** | **6** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [tubi.list](./tubi.list) | RULE-SET | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tubi/tubi.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/tubi/tubi.list) |
+| [tubi.list](./tubi.list) | RULE-SET | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tubi/tubi.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/tubi/tubi.list) |
 
 ## 使用
 

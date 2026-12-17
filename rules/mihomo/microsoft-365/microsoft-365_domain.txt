@@ -2,8 +2,8 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # IP-LIST: data/ip/microsoft-365.txt
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 43
-# TOTAL: 46
+# DOMAIN-SUFFIX: 44
+# TOTAL: 47
 outlook.live.com
 teams.events.data.microsoft.com
 spoprod-a.akamaihd.net
@@ -50,3 +50,4 @@ spoprod-a.akamaihd.net
 +.yammer.com
 +.yammerusercontent.com
 +.assets-yammer.com
++.oaspapps.com

@@ -2,10 +2,10 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # IP-LIST: data/ip/microsoft-365.txt
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 43
+# DOMAIN-SUFFIX: 44
 # IP-CIDR: 9
 # IP-CIDR6: 20
-# TOTAL: 75
+# TOTAL: 76
 payload:
   - DOMAIN,outlook.live.com
   - DOMAIN,teams.events.data.microsoft.com
@@ -53,6 +53,7 @@ payload:
   - DOMAIN-SUFFIX,yammer.com
   - DOMAIN-SUFFIX,yammerusercontent.com
   - DOMAIN-SUFFIX,assets-yammer.com
+  - DOMAIN-SUFFIX,oaspapps.com
   - IP-CIDR,40.96.0.0/13,no-resolve
   - IP-CIDR,40.104.0.0/15,no-resolve
   - IP-CIDR,40.108.128.0/17,no-resolve

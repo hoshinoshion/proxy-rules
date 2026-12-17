@@ -17,16 +17,16 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 1 |
-| DOMAIN-SUFFIX | 4 |
+| DOMAIN-SUFFIX | 5 |
 | PROCESS-NAME | 1 |
-| **合计** | **6** |
+| **合计** | **7** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [globoplay.yaml](./globoplay.yaml) | classical | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/globoplay/globoplay.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/globoplay/globoplay.yaml) |
-| [globoplay_domain.txt](./globoplay_domain.txt) | domain | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/globoplay/globoplay_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/globoplay/globoplay_domain.txt) |
+| [globoplay.yaml](./globoplay.yaml) | classical | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/globoplay/globoplay.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/globoplay/globoplay.yaml) |
+| [globoplay_domain.txt](./globoplay_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/globoplay/globoplay_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/globoplay/globoplay_domain.txt) |
 
 ## 使用
 

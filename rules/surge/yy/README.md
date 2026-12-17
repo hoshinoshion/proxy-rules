@@ -16,15 +16,16 @@ YY 直播（yy.com，2021 年起归百度）：网页、App 接口、直播流�
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 3 |
 | DOMAIN-SUFFIX | 5 |
 | PROCESS-NAME | 1 |
-| **合计** | **6** |
+| **合计** | **9** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [yy.list](./yy.list) | RULE-SET | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/yy/yy.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/yy/yy.list) |
+| [yy.list](./yy.list) | RULE-SET | 9 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/yy/yy.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/yy/yy.list) |
 
 ## 使用
 

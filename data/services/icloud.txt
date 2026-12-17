@@ -38,3 +38,6 @@ domain,apple-native-relay.apple.com
 # Akamai 上 Apple 专用的 CNAME 区域
 suffix,icloud.com.akadns.net
 suffix,icloud.com.edgekey.net
+
+# 2026-12-17 审计待决定项，人工确认：国区 iCloud 内容下载，CNAME 到 apple-dns.cn（与 icloud-content.com 对应）
+suffix,icloud-content.com.cn

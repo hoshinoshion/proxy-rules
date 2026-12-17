@@ -15,3 +15,6 @@ suffix,cc.163.com
 
 # 进程（Android 包名）
 process,com.netease.cc
+
+# 2026-12-17 审计待决定项，人工确认：CC 直播接口，CNAME 到 webccapisixgw.cc.163.com
+domain,dd.163.com

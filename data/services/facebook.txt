@@ -47,3 +47,6 @@ process,com.facebook.katana
 process,com.facebook.lite
 process,com.facebook.pages.app  # Meta Business Suite
 process,com.facebook.adsmanager  # Meta Ads Manager
+
+# 2026-12-17 审计待决定项，人工确认：Akamai 上 Facebook 专用的旧 CDN 主机，2026-12-17 复查又能解析
+domain,fbcdn-a.akamaihd.net

@@ -3,8 +3,8 @@
 # INCLUDES: microsoft-cn, windows-update, microsoft-copilot, bing, microsoft-365, onedrive, xbox
 # IP-LIST: data/ip/microsoft-365.txt
 # DOMAIN: 27
-# DOMAIN-SUFFIX: 238
-# TOTAL: 265
+# DOMAIN-SUFFIX: 239
+# TOTAL: 266
 login.windows.net
 graph.windows.net
 enterpriseregistration.windows.net
@@ -255,6 +255,7 @@ spoprod-a.akamaihd.net
 +.yammer.com
 +.yammerusercontent.com
 +.assets-yammer.com
++.oaspapps.com
 +.onedrive.com
 +.1drv.com
 +.1drv.ms

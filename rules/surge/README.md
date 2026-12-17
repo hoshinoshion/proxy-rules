@@ -16,14 +16,14 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [国内流媒体](./streaming-cn/)（合集） | 国内流媒体与直播合集，建议直连 | 173 | 2026-12-15 | [streaming-cn.list](./streaming-cn/streaming-cn.list) |
-| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 644 | 2026-12-15 | [streaming-intl.list](./streaming-intl/streaming-intl.list) |
+| [国内流媒体](./streaming-cn/)（合集） | 国内流媒体与直播合集，建议直连 | 180 | 2026-12-15 | [streaming-cn.list](./streaming-cn/streaming-cn.list) |
+| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 651 | 2026-12-15 | [streaming-intl.list](./streaming-intl/streaming-intl.list) |
 | [9Now](./9now/) | 澳大利亚 9Now | 4 | 2026-12-16 | [9now.list](./9now/9now.list) |
 | [ABEMA](./abema/) | 日本网络电视 ABEMA | 16 | 2026-12-15 | [abema.list](./abema/abema.list) |
 | [Apple TV](./apple-tv/) | Apple TV App 与网页版的播放接口 | 9 | 2026-12-10 | [apple-tv.list](./apple-tv/apple-tv.list) |
 | [BBC iPlayer](./bbc-iplayer/) | BBC iPlayer 播放接口与视频流 | 22 | 2026-12-15 | [bbc-iplayer.list](./bbc-iplayer/bbc-iplayer.list) |
 | [Channel 4](./channel-4/) | 英国 Channel 4 流媒体 | 3 | 2026-12-15 | [channel-4.list](./channel-4/channel-4.list) |
-| [Crunchyroll](./crunchyroll/) | 动画流媒体 Crunchyroll | 4 | 2026-12-15 | [crunchyroll.list](./crunchyroll/crunchyroll.list) |
+| [Crunchyroll](./crunchyroll/) | 动画流媒体 Crunchyroll | 7 | 2026-12-15 | [crunchyroll.list](./crunchyroll/crunchyroll.list) |
 | [DAZN](./dazn/) | 体育流媒体 DAZN | 15 | 2026-12-16 | [dazn.list](./dazn/dazn.list) |
 | [Discovery+](./discovery-plus/) | Discovery+ | 12 | 2026-12-16 | [discovery-plus.list](./discovery-plus/discovery-plus.list) |
 | [Disney+](./disney-plus/) | Disney+ 网页、App 与视频 CDN | 11 | 2026-12-10 | [disney-plus.list](./disney-plus/disney-plus.list) |
@@ -31,7 +31,7 @@
 | [FOX 流媒体](./fox/) | FOX One、Fox Nation 等福克斯流媒体 | 16 | 2026-12-15 | [fox.list](./fox/fox.list) |
 | [Foxtel](./foxtel/) | 澳大利亚 Foxtel、Kayo、BINGE | 6 | 2026-12-16 | [foxtel.list](./foxtel/foxtel.list) |
 | [friDay 影音](./friday-video/) | 台湾 friDay 影音 | 1 | 2026-12-15 | [friday-video.list](./friday-video/friday-video.list) |
-| [Globoplay](./globoplay/) | 巴西 Globoplay | 6 | 2026-12-15 | [globoplay.list](./globoplay/globoplay.list) |
+| [Globoplay](./globoplay/) | 巴西 Globoplay | 7 | 2026-12-15 | [globoplay.list](./globoplay/globoplay.list) |
 | [Hami Video](./hami-video/) | 台湾中华电信 Hami Video | 16 | 2026-12-15 | [hami-video.list](./hami-video/hami-video.list) |
 | [hayu](./hayu/) | 真人秀流媒体 hayu | 1 | 2026-12-16 | [hayu.list](./hayu/hayu.list) |
 | [HBO Max](./hbo-max/) | HBO Max（原 Max）与 HBO 官网 | 29 | 2026-12-16 | [hbo-max.list](./hbo-max/hbo-max.list) |
@@ -47,10 +47,10 @@
 | [Now TV（香港）](./now-tv/) | 香港 Now TV、Now E | 5 | 2026-12-15 | [now-tv.list](./now-tv/now-tv.list) |
 | [Paramount+](./paramount-plus/) | Paramount+ | 9 | 2026-12-15 | [paramount-plus.list](./paramount-plus/paramount-plus.list) |
 | [Peacock](./peacock/) | 美国 Peacock | 4 | 2026-12-15 | [peacock.list](./peacock/peacock.list) |
-| [Pluto TV](./pluto-tv/) | 免费流媒体 Pluto TV | 3 | 2026-12-15 | [pluto-tv.list](./pluto-tv/pluto-tv.list) |
+| [Pluto TV](./pluto-tv/) | 免费流媒体 Pluto TV | 4 | 2026-12-15 | [pluto-tv.list](./pluto-tv/pluto-tv.list) |
 | [Prime Video](./prime-video/) | 亚马逊 Prime Video | 22 | 2026-12-10 | [prime-video.list](./prime-video/prime-video.list) |
 | [Stan](./stan/) | 澳大利亚 Stan | 2 | 2026-12-16 | [stan.list](./stan/stan.list) |
-| [Tubi](./tubi/) | 免费流媒体 Tubi | 5 | 2026-12-15 | [tubi.list](./tubi/tubi.list) |
+| [Tubi](./tubi/) | 免费流媒体 Tubi | 6 | 2026-12-15 | [tubi.list](./tubi/tubi.list) |
 | [TVB Anywhere](./tvb-anywhere/) | TVB 海外版 TVB Anywhere、encoreTVB | 4 | 2026-12-15 | [tvb-anywhere.list](./tvb-anywhere/tvb-anywhere.list) |
 | [TVer](./tver/) | 日本免费网络电视 TVer | 4 | 2026-12-15 | [tver.list](./tver/tver.list) |
 | [U-NEXT](./u-next/) | 日本流媒体 U-NEXT | 5 | 2026-12-16 | [u-next.list](./u-next/u-next.list) |
@@ -58,7 +58,7 @@
 | [ViuTV](./viutv/) | 香港 ViuTV 直播与点播 | 3 | 2026-12-10 | [viutv.list](./viutv/viutv.list) |
 | [WeTV](./wetv/) | 腾讯视频海外版 WeTV | 6 | 2026-12-15 | [wetv.list](./wetv/wetv.list) |
 | [YouTube](./youtube/) | YouTube、YouTube Music 等，含视频 CDN | 178 | 2026-12-10 | [youtube.list](./youtube/youtube.list) |
-| [优酷](./youku/) | 优酷，含土豆、酷喵 | 10 | 2026-12-15 | [youku.list](./youku/youku.list) |
+| [优酷](./youku/) | 优酷，含土豆、酷喵 | 11 | 2026-12-15 | [youku.list](./youku/youku.list) |
 | [咪咕视频](./migu-video/) | 中国移动咪咕视频 | 4 | 2026-12-15 | [migu-video.list](./migu-video/migu-video.list) |
 | [哔哩哔哩](./bilibili/) | B 站中国大陆主站，含国际版 App、漫画、猫耳FM | 57 | 2026-12-10 | [bilibili.list](./bilibili/bilibili.list) |
 | [哔哩哔哩国际版（BStation）](./bilibili-intl/) | B 站海外版 bilibili.tv（BStation） | 9 | 2026-12-10 | [bilibili-intl.list](./bilibili-intl/bilibili-intl.list) |
@@ -68,7 +68,7 @@
 | [有线 Fantv](./fantv/) | 香港有线 Fantv | 2 | 2026-12-16 | [fantv.list](./fantv/fantv.list) |
 | [爱奇艺](./iqiyi/) | 爱奇艺中国大陆版 | 19 | 2026-12-15 | [iqiyi.list](./iqiyi/iqiyi.list) |
 | [爱奇艺国际版（iQIYI）](./iqiyi-intl/) | 爱奇艺海外版 iq.com | 6 | 2026-12-15 | [iqiyi-intl.list](./iqiyi-intl/iqiyi-intl.list) |
-| [腾讯视频](./tencent-video/) | 腾讯视频 | 10 | 2026-12-15 | [tencent-video.list](./tencent-video/tencent-video.list) |
+| [腾讯视频](./tencent-video/) | 腾讯视频 | 12 | 2026-12-15 | [tencent-video.list](./tencent-video/tencent-video.list) |
 | [芒果TV](./mgtv/) | 芒果TV，含国际版 | 6 | 2026-12-15 | [mgtv.list](./mgtv/mgtv.list) |
 
 ## 直播
@@ -82,12 +82,12 @@
 | [PandaTV（日本）](./pandatv-jp/) | PandaTV 日本站（FANZA 内） | 1 | 2026-12-17 | [pandatv-jp.list](./pandatv-jp/pandatv-jp.list) |
 | [PandaTV（韩国）](./pandatv/) | 韩国直播平台 PandaTV（韩国站） | 2 | 2026-12-17 | [pandatv.list](./pandatv/pandatv.list) |
 | [SHOWROOM](./showroom/) | 日本直播平台 SHOWROOM | 2 | 2026-12-16 | [showroom.list](./showroom/showroom.list) |
-| [SOOP（原 AfreecaTV）](./soop/) | 韩国直播平台 SOOP（原 AfreecaTV） | 4 | 2026-12-15 | [soop.list](./soop/soop.list) |
+| [SOOP（原 AfreecaTV）](./soop/) | 韩国直播平台 SOOP（原 AfreecaTV） | 5 | 2026-12-15 | [soop.list](./soop/soop.list) |
 | [TwitCasting](./twitcasting/) | 日本直播平台 TwitCasting | 2 | 2026-12-16 | [twitcasting.list](./twitcasting/twitcasting.list) |
 | [Twitch](./twitch/) | 直播平台 Twitch | 36 | 2026-12-15 | [twitch.list](./twitch/twitch.list) |
-| [YY 直播](./yy/) | YY 直播 | 6 | 2026-12-15 | [yy.list](./yy/yy.list) |
+| [YY 直播](./yy/) | YY 直播 | 9 | 2026-12-15 | [yy.list](./yy/yy.list) |
 | [斗鱼](./douyu/) | 斗鱼直播 | 11 | 2026-12-10 | [douyu.list](./douyu/douyu.list) |
-| [网易 CC 直播](./cc-live/) | 网易 CC 直播 | 2 | 2026-12-15 | [cc-live.list](./cc-live/cc-live.list) |
+| [网易 CC 直播](./cc-live/) | 网易 CC 直播 | 3 | 2026-12-15 | [cc-live.list](./cc-live/cc-live.list) |
 | [虎牙](./huya/) | 虎牙直播 | 6 | 2026-12-16 | [huya.list](./huya/huya.list) |
 
 ## 音乐
@@ -103,9 +103,9 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 211 | 2026-12-09 | [meta.list](./meta/meta.list) |
+| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 212 | 2026-12-09 | [meta.list](./meta/meta.list) |
 | [Discord](./discord/) | Discord 网页、客户端与语音服务器 | 35 | 2026-12-09 | [discord.list](./discord/discord.list) |
-| [Facebook](./facebook/) | Facebook，含 Messenger | 30 | 2026-12-09 | [facebook.list](./facebook/facebook.list) |
+| [Facebook](./facebook/) | Facebook，含 Messenger | 31 | 2026-12-09 | [facebook.list](./facebook/facebook.list) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | 2026-12-09 | [instagram.list](./instagram/instagram.list) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 6 | 2026-12-09 | [messenger.list](./messenger/messenger.list) |
 | [Meta AI](./meta-ai/) | Meta AI 助手、Muse 智能体、Vibes、Llama | 13 | 2026-12-16 | [meta-ai.list](./meta-ai/meta-ai.list) |
@@ -222,20 +222,20 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Apple](./apple/)（合集） | Apple 全家合集，建议直连 | 66 | 2026-12-10 | [apple.list](./apple/apple.list) |
+| [Apple](./apple/)（合集） | Apple 全家合集，建议直连 | 67 | 2026-12-10 | [apple.list](./apple/apple.list) |
 | [Google](./google/)（合集） | Google 全家合集，含 YouTube、Google AI | 1311 | 2026-12-10 | [google.list](./google/google.list) |
-| [Microsoft](./microsoft/)（合集） | 微软全家合集，建议直连 | 294 | 2026-12-11 | [microsoft.list](./microsoft/microsoft.list) |
+| [Microsoft](./microsoft/)（合集） | 微软全家合集，建议直连 | 295 | 2026-12-11 | [microsoft.list](./microsoft/microsoft.list) |
 | [App Store](./app-store/) | App Store 商店页面与购买（不含下载） | 9 | 2026-12-10 | [app-store.list](./app-store/app-store.list) |
 | [Apple News](./apple-news/) | Apple News 内容与地区定位接口 | 8 | 2026-12-10 | [apple-news.list](./apple-news/apple-news.list) |
 | [Apple 推送通知](./apple-push/) | Apple 推送通知（APNs），建议直连 | 4 | 2026-12-10 | [apple-push.list](./apple-push/apple-push.list) |
 | [Apple 系统更新与下载](./apple-update/) | 系统更新、App 下载与开发者下载 | 44 | 2026-12-10 | [apple-update.list](./apple-update/apple-update.list) |
 | [GitHub](./github/)（合集） | GitHub 合集，含 Copilot 与官方 IP 段 | 228 | 2026-12-10 | [github.list](./github/github.list) |
-| [iCloud](./icloud/) | iCloud 同步、照片、云盘、邮件、查找 | 16 | 2026-12-10 | [icloud.list](./icloud/icloud.list) |
-| [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 75 | 2026-12-11 | [microsoft-365.list](./microsoft-365/microsoft-365.list) |
+| [iCloud](./icloud/) | iCloud 同步、照片、云盘、邮件、查找 | 17 | 2026-12-10 | [icloud.list](./icloud/icloud.list) |
+| [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 76 | 2026-12-11 | [microsoft-365.list](./microsoft-365/microsoft-365.list) |
 | [OneDrive](./onedrive/) | OneDrive 个人版同步与分享 | 14 | 2026-12-11 | [onedrive.list](./onedrive/onedrive.list) |
 | [Proton](./proton/) | Proton Mail、Drive、VPN、Pass 等全部服务 | 25 | 2026-12-16 | [proton.list](./proton/proton.list) |
 | [TestFlight](./testflight/) | TestFlight 测试版分发 | 2 | 2026-12-16 | [testflight.list](./testflight/testflight.list) |
-| [vivo](./vivo/) | vivo / iQOO 官网、账号与系统服务（含海外） | 11 | 2026-12-11 | [vivo.list](./vivo/vivo.list) |
+| [vivo](./vivo/) | vivo / iQOO 官网、账号与系统服务（含海外） | 13 | 2026-12-11 | [vivo.list](./vivo/vivo.list) |
 | [Wikipedia](./wikipedia/) | 维基百科与维基媒体全部项目 | 37 | 2026-12-14 | [wikipedia.list](./wikipedia/wikipedia.list) |
 | [Windows 更新与微软下载](./windows-update/) | Windows 更新、商店与游戏下载、Office 安装包 | 25 | 2026-12-11 | [windows-update.list](./windows-update/windows-update.list) |
 | [Yandex](./yandex/) | Yandex 搜索、邮件、云盘与旗下全部服务 | 132 | 2026-12-16 | [yandex.list](./yandex/yandex.list) |

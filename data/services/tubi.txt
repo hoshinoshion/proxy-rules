@@ -18,3 +18,6 @@ suffix,tubi.video
 
 # 进程（Android 包名）
 process,com.tubitv
+
+# 2026-12-17 审计待决定项，人工确认：adRise 是 Tubi 的前身，广告主机 CNAME 到 tubi.io
+suffix,adrise.tv

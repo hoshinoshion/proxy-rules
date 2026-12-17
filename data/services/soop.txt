@@ -19,3 +19,6 @@ suffix,afreecatv.com
 
 # 进程（Android 包名）
 process,kr.co.nowcom.mobile.afreeca
+
+# 2026-12-17 审计待决定项，人工确认：旧域名，证书含 sooplive.co.kr
+domain,afreeca.com

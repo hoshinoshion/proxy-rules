@@ -3,10 +3,10 @@
 # INCLUDES: microsoft-cn, windows-update, microsoft-copilot, bing, microsoft-365, onedrive, xbox
 # IP-LIST: data/ip/microsoft-365.txt
 # DOMAIN: 27
-# DOMAIN-SUFFIX: 238
+# DOMAIN-SUFFIX: 239
 # IP-CIDR: 9
 # IP-CIDR6: 20
-# TOTAL: 294
+# TOTAL: 295
 DOMAIN,login.windows.net
 DOMAIN,graph.windows.net
 DOMAIN,enterpriseregistration.windows.net
@@ -257,6 +257,7 @@ DOMAIN-SUFFIX,whiteboard.ms
 DOMAIN-SUFFIX,yammer.com
 DOMAIN-SUFFIX,yammerusercontent.com
 DOMAIN-SUFFIX,assets-yammer.com
+DOMAIN-SUFFIX,oaspapps.com
 DOMAIN-SUFFIX,onedrive.com
 DOMAIN-SUFFIX,1drv.com
 DOMAIN-SUFFIX,1drv.ms
