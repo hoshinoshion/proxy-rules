@@ -20,18 +20,18 @@ GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release �
 | DOMAIN | 31 |
 | DOMAIN-SUFFIX | 28 |
 | DOMAIN-KEYWORD | 2 |
-| IP-CIDR | 156 |
+| IP-CIDR | 160 |
 | IP-CIDR6 | 2 |
 | PROCESS-NAME | 5 |
-| **合计** | **224** |
+| **合计** | **228** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [github.yaml](./github.yaml) | classical | 224 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/github/github.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/github/github.yaml) |
+| [github.yaml](./github.yaml) | classical | 228 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/github/github.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/github/github.yaml) |
 | [github_domain.txt](./github_domain.txt) | domain | 59 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/github/github_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/github/github_domain.txt) |
-| [github_ipcidr.txt](./github_ipcidr.txt) | ipcidr | 158 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/github/github_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/github/github_ipcidr.txt) |
+| [github_ipcidr.txt](./github_ipcidr.txt) | ipcidr | 162 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/github/github_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/github/github_ipcidr.txt) |
 
 ## 使用
 

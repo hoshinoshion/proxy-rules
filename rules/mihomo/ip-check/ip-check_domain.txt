@@ -1,8 +1,8 @@
 # NAME: IP 查询与检测（海外）
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 109
-# DOMAIN-SUFFIX: 1523
-# TOTAL: 1632
+# DOMAIN-SUFFIX: 1522
+# TOTAL: 1631
 2ip.kamensky-lab.ru
 2ip.telecom24.link
 am.i.mullvad.net
@@ -1235,7 +1235,6 @@ whatsmyip.mw-rmm.barracudamsp.com
 +.myip.ma
 +.myip.md
 +.myip.mk
-+.myip.mn
 +.myip.ms
 +.myip.mx
 +.myip.my

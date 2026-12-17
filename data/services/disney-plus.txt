@@ -30,7 +30,6 @@ domain,cdn.registerdisney.go.com
 
 
 # Disney+ 专属的统计、错误上报、联盟推广与隐私同意页主机（挂在第三方平台上）
-domain,disney.my.sentry.io
 domain,disney.demdex.net
 domain,disneyplus.com.ssl.sc.omtrdc.net
 domain,disneyplus.bn5x.net

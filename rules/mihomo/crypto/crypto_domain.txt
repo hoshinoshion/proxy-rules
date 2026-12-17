@@ -1,8 +1,8 @@
 # NAME: 加密货币交易所与钱包
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 9
-# DOMAIN-SUFFIX: 202
-# TOTAL: 211
+# DOMAIN-SUFFIX: 201
+# TOTAL: 210
 token-api.metaswap.codefi.network
 bybit.ada.support
 deribit.cdn.prismic.io
@@ -120,7 +120,6 @@ xhpjc6-cdn-settings.appsflyersdk.com
 +.huobi.me
 +.huobi.pro
 +.huobi.sc
-+.huobiasia.vip
 +.huobigroup.com
 +.huobitoken.com
 +.kraken.com

@@ -1,8 +1,8 @@
 # NAME: 海外域名
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 100
-# DOMAIN-SUFFIX: 26383
-# TOTAL: 26483
+# DOMAIN-SUFFIX: 26385
+# TOTAL: 26485
 yangzhi.app
 time.chu.nrc.ca
 time.nrc.ca
@@ -230,6 +230,7 @@ rss.4040940.xyz
 +.sokuresu.ai
 +.suno.ai
 +.syntx.ai
++.tabbit.ai
 +.tapnow.ai
 +.tenbin.ai
 +.tinkoff.ai
@@ -22230,6 +22231,7 @@ rss.4040940.xyz
 +.onlynudes.org
 +.ooni.org
 +.openai.org
++.openaifoundation.org
 +.opencreate.org
 +.opendroneid.org
 +.opengraphprotocol.org

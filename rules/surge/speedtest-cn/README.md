@@ -16,15 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 27 |
+| DOMAIN | 26 |
 | DOMAIN-SUFFIX | 21 |
-| **合计** | **48** |
+| **合计** | **47** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [speedtest-cn.list](./speedtest-cn.list) | RULE-SET | 48 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/speedtest-cn/speedtest-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/speedtest-cn/speedtest-cn.list) |
+| [speedtest-cn.list](./speedtest-cn.list) | RULE-SET | 47 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/speedtest-cn/speedtest-cn.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/speedtest-cn/speedtest-cn.list) |
 
 ## 使用
 

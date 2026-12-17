@@ -16,14 +16,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 3 |
-| DOMAIN-SUFFIX | 126 |
-| **合计** | **129** |
+| DOMAIN-SUFFIX | 136 |
+| **合计** | **139** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [torrent-sites.list](./torrent-sites.list) | RULE-SET | 129 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/torrent-sites/torrent-sites.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/torrent-sites/torrent-sites.list) |
+| [torrent-sites.list](./torrent-sites.list) | RULE-SET | 139 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/torrent-sites/torrent-sites.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/torrent-sites/torrent-sites.list) |
 
 ## 使用
 

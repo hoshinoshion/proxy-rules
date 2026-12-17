@@ -16,16 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 27 |
+| DOMAIN | 26 |
 | DOMAIN-SUFFIX | 21 |
-| **合计** | **48** |
+| **合计** | **47** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [speedtest-cn.yaml](./speedtest-cn.yaml) | classical | 48 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/speedtest-cn/speedtest-cn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/speedtest-cn/speedtest-cn.yaml) |
-| [speedtest-cn_domain.txt](./speedtest-cn_domain.txt) | domain | 48 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/speedtest-cn/speedtest-cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/speedtest-cn/speedtest-cn_domain.txt) |
+| [speedtest-cn.yaml](./speedtest-cn.yaml) | classical | 47 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/speedtest-cn/speedtest-cn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/speedtest-cn/speedtest-cn.yaml) |
+| [speedtest-cn_domain.txt](./speedtest-cn_domain.txt) | domain | 47 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/speedtest-cn/speedtest-cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/speedtest-cn/speedtest-cn_domain.txt) |
 
 ## 使用
 

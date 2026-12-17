@@ -68,7 +68,6 @@ suffix,i-speed.vn
 suffix,inonius.net
 suffix,internet-speed-test.app
 suffix,internet-speed-test.online
-suffix,internet-speed-test.pro
 suffix,internet.ya.ru
 suffix,internet.yandex.by
 suffix,internet.yandex.com

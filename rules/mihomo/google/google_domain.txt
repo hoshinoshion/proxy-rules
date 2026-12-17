@@ -3,8 +3,8 @@
 # INCLUDES: youtube, google-ai
 # IP-LIST: data/ip/google.txt
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 906
-# TOTAL: 908
+# DOMAIN-SUFFIX: 907
+# TOTAL: 909
 avail.googleflights.net
 qpx.googleflights.net
 +.google
@@ -913,3 +913,4 @@ qpx.googleflights.net
 +.tensorflow.org
 +.tfhub.dev
 +.openxla.org
++.g.ai

@@ -1,8 +1,8 @@
 # NAME: Google AI
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 33
-# DOMAIN-SUFFIX: 59
-# TOTAL: 92
+# DOMAIN: 39
+# DOMAIN-SUFFIX: 60
+# TOTAL: 99
 geminiweb-pa.clients.google.com
 geminiweb-pa.clients6.google.com
 appsgenaiserver-pa.clients.google.com
@@ -36,6 +36,12 @@ assistant.google.com
 embeddedassistant.googleapis.com
 colaboratory.googleapis.com
 download.tensorflow.google.com
+aicode.clients.google.com
+aicode.clients6.google.com
+alkalicore-pa.clients.google.com
+alkalimakersuite-pa.clients.google.com
+antigravity.static.usercontent.goog
+webchannel-alkalimakersuite-pa.clients.google.com
 +.gemini.google
 +.gemini.google.com
 +.bard.google.com
@@ -95,3 +101,4 @@ download.tensorflow.google.com
 +.tfhub.dev
 +.openxla.org
 +.teachablemachine.withgoogle.com
++.g.ai

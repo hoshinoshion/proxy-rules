@@ -18,9 +18,9 @@ Google 全家合集：搜索、账号、Gmail、Drive / Docs、Maps、Play、Chr
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 2 |
-| DOMAIN-SUFFIX | 906 |
+| DOMAIN-SUFFIX | 907 |
 | DOMAIN-KEYWORD | 2 |
-| IP-CIDR | 300 |
+| IP-CIDR | 299 |
 | IP-CIDR6 | 98 |
 | PROCESS-NAME | 3 |
 | **合计** | **1311** |
