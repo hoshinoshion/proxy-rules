@@ -59,6 +59,7 @@ include,twitch
 include,soop
 include,chzzk
 include,pandatv
+include,pandatv-jp
 include,kick
 include,17live
 include,bigo-live

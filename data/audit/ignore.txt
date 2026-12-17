@@ -651,6 +651,8 @@ u-next,account.yumobile.jp  # y.u mobile（U-NEXT 旗下的手机通信服务）
 foxtel,foxsports.com.au  # Fox Sports 澳大利亚体育新闻网站，不是 Foxtel / Kayo 的播放服务；不复查
 pandatv,local.livetv.ooh.co.kr  # 合作网盘站（ooh.co.kr）嵌入 PandaTV 的入口，CNAME 到 bktv.kr，本身已被 bktv.kr 覆盖；不复查
 pandatv,local.mlivetv.ooh.co.kr  # 同上（移动版）；不复查
+pandatv-jp,local.livetv.ooh.co.kr  # 同 pandatv：合作网盘站入口，CNAME 到 bktv.kr，已被 pandatv 覆盖；不复查
+pandatv-jp,local.mlivetv.ooh.co.kr  # 同上（移动版）；不复查
 # 网盘规则（2026-12-16 新增时的审计结果）
 lanzou,lanzous.com  # 域名已停放（parklogic），不复查
 lanzou,wwentua.com  # 域名已停放（afternic），不复查

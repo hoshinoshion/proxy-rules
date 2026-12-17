@@ -12,7 +12,7 @@
 | `<规则>.mrs` | `domain` | 仅域名的二进制格式，只有「地区」分类的大型规则提供（它们不提供 classical） |
 | `<规则>_domain.mrs`、`<规则>_ipcidr.mrs` | `domain`、`ipcidr` | 与对应 txt 内容相同的二进制格式，只有条目上千的规则提供 |
 
-共 163 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 164 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -25,7 +25,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [国内流媒体](./streaming-cn/)（合集） | 国内流媒体与直播合集，建议直连 | 173 | 2026-12-15 | [streaming-cn.yaml](./streaming-cn/streaming-cn.yaml) · [streaming-cn_domain.txt](./streaming-cn/streaming-cn_domain.txt) |
-| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 643 | 2026-12-15 | [streaming-intl.yaml](./streaming-intl/streaming-intl.yaml) · [streaming-intl_domain.txt](./streaming-intl/streaming-intl_domain.txt) · [streaming-intl_ipcidr.txt](./streaming-intl/streaming-intl_ipcidr.txt) |
+| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 644 | 2026-12-15 | [streaming-intl.yaml](./streaming-intl/streaming-intl.yaml) · [streaming-intl_domain.txt](./streaming-intl/streaming-intl_domain.txt) · [streaming-intl_ipcidr.txt](./streaming-intl/streaming-intl_ipcidr.txt) |
 | [9Now](./9now/) | 澳大利亚 9Now | 4 | 2026-12-16 | [9now.yaml](./9now/9now.yaml) · [9now_domain.txt](./9now/9now_domain.txt) |
 | [ABEMA](./abema/) | 日本网络电视 ABEMA | 16 | 2026-12-15 | [abema.yaml](./abema/abema.yaml) · [abema_domain.txt](./abema/abema_domain.txt) |
 | [Apple TV](./apple-tv/) | Apple TV App 与网页版的播放接口 | 9 | 2026-12-10 | [apple-tv.yaml](./apple-tv/apple-tv.yaml) · [apple-tv_domain.txt](./apple-tv/apple-tv_domain.txt) |
@@ -87,7 +87,8 @@
 | [BIGO LIVE](./bigo-live/) | 直播平台 BIGO LIVE | 5 | 2026-12-15 | [bigo-live.yaml](./bigo-live/bigo-live.yaml) · [bigo-live_domain.txt](./bigo-live/bigo-live_domain.txt) |
 | [CHZZK（치지직）](./chzzk/) | 韩国 Naver 直播平台 CHZZK | 10 | 2026-12-16 | [chzzk.yaml](./chzzk/chzzk.yaml) · [chzzk_domain.txt](./chzzk/chzzk_domain.txt) |
 | [Kick](./kick/) | 直播平台 Kick | 2 | 2026-12-16 | [kick.yaml](./kick/kick.yaml) · [kick_domain.txt](./kick/kick_domain.txt) |
-| [PandaTV（팬더티비）](./pandatv/) | 韩国直播平台 PandaTV | 2 | 2026-12-16 | [pandatv.yaml](./pandatv/pandatv.yaml) · [pandatv_domain.txt](./pandatv/pandatv_domain.txt) |
+| [PandaTV（日本）](./pandatv-jp/) | PandaTV 日本站（FANZA 内） | 1 | 2026-12-17 | [pandatv-jp.yaml](./pandatv-jp/pandatv-jp.yaml) · [pandatv-jp_domain.txt](./pandatv-jp/pandatv-jp_domain.txt) |
+| [PandaTV（韩国）](./pandatv/) | 韩国直播平台 PandaTV（韩国站） | 2 | 2026-12-17 | [pandatv.yaml](./pandatv/pandatv.yaml) · [pandatv_domain.txt](./pandatv/pandatv_domain.txt) |
 | [SHOWROOM](./showroom/) | 日本直播平台 SHOWROOM | 2 | 2026-12-16 | [showroom.yaml](./showroom/showroom.yaml) · [showroom_domain.txt](./showroom/showroom_domain.txt) |
 | [SOOP（原 AfreecaTV）](./soop/) | 韩国直播平台 SOOP（原 AfreecaTV） | 4 | 2026-12-15 | [soop.yaml](./soop/soop.yaml) · [soop_domain.txt](./soop/soop_domain.txt) |
 | [TwitCasting](./twitcasting/) | 日本直播平台 TwitCasting | 2 | 2026-12-16 | [twitcasting.yaml](./twitcasting/twitcasting.yaml) · [twitcasting_domain.txt](./twitcasting/twitcasting_domain.txt) |

@@ -1,14 +1,14 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# PandaTV（팬더티비）
+# PandaTV（韩国）
 
-韩国直播平台 PandaTV（팬더티비，PandaLive）：网页、App 接口与静态资源
+韩国直播平台 PandaTV（팬더티비，PandaLive）韩国站：网页、App 接口与静态资源，以及与日本站共用的 CDN、接口
 
 | 项目 | 内容 |
 | --- | --- |
 | 分类 | 直播 |
 | 官网 | https://www.pandalive.co.kr |
-| 探索时间 | 2026-12-16 |
+| 探索时间 | 2026-12-17 |
 | 被包含于 | [海外流媒体](../streaming-intl/) |
 | 源文件 | [`data/services/pandatv.txt`](../../../data/services/pandatv.txt) |
 
@@ -29,15 +29,16 @@
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pandatv/pandatv.list,PandaTV（팬더티비）
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pandatv/pandatv.list,PandaTV（韩国）
 ```
 
-- 示例里的 `PandaTV（팬더티비）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `PandaTV（韩国）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 - 已使用 海外流媒体 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 海外流媒体 之前。
 
 ## 注意事项
 
 - PandaTV 面向韩国用户，**建议指向韩国节点**，延迟最低；遇到地区限制时也要用韩国节点。
+- 日本站（`pandalive.co.jp`）见「PandaTV（日本）」（`pandatv-jp`）。日本站也从本规则的 `cdn.pandalive.co.kr` 加载静态资源，共用的 CDN、接口只收在本规则里。
 - 目前没有专门的规则仓库收录 PandaTV。网页版的接口、聊天和统计在 `bktv.kr` 下（2026-12-16 从网页版脚本中找到）。
 
 ## 数据来源

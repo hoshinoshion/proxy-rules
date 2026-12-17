@@ -1,14 +1,14 @@
 # NAME: 海外流媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# INCLUDES: netflix, disney-plus, hbo-max, prime-video, hulu, hulu-jp, apple-tv, youtube, viu, viutv, bahamut, dmm, bilibili-intl, paramount-plus, peacock, tubi, pluto-tv, discovery-plus, fox, crunchyroll, dazn, iqiyi-intl, wetv, bbc-iplayer, itvx, channel-4, hayu, abema, tver, u-next, niconico, nhk, mytv-super, tvb-anywhere, now-tv, fantv, kktv, litv, friday-video, 4gtv, hami-video, 9now, foxtel, stan, globoplay, twitch, soop, chzzk, pandatv, kick, 17live, bigo-live, twitcasting, showroom
+# INCLUDES: netflix, disney-plus, hbo-max, prime-video, hulu, hulu-jp, apple-tv, youtube, viu, viutv, bahamut, dmm, bilibili-intl, paramount-plus, peacock, tubi, pluto-tv, discovery-plus, fox, crunchyroll, dazn, iqiyi-intl, wetv, bbc-iplayer, itvx, channel-4, hayu, abema, tver, u-next, niconico, nhk, mytv-super, tvb-anywhere, now-tv, fantv, kktv, litv, friday-video, 4gtv, hami-video, 9now, foxtel, stan, globoplay, twitch, soop, chzzk, pandatv, pandatv-jp, kick, 17live, bigo-live, twitcasting, showroom
 # ASN: AS2906, AS40027, AS55095
 # DOMAIN: 163
-# DOMAIN-SUFFIX: 414
+# DOMAIN-SUFFIX: 415
 # DOMAIN-KEYWORD: 8
 # IP-CIDR: 16
 # IP-CIDR6: 7
 # PROCESS-NAME: 35
-# TOTAL: 643
+# TOTAL: 644
 payload:
   - DOMAIN,h-netflix.online-metrix.net
   - DOMAIN,e13252.dscg.akamaiedge.net
@@ -578,6 +578,7 @@ payload:
   - DOMAIN-SUFFIX,chzzk.naver.com
   - DOMAIN-SUFFIX,pandalive.co.kr
   - DOMAIN-SUFFIX,bktv.kr
+  - DOMAIN-SUFFIX,pandalive.co.jp
   - DOMAIN-SUFFIX,kick.com
   - DOMAIN-SUFFIX,17.live
   - DOMAIN-SUFFIX,17app.co
