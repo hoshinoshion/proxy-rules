@@ -13,7 +13,7 @@
 | [SukkaW/Surge](https://github.com/SukkaW/Surge) | 流媒体规则（`Source/stream.ts`，含 Netflix、Spotify）；AI、Apple 等服务的单独列表（`Source/non_ip/*.conf`，用 `extra` 引用） | Sukka |
 | [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar) | 按公司整理的自有域名（`entities/<公司>.json` 的 `properties`），用来发现公司名下、代理规则列表没收录的域名 | DuckDuckGo |
 | [AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry)（`services.json`） | 按服务整理的域名（AdGuard Home「屏蔽服务」功能用的数据），用服务 ID 选取。2026-12 实测它的 Meta 部分照搬了 v2fly（含几百个品牌保护域名），所以算 v2fly 系 | v2fly 系 |
-| [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers) | Prowlarr 的 BT / PT 站点定义（`definitions/` 下最新版本目录），每站有公开 / 私有、语言和现用域名。中文站按 `language: zh-*` 区分，`.edu.cn` 归教育网，半私有（开放注册的论坛式 BT 站）算公开站。Jackett 的站点定义与它同源（2026-12 实测只多 11 个主机，多是代理镜像），不再单独接入 | Prowlarr |
+| [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers) | Prowlarr 的 BT / PT 站点定义（`definitions/` 下最新版本目录），每站有公开 / 私有、语言和现用域名。中文站按 `language: zh-*` 区分，`.edu.cn` 也算中文站，半私有（开放注册的论坛式 BT 站）算公开站。Jackett 的站点定义与它同源（2026-12 实测只多 11 个主机，多是代理镜像），不再单独接入 | Prowlarr |
 | [PT-depiler](https://github.com/pt-plugins/PT-depiler) | PT 助手 Plus 后继项目的站点定义（`src/packages/site/definitions/*.ts`），中文 PT 站最全，有现用域名、旧域名（`legacyUrls`）和关站标记（`isDead`，维护者会参考 [savept.icu](https://savept.icu/) 等站点目录）。没有语言字段：Prowlarr 也收录的站点按 Prowlarr 的语言；其余时区 +0800、没写时区的 NexusPHP 站或站名含汉字的算中文站（少数例外写在 `sources.py` 的 `PTD_NOT_ZH`） | pt-plugins |
 | [pt-plugins/monitor](https://github.com/pt-plugins/monitor) | 基于 PT-depiler 站点列表的可用性监控（[状态页](https://pt-plugins.github.io/monitor/)），读取 `data/uptime/` 最近 28 天的探测记录。监控从 GitHub Actions 探测，屏蔽海外 IP 的站点也显示不可用，所以只列在运行摘要里供参考 | （只用于关站检查） |
 | 官方网页版（`extra` 的 `web` 格式） | 打开服务的官方网页，读取网页和它加载的脚本里写着的域名，用来发现新接口、新 CDN 域名 | 官方网页版 |

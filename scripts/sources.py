@@ -449,16 +449,15 @@ def _pt_host(url: str) -> str:
 class PTSite:
     id: str
     type: str          # private / semi-private / public
-    lang: str          # zh / edu / other
+    lang: str          # zh / other
     urls: list[str]    # 现用域名
     legacy: list[str]  # 旧域名
     dead: bool = False
 
 
 def _pt_lang(hosts: list[str], zh: bool) -> str:
-    if any(h.endswith(".edu.cn") for h in hosts):
-        return "edu"
-    return "zh" if zh else "other"
+    # 教育网站点（.edu.cn）归中文站
+    return "zh" if zh or any(h.endswith(".edu.cn") for h in hosts) else "other"
 
 
 _prowlarr: list[PTSite] | None = None
@@ -526,13 +525,13 @@ def ptdepiler_sites() -> list[PTSite]:
             lang = {}
         for s in _ptd:
             known = [lang[h] for h in s.urls if h in lang]
-            if known and s.lang != "edu":
+            if known:
                 s.lang = known[0]
     return _ptd
 
 
 def _load_pt(sites: list[PTSite], spec: str) -> RuleSet:
-    """`private:zh` 中文私有站（不含教育网）、`private:other` 其他语言私有站、`private:edu` 教育网站、`public` 公开站（含半私有）。
+    """`private:zh` 中文私有站（含教育网）、`private:other` 其他语言私有站、`public` 公开站（含半私有）。
 
     只取现用域名（去掉 www.，按后缀处理），已关站的不取。"""
     kind, _, lang = spec.partition(":")

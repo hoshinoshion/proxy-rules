@@ -3617,16 +3617,6 @@
         "ptdepiler": "private:other"
       }
     },
-    "pt-edu": {
-      "mode": "category",
-      "retired": true,
-      "trusted": ["prowlarr", "pt-plugins"],
-      "sources": {
-        "v2fly": "category-pt",
-        "prowlarr": "private:edu",
-        "ptdepiler": "private:edu"
-      }
-    },
     "public-tracker": {
       "mode": "category",
       "sources": {
