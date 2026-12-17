@@ -17,7 +17,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [国内流媒体](./streaming-cn/)（合集） | 国内流媒体与直播合集，建议直连 | 173 | 2026-12-15 | [streaming-cn.list](./streaming-cn/streaming-cn.list) |
-| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 644 | 2026-12-15 | [streaming-intl.list](./streaming-intl/streaming-intl.list) |
+| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 645 | 2026-12-15 | [streaming-intl.list](./streaming-intl/streaming-intl.list) |
 | [9Now](./9now/) | 澳大利亚 9Now | 4 | 2026-12-16 | [9now.list](./9now/9now.list) |
 | [ABEMA](./abema/) | 日本网络电视 ABEMA | 16 | 2026-12-15 | [abema.list](./abema/abema.list) |
 | [Apple TV](./apple-tv/) | Apple TV App 与网页版的播放接口 | 9 | 2026-12-10 | [apple-tv.list](./apple-tv/apple-tv.list) |
@@ -27,7 +27,7 @@
 | [DAZN](./dazn/) | 体育流媒体 DAZN | 15 | 2026-12-16 | [dazn.list](./dazn/dazn.list) |
 | [Discovery+](./discovery-plus/) | Discovery+ | 12 | 2026-12-16 | [discovery-plus.list](./discovery-plus/discovery-plus.list) |
 | [Disney+](./disney-plus/) | Disney+ 网页、App 与视频 CDN | 12 | 2026-12-10 | [disney-plus.list](./disney-plus/disney-plus.list) |
-| [DMM](./dmm/) | DMM TV、DMM GAMES、FANZA 等 DMM 全站 | 6 | 2026-12-10 | [dmm.list](./dmm/dmm.list) |
+| [DMM](./dmm/) | DMM TV、DMM GAMES、FANZA 等 DMM 全站 | 7 | 2026-12-17 | [dmm.list](./dmm/dmm.list) |
 | [FOX 流媒体](./fox/) | FOX One、Fox Nation 等福克斯流媒体 | 16 | 2026-12-15 | [fox.list](./fox/fox.list) |
 | [Foxtel](./foxtel/) | 澳大利亚 Foxtel、Kayo、BINGE | 6 | 2026-12-16 | [foxtel.list](./foxtel/foxtel.list) |
 | [friDay 影音](./friday-video/) | 台湾 friDay 影音 | 1 | 2026-12-15 | [friday-video.list](./friday-video/friday-video.list) |

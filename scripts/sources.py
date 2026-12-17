@@ -217,11 +217,14 @@ def _web_psl():
     return _PSL[0]
 
 
-def _get_bytes(url: str, timeout: int = 30, limit: int = WEB_MAX_BYTES) -> tuple[str, str]:
-    """下载页面或脚本，返回 (最终 URL, 文本)。用本项目自己的 UA，网站拒绝（如人机验证）就算该来源失败，不绕过。"""
+def _get_bytes(url: str, timeout: int = 30, limit: int = WEB_MAX_BYTES, cookie: str | None = None) -> tuple[str, str]:
+    """下载页面或脚本，返回 (最终 URL, 文本)。用本项目自己的 UA，网站拒绝（如人机验证）就算该来源失败，不绕过。
+    cookie 只用于网站自己的年龄确认、语言选择这类公开设置（如 FANZA 的 `age_check_done=1`），不放登录凭据。"""
     import http.client
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9",
-                                               "Accept": "text/html,application/xhtml+xml,*/*"})
+    headers = {"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9", "Accept": "text/html,application/xhtml+xml,*/*"}
+    if cookie:
+        headers["Cookie"] = cookie
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         try:
             data = r.read(limit)
@@ -251,7 +254,7 @@ def load_web(item: dict) -> RuleSet:
         got_page = None
         for attempt in range(2):  # 偶尔超时 / 断开就隔几秒再试一次；4xx（网站拒绝）不重试
             try:
-                got_page = _get_bytes(page, limit=5_000_000)
+                got_page = _get_bytes(page, limit=5_000_000, cookie=item.get("cookie"))
                 break
             except Exception as e:
                 errors.append(f"{page}: {e}")
@@ -287,7 +290,7 @@ def load_web(item: dict) -> RuleSet:
         if time.time() > deadline:
             break
         try:
-            texts.append(_get_bytes(u)[1])
+            texts.append(_get_bytes(u, cookie=item.get("cookie"))[1])
             got += 1
         except Exception:
             continue

@@ -873,7 +873,37 @@
           "format": "web",
           "family": "official-web",
           "more": [
-            "https://tv.dmm.com/vod/"
+            "https://tv.dmm.com/vod/",
+            "https://games.dmm.com/",
+            "https://book.dmm.com/",
+            "https://dlsoft.dmm.com/",
+            "https://chara-talk.dmm.com/",
+            "https://onkure.dmm.com/",
+            "https://myca.dmm.com/",
+            "https://lounge.dmm.com/",
+            "https://www.dmm.com/mono/",
+            "https://pointclub.dmm.com/",
+            "https://support.dmm.com/"
+          ]
+        },
+        {
+          "title": "官方网页版（FANZA www.dmm.co.jp）",
+          "page": "https://www.dmm.co.jp/top/",
+          "url": "https://www.dmm.co.jp/top/",
+          "format": "web",
+          "family": "official-web",
+          "cookie": "age_check_done=1",
+          "more": [
+            "https://video.dmm.co.jp/",
+            "https://tv.dmm.co.jp/",
+            "https://games.dmm.co.jp/",
+            "https://book.dmm.co.jp/",
+            "https://www.dmm.co.jp/dc/doujin/",
+            "https://www.dmm.co.jp/live/chat/",
+            "https://www.dmm.co.jp/mono/",
+            "https://studio.fanza.jp/",
+            "https://plus.fanza.com/",
+            "https://support.fanza.jp/"
           ]
         }
       ],
