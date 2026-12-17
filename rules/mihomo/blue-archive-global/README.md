@@ -1,6 +1,6 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# 蔚蓝档案 国际服
+# 蔚蓝档案（国际服）
 
 Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 / 欧服等地区）：官网、游戏服务器、资源 CDN 与 Nexon 登录 / 反作弊
 
@@ -42,7 +42,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,blue-archive-global,蔚蓝档案 国际服
+  - RULE-SET,blue-archive-global,蔚蓝档案（国际服）
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集（注意：会少掉进程规则）：
@@ -58,17 +58,17 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,blue-archive-global-domain,蔚蓝档案 国际服
+  - RULE-SET,blue-archive-global-domain,蔚蓝档案（国际服）
 ```
 
-- 示例里的 `蔚蓝档案 国际服` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `蔚蓝档案（国际服）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
 - 游戏服务器按地区分为 `nxm-<地区>-bagl.nexon.com`，这里逐个列出已知的地区；如果 Nexon 新开地区，会先由每周审计或请求日志补上。
 - Nexon 账号登录（`signin.nexon.com`、`m-api.nexon.com`、`public.api.nexon.com` 等）、版本检查（`api-pub.nexon.com`、`api-patch.nexon.com`）、GameScale SDK 配置（`platform.gamescale.nexon.com`）、推送、日志和反作弊 NGS（`ngs.nexon.com`）是 Nexon 旗下手游共用的平台接口，其他 Nexon 游戏也会命中本规则。没有收 `nexon.com` 整个域名，因为它还包括 Nexon 韩国门户和其他游戏的官网。
 - `d2vaidpni345rp.cloudfront.net` 是国际服专用的 CloudFront 分发（服务器配置与资源目录），只按完整域名匹配，不会影响其他 CloudFront 网站。
-- 日服见「蔚蓝档案 日服」规则；国服（`bluearchive-cn.com`）不在本规则内。
+- 日服见「蔚蓝档案（日服）」规则；国服（`bluearchive-cn.com`）不在本规则内。
 
 ## 数据来源
 

@@ -9,7 +9,7 @@
 | 分类 | 通信 |
 | 官网 | https://www.redpocket.com |
 | 探索时间 | 2026-12-16 |
-| 源文件 | [`data/services/redpocket.txt`](../../../data/services/redpocket.txt) |
+| 源文件 | [`data/services/red-pocket.txt`](../../../data/services/red-pocket.txt) |
 
 ## 规则统计
 
@@ -24,13 +24,50 @@
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [redpocket.list](./redpocket.list) | RULE-SET | 18 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/redpocket/redpocket.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/redpocket/redpocket.list) |
+| [red-pocket.yaml](./red-pocket.yaml) | classical | 18 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/red-pocket/red-pocket.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/red-pocket/red-pocket.yaml) |
+| [red-pocket_domain.txt](./red-pocket_domain.txt) | domain | 15 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/red-pocket/red-pocket_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/red-pocket/red-pocket_domain.txt) |
+| [red-pocket_ipcidr.txt](./red-pocket_ipcidr.txt) | ipcidr | 3 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/red-pocket/red-pocket_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/red-pocket/red-pocket_ipcidr.txt) |
 
 ## 使用
 
-```ini
-[Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/redpocket/redpocket.list,Red Pocket
+推荐用 classical 规则集，一个文件包含全部规则：
+
+```yaml
+rule-providers:
+  red-pocket:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/red-pocket/red-pocket.yaml
+    path: ./rules/red-pocket.yaml
+    interval: 86400
+
+rules:
+  - RULE-SET,red-pocket,Red Pocket
+```
+
+追求匹配性能时，可改用分开的 domain + ipcidr 规则集：
+
+```yaml
+rule-providers:
+  red-pocket-domain:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/red-pocket/red-pocket_domain.txt
+    path: ./rules/red-pocket_domain.txt
+    interval: 86400
+  red-pocket-ipcidr:
+    type: http
+    behavior: ipcidr
+    format: text
+    url: https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/red-pocket/red-pocket_ipcidr.txt
+    path: ./rules/red-pocket_ipcidr.txt
+    interval: 86400
+
+rules:
+  - RULE-SET,red-pocket-domain,Red Pocket
+  - RULE-SET,red-pocket-ipcidr,Red Pocket,no-resolve
 ```
 
 - 示例里的 `Red Pocket` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。

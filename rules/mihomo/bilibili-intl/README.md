@@ -1,6 +1,6 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# 哔哩哔哩国际（BStation）
+# 哔哩哔哩国际版（BStation）
 
 哔哩哔哩的海外版 Bilibili（bilibili.tv，又称 BStation，由 Bilibili 新加坡运营）：网页、App 接口、视频 / 图片 CDN
 
@@ -43,7 +43,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,bilibili-intl,哔哩哔哩国际（BStation）
+  - RULE-SET,bilibili-intl,哔哩哔哩国际版（BStation）
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集（注意：会少掉进程规则）：
@@ -59,10 +59,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,bilibili-intl-domain,哔哩哔哩国际（BStation）
+  - RULE-SET,bilibili-intl-domain,哔哩哔哩国际版（BStation）
 ```
 
-- 示例里的 `哔哩哔哩国际（BStation）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `哔哩哔哩国际版（BStation）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 - 已使用 海外流媒体 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 海外流媒体 之前。
 
 ## 注意事项

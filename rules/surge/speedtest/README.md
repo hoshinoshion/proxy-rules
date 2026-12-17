@@ -1,8 +1,8 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# 测速（国外）
+# 测速（海外）
 
-国外测速网站与测速服务器：Ookla Speedtest（含各地测速节点）、Cloudflare 测速、nPerf、LibreSpeed、M-Lab、Hetzner 等主机商测速点，以及各国运营商、监管机构的测速网站
+海外测速网站与测速服务器：Ookla Speedtest（含各地测速节点）、Cloudflare 测速、nPerf、LibreSpeed、M-Lab、Hetzner 等主机商测速点，以及各国运营商、监管机构的测速网站
 
 | 项目 | 内容 |
 | --- | --- |
@@ -30,10 +30,10 @@
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/speedtest/speedtest.list,测速（国外）
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/speedtest/speedtest.list,测速（海外）
 ```
 
-- 示例里的 `测速（国外）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `测速（海外）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

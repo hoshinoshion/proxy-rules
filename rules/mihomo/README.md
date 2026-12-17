@@ -69,7 +69,7 @@
 | [优酷](./youku/) | 优酷，含土豆、酷喵 | 10 | 2026-12-15 | [youku.yaml](./youku/youku.yaml) · [youku_domain.txt](./youku/youku_domain.txt) |
 | [咪咕视频](./migu-video/) | 中国移动咪咕视频 | 4 | 2026-12-15 | [migu-video.yaml](./migu-video/migu-video.yaml) · [migu-video_domain.txt](./migu-video/migu-video_domain.txt) |
 | [哔哩哔哩](./bilibili/) | B 站中国大陆主站，含国际版 App、漫画、猫耳FM | 57 | 2026-12-10 | [bilibili.yaml](./bilibili/bilibili.yaml) · [bilibili_domain.txt](./bilibili/bilibili_domain.txt) |
-| [哔哩哔哩国际（BStation）](./bilibili-intl/) | B 站海外版 bilibili.tv（BStation） | 9 | 2026-12-10 | [bilibili-intl.yaml](./bilibili-intl/bilibili-intl.yaml) · [bilibili-intl_domain.txt](./bilibili-intl/bilibili-intl_domain.txt) |
+| [哔哩哔哩国际版（BStation）](./bilibili-intl/) | B 站海外版 bilibili.tv（BStation） | 9 | 2026-12-10 | [bilibili-intl.yaml](./bilibili-intl/bilibili-intl.yaml) · [bilibili-intl_domain.txt](./bilibili-intl/bilibili-intl_domain.txt) |
 | [四季线上 4gTV](./4gtv/) | 台湾四季线上 4gTV | 2 | 2026-12-15 | [4gtv.yaml](./4gtv/4gtv.yaml) · [4gtv_domain.txt](./4gtv/4gtv_domain.txt) |
 | [央视频 / CCTV](./cctv/) | 央视网、央视频 | 42 | 2026-12-15 | [cctv.yaml](./cctv/cctv.yaml) · [cctv_domain.txt](./cctv/cctv_domain.txt) |
 | [巴哈姆特](./bahamut/) | 巴哈姆特论坛与动画疯 | 8 | 2026-12-16 | [bahamut.yaml](./bahamut/bahamut.yaml) · [bahamut_domain.txt](./bahamut/bahamut_domain.txt) |
@@ -117,7 +117,7 @@
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | 2026-12-09 | [instagram.yaml](./instagram/instagram.yaml) · [instagram_domain.txt](./instagram/instagram_domain.txt) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 6 | 2026-12-09 | [messenger.yaml](./messenger/messenger.yaml) · [messenger_domain.txt](./messenger/messenger_domain.txt) |
 | [Meta AI](./meta-ai/) | Meta AI 助手、Muse 智能体、Vibes、Llama | 13 | 2026-12-16 | [meta-ai.yaml](./meta-ai/meta-ai.yaml) · [meta-ai_domain.txt](./meta-ai/meta-ai_domain.txt) |
-| [Quest](./quest/) | Meta Quest 头显、商店与下载 | 7 | 2026-12-09 | [quest.yaml](./quest/quest.yaml) · [quest_domain.txt](./quest/quest_domain.txt) |
+| [Meta Quest](./meta-quest/) | Meta Quest 头显、商店与下载 | 7 | 2026-12-09 | [meta-quest.yaml](./meta-quest/meta-quest.yaml) · [meta-quest_domain.txt](./meta-quest/meta-quest_domain.txt) |
 | [Reddit](./reddit/) | Reddit 网页与 App | 12 | 2026-12-16 | [reddit.yaml](./reddit/reddit.yaml) · [reddit_domain.txt](./reddit/reddit_domain.txt) |
 | [Telegram](./telegram/) | Telegram 客户端、网页版与官方 IP 段 | 40 | 2026-12-09 | [telegram.yaml](./telegram/telegram.yaml) · [telegram_domain.txt](./telegram/telegram_domain.txt) · [telegram_ipcidr.txt](./telegram/telegram_ipcidr.txt) |
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | 2026-12-09 | [threads.yaml](./threads/threads.yaml) · [threads_domain.txt](./threads/threads_domain.txt) |
@@ -151,8 +151,8 @@
 | [Steam 游戏下载](./steam-download/) | Steam 游戏下载（国内有节点，建议直连） | 16 | 2026-12-11 | [steam-download.yaml](./steam-download/steam-download.yaml) · [steam-download_domain.txt](./steam-download/steam-download_domain.txt) |
 | [Xbox](./xbox/) | Xbox 网络、商店、Game Pass、云游戏 | 12 | 2026-12-11 | [xbox.yaml](./xbox/xbox.yaml) · [xbox_domain.txt](./xbox/xbox_domain.txt) |
 | [蒸汽平台](./steam-china/) | 蒸汽平台与 CS2 / Dota 2 国服 | 4 | 2026-12-11 | [steam-china.yaml](./steam-china/steam-china.yaml) · [steam-china_domain.txt](./steam-china/steam-china_domain.txt) |
-| [蔚蓝档案 国际服](./blue-archive-global/) | 蔚蓝档案国际服（Nexon） | 21 | 2026-12-16 | [blue-archive-global.yaml](./blue-archive-global/blue-archive-global.yaml) · [blue-archive-global_domain.txt](./blue-archive-global/blue-archive-global_domain.txt) |
-| [蔚蓝档案 日服](./blue-archive-jp/) | 蔚蓝档案日服（Yostar） | 4 | 2026-12-09 | [blue-archive-jp.yaml](./blue-archive-jp/blue-archive-jp.yaml) · [blue-archive-jp_domain.txt](./blue-archive-jp/blue-archive-jp_domain.txt) |
+| [蔚蓝档案（国际服）](./blue-archive-global/) | 蔚蓝档案国际服（Nexon） | 21 | 2026-12-16 | [blue-archive-global.yaml](./blue-archive-global/blue-archive-global.yaml) · [blue-archive-global_domain.txt](./blue-archive-global/blue-archive-global_domain.txt) |
+| [蔚蓝档案（日服）](./blue-archive-jp/) | 蔚蓝档案日服（Yostar） | 4 | 2026-12-09 | [blue-archive-jp.yaml](./blue-archive-jp/blue-archive-jp.yaml) · [blue-archive-jp_domain.txt](./blue-archive-jp/blue-archive-jp_domain.txt) |
 
 ## 网盘
 
@@ -171,9 +171,9 @@
 | [天翼云盘](./ctyun-drive/) | 天翼云盘网页版、客户端与上传下载 | 2 | 2026-12-16 | [ctyun-drive.yaml](./ctyun-drive/ctyun-drive.yaml) · [ctyun-drive_domain.txt](./ctyun-drive/ctyun-drive_domain.txt) |
 | [夸克网盘](./quark-drive/) | 夸克网盘网页版、客户端与上传下载 | 3 | 2026-12-16 | [quark-drive.yaml](./quark-drive/quark-drive.yaml) · [quark-drive_domain.txt](./quark-drive/quark-drive_domain.txt) |
 | [百度网盘](./baidu-netdisk/) | 百度网盘网页版、客户端与上传下载 | 9 | 2026-12-16 | [baidu-netdisk.yaml](./baidu-netdisk/baidu-netdisk.yaml) · [baidu-netdisk_domain.txt](./baidu-netdisk/baidu-netdisk_domain.txt) |
+| [群晖](./synology/) | 群晖国际站、账户、套件更新、QuickConnect | 5 | 2026-12-11 | [synology.yaml](./synology/synology.yaml) · [synology_domain.txt](./synology/synology_domain.txt) |
 | [群晖 DDNS](./synology-ddns/) | 群晖官方 DDNS 域名（访问自己的 NAS） | 13 | 2026-12-11 | [synology-ddns.yaml](./synology-ddns/synology-ddns.yaml) · [synology-ddns_domain.txt](./synology-ddns/synology-ddns_domain.txt) |
-| [群晖 Synology](./synology/) | 群晖国际站、账户、套件更新、QuickConnect | 5 | 2026-12-11 | [synology.yaml](./synology/synology.yaml) · [synology_domain.txt](./synology/synology_domain.txt) |
-| [群晖 中国](./synology-cn/) | 群晖中国站、账户与 QuickConnect 中国区 | 2 | 2026-12-11 | [synology-cn.yaml](./synology-cn/synology-cn.yaml) · [synology-cn_domain.txt](./synology-cn/synology-cn_domain.txt) |
+| [群晖（中国）](./synology-cn/) | 群晖中国站、账户与 QuickConnect 中国区 | 2 | 2026-12-11 | [synology-cn.yaml](./synology-cn/synology-cn.yaml) · [synology-cn_domain.txt](./synology-cn/synology-cn_domain.txt) |
 | [蓝奏云](./lanzou/) | 蓝奏云网页版、上传下载与分享链接 | 34 | 2026-12-16 | [lanzou.yaml](./lanzou/lanzou.yaml) · [lanzou_domain.txt](./lanzou/lanzou_domain.txt) |
 | [阿里云盘](./aliyun-drive/) | 阿里云盘网页版、客户端与上传下载 | 4 | 2026-12-16 | [aliyun-drive.yaml](./aliyun-drive/aliyun-drive.yaml) · [aliyun-drive_domain.txt](./aliyun-drive/aliyun-drive_domain.txt) |
 
@@ -182,8 +182,8 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 167 | 2026-12-14 | [pt-zh.yaml](./pt-zh/pt-zh.yaml) · [pt-zh_domain.txt](./pt-zh/pt-zh_domain.txt) |
-| [公共 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 286 | 2026-12-14 | [public-tracker.yaml](./public-tracker/public-tracker.yaml) · [public-tracker_domain.txt](./public-tracker/public-tracker_domain.txt) |
-| [海外 PT 站](./pt-intl/) | PTP、BTN、RED 等海外 PT | 372 | 2026-12-14 | [pt-intl.yaml](./pt-intl/pt-intl.yaml) · [pt-intl_domain.txt](./pt-intl/pt-intl_domain.txt) |
+| [公开 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 286 | 2026-12-14 | [public-tracker.yaml](./public-tracker/public-tracker.yaml) · [public-tracker_domain.txt](./public-tracker/public-tracker_domain.txt) |
+| [外文 PT 站](./pt-intl/) | PTP、BTN、RED 等外文 PT | 372 | 2026-12-14 | [pt-intl.yaml](./pt-intl/pt-intl.yaml) · [pt-intl_domain.txt](./pt-intl/pt-intl_domain.txt) |
 | [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 129 | 2026-12-14 | [torrent-sites.yaml](./torrent-sites/torrent-sites.yaml) · [torrent-sites_domain.txt](./torrent-sites/torrent-sites_domain.txt) |
 | [迅雷](./xunlei/) | 迅雷下载、迅雷云盘与迅雷旗下服务 | 41 | 2026-12-16 | [xunlei.yaml](./xunlei/xunlei.yaml) · [xunlei_domain.txt](./xunlei/xunlei_domain.txt) |
 
@@ -199,13 +199,13 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [PayPal](./paypal/) | PayPal 与 Braintree 付款 | 32 | 2026-12-16 | [paypal.yaml](./paypal/paypal.yaml) · [paypal_domain.txt](./paypal/paypal_domain.txt) · [paypal_ipcidr.txt](./paypal/paypal_ipcidr.txt) |
-| [加密货币交易所和钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 211 | 2026-12-14 | [crypto.yaml](./crypto/crypto.yaml) · [crypto_domain.txt](./crypto/crypto_domain.txt) |
+| [加密货币交易所与钱包](./crypto/) | 币安、OKX 等交易所与常用钱包 | 211 | 2026-12-14 | [crypto.yaml](./crypto/crypto.yaml) · [crypto_domain.txt](./crypto/crypto_domain.txt) |
 
 ## 通信
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Red Pocket](./redpocket/) | 美国运营商 Red Pocket（含 Wi-Fi Calling） | 18 | 2026-12-16 | [redpocket.yaml](./redpocket/redpocket.yaml) · [redpocket_domain.txt](./redpocket/redpocket_domain.txt) · [redpocket_ipcidr.txt](./redpocket/redpocket_ipcidr.txt) |
+| [Red Pocket](./red-pocket/) | 美国运营商 Red Pocket（含 Wi-Fi Calling） | 18 | 2026-12-16 | [red-pocket.yaml](./red-pocket/red-pocket.yaml) · [red-pocket_domain.txt](./red-pocket/red-pocket_domain.txt) · [red-pocket_ipcidr.txt](./red-pocket/red-pocket_ipcidr.txt) |
 | [Ultra Mobile](./ultra-mobile/) | 美国运营商 Ultra Mobile（含 Wi-Fi Calling） | 6 | 2026-12-16 | [ultra-mobile.yaml](./ultra-mobile/ultra-mobile.yaml) · [ultra-mobile_domain.txt](./ultra-mobile/ultra-mobile_domain.txt) · [ultra-mobile_ipcidr.txt](./ultra-mobile/ultra-mobile_ipcidr.txt) |
 
 ## 网络工具
@@ -213,10 +213,10 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [IP 查询与检测（国内）](./ip-check-cn/) | ip138、ipw.cn 等国内 IP 查询，建议直连 | 54 | 2026-12-14 | [ip-check-cn.yaml](./ip-check-cn/ip-check-cn.yaml) · [ip-check-cn_domain.txt](./ip-check-cn/ip-check-cn_domain.txt) |
-| [IP 查询与检测（国外）](./ip-check/) | ipinfo、ping0 等国外 IP 查询与检测 | 1632 | 2026-12-14 | [ip-check.yaml](./ip-check/ip-check.yaml) · [ip-check_domain.txt](./ip-check/ip-check_domain.txt) · [ip-check_domain.mrs](./ip-check/ip-check_domain.mrs) |
+| [IP 查询与检测（海外）](./ip-check/) | ipinfo、ping0 等海外 IP 查询与检测 | 1632 | 2026-12-14 | [ip-check.yaml](./ip-check/ip-check.yaml) · [ip-check_domain.txt](./ip-check/ip-check_domain.txt) · [ip-check_domain.mrs](./ip-check/ip-check_domain.mrs) |
 | [局域网](./lan/) | 私有 IP 段、本地域名、路由器管理页 | 76 | 2026-12-17 | [lan.yaml](./lan/lan.yaml) · [lan_domain.txt](./lan/lan_domain.txt) · [lan_ipcidr.txt](./lan/lan_ipcidr.txt) |
 | [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 48 | 2026-12-16 | [speedtest-cn.yaml](./speedtest-cn/speedtest-cn.yaml) · [speedtest-cn_domain.txt](./speedtest-cn/speedtest-cn_domain.txt) |
-| [测速（国外）](./speedtest/) | Speedtest、Cloudflare 等国外测速 | 307 | 2026-12-14 | [speedtest.yaml](./speedtest/speedtest.yaml) · [speedtest_domain.txt](./speedtest/speedtest_domain.txt) |
+| [测速（海外）](./speedtest/) | Speedtest、Cloudflare 等海外测速 | 307 | 2026-12-14 | [speedtest.yaml](./speedtest/speedtest.yaml) · [speedtest_domain.txt](./speedtest/speedtest_domain.txt) |
 | [翻墙与隐私工具](./anticensorship/) | Tor、各类代理客户端与 VPN 服务商官网 | 168 | 2026-12-14 | [anticensorship.yaml](./anticensorship/anticensorship.yaml) · [anticensorship_domain.txt](./anticensorship/anticensorship_domain.txt) |
 
 ## 地区
@@ -250,7 +250,7 @@
 | [微软中国](./microsoft-cn/) | 必应国内版、世纪互联 Azure / Microsoft 365 | 90 | 2026-12-11 | [microsoft-cn.yaml](./microsoft-cn/microsoft-cn.yaml) · [microsoft-cn_domain.txt](./microsoft-cn/microsoft-cn_domain.txt) |
 | [必应](./bing/) | 必应国际版搜索与 CDN | 11 | 2026-12-11 | [bing.yaml](./bing/bing.yaml) · [bing_domain.txt](./bing/bing_domain.txt) |
 | [特斯拉](./tesla/) | 特斯拉国际站、账号与 App 接口 | 11 | 2026-12-16 | [tesla.yaml](./tesla/tesla.yaml) · [tesla_domain.txt](./tesla/tesla_domain.txt) |
-| [特斯拉 中国](./tesla-cn/) | 特斯拉中国站、账号与 App 接口 | 5 | 2026-12-09 | [tesla-cn.yaml](./tesla-cn/tesla-cn.yaml) · [tesla-cn_domain.txt](./tesla-cn/tesla-cn_domain.txt) |
+| [特斯拉（中国）](./tesla-cn/) | 特斯拉中国站、账号与 App 接口 | 5 | 2026-12-09 | [tesla-cn.yaml](./tesla-cn/tesla-cn.yaml) · [tesla-cn_domain.txt](./tesla-cn/tesla-cn_domain.txt) |
 | [邮件收发](./mail/) | Gmail、Outlook 等邮箱的客户端收发 | 49 | 2026-12-14 | [mail.yaml](./mail/mail.yaml) · [mail_domain.txt](./mail/mail_domain.txt) |
 
 ## 说明

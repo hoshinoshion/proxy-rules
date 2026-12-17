@@ -2,14 +2,14 @@
 
 # Meta
 
-Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse 智能体）、Quest（Oculus）与 Meta 自有 IP 段
+Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse 智能体）、Meta Quest（Oculus）与 Meta 自有 IP 段
 
 | 项目 | 内容 |
 | --- | --- |
 | 分类 | 社交 |
 | 官网 | https://about.meta.com |
 | 探索时间 | 2026-12-09 |
-| 包含 | [Facebook](../facebook/)、[Instagram](../instagram/)、[WhatsApp](../whatsapp/)、[Threads](../threads/)、[Meta AI](../meta-ai/)、[Quest](../quest/)、[Messenger](../messenger/) |
+| 包含 | [Facebook](../facebook/)、[Instagram](../instagram/)、[WhatsApp](../whatsapp/)、[Threads](../threads/)、[Meta AI](../meta-ai/)、[Meta Quest](../meta-quest/)、[Messenger](../messenger/) |
 | ASN | AS32934、AS63293、AS54115 |
 | 源文件 | [`data/services/meta.txt`](../../../data/services/meta.txt) |
 

@@ -1,8 +1,8 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# 海外 PT 站
+# 外文 PT 站
 
-海外私有 BT 站（PT 站）的网页与 Tracker：PTP、BTN、HDBits、RED、Orpheus、AnimeBytes、GazelleGames、MyAnonamouse、Bibliotik、TorrentLeech、IPTorrents、FileList、Beyond-HD、Blutopia、AvistaZ 系、nCore、Karagarga 等
+外文私有 BT 站（PT 站）的网页与 Tracker：PTP、BTN、HDBits、RED、Orpheus、AnimeBytes、GazelleGames、MyAnonamouse、Bibliotik、TorrentLeech、IPTorrents、FileList、Beyond-HD、Blutopia、AvistaZ 系、nCore、Karagarga 等
 
 | 项目 | 内容 |
 | --- | --- |
@@ -29,10 +29,10 @@
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-intl/pt-intl.list,海外 PT 站
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-intl/pt-intl.list,外文 PT 站
 ```
 
-- 示例里的 `海外 PT 站` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `外文 PT 站` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
@@ -41,8 +41,8 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 ## 数据来源
 
-- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-pt)（`category-pt` 中的海外站）
-- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PrivateTracker)（`PrivateTracker` 中的海外站与独立 Tracker 域名）
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/category-pt)（`category-pt` 中的外文站）
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/PrivateTracker)（`PrivateTracker` 中的外文站与独立 Tracker 域名）
 - [Prowlarr/Indexers](https://github.com/Prowlarr/Indexers)（站点定义中的非中文站）
 - [PT-depiler](https://github.com/pt-plugins/PT-depiler)（站点定义中的非中文站，以及关站标记）
 - [pt-plugins/monitor](https://github.com/pt-plugins/monitor)（站点可用性监控）

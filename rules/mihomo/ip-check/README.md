@@ -1,8 +1,8 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# IP 查询与检测（国外）
+# IP 查询与检测（海外）
 
-国外的 IP 查询、IP 归属地与质量检测、DNS / WebRTC 泄露检测、IPv6 连通性测试网站与接口：ipinfo、ip.sb、ping0、Scamalytics、IPQualityScore、whoer、ipleak、test-ipv6 等
+海外的 IP 查询、IP 归属地与质量检测、DNS / WebRTC 泄露检测、IPv6 连通性测试网站与接口：ipinfo、ip.sb、ping0、Scamalytics、IPQualityScore、whoer、ipleak、test-ipv6 等
 
 | 项目 | 内容 |
 | --- | --- |
@@ -42,7 +42,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,ip-check,IP 查询与检测（国外）
+  - RULE-SET,ip-check,IP 查询与检测（海外）
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -58,12 +58,12 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,ip-check-domain,IP 查询与检测（国外）
+  - RULE-SET,ip-check-domain,IP 查询与检测（海外）
 ```
 
 也可以用 mrs 二进制格式（内容与 txt 相同，体积更小、加载更快）：把 `format` 改成 `mrs`，链接和路径里的 `.txt` 换成 `.mrs`。
 
-- 示例里的 `IP 查询与检测（国外）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `IP 查询与检测（海外）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

@@ -1,8 +1,8 @@
-# 测速（国外）
-@name: 测速（国外）
+# 测速（海外）
+@name: 测速（海外）
 @category: 网络工具
-@desc: 国外测速网站与测速服务器：Ookla Speedtest（含各地测速节点）、Cloudflare 测速、nPerf、LibreSpeed、M-Lab、Hetzner 等主机商测速点，以及各国运营商、监管机构的测速网站
-@summary: Speedtest、Cloudflare 等国外测速
+@desc: 海外测速网站与测速服务器：Ookla Speedtest（含各地测速节点）、Cloudflare 测速、nPerf、LibreSpeed、M-Lab、Hetzner 等主机商测速点，以及各国运营商、监管机构的测速网站
+@summary: Speedtest、Cloudflare 等海外测速
 @url: https://www.speedtest.net
 @explored: 2026-12-14
 @note: 要写在 [测速（国内）](../speedtest-cn/) 之后：本规则含关键词 `speedtest`（匹配 Ookla 各地的测速节点），也会匹配到国内的 `speedtest.cn`。

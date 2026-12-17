@@ -1,6 +1,6 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# 蔚蓝档案 日服
+# 蔚蓝档案（日服）
 
 Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游戏服务器、资源下载、公告与 Yostar 登录 SDK
 
@@ -42,7 +42,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,blue-archive-jp,蔚蓝档案 日服
+  - RULE-SET,blue-archive-jp,蔚蓝档案（日服）
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集（注意：会少掉进程规则）：
@@ -58,15 +58,15 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,blue-archive-jp-domain,蔚蓝档案 日服
+  - RULE-SET,blue-archive-jp-domain,蔚蓝档案（日服）
 ```
 
-- 示例里的 `蔚蓝档案 日服` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `蔚蓝档案（日服）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
 - 只收日服专用域名。登录用的 `jp-sdk-api.yostarplat.com` 是 Yostar 日服账号平台的公共接口，Yostar 旗下其他日服游戏也会用到；没有收 `yostarplat.com`、`yostar.co.jp` 整个域名，避免把其他 Yostar 游戏也带进来。
-- 国服（`bluearchive-cn.com`）不在本规则内；国际服见「蔚蓝档案 国际服」规则，两者域名不重叠，可以分别走不同节点。
+- 国服（`bluearchive-cn.com`）不在本规则内；国际服见「蔚蓝档案（国际服）」规则，两者域名不重叠，可以分别走不同节点。
 
 ## 数据来源
 

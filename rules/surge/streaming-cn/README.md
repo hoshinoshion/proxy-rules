@@ -40,7 +40,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 ## 注意事项
 
 - 在国内建议直连。身在海外、需要看「仅限中国大陆」的内容时，把本合集指向回国节点。
-- 爱奇艺国际版、WeTV、哔哩哔哩国际（BStation）等海外版不在本合集里，见[海外流媒体](../streaming-intl/)合集；爱奇艺国际版有几个接口也在 `iqiyi.com` 下，同时使用时把海外流媒体合集写在本合集前面。
+- 爱奇艺国际版、WeTV、哔哩哔哩国际版（BStation）等海外版不在本合集里，见[海外流媒体](../streaming-intl/)合集；爱奇艺国际版有几个接口也在 `iqiyi.com` 下，同时使用时把海外流媒体合集写在本合集前面。
 
 ## 数据来源
 

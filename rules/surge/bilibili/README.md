@@ -41,7 +41,7 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - 哔哩哔哩是国内服务，**一般设为直连**。身在海外的用户可以直接访问主站，但「仅限中国大陆」的番剧、影视需要把本规则指向回国节点。
 - **港澳台限定番剧**：番剧、影视的播放接口（`api.bilibili.com/pgc/player/web/playurl` 等）按访问 IP 判断地区，有的限港澳台、有的只限台湾。想看港澳台番剧时，把本规则（临时）指向香港或台湾节点（只限台湾的番剧要用台湾节点）；这时视频会从海外 CDN（如 `upos-hz-mirrorakam.akamaized.net`）加载，速度取决于节点。播放鉴权用的 `api.bilibili.com`、`app.bilibili.com`、`grpc.biliapi.net` 等主机和评论、动态、搜索等所有功能共用，按域名无法只拆出「港澳台部分」，所以不单独做港澳台规则；有的规则仓库（如 ACL4SSR 的 BilibiliHMT）还夹带了阿里云 HTTPDNS、DNSPod 等公共服务的 IP，这里不收。
-- 哔哩哔哩的海外版 **Bilibili（bilibili.tv，又称 BStation）** 是另一个服务（东南亚等地运营，账号、内容、接口都不同），见「哔哩哔哩国际（BStation）」规则（`bilibili-intl`）。2026 年 8 月起面向全球推出的「bilibili - All Your Fav Videos」App（Android 包名 `com.bilibili.app.in`）是主站的国际版，内容与主站相同，归本规则。
+- 哔哩哔哩的海外版 **Bilibili（bilibili.tv，又称 BStation）** 是另一个服务（东南亚等地运营，账号、内容、接口都不同），见「哔哩哔哩国际版（BStation）」规则（`bilibili-intl`）。2026 年 8 月起面向全球推出的「bilibili - All Your Fav Videos」App（Android 包名 `com.bilibili.app.in`）是主站的国际版，内容与主站相同，归本规则。
 - 视频 CDN 只收哔哩哔哩自有域名（`bilivideo.com`、`hdslb.com` 等）和明确属于哔哩哔哩的单个主机，不收部分规则仓库里的阿里云、腾讯云、金山云、白山云等第三方共用 CDN 域名和节点主机名（`ourdvsss.com`、`ksyungslb.com`、`smtcdns.net` 等）。
 - 哔哩哔哩漫画、猫耳FM 是哔哩哔哩旗下的独立 App，同样是国内服务，一并收在这里。
 

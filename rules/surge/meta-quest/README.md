@@ -1,6 +1,6 @@
 <!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->
 
-# Quest
+# Meta Quest
 
 Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载
 
@@ -10,7 +10,7 @@ Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载
 | 官网 | https://www.meta.com/quest/ |
 | 探索时间 | 2026-12-09 |
 | 被包含于 | [Meta](../meta/) |
-| 源文件 | [`data/services/quest.txt`](../../../data/services/quest.txt) |
+| 源文件 | [`data/services/meta-quest.txt`](../../../data/services/meta-quest.txt) |
 
 ## 规则统计
 
@@ -25,16 +25,16 @@ Meta Quest（原 Oculus）头显、Horizon 手机应用、商店与内容下载
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [quest.list](./quest.list) | RULE-SET | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/quest/quest.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/quest/quest.list) |
+| [meta-quest.list](./meta-quest.list) | RULE-SET | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/meta-quest/meta-quest.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/meta-quest/meta-quest.list) |
 
 ## 使用
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/quest/quest.list,Quest
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/meta-quest/meta-quest.list,Meta Quest
 ```
 
-- 示例里的 `Quest` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Meta Quest` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 - 已使用 Meta 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 Meta 之前。
 
 ## 注意事项

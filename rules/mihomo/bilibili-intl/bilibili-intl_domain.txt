@@ -1,4 +1,4 @@
-# NAME: 哔哩哔哩国际（BStation）
+# NAME: 哔哩哔哩国际版（BStation）
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
 # DOMAIN-SUFFIX: 5

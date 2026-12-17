@@ -7,7 +7,7 @@
 @policy: DIRECT
 @explored: 2026-12-15
 @note: 在国内建议直连。身在海外、需要看「仅限中国大陆」的内容时，把本合集指向回国节点。
-@note: 爱奇艺国际版、WeTV、哔哩哔哩国际（BStation）等海外版不在本合集里，见[海外流媒体](../streaming-intl/)合集；爱奇艺国际版有几个接口也在 `iqiyi.com` 下，同时使用时把海外流媒体合集写在本合集前面。
+@note: 爱奇艺国际版、WeTV、哔哩哔哩国际版（BStation）等海外版不在本合集里，见[海外流媒体](../streaming-intl/)合集；爱奇艺国际版有几个接口也在 `iqiyi.com` 下，同时使用时把海外流媒体合集写在本合集前面。
 @source: 本仓库各国内流媒体、直播规则的合集；交叉核对 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/ChinaMedia)（`ChinaMedia`）、[ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/ChinaMedia.list)（`ChinaMedia`），用来发现还没有单独规则的服务
 
 include,bilibili
