@@ -232,7 +232,7 @@
 | [Apple 系统更新与下载](./apple-update/) | 系统更新、App 下载与开发者下载 | 44 | 2026-12-10 | [apple-update.list](./apple-update/apple-update.list) |
 | [GitHub](./github/)（合集） | GitHub 合集，含 Copilot 与官方 IP 段 | 230 | 2026-12-10 | [github.list](./github/github.list) |
 | [iCloud](./icloud/) | iCloud 同步、照片、云盘、邮件、查找 | 17 | 2026-12-10 | [icloud.list](./icloud/icloud.list) |
-| [JetBrains](./jetbrains/)（合集） | JetBrains 合集：账号授权、下载、插件市场、云服务，含 JetBrains AI | 32 | 2026-12-21 | [jetbrains.list](./jetbrains/jetbrains.list) |
+| [JetBrains](./jetbrains/)（合集） | JetBrains 合集：账号授权、下载、插件市场、云服务，含 JetBrains AI | 34 | 2026-12-21 | [jetbrains.list](./jetbrains/jetbrains.list) |
 | [JetBrains（中国）](./jetbrains-cn/) | JetBrains 中国官网、下载节点与 AI | 2 | 2026-12-21 | [jetbrains-cn.list](./jetbrains-cn/jetbrains-cn.list) |
 | [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 67 | 2026-12-11 | [microsoft-365.list](./microsoft-365/microsoft-365.list) |
 | [OneDrive](./onedrive/) | OneDrive 个人版同步与分享 | 14 | 2026-12-11 | [onedrive.list](./onedrive/onedrive.list) |

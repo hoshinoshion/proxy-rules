@@ -240,7 +240,7 @@
 | [Apple 系统更新与下载](./apple-update/) | 系统更新、App 下载与开发者下载 | 44 | 2026-12-10 | [apple-update.yaml](./apple-update/apple-update.yaml) · [apple-update_domain.txt](./apple-update/apple-update_domain.txt) |
 | [GitHub](./github/)（合集） | GitHub 合集，含 Copilot 与官方 IP 段 | 230 | 2026-12-10 | [github.yaml](./github/github.yaml) · [github_domain.txt](./github/github_domain.txt) · [github_ipcidr.txt](./github/github_ipcidr.txt) |
 | [iCloud](./icloud/) | iCloud 同步、照片、云盘、邮件、查找 | 17 | 2026-12-10 | [icloud.yaml](./icloud/icloud.yaml) · [icloud_domain.txt](./icloud/icloud_domain.txt) |
-| [JetBrains](./jetbrains/)（合集） | JetBrains 合集：账号授权、下载、插件市场、云服务，含 JetBrains AI | 32 | 2026-12-21 | [jetbrains.yaml](./jetbrains/jetbrains.yaml) · [jetbrains_domain.txt](./jetbrains/jetbrains_domain.txt) |
+| [JetBrains](./jetbrains/)（合集） | JetBrains 合集：账号授权、下载、插件市场、云服务，含 JetBrains AI | 34 | 2026-12-21 | [jetbrains.yaml](./jetbrains/jetbrains.yaml) · [jetbrains_domain.txt](./jetbrains/jetbrains_domain.txt) |
 | [JetBrains（中国）](./jetbrains-cn/) | JetBrains 中国官网、下载节点与 AI | 2 | 2026-12-21 | [jetbrains-cn.yaml](./jetbrains-cn/jetbrains-cn.yaml) · [jetbrains-cn_domain.txt](./jetbrains-cn/jetbrains-cn_domain.txt) |
 | [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 67 | 2026-12-11 | [microsoft-365.yaml](./microsoft-365/microsoft-365.yaml) · [microsoft-365_domain.txt](./microsoft-365/microsoft-365_domain.txt) · [microsoft-365_ipcidr.txt](./microsoft-365/microsoft-365_ipcidr.txt) |
 | [OneDrive](./onedrive/) | OneDrive 个人版同步与分享 | 14 | 2026-12-11 | [onedrive.yaml](./onedrive/onedrive.yaml) · [onedrive_domain.txt](./onedrive/onedrive_domain.txt) |

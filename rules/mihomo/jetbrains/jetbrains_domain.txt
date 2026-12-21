@@ -1,11 +1,13 @@
 # NAME: JetBrains
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: jetbrains-ai
-# DOMAIN: 3
+# DOMAIN: 5
 # DOMAIN-SUFFIX: 29
-# TOTAL: 32
+# TOTAL: 34
 jbs.zendesk.com
 jetbrains.github.io
+o245151.ingest.us.sentry.io
+a26669750187.cdn.optimizely.com
 ah-api-jetbrains-euw1.merge.dev
 +.jetbrains.com
 +.jetbrains.net

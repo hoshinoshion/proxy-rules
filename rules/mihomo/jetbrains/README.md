@@ -16,16 +16,16 @@ JetBrains 合集：官网、JetBrains 账号与授权、IDE 与 Toolbox 下载�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 3 |
+| DOMAIN | 5 |
 | DOMAIN-SUFFIX | 29 |
-| **合计** | **32** |
+| **合计** | **34** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [jetbrains.yaml](./jetbrains.yaml) | classical | 32 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/jetbrains/jetbrains.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/jetbrains/jetbrains.yaml) |
-| [jetbrains_domain.txt](./jetbrains_domain.txt) | domain | 32 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/jetbrains/jetbrains_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/jetbrains/jetbrains_domain.txt) |
+| [jetbrains.yaml](./jetbrains.yaml) | classical | 34 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/jetbrains/jetbrains.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/jetbrains/jetbrains.yaml) |
+| [jetbrains_domain.txt](./jetbrains_domain.txt) | domain | 34 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/jetbrains/jetbrains_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/jetbrains/jetbrains_domain.txt) |
 
 ## 使用
 
@@ -68,7 +68,7 @@ rules:
 
 - IDE 的授权验证、设置同步（`account.jetbrains.com`）、更新检查与下载（`download.jetbrains.com`、`download-cf.jetbrains.com`）、插件市场（`plugins.jetbrains.com`、`downloads.marketplace.jetbrains.com`）都在 `jetbrains.com` 下。下载走 CloudFront，在中国大陆一般能直连但速度不稳定。
 - 中国官网 `jetbrains.com.cn` 和国内下载节点收在 [JetBrains（中国）](../jetbrains-cn/) 规则里，两个规则没有重叠的域名；用了那个规则时要把它写在本规则之前。
-- JetBrains 的服务在 AWS、CloudFront 上，自有的 AS209680 没有宣告网段，没有 IP 规则。收录了支持中心的专用 Zendesk 主机（`jbs.zendesk.com`）和 GitHub Pages 上的 JetBrains 文档站（`jetbrains.github.io`），不收 Zendesk、GitHub 平台本身；不收 Android Studio、Gradle、Maven 中央仓库等 IDE 会用到的第三方服务。
+- JetBrains 的服务在 AWS、CloudFront 上，自有的 AS209680 没有宣告网段，没有 IP 规则。收录了官网在第三方平台上的专用主机：支持中心的 Zendesk（`jbs.zendesk.com`）、GitHub Pages 文档站（`jetbrains.github.io`）、Sentry 错误上报和 Optimizely 实验配置的专属项目主机，不收这些平台本身；不收 Android Studio、Gradle、Maven 中央仓库等 IDE 会用到的第三方服务。
 
 ## 数据来源
 
