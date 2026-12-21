@@ -1,8 +1,11 @@
 # NAME: U-NEXT
 # REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 2
 # DOMAIN-SUFFIX: 4
 # PROCESS-NAME: 1
-# TOTAL: 5
+# TOTAL: 7
+DOMAIN,o217707.ingest.sentry.io
+DOMAIN,o217707.ingest.us.sentry.io
 DOMAIN-SUFFIX,unext.jp
 DOMAIN-SUFFIX,unext.co.jp
 DOMAIN-SUFFIX,unext-info.jp

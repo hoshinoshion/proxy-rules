@@ -16,14 +16,15 @@
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 1 |
 | DOMAIN-SUFFIX | 2 |
-| **合计** | **2** |
+| **合计** | **3** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pandatv.list](./pandatv.list) | RULE-SET | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pandatv/pandatv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pandatv/pandatv.list) |
+| [pandatv.list](./pandatv.list) | RULE-SET | 3 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pandatv/pandatv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pandatv/pandatv.list) |
 
 ## 使用
 

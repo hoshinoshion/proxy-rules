@@ -62,3 +62,9 @@ suffix,ac-pocketcamp.com
 # 任天堂在 AWS S3 上的上传存储（错误报告、存档迁移）
 domain,scsi-upload-lp1.s3.us-west-2.amazonaws.com
 domain,nega-lp1-upload.s3.us-east-1.amazonaws.com
+
+# 错误上报（本服务自己的 Sentry 项目主机）
+domain,o4507091576815616.ingest.us.sentry.io
+
+# Optimizely 中任天堂账号专属的脚本主机
+domain,a5740182066954240.cdn.optimizely.com

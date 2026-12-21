@@ -13,3 +13,6 @@
 
 # 网页版 / 移动网页版（www / m）
 suffix,pandalive.co.jp
+
+# 错误上报（本服务自己的 Sentry 项目主机）
+domain,o4506109302538240.ingest.us.sentry.io

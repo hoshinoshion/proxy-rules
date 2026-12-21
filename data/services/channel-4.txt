@@ -15,5 +15,9 @@ suffix,channel4.com
 # 静态资源
 suffix,c4assets.com
 
+# Adobe Analytics 中 Channel 4 专属的采集主机
+domain,channel4.com.sc.omtrdc.net
+domain,channel4.com.ssl.sc.omtrdc.net
+
 # 进程（Android 包名）
 process,com.channel4.ondemand

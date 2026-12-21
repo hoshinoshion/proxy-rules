@@ -120,7 +120,6 @@
 +.our.kelu.one
 +.p.t-baozi.cc
 +.pt.521.best
-+.pt.aling.de
 +.pt.daxiangjiao.org
 +.pt.hdclone.top
 +.pt.lajidui.top
@@ -170,3 +169,4 @@
 +.bitpt.cn
 +.pt.zhixing.bjtu.edu.cn
 +.our.kelu.ovh
++.stageabove.top

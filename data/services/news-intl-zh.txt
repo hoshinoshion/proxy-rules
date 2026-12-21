@@ -229,7 +229,6 @@ suffix,yes123.com.tw
 # v2fly：matters
 suffix,matters.news
 suffix,matters.one
-suffix,matters.town
 suffix,mattersprotocol.io
 # v2fly：mediachinesegroup
 suffix,mediachinese.com

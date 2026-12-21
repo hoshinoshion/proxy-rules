@@ -53,3 +53,6 @@ domain,steamugcquincy.blob.core.windows.net
 
 # Valve 自有网段（登录服务器、中继网络 SDR、Valve 游戏服务器）
 asn,32590
+
+# 自动发现 2026-12-21：多个独立来源一致收录，待审
+suffix,video.st.dl.eccdnx.com  # official-web, v2fly

@@ -17,17 +17,17 @@ Steam（Valve）：商店、社区与创意工坊、登录与好友聊天、Stea
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 10 |
-| DOMAIN-SUFFIX | 18 |
+| DOMAIN-SUFFIX | 19 |
 | IP-CIDR | 20 |
 | IP-CIDR6 | 12 |
-| **合计** | **60** |
+| **合计** | **61** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [steam.yaml](./steam.yaml) | classical | 60 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/steam/steam.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/steam/steam.yaml) |
-| [steam_domain.txt](./steam_domain.txt) | domain | 28 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/steam/steam_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/steam/steam_domain.txt) |
+| [steam.yaml](./steam.yaml) | classical | 61 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/steam/steam.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/steam/steam.yaml) |
+| [steam_domain.txt](./steam_domain.txt) | domain | 29 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/steam/steam_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/steam/steam_domain.txt) |
 | [steam_ipcidr.txt](./steam_ipcidr.txt) | ipcidr | 32 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/steam/steam_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/steam/steam_ipcidr.txt) |
 
 ## 使用

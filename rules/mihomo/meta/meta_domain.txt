@@ -2,10 +2,9 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: facebook, instagram, whatsapp, threads, meta-ai, meta-quest
 # ASN: AS32934, AS63293, AS54115
-# DOMAIN: 2
+# DOMAIN: 1
 # DOMAIN-SUFFIX: 67
-# TOTAL: 69
-fbcdn-a.akamaihd.net
+# TOTAL: 68
 l.wl.co
 +.meta.com
 +.atmeta.com

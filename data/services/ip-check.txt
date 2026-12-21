@@ -1481,7 +1481,6 @@ suffix,whereami.com
 suffix,whereip.cc
 suffix,whoer.com
 suffix,whoer.io
-suffix,whoer.live
 suffix,whoer.net
 suffix,whoer.pro
 suffix,whoer.ru

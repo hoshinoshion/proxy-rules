@@ -1,5 +1,7 @@
 # NAME: SHOWROOM
 # REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
 # DOMAIN-SUFFIX: 1
-# TOTAL: 1
+# TOTAL: 2
+o429542.ingest.sentry.io
 +.showroom-live.com

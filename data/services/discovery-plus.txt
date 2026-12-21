@@ -29,5 +29,8 @@ domain,discovery-us.conax.cloud
 # 客服中心
 domain,discoveryplus.zendesk.com
 
+# 错误上报（本服务自己的 Sentry 项目主机）
+domain,o1025743.ingest.sentry.io
+
 # 进程（Android 包名）
 process,com.discovery.discoveryplus.mobile

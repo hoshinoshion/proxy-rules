@@ -1,8 +1,8 @@
 # NAME: 海外域名
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 100
-# DOMAIN-SUFFIX: 26385
-# TOTAL: 26485
+# DOMAIN-SUFFIX: 26432
+# TOTAL: 26532
 yangzhi.app
 time.chu.nrc.ca
 time.nrc.ca
@@ -201,6 +201,7 @@ rss.4040940.xyz
 +.jetbrains.ai
 +.jiuse.ai
 +.karechat.ai
++.kling.ai
 +.leonardo.ai
 +.lmarena.ai
 +.lmstudio.ai
@@ -316,6 +317,7 @@ rss.4040940.xyz
 +.karing.app
 +.koshelek.app
 +.libsolutions.app
++.lovable.app
 +.lovina.app
 +.meawallet.app
 +.netlify.app
@@ -340,6 +342,7 @@ rss.4040940.xyz
 +.solidifi.app
 +.ss7.app
 +.tokenplus.app
++.v0.app
 +.vanadium.app
 +.vercel.app
 +.vkclips.app
@@ -1607,6 +1610,7 @@ rss.4040940.xyz
 +.theav.cc
 +.theporn.cc
 +.theporndude.cc
++.thzu.cc
 +.tilda.cc
 +.tiny.cc
 +.tomp3.cc
@@ -3089,6 +3093,7 @@ rss.4040940.xyz
 +.arabxn.com
 +.arabysexy.com
 +.arcadewank.com
++.arcane.com
 +.arcgis.com
 +.arcgisonline.com
 +.architectural-cadcam.com
@@ -3501,6 +3506,7 @@ rss.4040940.xyz
 +.banatfun.com
 +.bandag.com
 +.bandcamp.com
++.bandletale.com
 +.bandpage.com
 +.bandwagonhost.com
 +.bang-dream.com
@@ -3578,6 +3584,7 @@ rss.4040940.xyz
 +.bdsmtubexxx.com
 +.bearteach.com
 +.beascoremodel.com
++.beastgames.com
 +.beastiegals.com
 +.beastysexlinks.com
 +.beastythumbs.com
@@ -5061,6 +5068,7 @@ rss.4040940.xyz
 +.comparitech.com
 +.compass-system.com
 +.compass-systems.com
++.competetft.com
 +.compileheart.com
 +.computingreviews.com
 +.apple.comscoreresearch.com
@@ -6055,6 +6063,7 @@ rss.4040940.xyz
 +.ember3dp.com
 +.emberprinter.com
 +.emc.com
++.emea-competitiveops.com
 +.emerald.com
 +.emergingsolutions.com
 +.empflix.com
@@ -6604,6 +6613,7 @@ rss.4040940.xyz
 +.feacbooke.com
 +.feacebook.com
 +.feanonlinear.com
++.feastables.com
 +.featurecam.com
 +.fecbbok.com
 +.fecbooc.com
@@ -7479,6 +7489,7 @@ rss.4040940.xyz
 +.gopetition.com
 +.gopivotal.com
 +.goporngate.com
++.goqsystem.com
 +.goragay.com
 +.gordonmoore.com
 +.goreforum.com
@@ -7793,6 +7804,7 @@ rss.4040940.xyz
 +.hetzner.com
 +.hexatronik.com
 +.hexieshe.com
++.hextechmayhem.com
 +.heydoga.com
 +.heydouga.com
 +.heyuedi.com
@@ -8626,6 +8638,7 @@ rss.4040940.xyz
 +.itigerup.com
 +.itnel.com
 +.itripto.com
++.itsacg.com
 +.itsbetterwhenyouwinit.com
 +.itsfuck.com
 +.itshidden.com
@@ -9262,6 +9275,7 @@ rss.4040940.xyz
 +.lostbetsgames.com
 +.lotcrap.com
 +.louisvuitton.com
++.lovableproject.com
 +.love4porn.com
 +.loveamateurfacials.com
 +.loveavvip.com
@@ -9292,6 +9306,7 @@ rss.4040940.xyz
 +.lucasentertainment.com
 +.lucasfilm.com
 +.ludepress.com
++.lunchly.com
 +.lunchwithpype.com
 +.lupoporno.com
 +.lushstories.com
@@ -10006,6 +10021,8 @@ rss.4040940.xyz
 +.mpweekly.com
 +.mql5.com
 +.mrbdsm.com
++.mrbeastburger.com
++.mrbeastjobs.com
 +.mrchewsasianbeaver.com
 +.mrcong.com
 +.mrdeepfakes.com
@@ -11278,6 +11295,8 @@ rss.4040940.xyz
 +.playporngame.com
 +.playporngames.com
 +.playpornogames.com
++.playriftbound.com
++.playruneterra.com
 +.playsexygame.com
 +.playshowtv.com
 +.playstation.com
@@ -12000,10 +12019,14 @@ rss.4040940.xyz
 +.ridepenguin.com
 +.riot.com
 +.riot-games.com
++.riotcdn.com
++.riotesports.com
++.riotesportsdata.com
 +.riotforgegames.com
 +.riotgames.com
 +.riotpin.com
 +.riotpoints.com
++.riotsports.com
 +.ripple.com
 +.risextube.com
 +.rixcloud.com
@@ -12394,6 +12417,7 @@ rss.4040940.xyz
 +.sfunpay.com
 +.sh-xuxingda.com
 +.shadbase.com
++.shadcn.com
 +.shadeyouvpn.com
 +.shadowcomplex.com
 +.shadowlaunch.com
@@ -12671,6 +12695,7 @@ rss.4040940.xyz
 +.somee.com
 +.sonemic.com
 +.songjianjun.com
++.songofnunu.com
 +.sonorousporn.com
 +.sony.com
 +.sony-africa.com
@@ -13107,6 +13132,7 @@ rss.4040940.xyz
 +.tdesktop.com
 +.teacherfucksteens.com
 +.teachmyass.com
++.teamfighttactics.com
 +.teamneedforspeed.com
 +.teamskeet.com
 +.teamspeak.com
@@ -13151,6 +13177,7 @@ rss.4040940.xyz
 +.telesell.com
 +.tellapart.com
 +.tellmewhygame.com
++.tellstones.com
 +.templatemonster.com
 +.temu.com
 +.tenbyfotolia.com
@@ -13256,9 +13283,11 @@ rss.4040940.xyz
 +.theleakbay.com
 +.thelegendarystarfy.com
 +.thelittleslush.com
++.themageseeker.com
 +.themarvelexperiencetour.com
 +.themathsfactor.com
 +.themilfmovies.com
++.themostdangerousgames.com
 +.thenationalpulse.com
 +.thenewgirlspooping.com
 +.thenewporn.com
@@ -13868,6 +13897,7 @@ rss.4040940.xyz
 +.uyghurtribunal.com
 +.uymaarip.com
 +.v-av.com
++.v0.com
 +.v2ex.com
 +.v2ph.com
 +.v2ray.com
@@ -13878,6 +13908,7 @@ rss.4040940.xyz
 +.vagrantcloud.com
 +.vagrantup.com
 +.valeursactuelles.com
++.valorantesports.com
 +.valorinveste.com
 +.valoryirene.com
 +.value-domain.com
@@ -13919,7 +13950,9 @@ rss.4040940.xyz
 +.veporn.com
 +.vercel.com
 +.vercel-dns.com
++.vercel-insights.com
 +.vercel-status.com
++.vercel-storage.com
 +.verily.com
 +.verilylifesciences.com
 +.verilystudyhub.com
@@ -14391,6 +14424,7 @@ rss.4040940.xyz
 +.wildcamporn.com
 +.wildfanny.com
 +.wildfreevideos.com
++.wildriftesports.com
 +.wildxxxhardcore.com
 +.wiley.com
 +.casino.williamhill.com
@@ -15469,6 +15503,7 @@ rss.4040940.xyz
 +.jetbrains.dev
 +.kiro.dev
 +.librewolf.dev
++.lovable.dev
 +.mdn.dev
 +.mdnplay.dev
 +.mdnyalp.dev
@@ -15497,9 +15532,11 @@ rss.4040940.xyz
 +.tfhub.dev
 +.tg.dev
 +.tryai.dev
++.turborepo.dev
 +.demo.unlock-music.dev
 +.sbti.unun.dev
 +.usercontent.dev
++.v0.dev
 +.v8.dev
 +.vercel.dev
 +.viet69.dev
@@ -17391,7 +17428,9 @@ rss.4040940.xyz
 +.readthedocs.io
 +.redis.io
 +.zdnet.redvideo.io
++.rgmerch.io
 +.rgpub.io
++.riotgames.io
 +.saasexch.io
 +.scramble.io
 +.selectel.io
@@ -17751,6 +17790,7 @@ rss.4040940.xyz
 +.gettyimages.co.jp
 +.gmo-rast.co.jp
 +.google.co.jp
++.goq.co.jp
 +.gunmabank.co.jp
 +.higobank.co.jp
 +.hikosen.co.jp
@@ -18270,6 +18310,7 @@ rss.4040940.xyz
 +.ootbstudio.co.kr
 +.pinterest.co.kr
 +.qualcomm.co.kr
++.riot-store.co.kr
 +.riotgames.co.kr
 +.sandisk.co.kr
 +.sena.co.kr
@@ -20510,6 +20551,7 @@ rss.4040940.xyz
 +.rayark.net
 +.rb.net
 +.rbxinfra.net
++.rdatasrv.net
 +.realamericanstories.net
 +.reastatic.net
 +.admin.recaptcha.net
@@ -20960,6 +21002,7 @@ rss.4040940.xyz
 +.stripe.network
 +.tracker.network
 +.wynd.network
++.bolt.new
 +.claude.new
 +.compresspdf.new
 +.deck.new
@@ -21441,6 +21484,7 @@ rss.4040940.xyz
 +.basilisk-browser.org
 +.bdsmboard.org
 +.bdsmland.org
++.beastphilanthropy.org
 +.beepool.org
 +.bfnn.org
 +.biblesforamerica.org
@@ -22135,6 +22179,7 @@ rss.4040940.xyz
 +.miraheze.org
 +.mitpressjournals.org
 +.mjv-art.org
++.mobilism.org
 +.mochajs.org
 +.modernchinastudies.org
 +.m.moegirl.org
@@ -24461,6 +24506,7 @@ rss.4040940.xyz
 +.discord.store
 +.glitchproductions.store
 +.mimei.store
++.mrbeast.store
 +.nix.store
 +.svipshipin.store
 +.tgtime.store
@@ -24772,6 +24818,7 @@ rss.4040940.xyz
 +.sxarab.top
 +.szexvideo.top
 +.tasexy.top
++.volna.top
 +.xmbsyj.top
 +.xvideos-dl.top
 +.yinac5.top

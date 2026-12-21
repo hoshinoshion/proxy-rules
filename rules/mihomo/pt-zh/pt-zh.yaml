@@ -121,7 +121,6 @@ payload:
   - DOMAIN-SUFFIX,our.kelu.one
   - DOMAIN-SUFFIX,p.t-baozi.cc
   - DOMAIN-SUFFIX,pt.521.best
-  - DOMAIN-SUFFIX,pt.aling.de
   - DOMAIN-SUFFIX,pt.daxiangjiao.org
   - DOMAIN-SUFFIX,pt.hdclone.top
   - DOMAIN-SUFFIX,pt.lajidui.top
@@ -171,3 +170,4 @@ payload:
   - DOMAIN-SUFFIX,bitpt.cn
   - DOMAIN-SUFFIX,pt.zhixing.bjtu.edu.cn
   - DOMAIN-SUFFIX,our.kelu.ovh
+  - DOMAIN-SUFFIX,stageabove.top

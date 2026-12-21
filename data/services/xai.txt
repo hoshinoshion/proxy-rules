@@ -56,6 +56,12 @@ domain,agent-stores.s3.us-east-1.amazonaws.com
 domain,agent-stores.s3.amazonaws.com
 domain,cursor.blob.core.windows.net
 
+# 错误上报（本服务自己的 Sentry 项目主机）
+domain,o4508179396558848.ingest.us.sentry.io
+
+# 网页版用到的 Vercel 存储桶（xAI 专属）
+domain,ptht05hbb1ssoooe.public.blob.vercel-storage.com
+
 # 进程：Grok 安卓版、Grok Build（Cursor）编辑器与 CLI
 process,ai.x.grok
 process,Cursor

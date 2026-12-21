@@ -16,16 +16,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 1 |
 | DOMAIN-SUFFIX | 1 |
 | PROCESS-NAME | 1 |
-| **合计** | **2** |
+| **合计** | **3** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [showroom.yaml](./showroom.yaml) | classical | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/showroom/showroom.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/showroom/showroom.yaml) |
-| [showroom_domain.txt](./showroom_domain.txt) | domain | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/showroom/showroom_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/showroom/showroom_domain.txt) |
+| [showroom.yaml](./showroom.yaml) | classical | 3 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/showroom/showroom.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/showroom/showroom.yaml) |
+| [showroom_domain.txt](./showroom_domain.txt) | domain | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/showroom/showroom_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/showroom/showroom_domain.txt) |
 
 ## 使用
 

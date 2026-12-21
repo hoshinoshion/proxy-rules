@@ -1,10 +1,11 @@
 # NAME: Discovery+
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 2
+# DOMAIN: 3
 # DOMAIN-SUFFIX: 9
-# TOTAL: 11
+# TOTAL: 12
 discovery-us.conax.cloud
 discoveryplus.zendesk.com
+o1025743.ingest.sentry.io
 +.discoveryplus.com
 +.discoveryplus.co.uk
 +.discoveryplus.in

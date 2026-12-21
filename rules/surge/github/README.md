@@ -20,16 +20,16 @@ GitHub 合集：网页、API、git（HTTPS 与 SSH）、raw / 头像 / Release �
 | DOMAIN | 31 |
 | DOMAIN-SUFFIX | 28 |
 | DOMAIN-KEYWORD | 2 |
-| IP-CIDR | 160 |
+| IP-CIDR | 162 |
 | IP-CIDR6 | 2 |
 | PROCESS-NAME | 5 |
-| **合计** | **228** |
+| **合计** | **230** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [github.list](./github.list) | RULE-SET | 228 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/github/github.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/github/github.list) |
+| [github.list](./github.list) | RULE-SET | 230 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/github/github.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/github/github.list) |
 
 ## 使用
 

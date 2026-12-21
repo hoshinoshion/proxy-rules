@@ -1,12 +1,13 @@
 # NAME: Discovery+
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 2
+# DOMAIN: 3
 # DOMAIN-SUFFIX: 9
 # PROCESS-NAME: 1
-# TOTAL: 12
+# TOTAL: 13
 payload:
   - DOMAIN,discovery-us.conax.cloud
   - DOMAIN,discoveryplus.zendesk.com
+  - DOMAIN,o1025743.ingest.sentry.io
   - DOMAIN-SUFFIX,discoveryplus.com
   - DOMAIN-SUFFIX,discoveryplus.co.uk
   - DOMAIN-SUFFIX,discoveryplus.in

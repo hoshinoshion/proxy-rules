@@ -15,3 +15,6 @@
 suffix,pandalive.co.kr
 # 网页版调用的接口、聊天、统计与 CDN（api / chat-ws / stats / cdn 等子域名）
 suffix,bktv.kr
+
+# 错误上报（本服务自己的 Sentry 项目主机）
+domain,o4506109302538240.ingest.us.sentry.io

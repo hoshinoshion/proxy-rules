@@ -2,8 +2,8 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # ASN: AS32590
 # DOMAIN: 10
-# DOMAIN-SUFFIX: 18
-# TOTAL: 28
+# DOMAIN-SUFFIX: 19
+# TOTAL: 29
 steamcdn-a.akamaihd.net
 steamcommunity-a.akamaihd.net
 steamstore-a.akamaihd.net
@@ -32,3 +32,4 @@ steamugcquincy.blob.core.windows.net
 +.dota2.com
 +.underlords.com
 +.playartifact.com
++.video.st.dl.eccdnx.com

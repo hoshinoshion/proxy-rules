@@ -1,8 +1,11 @@
 # NAME: Channel 4
 # REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 2
 # DOMAIN-SUFFIX: 2
 # PROCESS-NAME: 1
-# TOTAL: 3
+# TOTAL: 5
+DOMAIN,channel4.com.sc.omtrdc.net
+DOMAIN,channel4.com.ssl.sc.omtrdc.net
 DOMAIN-SUFFIX,channel4.com
 DOMAIN-SUFFIX,c4assets.com
 PROCESS-NAME,com.channel4.ondemand

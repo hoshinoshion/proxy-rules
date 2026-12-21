@@ -16,16 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
+| DOMAIN | 3 |
 | DOMAIN-SUFFIX | 9 |
 | PROCESS-NAME | 1 |
-| **合计** | **12** |
+| **合计** | **13** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [discovery-plus.list](./discovery-plus.list) | RULE-SET | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/discovery-plus/discovery-plus.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/discovery-plus/discovery-plus.list) |
+| [discovery-plus.list](./discovery-plus.list) | RULE-SET | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/discovery-plus/discovery-plus.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/discovery-plus/discovery-plus.list) |
 
 ## 使用
 

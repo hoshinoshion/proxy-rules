@@ -16,16 +16,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 2 |
 | PROCESS-NAME | 1 |
-| **合计** | **3** |
+| **合计** | **5** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [channel-4.yaml](./channel-4.yaml) | classical | 3 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/channel-4/channel-4.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/channel-4/channel-4.yaml) |
-| [channel-4_domain.txt](./channel-4_domain.txt) | domain | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/channel-4/channel-4_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/channel-4/channel-4_domain.txt) |
+| [channel-4.yaml](./channel-4.yaml) | classical | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/channel-4/channel-4.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/channel-4/channel-4.yaml) |
+| [channel-4_domain.txt](./channel-4_domain.txt) | domain | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/channel-4/channel-4_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/channel-4/channel-4_domain.txt) |
 
 ## 使用
 

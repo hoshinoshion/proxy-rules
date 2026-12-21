@@ -3,9 +3,9 @@
 # IP-LIST: data/ip/microsoft-365.txt
 # DOMAIN: 3
 # DOMAIN-SUFFIX: 44
-# IP-CIDR: 9
-# IP-CIDR6: 20
-# TOTAL: 76
+# IP-CIDR: 7
+# IP-CIDR6: 13
+# TOTAL: 67
 DOMAIN,outlook.live.com
 DOMAIN,teams.events.data.microsoft.com
 DOMAIN,spoprod-a.akamaihd.net
@@ -58,25 +58,16 @@ IP-CIDR,40.104.0.0/15,no-resolve
 IP-CIDR,40.108.128.0/17,no-resolve
 IP-CIDR,52.96.0.0/14,no-resolve
 IP-CIDR,52.104.0.0/14,no-resolve
-IP-CIDR,52.112.0.0/14,no-resolve
-IP-CIDR,52.122.0.0/15,no-resolve
 IP-CIDR,104.146.128.0/17,no-resolve
 IP-CIDR,132.245.0.0/16,no-resolve
 IP-CIDR6,2603:1006::/36,no-resolve
 IP-CIDR6,2603:1016::/36,no-resolve
 IP-CIDR6,2603:1026::/36,no-resolve
-IP-CIDR6,2603:1027::/48,no-resolve
 IP-CIDR6,2603:1036::/36,no-resolve
-IP-CIDR6,2603:1037::/48,no-resolve
 IP-CIDR6,2603:1046::/36,no-resolve
-IP-CIDR6,2603:1047::/48,no-resolve
 IP-CIDR6,2603:1056::/36,no-resolve
-IP-CIDR6,2603:1057::/48,no-resolve
 IP-CIDR6,2603:1061:1300::/40,no-resolve
-IP-CIDR6,2603:1063::/38,no-resolve
 IP-CIDR6,2603:1063:6000::/35,no-resolve
-IP-CIDR6,2620:1ec:6::/48,no-resolve
-IP-CIDR6,2620:1ec:40::/42,no-resolve
 IP-CIDR6,2620:1ec:8f0::/46,no-resolve
 IP-CIDR6,2620:1ec:8f8::/46,no-resolve
 IP-CIDR6,2620:1ec:900::/46,no-resolve

@@ -16,5 +16,9 @@ suffix,unext.co.jp
 suffix,unext-info.jp
 suffix,nxtv.jp
 
+# 错误上报（本服务自己的 Sentry 项目主机）
+domain,o217707.ingest.sentry.io
+domain,o217707.ingest.us.sentry.io
+
 # 进程（Android 包名）
 process,jp.unext.mediaplayer

@@ -15,16 +15,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 4 |
+| DOMAIN | 6 |
 | DOMAIN-SUFFIX | 36 |
-| **合计** | **40** |
+| **合计** | **42** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [nintendo.yaml](./nintendo.yaml) | classical | 40 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/nintendo/nintendo.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/nintendo/nintendo.yaml) |
-| [nintendo_domain.txt](./nintendo_domain.txt) | domain | 40 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/nintendo/nintendo_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/nintendo/nintendo_domain.txt) |
+| [nintendo.yaml](./nintendo.yaml) | classical | 42 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/nintendo/nintendo.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/nintendo/nintendo.yaml) |
+| [nintendo_domain.txt](./nintendo_domain.txt) | domain | 42 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/nintendo/nintendo_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/nintendo/nintendo_domain.txt) |
 
 ## 使用
 

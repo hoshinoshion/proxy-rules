@@ -171,17 +171,17 @@ douyin,ixiguavideo.com  # 同上；不复查
 *,cec.gov.tw  # 台湾中选会，Instagram 网页里的选举信息链接，不是 Meta 的服务；不复查
 
 # 流媒体（2026-12 新增 Disney+、Hulu、HBO Max、Prime Video、DMM、ViuTV、Viu、Qobuz）：上游混入的第三方共用服务与其他产品
-*,braze.com  # 营销推送服务，多家 App 共用；不复查
+*,braze.com  # 营销推送服务，多家 App 共用；不复查；子域名已复查：sdk.iad-01、sdk.iad-03
 *,conviva.com  # 视频播放质量统计，多家流媒体共用（只排除共用平台本身，服务专属的子域名照收）；不复查；子域名已复查：cws
 *,newrelic.com  # 性能监控，第三方共用；不复查；子域名已复查：js-agent
 *,nr-data.net  # New Relic 数据上报；不复查；子域名已复查：bam
-*,omtrdc.net  # Adobe Analytics（只排除共用平台本身，服务专属的子域名照收）；不复查
-*,demdex.net  # Adobe Audience Manager（只排除共用平台本身，服务专属的子域名照收）；不复查
-*,adobedtm.com  # Adobe 标签管理；不复查
-*,optimizely.com  # A/B 测试服务；不复查；子域名已复查：cdn
-*,flashtalking.com  # 广告服务；不复查；子域名已复查：d9
-*,sentry.io  # 错误上报服务，第三方共用（只排除共用平台本身，服务专属的子域名照收）；不复查
-*,onetrust.com  # Cookie 同意服务（只排除共用平台本身，服务专属的子域名照收）；不复查
+*,omtrdc.net  # Adobe Analytics（只排除共用平台本身，服务专属的子域名照收）；不复查；子域名已复查：tt、cdn.tt、nbcuniversal.sc
+*,demdex.net  # Adobe Audience Manager（只排除共用平台本身，服务专属的子域名照收）；不复查；子域名已复查：dpm
+*,adobedtm.com  # Adobe 标签管理；不复查；子域名已复查：assets
+*,optimizely.com  # A/B 测试服务；不复查；子域名已复查：cdn、app、cdn3、cdn-pci、config、developers、develrc-app、logx、rum、prediction.cmab、api.au1.odp、api.eu1.odp
+*,flashtalking.com  # 广告服务；不复查；子域名已复查：d9、servedby、www
+*,sentry.io  # 错误上报服务，第三方共用（只排除共用平台本身，服务专属的子域名照收）；不复查；子域名已复查：docs、disney.my
+*,onetrust.com  # Cookie 同意服务（只排除共用平台本身，服务专属的子域名照收）；不复查；子域名已复查：app、geolocation、privacyportal、privacyportal-cdn、cdn-au
 *,bn5x.net  # Impact 联盟营销跳转（只排除共用平台本身，服务专属的子域名照收）；不复查
 *,youboranqs01.com  # NPAW 播放统计；不复查
 *,execute-api.us-east-1.amazonaws.com  # AWS 区域域名，范围过大
@@ -602,8 +602,8 @@ discovery-plus,discoveryplus.dk  # 丹麦 Discovery+ 2024-12 已关闭，并入 
 discovery-plus,discoveryplus.es  # 西班牙 Discovery+ 2024-12 已关闭，并入 HBO Max；子域名已复查：www（跳转到 discoveryplus.com）
 discovery-plus,discoveryplus.fi  # 芬兰 Discovery+ 2024-12 已关闭，并入 HBO Max；子域名已复查：www（跳转到 discoveryplus.com）
 fox,uplynk.com  # Verizon 的共用视频平台，只收 FOX 专用主机；不复查
-dazn,kochava.com  # 第三方归因平台；不复查
-dazn,optimizely.com  # 第三方 A/B 测试平台；不复查
+dazn,kochava.com  # 第三方归因平台；不复查；子域名已复查：control
+dazn,optimizely.com  # 第三方 A/B 测试平台；不复查；子域名已复查：logx
 dazn,intercom.io  # 第三方客服平台；不复查
 dazn,s.yimg.jp  # Yahoo! JAPAN 的共用静态资源；不复查
 twitch,rootonline.de  # 第三方 Twitch 扩展开发商；不复查
@@ -639,7 +639,7 @@ tencent-video,yoo.gtimg.com  # 腾讯共用静态资源；不复查
 tencent-video,pgdt.gtimg.cn  # 腾讯广告；不复查
 tencent-video,cdntips.net  # 腾讯云共用 CDN；不复查
 tencent-video,tencent-cloud.net  # 腾讯云共用主机；不复查
-youku,alicdn.com  # 阿里巴巴共用 CDN，只收 ykimg.alicdn.com；不复查
+youku,alicdn.com  # 阿里巴巴共用 CDN，只收 ykimg.alicdn.com；不复查；子域名已复查：bixi、wwc
 youku,alibaba.com  # 阿里巴巴；不复查
 mgtv,hnbntv.com  # 湖南有线，运营商；不复查
 mgtv,hunaniptv.com  # 湖南 IPTV，运营商；不复查
@@ -647,7 +647,7 @@ cctv,cri.cn  # 中国国际广播电台，不是央视网；不复查
 cctv,cmgadx.com  # 总台广告平台；不复查
 u-next,unext.dev  # U-NEXT 的开发环境域名；不复查
 u-next,account.yumobile.jp  # y.u mobile（U-NEXT 旗下的手机通信服务），不是视频服务；不复查
-foxtel,foxsports.com.au  # Fox Sports 澳大利亚体育新闻网站，不是 Foxtel / Kayo 的播放服务；不复查
+foxtel,foxsports.com.au  # Fox Sports 澳大利亚体育新闻网站，不是 Foxtel / Kayo 的播放服务；不复查；子域名已复查：www
 pandatv,local.livetv.ooh.co.kr  # 合作网盘站（ooh.co.kr）嵌入 PandaTV 的入口，CNAME 到 bktv.kr，本身已被 bktv.kr 覆盖；不复查
 pandatv,local.mlivetv.ooh.co.kr  # 同上（移动版）；不复查
 pandatv-jp,local.livetv.ooh.co.kr  # 同 pandatv：合作网盘站入口，CNAME 到 bktv.kr，已被 pandatv 覆盖；不复查
@@ -684,23 +684,33 @@ lan,setmeup.arubanetworks.com  # 同上；不复查
 lan,p.to  # 斐讯路由器管理页，公网域名已停放，路由器仍在局域网内拦截解析；不复查
 
 # 2026-12-17 审计待决定项，人工确认不收
-channel-4,channel4sales.com  # Channel 4 广告销售官网（B2B），不是观看流量；不复查
-soop,bizafreeca.com  # SOOP 广告业务（B2B）官网；不复查
-friday-video,visualon.info  # VisualOn 播放器 SDK 的授权与统计，多家共用；不复查
-globoplay,globoi.com  # Globo 集团内部域名（只见测试环境），与 globo.com 一样不放进 Globoplay；不复查
-globoplay,g.globo  # Globo 集团共用（A/B 测试），同上；不复查
-hami-video,cht.com.tw  # 中华电信官网、客服与购物，电信各业务共用；不复查
+channel-4,channel4sales.com  # Channel 4 广告销售官网（B2B），不是观看流量；不复查；子域名已复查：www
+soop,bizafreeca.com  # SOOP 广告业务（B2B）官网；不复查；子域名已复查：www
+friday-video,visualon.info  # VisualOn 播放器 SDK 的授权与统计，多家共用；不复查；子域名已复查：counter、lm
+globoplay,globoi.com  # Globo 集团内部域名（只见测试环境），与 globo.com 一样不放进 Globoplay；不复查；子域名已复查：ab.qa、mab.qa、horizon-schemas.qa、horizon-track.qa、goidc.authentication.qa、img.video.dev、security.video.dev
+globoplay,g.globo  # Globo 集团共用（A/B 测试），同上；不复查；子域名已复查：ab、mab
+globoplay,ajuda.globo  # Globo 集团共用的帮助中心，不是 Globoplay 播放用的域名；不复查
+hami-video,cht.com.tw  # 中华电信官网、客服与购物，电信各业务共用；不复查；子域名已复查：chat、hamibuy、www
 icloud,cdn-apple.com  # Apple 各服务共用的 CDN，在 Apple 合集里；不复查
-litv,uidapi.com  # Unified ID 2.0 广告标识，多家网站共用；不复查
+litv,uidapi.com  # Unified ID 2.0 广告标识，多家网站共用；不复查；子域名已复查：cdn.prod
 microsoft,akadns.net  # Akamai 平台本身，多家共用；不复查
 microsoft,edgesuite.net  # 同上；不复查
 iqiyi,film.qq.com  # 腾讯视频的电影频道，已收进腾讯视频规则；不复查
-iqiyi-intl,nadou.ai  # 爱奇艺的 AI 影片制作平台 NadouPro，不是国际版视频服务；不复查
+iqiyi-intl,nadou.ai  # 爱奇艺的 AI 影片制作平台 NadouPro，不是国际版视频服务；不复查；子域名已复查：www
 tencent-video,qlogo.cn  # QQ 头像，腾讯各产品共用；不复查
-yy,rmzxb.com.cn  # 人民政协报，页脚外链；不复查
-migu-video,cmcc-vr.com  # 中国移动「移动云VR」，另一个应用，不是咪咕视频；不复查
+yy,rmzxb.com.cn  # 人民政协报，页脚外链；不复查；子域名已复查：www
+migu-video,cmcc-vr.com  # 中国移动「移动云VR」，另一个应用，不是咪咕视频；不复查；子域名已复查：m、webapi
 bilibili,corari.com  # 2026-12-17 首页为 BrandBucket 域名出售页，已不属于哔哩哔哩；不复查
 douyu,guguyuyin.com  # 咕咕语音（武汉鱼乐游），另一个应用，不是斗鱼直播；不复查
 douyu,oywtv.com  # 瓯越网视，斗鱼关联公司的另一个视频站；不复查
 huya,snapplay.com  # 虎牙旗下游戏《龙与家园》官网，已于 2025-12 停运；不复查
 synology,myds.com  # 现在跳转到 Datasport（瑞士赛事计时），已不属于群晖；不复查
+
+# 2026-12-21 每周审计
+apple,akadns.net  # Akamai 平台本身，多家共用；不复查
+dazn,akamaized.net  # Akamai 平台本身，多家共用（DAZN 自己的主机已按子域名收录）；不复查
+dazn,cloudfront.net  # AWS CloudFront 平台本身，多家共用（DAZN 自己的主机已按子域名收录）；不复查
+dazn,adsrvr.cn  # The Trade Desk 广告平台（中国），多家共用；不复查
+dazn,conversionsapigateway.com  # Meta 转化 API 网关，多家网站共用；不复查；子域名已复查：gw
+dazn,snap-dev.net  # Snap 的开发环境域名，与 DAZN 无关；不复查
+dazn,user.name  # 网页脚本里的变量名，不是域名；不复查

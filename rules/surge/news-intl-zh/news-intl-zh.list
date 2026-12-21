@@ -1,8 +1,8 @@
 # NAME: 国际中文媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 342
-# TOTAL: 345
+# DOMAIN-SUFFIX: 341
+# TOTAL: 344
 DOMAIN,cn.nytimes.com
 DOMAIN,cn.wsj.com
 DOMAIN,himalaya-exchange.zendesk.com
@@ -202,7 +202,6 @@ DOMAIN-SUFFIX,ltn.com.tw
 DOMAIN-SUFFIX,yes123.com.tw
 DOMAIN-SUFFIX,matters.news
 DOMAIN-SUFFIX,matters.one
-DOMAIN-SUFFIX,matters.town
 DOMAIN-SUFFIX,mattersprotocol.io
 DOMAIN-SUFFIX,mediachinese.com
 DOMAIN-SUFFIX,mysinchew.com
