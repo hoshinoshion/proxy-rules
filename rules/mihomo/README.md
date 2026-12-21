@@ -12,7 +12,7 @@
 | `<规则>.mrs` | `domain` | 仅域名的二进制格式，只有「地区」分类的大型规则提供（它们不提供 classical） |
 | `<规则>_domain.mrs`、`<规则>_ipcidr.mrs` | `domain`、`ipcidr` | 与对应 txt 内容相同的二进制格式，只有条目上千的规则提供 |
 
-共 164 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 167 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -134,6 +134,7 @@
 | [Apple Intelligence](./apple-intelligence/) | Apple Intelligence 私有云计算中继 | 6 | 2026-12-10 | [apple-intelligence.yaml](./apple-intelligence/apple-intelligence.yaml) · [apple-intelligence_domain.txt](./apple-intelligence/apple-intelligence_domain.txt) |
 | [GitHub Copilot](./github-copilot/) | Copilot 代码补全、Chat、CLI 与编码智能体 | 10 | 2026-12-10 | [github-copilot.yaml](./github-copilot/github-copilot.yaml) · [github-copilot_domain.txt](./github-copilot/github-copilot_domain.txt) |
 | [Google AI](./google-ai/) | Gemini、AI Studio、Vertex AI、NotebookLM 等 Google 全部 AI 服务 | 104 | 2026-12-10 | [google-ai.yaml](./google-ai/google-ai.yaml) · [google-ai_domain.txt](./google-ai/google-ai_domain.txt) |
+| [JetBrains AI](./jetbrains-ai/) | AI Assistant、Junie 与 JetBrains Air | 10 | 2026-12-21 | [jetbrains-ai.yaml](./jetbrains-ai/jetbrains-ai.yaml) · [jetbrains-ai_domain.txt](./jetbrains-ai/jetbrains-ai_domain.txt) |
 | [Microsoft Copilot](./microsoft-copilot/) | Copilot 个人版、Microsoft 365 Copilot、Designer | 13 | 2026-12-11 | [microsoft-copilot.yaml](./microsoft-copilot/microsoft-copilot.yaml) · [microsoft-copilot_domain.txt](./microsoft-copilot/microsoft-copilot_domain.txt) |
 | [OpenAI](./openai/) | ChatGPT、Codex、Sora、OpenAI API | 38 | 2026-12-10 | [openai.yaml](./openai/openai.yaml) · [openai_domain.txt](./openai/openai_domain.txt) · [openai_ipcidr.txt](./openai/openai_ipcidr.txt) |
 | [OpenRouter](./openrouter/) | OpenRouter 网页版与模型 API | 1 | 2026-12-10 | [openrouter.yaml](./openrouter/openrouter.yaml) · [openrouter_domain.txt](./openrouter/openrouter_domain.txt) |
@@ -239,6 +240,8 @@
 | [Apple 系统更新与下载](./apple-update/) | 系统更新、App 下载与开发者下载 | 44 | 2026-12-10 | [apple-update.yaml](./apple-update/apple-update.yaml) · [apple-update_domain.txt](./apple-update/apple-update_domain.txt) |
 | [GitHub](./github/)（合集） | GitHub 合集，含 Copilot 与官方 IP 段 | 230 | 2026-12-10 | [github.yaml](./github/github.yaml) · [github_domain.txt](./github/github_domain.txt) · [github_ipcidr.txt](./github/github_ipcidr.txt) |
 | [iCloud](./icloud/) | iCloud 同步、照片、云盘、邮件、查找 | 17 | 2026-12-10 | [icloud.yaml](./icloud/icloud.yaml) · [icloud_domain.txt](./icloud/icloud_domain.txt) |
+| [JetBrains](./jetbrains/)（合集） | JetBrains 合集：账号授权、下载、插件市场、云服务，含 JetBrains AI | 34 | 2026-12-21 | [jetbrains.yaml](./jetbrains/jetbrains.yaml) · [jetbrains_domain.txt](./jetbrains/jetbrains_domain.txt) |
+| [JetBrains（中国）](./jetbrains-cn/) | JetBrains 中国官网、下载节点与 AI | 2 | 2026-12-21 | [jetbrains-cn.yaml](./jetbrains-cn/jetbrains-cn.yaml) · [jetbrains-cn_domain.txt](./jetbrains-cn/jetbrains-cn_domain.txt) |
 | [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 67 | 2026-12-11 | [microsoft-365.yaml](./microsoft-365/microsoft-365.yaml) · [microsoft-365_domain.txt](./microsoft-365/microsoft-365_domain.txt) · [microsoft-365_ipcidr.txt](./microsoft-365/microsoft-365_ipcidr.txt) |
 | [OneDrive](./onedrive/) | OneDrive 个人版同步与分享 | 14 | 2026-12-11 | [onedrive.yaml](./onedrive/onedrive.yaml) · [onedrive_domain.txt](./onedrive/onedrive_domain.txt) |
 | [Proton](./proton/) | Proton Mail、Drive、VPN、Pass 等全部服务 | 25 | 2026-12-16 | [proton.yaml](./proton/proton.yaml) · [proton_domain.txt](./proton/proton_domain.txt) · [proton_ipcidr.txt](./proton/proton_ipcidr.txt) |

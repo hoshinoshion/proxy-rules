@@ -1,0 +1,29 @@
+# JetBrains AI
+@name: JetBrains AI
+@category: AI
+@desc: JetBrains AI 的模型接口（AI Assistant、IDE 内的 AI 聊天与补全）、Junie 编码智能体（含 Junie CLI）、JetBrains Air（Air 桌面应用、Air 网页版与云端任务）
+@summary: AI Assistant、Junie 与 JetBrains Air
+@url: https://www.jetbrains.com/ai/
+@explored: 2026-12-21
+@note: JetBrains AI 只在[服务地区](https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/)内可用，中国大陆、香港和俄罗斯不在其中，请把本规则指向支持的地区的节点。中国大陆的 JetBrains AI 用 `api.ai.jetbrains.com.cn`，收在 [JetBrains（中国）](../jetbrains-cn/) 规则里。
+@note: **还要让 JetBrains 主站能正常访问**：登录与授权（`account.jetbrains.com`、`oauth.account.jetbrains.com`）和 AI 配置文件（`www.jetbrains.com/config/`）在 `jetbrains.com` 下，只收在 [JetBrains](../jetbrains/) 规则里。
+@note: 收录了 Air 连接器网关在 Merge 上的专用主机（`ah-api-jetbrains-euw1.merge.dev`），不收 Merge 平台本身。
+@source: 官方：[Rider 的网络活动](https://www.jetbrains.com/help/rider/Introduction__Network_Activity.html)、[ReSharper 的网络活动](https://www.jetbrains.com/help/resharper/Introduction__Network_Activity.html)（AI Assistant 的接口）、[JetBrains Air 云端环境的网络访问](https://www.jetbrains.com/help/air/environment-network-access.html)（JetBrains AI 与 Air 服务的域名）、[Junie 自定义代理](https://junie.jetbrains.com/docs/custom-proxies.html)、[Junie CLI](https://junie.jetbrains.com/docs/junie-cli.html)
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/jetbrains-ai)
+@source: [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/jetbrains-ai.list)、[SukkaW/Surge](https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf)（交叉核对）
+
+# AI Assistant 模型接口（api.jetbrains.ai、api.app.prod.grazie.aws.intellij.net）、Grazie
+suffix,jetbrains.ai
+suffix,grazie.ai
+suffix,grazie.aws.intellij.net
+
+# Junie：CLI 安装与 API 密钥（junie.jetbrains.com）、搜索与网页提取代理（ingrazzio-cloud-prod.labs.jb.gg）
+suffix,junie.jetbrains.com
+suffix,labs.jb.gg
+
+# JetBrains Air：官网 air.dev、网页版 air.jetbrains.cloud 与云端服务
+suffix,air.dev
+suffix,air.jetbrains.cloud
+suffix,jetbrainscloud.com
+suffix,eks.intellij.net
+domain,ah-api-jetbrains-euw1.merge.dev

@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。「地区」分类的大型规则改为提供 `<规则>.txt`，用 `DOMAIN-SET` 引用。
 
-共 164 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 167 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -126,6 +126,7 @@
 | [Apple Intelligence](./apple-intelligence/) | Apple Intelligence 私有云计算中继 | 6 | 2026-12-10 | [apple-intelligence.list](./apple-intelligence/apple-intelligence.list) |
 | [GitHub Copilot](./github-copilot/) | Copilot 代码补全、Chat、CLI 与编码智能体 | 10 | 2026-12-10 | [github-copilot.list](./github-copilot/github-copilot.list) |
 | [Google AI](./google-ai/) | Gemini、AI Studio、Vertex AI、NotebookLM 等 Google 全部 AI 服务 | 104 | 2026-12-10 | [google-ai.list](./google-ai/google-ai.list) |
+| [JetBrains AI](./jetbrains-ai/) | AI Assistant、Junie 与 JetBrains Air | 10 | 2026-12-21 | [jetbrains-ai.list](./jetbrains-ai/jetbrains-ai.list) |
 | [Microsoft Copilot](./microsoft-copilot/) | Copilot 个人版、Microsoft 365 Copilot、Designer | 13 | 2026-12-11 | [microsoft-copilot.list](./microsoft-copilot/microsoft-copilot.list) |
 | [OpenAI](./openai/) | ChatGPT、Codex、Sora、OpenAI API | 38 | 2026-12-10 | [openai.list](./openai/openai.list) |
 | [OpenRouter](./openrouter/) | OpenRouter 网页版与模型 API | 1 | 2026-12-10 | [openrouter.list](./openrouter/openrouter.list) |
@@ -231,6 +232,8 @@
 | [Apple 系统更新与下载](./apple-update/) | 系统更新、App 下载与开发者下载 | 44 | 2026-12-10 | [apple-update.list](./apple-update/apple-update.list) |
 | [GitHub](./github/)（合集） | GitHub 合集，含 Copilot 与官方 IP 段 | 230 | 2026-12-10 | [github.list](./github/github.list) |
 | [iCloud](./icloud/) | iCloud 同步、照片、云盘、邮件、查找 | 17 | 2026-12-10 | [icloud.list](./icloud/icloud.list) |
+| [JetBrains](./jetbrains/)（合集） | JetBrains 合集：账号授权、下载、插件市场、云服务，含 JetBrains AI | 34 | 2026-12-21 | [jetbrains.list](./jetbrains/jetbrains.list) |
+| [JetBrains（中国）](./jetbrains-cn/) | JetBrains 中国官网、下载节点与 AI | 2 | 2026-12-21 | [jetbrains-cn.list](./jetbrains-cn/jetbrains-cn.list) |
 | [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 67 | 2026-12-11 | [microsoft-365.list](./microsoft-365/microsoft-365.list) |
 | [OneDrive](./onedrive/) | OneDrive 个人版同步与分享 | 14 | 2026-12-11 | [onedrive.list](./onedrive/onedrive.list) |
 | [Proton](./proton/) | Proton Mail、Drive、VPN、Pass 等全部服务 | 25 | 2026-12-16 | [proton.list](./proton/proton.list) |

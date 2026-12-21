@@ -1,0 +1,7 @@
+# NAME: JetBrains（中国）
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN-SUFFIX: 2
+# TOTAL: 2
+payload:
+  - DOMAIN-SUFFIX,jetbrains.com.cn
+  - DOMAIN-SUFFIX,cdn.jetbrains.com

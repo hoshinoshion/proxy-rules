@@ -1,0 +1,40 @@
+# NAME: JetBrains
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# INCLUDES: jetbrains-ai
+# DOMAIN: 5
+# DOMAIN-SUFFIX: 29
+# TOTAL: 34
+DOMAIN,jbs.zendesk.com
+DOMAIN,jetbrains.github.io
+DOMAIN,o245151.ingest.us.sentry.io
+DOMAIN,a26669750187.cdn.optimizely.com
+DOMAIN,ah-api-jetbrains-euw1.merge.dev
+DOMAIN-SUFFIX,jetbrains.com
+DOMAIN-SUFFIX,jetbrains.net
+DOMAIN-SUFFIX,jetbrains.org
+DOMAIN-SUFFIX,jetbrains.ru
+DOMAIN-SUFFIX,jetbrains.dev
+DOMAIN-SUFFIX,jetbrains.io
+DOMAIN-SUFFIX,jb.gg
+DOMAIN-SUFFIX,intellij.com
+DOMAIN-SUFFIX,intellij.net
+DOMAIN-SUFFIX,intellij.org
+DOMAIN-SUFFIX,myjetbrains.com
+DOMAIN-SUFFIX,youtrack.cloud
+DOMAIN-SUFFIX,teamcity.com
+DOMAIN-SUFFIX,qodana.cloud
+DOMAIN-SUFFIX,datalore.io
+DOMAIN-SUFFIX,jetbrains.cloud
+DOMAIN-SUFFIX,jetbrains.team
+DOMAIN-SUFFIX,jetbrains.space
+DOMAIN-SUFFIX,kotlinlang.org
+DOMAIN-SUFFIX,kotl.in
+DOMAIN-SUFFIX,kotlinconf.com
+DOMAIN-SUFFIX,talkingkotlin.com
+DOMAIN-SUFFIX,kotlinfoundation.org
+DOMAIN-SUFFIX,ktor.io
+DOMAIN-SUFFIX,jetbrainsmerchandise.com
+DOMAIN-SUFFIX,jetbrains.ai
+DOMAIN-SUFFIX,grazie.ai
+DOMAIN-SUFFIX,air.dev
+DOMAIN-SUFFIX,jetbrainscloud.com

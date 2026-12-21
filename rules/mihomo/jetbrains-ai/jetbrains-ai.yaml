@@ -1,0 +1,16 @@
+# NAME: JetBrains AI
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 9
+# TOTAL: 10
+payload:
+  - DOMAIN,ah-api-jetbrains-euw1.merge.dev
+  - DOMAIN-SUFFIX,jetbrains.ai
+  - DOMAIN-SUFFIX,grazie.ai
+  - DOMAIN-SUFFIX,grazie.aws.intellij.net
+  - DOMAIN-SUFFIX,junie.jetbrains.com
+  - DOMAIN-SUFFIX,labs.jb.gg
+  - DOMAIN-SUFFIX,air.dev
+  - DOMAIN-SUFFIX,air.jetbrains.cloud
+  - DOMAIN-SUFFIX,jetbrainscloud.com
+  - DOMAIN-SUFFIX,eks.intellij.net
