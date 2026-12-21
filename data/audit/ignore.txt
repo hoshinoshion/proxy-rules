@@ -689,6 +689,7 @@ soop,bizafreeca.com  # SOOP 广告业务（B2B）官网；不复查；子域名�
 friday-video,visualon.info  # VisualOn 播放器 SDK 的授权与统计，多家共用；不复查；子域名已复查：counter、lm
 globoplay,globoi.com  # Globo 集团内部域名（只见测试环境），与 globo.com 一样不放进 Globoplay；不复查；子域名已复查：ab.qa、mab.qa、horizon-schemas.qa、horizon-track.qa、goidc.authentication.qa、img.video.dev、security.video.dev
 globoplay,g.globo  # Globo 集团共用（A/B 测试），同上；不复查；子域名已复查：ab、mab
+globoplay,ajuda.globo  # Globo 集团共用的帮助中心，不是 Globoplay 播放用的域名；不复查
 hami-video,cht.com.tw  # 中华电信官网、客服与购物，电信各业务共用；不复查；子域名已复查：chat、hamibuy、www
 icloud,cdn-apple.com  # Apple 各服务共用的 CDN，在 Apple 合集里；不复查
 litv,uidapi.com  # Unified ID 2.0 广告标识，多家网站共用；不复查；子域名已复查：cdn.prod
