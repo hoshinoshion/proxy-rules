@@ -1,7 +1,7 @@
 # NAME: 中文 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 169
-# TOTAL: 169
+# DOMAIN-SUFFIX: 168
+# TOTAL: 168
 +.52dic.vip
 +.52pt.site
 +.audiences.me
@@ -120,7 +120,6 @@
 +.our.kelu.one
 +.p.t-baozi.cc
 +.pt.521.best
-+.pt.aling.de
 +.pt.daxiangjiao.org
 +.pt.hdclone.top
 +.pt.lajidui.top

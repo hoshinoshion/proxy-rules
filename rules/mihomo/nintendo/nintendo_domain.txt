@@ -1,12 +1,14 @@
 # NAME: Nintendo
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 4
+# DOMAIN: 6
 # DOMAIN-SUFFIX: 36
-# TOTAL: 40
+# TOTAL: 42
 download-cdn-supermariorun.akamaized.net
 download-cdn-mariokarttour.akamaized.net
 scsi-upload-lp1.s3.us-west-2.amazonaws.com
 nega-lp1-upload.s3.us-east-1.amazonaws.com
+o4507091576815616.ingest.us.sentry.io
+a5740182066954240.cdn.optimizely.com
 +.nintendo.com
 +.nintendo.net
 +.nintendowifi.net

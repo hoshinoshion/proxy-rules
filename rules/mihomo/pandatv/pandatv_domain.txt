@@ -1,6 +1,8 @@
 # NAME: PandaTV（韩国）
 # REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
 # DOMAIN-SUFFIX: 2
-# TOTAL: 2
+# TOTAL: 3
+o4506109302538240.ingest.us.sentry.io
 +.pandalive.co.kr
 +.bktv.kr

@@ -2,13 +2,13 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: netflix, disney-plus, hbo-max, prime-video, hulu, hulu-jp, apple-tv, youtube, viu, viutv, bahamut, dmm, bilibili-intl, paramount-plus, peacock, tubi, pluto-tv, discovery-plus, fox, crunchyroll, dazn, iqiyi-intl, wetv, bbc-iplayer, itvx, channel-4, hayu, abema, tver, u-next, niconico, nhk, mytv-super, tvb-anywhere, now-tv, fantv, kktv, litv, friday-video, 4gtv, hami-video, 9now, foxtel, stan, globoplay, twitch, soop, chzzk, pandatv, pandatv-jp, kick, 17live, bigo-live, twitcasting, showroom
 # ASN: AS2906, AS40027, AS55095
-# DOMAIN: 167
+# DOMAIN: 176
 # DOMAIN-SUFFIX: 418
 # DOMAIN-KEYWORD: 8
 # IP-CIDR: 16
 # IP-CIDR6: 7
 # PROCESS-NAME: 35
-# TOTAL: 651
+# TOTAL: 660
 DOMAIN,h-netflix.online-metrix.net
 DOMAIN,e13252.dscg.akamaiedge.net
 DOMAIN,cdn.registerdisney.go.com
@@ -61,6 +61,7 @@ DOMAIN,d1k2us671qcoau.cloudfront.net
 DOMAIN,d2anahhhmp1ffz.cloudfront.net
 DOMAIN,dfp6rglgjqszk.cloudfront.net
 DOMAIN,vuclipi-a.akamaihd.net
+DOMAIN,o4508617444818944.ingest.us.sentry.io
 DOMAIN,bahamut.akamaized.net
 DOMAIN,p-bstarstatic.akamaized.net
 DOMAIN,upos-bstar-mirrorakam.akamaized.net
@@ -72,6 +73,7 @@ DOMAIN,geolocation.digitalsvc.apps.nbcuni.com
 DOMAIN,avia.vtg.paramount.tech
 DOMAIN,discovery-us.conax.cloud
 DOMAIN,discoveryplus.zendesk.com
+DOMAIN,o1025743.ingest.sentry.io
 DOMAIN,x-live-fox-stgec.uplynk.com
 DOMAIN,cr.etp-proto0.com
 DOMAIN,cx.etp-proto0.com
@@ -97,6 +99,8 @@ DOMAIN,vs-hls-pushb-uk-live.akamaized.net
 DOMAIN,vod-dash-ww-live.akamaized.net
 DOMAIN,vod-thumb-ww-live.akamaized.net
 DOMAIN,itvpnpmobile-a.akamaihd.net
+DOMAIN,channel4.com.sc.omtrdc.net
+DOMAIN,channel4.com.ssl.sc.omtrdc.net
 DOMAIN,abematv.akamaized.net
 DOMAIN,ds-linear-abematv.akamaized.net
 DOMAIN,ds-vod-abematv.akamaized.net
@@ -104,6 +108,8 @@ DOMAIN,linear-abematv.akamaized.net
 DOMAIN,vod-abematv.akamaized.net
 DOMAIN,d1otoma47x30pg.cloudfront.net
 DOMAIN,d2wy8f7a9ursnm.cloudfront.net
+DOMAIN,o217707.ingest.sentry.io
+DOMAIN,o217707.ingest.us.sentry.io
 DOMAIN,nhks-vh.akamaihd.net
 DOMAIN,psg.cdn.hgc.com.hk
 DOMAIN,mytvsuperlimited.hb.omtrdc.net
@@ -174,8 +180,11 @@ DOMAIN,kr-ss3.chat.naver.com
 DOMAIN,kr-ss4.chat.naver.com
 DOMAIN,kr-ss5.chat.naver.com
 DOMAIN,w-kr-ss1.chat.naver.com
+DOMAIN,o4508894542495744.ingest.us.sentry.io
+DOMAIN,o4506109302538240.ingest.us.sentry.io
 DOMAIN,kickproduction.api.useinsider.com
 DOMAIN,img-twitcasting.s3-us-west-1.amazonaws.com
+DOMAIN,o429542.ingest.sentry.io
 DOMAIN-SUFFIX,netflix.com
 DOMAIN-SUFFIX,netflix.net
 DOMAIN-SUFFIX,netflix.ca

@@ -23,3 +23,6 @@ domain,kr-ss3.chat.naver.com
 domain,kr-ss4.chat.naver.com
 domain,kr-ss5.chat.naver.com
 domain,w-kr-ss1.chat.naver.com
+
+# 错误上报（本服务自己的 Sentry 项目主机）
+domain,o4508894542495744.ingest.us.sentry.io

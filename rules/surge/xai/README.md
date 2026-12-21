@@ -15,16 +15,16 @@ Grok 网页版与 App（grok.com）、Grok Imagine、Grokipedia、Grok Build（�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 5 |
+| DOMAIN | 7 |
 | DOMAIN-SUFFIX | 11 |
 | PROCESS-NAME | 5 |
-| **合计** | **21** |
+| **合计** | **23** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [xai.list](./xai.list) | RULE-SET | 21 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/xai/xai.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/xai/xai.list) |
+| [xai.list](./xai.list) | RULE-SET | 23 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/xai/xai.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/xai/xai.list) |
 
 ## 使用
 

@@ -15,17 +15,17 @@ Grok 网页版与 App（grok.com）、Grok Imagine、Grokipedia、Grok Build（�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 5 |
+| DOMAIN | 7 |
 | DOMAIN-SUFFIX | 11 |
 | PROCESS-NAME | 5 |
-| **合计** | **21** |
+| **合计** | **23** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [xai.yaml](./xai.yaml) | classical | 21 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/xai/xai.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/xai/xai.yaml) |
-| [xai_domain.txt](./xai_domain.txt) | domain | 16 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/xai/xai_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/xai/xai_domain.txt) |
+| [xai.yaml](./xai.yaml) | classical | 23 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/xai/xai.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/xai/xai.yaml) |
+| [xai_domain.txt](./xai_domain.txt) | domain | 18 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/xai/xai_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/xai/xai_domain.txt) |
 
 ## 使用
 

@@ -15,15 +15,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 1 |
 | DOMAIN-SUFFIX | 2 |
 | PROCESS-NAME | 1 |
-| **合计** | **3** |
+| **合计** | **4** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [qobuz.list](./qobuz.list) | RULE-SET | 3 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/qobuz/qobuz.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/qobuz/qobuz.list) |
+| [qobuz.list](./qobuz.list) | RULE-SET | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/qobuz/qobuz.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/qobuz/qobuz.list) |
 
 ## 使用
 

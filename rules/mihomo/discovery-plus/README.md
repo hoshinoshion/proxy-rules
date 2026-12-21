@@ -16,17 +16,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
+| DOMAIN | 3 |
 | DOMAIN-SUFFIX | 9 |
 | PROCESS-NAME | 1 |
-| **合计** | **12** |
+| **合计** | **13** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [discovery-plus.yaml](./discovery-plus.yaml) | classical | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/discovery-plus/discovery-plus.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/discovery-plus/discovery-plus.yaml) |
-| [discovery-plus_domain.txt](./discovery-plus_domain.txt) | domain | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/discovery-plus/discovery-plus_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/discovery-plus/discovery-plus_domain.txt) |
+| [discovery-plus.yaml](./discovery-plus.yaml) | classical | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/discovery-plus/discovery-plus.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/discovery-plus/discovery-plus.yaml) |
+| [discovery-plus_domain.txt](./discovery-plus_domain.txt) | domain | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/discovery-plus/discovery-plus_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/discovery-plus/discovery-plus_domain.txt) |
 
 ## 使用
 

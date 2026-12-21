@@ -16,15 +16,15 @@ Naver 旗下的游戏直播平台 CHZZK（치지직）：网页与 App 接口
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 9 |
+| DOMAIN | 10 |
 | DOMAIN-SUFFIX | 1 |
-| **合计** | **10** |
+| **合计** | **11** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [chzzk.list](./chzzk.list) | RULE-SET | 10 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/chzzk/chzzk.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/chzzk/chzzk.list) |
+| [chzzk.list](./chzzk.list) | RULE-SET | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/chzzk/chzzk.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/chzzk/chzzk.list) |
 
 ## 使用
 

@@ -2,9 +2,9 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: netflix, disney-plus, hbo-max, prime-video, hulu, hulu-jp, apple-tv, youtube, viu, viutv, bahamut, dmm, bilibili-intl, paramount-plus, peacock, tubi, pluto-tv, discovery-plus, fox, crunchyroll, dazn, iqiyi-intl, wetv, bbc-iplayer, itvx, channel-4, hayu, abema, tver, u-next, niconico, nhk, mytv-super, tvb-anywhere, now-tv, fantv, kktv, litv, friday-video, 4gtv, hami-video, 9now, foxtel, stan, globoplay, twitch, soop, chzzk, pandatv, pandatv-jp, kick, 17live, bigo-live, twitcasting, showroom
 # ASN: AS2906, AS40027, AS55095
-# DOMAIN: 167
+# DOMAIN: 176
 # DOMAIN-SUFFIX: 418
-# TOTAL: 585
+# TOTAL: 594
 h-netflix.online-metrix.net
 e13252.dscg.akamaiedge.net
 cdn.registerdisney.go.com
@@ -57,6 +57,7 @@ d1k2us671qcoau.cloudfront.net
 d2anahhhmp1ffz.cloudfront.net
 dfp6rglgjqszk.cloudfront.net
 vuclipi-a.akamaihd.net
+o4508617444818944.ingest.us.sentry.io
 bahamut.akamaized.net
 p-bstarstatic.akamaized.net
 upos-bstar-mirrorakam.akamaized.net
@@ -68,6 +69,7 @@ geolocation.digitalsvc.apps.nbcuni.com
 avia.vtg.paramount.tech
 discovery-us.conax.cloud
 discoveryplus.zendesk.com
+o1025743.ingest.sentry.io
 x-live-fox-stgec.uplynk.com
 cr.etp-proto0.com
 cx.etp-proto0.com
@@ -93,6 +95,8 @@ vs-hls-pushb-uk-live.akamaized.net
 vod-dash-ww-live.akamaized.net
 vod-thumb-ww-live.akamaized.net
 itvpnpmobile-a.akamaihd.net
+channel4.com.sc.omtrdc.net
+channel4.com.ssl.sc.omtrdc.net
 abematv.akamaized.net
 ds-linear-abematv.akamaized.net
 ds-vod-abematv.akamaized.net
@@ -100,6 +104,8 @@ linear-abematv.akamaized.net
 vod-abematv.akamaized.net
 d1otoma47x30pg.cloudfront.net
 d2wy8f7a9ursnm.cloudfront.net
+o217707.ingest.sentry.io
+o217707.ingest.us.sentry.io
 nhks-vh.akamaihd.net
 psg.cdn.hgc.com.hk
 mytvsuperlimited.hb.omtrdc.net
@@ -170,8 +176,11 @@ kr-ss3.chat.naver.com
 kr-ss4.chat.naver.com
 kr-ss5.chat.naver.com
 w-kr-ss1.chat.naver.com
+o4508894542495744.ingest.us.sentry.io
+o4506109302538240.ingest.us.sentry.io
 kickproduction.api.useinsider.com
 img-twitcasting.s3-us-west-1.amazonaws.com
+o429542.ingest.sentry.io
 +.netflix.com
 +.netflix.net
 +.netflix.ca

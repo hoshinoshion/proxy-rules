@@ -18,5 +18,8 @@ suffix,viu.tv
 # 直播、点播接口（电讯盈科 Now 平台）
 suffix,viu.now.com
 
+# 错误上报（本服务自己的 Sentry 项目主机）
+domain,o4508617444818944.ingest.us.sentry.io
+
 # 进程（Android 包名）
 process,com.hktve.viutv

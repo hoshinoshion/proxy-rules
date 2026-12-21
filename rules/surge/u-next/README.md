@@ -16,15 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 4 |
 | PROCESS-NAME | 1 |
-| **合计** | **5** |
+| **合计** | **7** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [u-next.list](./u-next.list) | RULE-SET | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/u-next/u-next.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/u-next/u-next.list) |
+| [u-next.list](./u-next.list) | RULE-SET | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/u-next/u-next.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/u-next/u-next.list) |
 
 ## 使用
 

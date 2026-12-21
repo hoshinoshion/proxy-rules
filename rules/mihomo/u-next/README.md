@@ -16,16 +16,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 4 |
 | PROCESS-NAME | 1 |
-| **合计** | **5** |
+| **合计** | **7** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [u-next.yaml](./u-next.yaml) | classical | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/u-next/u-next.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/u-next/u-next.yaml) |
-| [u-next_domain.txt](./u-next_domain.txt) | domain | 4 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/u-next/u-next_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/u-next/u-next_domain.txt) |
+| [u-next.yaml](./u-next.yaml) | classical | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/u-next/u-next.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/u-next/u-next.yaml) |
+| [u-next_domain.txt](./u-next_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/u-next/u-next_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/u-next/u-next_domain.txt) |
 
 ## 使用
 

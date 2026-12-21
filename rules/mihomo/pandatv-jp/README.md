@@ -16,15 +16,16 @@ PandaTV 日本站 PandaTV K-girl（パンダTV）：网页版与移动网页版
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 1 |
 | DOMAIN-SUFFIX | 1 |
-| **合计** | **1** |
+| **合计** | **2** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pandatv-jp.yaml](./pandatv-jp.yaml) | classical | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pandatv-jp/pandatv-jp.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pandatv-jp/pandatv-jp.yaml) |
-| [pandatv-jp_domain.txt](./pandatv-jp_domain.txt) | domain | 1 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pandatv-jp/pandatv-jp_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pandatv-jp/pandatv-jp_domain.txt) |
+| [pandatv-jp.yaml](./pandatv-jp.yaml) | classical | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pandatv-jp/pandatv-jp.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pandatv-jp/pandatv-jp.yaml) |
+| [pandatv-jp_domain.txt](./pandatv-jp_domain.txt) | domain | 2 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/pandatv-jp/pandatv-jp_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/pandatv-jp/pandatv-jp_domain.txt) |
 
 ## 使用
 

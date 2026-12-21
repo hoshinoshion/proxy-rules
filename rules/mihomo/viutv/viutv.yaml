@@ -1,9 +1,11 @@
 # NAME: ViuTV
 # REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 1
 # DOMAIN-SUFFIX: 2
 # PROCESS-NAME: 1
-# TOTAL: 3
+# TOTAL: 4
 payload:
+  - DOMAIN,o4508617444818944.ingest.us.sentry.io
   - DOMAIN-SUFFIX,viu.tv
   - DOMAIN-SUFFIX,viu.now.com
   - PROCESS-NAME,com.hktve.viutv

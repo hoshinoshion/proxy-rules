@@ -16,14 +16,14 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 169 |
-| **合计** | **169** |
+| DOMAIN-SUFFIX | 168 |
+| **合计** | **168** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [pt-zh.list](./pt-zh.list) | RULE-SET | 169 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-zh/pt-zh.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pt-zh/pt-zh.list) |
+| [pt-zh.list](./pt-zh.list) | RULE-SET | 168 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/pt-zh/pt-zh.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/pt-zh/pt-zh.list) |
 
 ## 使用
 

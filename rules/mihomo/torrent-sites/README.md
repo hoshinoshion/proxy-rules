@@ -16,15 +16,15 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 3 |
-| DOMAIN-SUFFIX | 136 |
-| **合计** | **139** |
+| DOMAIN-SUFFIX | 135 |
+| **合计** | **138** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [torrent-sites.yaml](./torrent-sites.yaml) | classical | 139 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/torrent-sites/torrent-sites.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/torrent-sites/torrent-sites.yaml) |
-| [torrent-sites_domain.txt](./torrent-sites_domain.txt) | domain | 139 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/torrent-sites/torrent-sites_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/torrent-sites/torrent-sites_domain.txt) |
+| [torrent-sites.yaml](./torrent-sites.yaml) | classical | 138 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/torrent-sites/torrent-sites.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/torrent-sites/torrent-sites.yaml) |
+| [torrent-sites_domain.txt](./torrent-sites_domain.txt) | domain | 138 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/torrent-sites/torrent-sites_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/torrent-sites/torrent-sites_domain.txt) |
 
 ## 使用
 

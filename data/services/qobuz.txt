@@ -19,5 +19,8 @@ suffix,qobuz.com
 # 视频节目频道 Qobuz TV（证书与 qobuz.com 共用）
 suffix,qobuz.tv
 
+# 错误上报（本服务自己的 Sentry 项目主机）
+domain,o530045.ingest.sentry.io
+
 # 进程（Android 包名）
 process,com.qobuz.music

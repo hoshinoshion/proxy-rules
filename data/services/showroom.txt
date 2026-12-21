@@ -13,5 +13,8 @@
 # 主站 / 网页版 / App 接口 / 直播流
 suffix,showroom-live.com
 
+# 错误上报（本服务自己的 Sentry 项目主机）
+domain,o429542.ingest.sentry.io
+
 # 进程（Android 包名）
 process,jp.dena.showroom

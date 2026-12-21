@@ -126,7 +126,6 @@ suffix,torrentkitty.vip  # prowlarr, pt-plugins
 suffix,torrentmac.net  # prowlarr, pt-plugins
 suffix,torrentsome276.com  # prowlarr, pt-plugins
 suffix,torrenttip256.top  # prowlarr, pt-plugins
-suffix,tr4ker.net  # prowlarr, pt-plugins
 suffix,u3c3.com  # prowlarr, pt-plugins
 suffix,uindex.org  # prowlarr, pt-plugins
 suffix,vidlox.mom  # prowlarr, pt-plugins

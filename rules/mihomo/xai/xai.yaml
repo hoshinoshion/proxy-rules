@@ -1,15 +1,17 @@
 # NAME: xAI
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 5
+# DOMAIN: 7
 # DOMAIN-SUFFIX: 11
 # PROCESS-NAME: 5
-# TOTAL: 21
+# TOTAL: 23
 payload:
   - DOMAIN,grok.x.com
   - DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
   - DOMAIN,agent-stores.s3.us-east-1.amazonaws.com
   - DOMAIN,agent-stores.s3.amazonaws.com
   - DOMAIN,cursor.blob.core.windows.net
+  - DOMAIN,o4508179396558848.ingest.us.sentry.io
+  - DOMAIN,ptht05hbb1ssoooe.public.blob.vercel-storage.com
   - DOMAIN-SUFFIX,grok.com
   - DOMAIN-SUFFIX,grokusercontent.com
   - DOMAIN-SUFFIX,spacexsi.com

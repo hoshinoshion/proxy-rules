@@ -16,15 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
+| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 2 |
 | PROCESS-NAME | 1 |
-| **合计** | **3** |
+| **合计** | **5** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [channel-4.list](./channel-4.list) | RULE-SET | 3 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/channel-4/channel-4.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/channel-4/channel-4.list) |
+| [channel-4.list](./channel-4.list) | RULE-SET | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/channel-4/channel-4.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/channel-4/channel-4.list) |
 
 ## 使用
 

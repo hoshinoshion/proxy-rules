@@ -27,3 +27,6 @@ suffix,xboxab.com
 suffix,xboxab.net
 domain,xbox.ipv6.microsoft.com
 domain,xbox-guide-public.rec.mp.microsoft.com
+
+# 错误上报（本服务自己的 Sentry 项目主机）
+domain,o741402.ingest.sentry.io
