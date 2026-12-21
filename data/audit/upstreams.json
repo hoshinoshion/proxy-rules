@@ -6308,6 +6308,153 @@
       "asn_owner": [
         "yandex"
       ]
+    },
+    "jetbrains": {
+      "sources": {
+        "v2fly": "jetbrains@-cn",
+        "blackmatrix7": "Jetbrains",
+        "acl4ssr": "JetBrains"
+      },
+      "extra": [
+        {
+          "title": "JetBrains 官方：Rider 的网络活动",
+          "page": "https://www.jetbrains.com/help/rider/Introduction__Network_Activity.html",
+          "url": "https://www.jetbrains.com/help/rider/Introduction__Network_Activity.html",
+          "format": "text",
+          "family": "jetbrains-official",
+          "match": "(^|\\.)(jetbrains\\.[a-z.]+|intellij\\.(com|net|org)|jb\\.gg|kotl\\.in|kotlin[a-z]*\\.(org|com)|talkingkotlin\\.com|ktor\\.io|myjetbrains\\.com|youtrack\\.cloud|teamcity\\.com|qodana\\.cloud|datalore\\.io|grazie\\.ai|jetbrainscloud\\.com|air\\.dev|jetbrainsmerchandise\\.com)$|^[a-z0-9-]*jetbrains[a-z0-9-]*\\.(zendesk\\.com|merge\\.dev|github\\.io)$"
+        },
+        {
+          "title": "JetBrains 官方：ReSharper 的网络活动",
+          "page": "https://www.jetbrains.com/help/resharper/Introduction__Network_Activity.html",
+          "url": "https://www.jetbrains.com/help/resharper/Introduction__Network_Activity.html",
+          "format": "text",
+          "family": "jetbrains-official",
+          "match": "(^|\\.)(jetbrains\\.[a-z.]+|intellij\\.(com|net|org)|jb\\.gg|kotl\\.in|kotlin[a-z]*\\.(org|com)|talkingkotlin\\.com|ktor\\.io|myjetbrains\\.com|youtrack\\.cloud|teamcity\\.com|qodana\\.cloud|datalore\\.io|grazie\\.ai|jetbrainscloud\\.com|air\\.dev|jetbrainsmerchandise\\.com)$|^[a-z0-9-]*jetbrains[a-z0-9-]*\\.(zendesk\\.com|merge\\.dev|github\\.io)$"
+        },
+        {
+          "title": "JetBrains 官方：IDE Services Cloud 网络要求",
+          "page": "https://www.jetbrains.com/help/ide-services-cloud/network-access-requirements.html",
+          "url": "https://www.jetbrains.com/help/ide-services-cloud/network-access-requirements.html",
+          "format": "text",
+          "family": "jetbrains-official",
+          "match": "(^|\\.)(jetbrains\\.[a-z.]+|intellij\\.(com|net|org)|jb\\.gg|kotl\\.in|kotlin[a-z]*\\.(org|com)|talkingkotlin\\.com|ktor\\.io|myjetbrains\\.com|youtrack\\.cloud|teamcity\\.com|qodana\\.cloud|datalore\\.io|grazie\\.ai|jetbrainscloud\\.com|air\\.dev|jetbrainsmerchandise\\.com)$|^[a-z0-9-]*jetbrains[a-z0-9-]*\\.(zendesk\\.com|merge\\.dev|github\\.io)$"
+        },
+        {
+          "title": "官方网页版（www.jetbrains.com）",
+          "page": "https://www.jetbrains.com/",
+          "url": "https://www.jetbrains.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://www.jetbrains.com/legal/websites/",
+            "https://www.jetbrains.com/products/"
+          ],
+          "follow": "/legal/websites|/support/|/toolbox-app/|/remote-development/|/youtrack/|/teamcity/|/qodana/|/datalore/|/academy/"
+        },
+        {
+          "title": "官方网页版（kotlinlang.org）",
+          "page": "https://kotlinlang.org/",
+          "url": "https://kotlinlang.org/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "JetBrains"
+      ],
+      "brands": [
+        "jetbrains",
+        "intellij",
+        "kotlin",
+        "youtrack",
+        "teamcity",
+        "qodana",
+        "datalore"
+      ]
+    },
+    "jetbrains-ai": {
+      "sources": {
+        "v2fly": "jetbrains-ai",
+        "metacubex": "jetbrains-ai"
+      },
+      "extra": [
+        {
+          "title": "JetBrains 官方：Air 云端环境的网络访问",
+          "page": "https://www.jetbrains.com/help/air/environment-network-access.html",
+          "url": "https://www.jetbrains.com/help/air/environment-network-access.html.md",
+          "format": "text",
+          "family": "jetbrains-official",
+          "match": "(^|\\.)(jetbrains\\.ai|grazie\\.ai|intellij\\.net|jb\\.gg|jetbrains\\.cloud|jetbrainscloud\\.com|air\\.dev)$|^junie\\.jetbrains\\.com$|^[a-z0-9-]*jetbrains[a-z0-9-]*\\.merge\\.dev$"
+        },
+        {
+          "title": "JetBrains 官方：Rider 的网络活动（AI Assistant）",
+          "page": "https://www.jetbrains.com/help/rider/Introduction__Network_Activity.html",
+          "url": "https://www.jetbrains.com/help/rider/Introduction__Network_Activity.html",
+          "format": "text",
+          "family": "jetbrains-official",
+          "match": "(^|\\.)(jetbrains\\.ai|grazie\\.ai|intellij\\.net|jb\\.gg|jetbrains\\.cloud|jetbrainscloud\\.com|air\\.dev)$|^junie\\.jetbrains\\.com$|^[a-z0-9-]*jetbrains[a-z0-9-]*\\.merge\\.dev$"
+        },
+        {
+          "title": "JetBrains 官方：Junie 自定义代理",
+          "page": "https://junie.jetbrains.com/docs/custom-proxies.html",
+          "url": "https://junie.jetbrains.com/docs/custom-proxies.html",
+          "format": "text",
+          "family": "jetbrains-official",
+          "match": "(^|\\.)(jetbrains\\.ai|grazie\\.ai|intellij\\.net|jb\\.gg|jetbrains\\.cloud|jetbrainscloud\\.com|air\\.dev)$|^junie\\.jetbrains\\.com$|^[a-z0-9-]*jetbrains[a-z0-9-]*\\.merge\\.dev$"
+        },
+        {
+          "title": "VPSDance/ai-proxy-rules（jetbrains-ai）",
+          "page": "https://github.com/VPSDance/ai-proxy-rules/blob/main/rules/surge/jetbrains-ai.list",
+          "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/HEAD/rules/surge/jetbrains-ai.list",
+          "format": "classical"
+        },
+        {
+          "title": "SukkaW/Surge（ai.conf）",
+          "page": "https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf",
+          "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
+          "format": "text",
+          "family": "sukka",
+          "match": "(^|\\.)(jetbrains\\.ai|grazie\\.ai|intellij\\.net|jb\\.gg|jetbrains\\.cloud|jetbrainscloud\\.com|air\\.dev)$|^junie\\.jetbrains\\.com$|^[a-z0-9-]*jetbrains[a-z0-9-]*\\.merge\\.dev$"
+        }
+      ],
+      "owner": [
+        "JetBrains"
+      ],
+      "brands": [
+        "jetbrains",
+        "grazie",
+        "junie"
+      ]
+    },
+    "jetbrains-cn": {
+      "sources": {
+        "v2fly": "jetbrains@cn"
+      },
+      "extra": [
+        {
+          "title": "JetBrains 官方：Rider 的网络活动（中国站）",
+          "page": "https://www.jetbrains.com.cn/en-us/help/rider/Introduction__Network_Activity.html",
+          "url": "https://www.jetbrains.com.cn/en-us/help/rider/Introduction__Network_Activity.html",
+          "format": "text",
+          "family": "jetbrains-official",
+          "match": "(^|\\.)jetbrains\\.com\\.cn$"
+        },
+        {
+          "title": "官方网页版（www.jetbrains.com.cn）",
+          "page": "https://www.jetbrains.com.cn/",
+          "url": "https://www.jetbrains.com.cn/",
+          "format": "web",
+          "family": "official-web",
+          "follow": "/support/|/toolbox-app/|/ai/|/idea/download"
+        }
+      ],
+      "owner": [
+        "JetBrains"
+      ],
+      "brands": [
+        "jetbrains"
+      ]
     }
   }
 }

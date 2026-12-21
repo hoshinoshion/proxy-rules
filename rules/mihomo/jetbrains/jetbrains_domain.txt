@@ -1,0 +1,38 @@
+# NAME: JetBrains
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# INCLUDES: jetbrains-ai
+# DOMAIN: 3
+# DOMAIN-SUFFIX: 29
+# TOTAL: 32
+jbs.zendesk.com
+jetbrains.github.io
+ah-api-jetbrains-euw1.merge.dev
++.jetbrains.com
++.jetbrains.net
++.jetbrains.org
++.jetbrains.ru
++.jetbrains.dev
++.jetbrains.io
++.jb.gg
++.intellij.com
++.intellij.net
++.intellij.org
++.myjetbrains.com
++.youtrack.cloud
++.teamcity.com
++.qodana.cloud
++.datalore.io
++.jetbrains.cloud
++.jetbrains.team
++.jetbrains.space
++.kotlinlang.org
++.kotl.in
++.kotlinconf.com
++.talkingkotlin.com
++.kotlinfoundation.org
++.ktor.io
++.jetbrainsmerchandise.com
++.jetbrains.ai
++.grazie.ai
++.air.dev
++.jetbrainscloud.com
