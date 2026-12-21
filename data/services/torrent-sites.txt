@@ -126,7 +126,6 @@ suffix,torrentkitty.vip  # prowlarr, pt-plugins
 suffix,torrentmac.net  # prowlarr, pt-plugins
 suffix,torrentsome276.com  # prowlarr, pt-plugins
 suffix,torrenttip256.top  # prowlarr, pt-plugins
-suffix,tpb.party  # prowlarr, pt-plugins
 suffix,tr4ker.net  # prowlarr, pt-plugins
 suffix,u3c3.com  # prowlarr, pt-plugins
 suffix,uindex.org  # prowlarr, pt-plugins
@@ -163,3 +162,6 @@ suffix,i5s2o6zc.8800594.xyz  # prowlarr, pt-plugins
 suffix,iwnczqz9.8800592.xyz  # prowlarr, pt-plugins
 suffix,k1dmgrpo.8800593.xyz  # prowlarr, pt-plugins
 suffix,u7ngg047.8800591.xyz  # prowlarr, pt-plugins
+
+# 自动发现 2026-12-21：多个独立来源一致收录，待审
+suffix,btmulu.net  # prowlarr, pt-plugins

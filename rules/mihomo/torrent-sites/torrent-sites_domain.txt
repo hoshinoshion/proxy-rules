@@ -107,7 +107,6 @@ share.dmhy.org
 +.torrentmac.net
 +.torrentsome276.com
 +.torrenttip256.top
-+.tpb.party
 +.tr4ker.net
 +.u3c3.com
 +.uindex.org
@@ -142,3 +141,4 @@ share.dmhy.org
 +.iwnczqz9.8800592.xyz
 +.k1dmgrpo.8800593.xyz
 +.u7ngg047.8800591.xyz
++.btmulu.net

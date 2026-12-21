@@ -403,3 +403,8 @@ suffix,cyclingarchive.club  # prowlarr
 
 # 自动发现 2026-12-17：多个独立来源一致收录，待审
 suffix,animecove.moe  # prowlarr
+
+# 自动发现 2026-12-21：多个独立来源一致收录，待审
+suffix,crumbs.wtf  # pt-plugins
+suffix,jptvts.us  # pt-plugins
+suffix,lsv3.net  # prowlarr

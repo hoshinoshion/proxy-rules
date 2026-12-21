@@ -20,17 +20,17 @@
 | --- | --- |
 | DOMAIN | 27 |
 | DOMAIN-SUFFIX | 239 |
-| IP-CIDR | 9 |
-| IP-CIDR6 | 20 |
-| **合计** | **295** |
+| IP-CIDR | 7 |
+| IP-CIDR6 | 13 |
+| **合计** | **286** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [microsoft.yaml](./microsoft.yaml) | classical | 295 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft/microsoft.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft/microsoft.yaml) |
+| [microsoft.yaml](./microsoft.yaml) | classical | 286 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft/microsoft.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft/microsoft.yaml) |
 | [microsoft_domain.txt](./microsoft_domain.txt) | domain | 266 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft/microsoft_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft/microsoft_domain.txt) |
-| [microsoft_ipcidr.txt](./microsoft_ipcidr.txt) | ipcidr | 29 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft/microsoft_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft/microsoft_ipcidr.txt) |
+| [microsoft_ipcidr.txt](./microsoft_ipcidr.txt) | ipcidr | 20 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/microsoft/microsoft_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/microsoft/microsoft_ipcidr.txt) |
 
 ## 使用
 

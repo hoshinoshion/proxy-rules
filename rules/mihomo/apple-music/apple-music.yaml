@@ -1,8 +1,8 @@
 # NAME: Apple Music
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 7
+# DOMAIN: 8
 # DOMAIN-SUFFIX: 4
-# TOTAL: 11
+# TOTAL: 12
 payload:
   - DOMAIN,aod.itunes.apple.com
   - DOMAIN,aod-ssl.itunes.apple.com
@@ -11,6 +11,7 @@ payload:
   - DOMAIN,streamingaudio.itunes.apple.com
   - DOMAIN,mvod.itunes.apple.com
   - DOMAIN,play.itunes.apple.com
+  - DOMAIN,amp-api-edge.media.apple.com
   - DOMAIN-SUFFIX,music.apple.com
   - DOMAIN-SUFFIX,applemusic.com
   - DOMAIN-SUFFIX,applemusic.apple

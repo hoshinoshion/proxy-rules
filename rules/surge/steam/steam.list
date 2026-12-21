@@ -2,10 +2,10 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # ASN: AS32590
 # DOMAIN: 10
-# DOMAIN-SUFFIX: 18
+# DOMAIN-SUFFIX: 19
 # IP-CIDR: 20
 # IP-CIDR6: 12
-# TOTAL: 60
+# TOTAL: 61
 DOMAIN,steamcdn-a.akamaihd.net
 DOMAIN,steamcommunity-a.akamaihd.net
 DOMAIN,steamstore-a.akamaihd.net
@@ -34,6 +34,7 @@ DOMAIN-SUFFIX,counter-strike.net
 DOMAIN-SUFFIX,dota2.com
 DOMAIN-SUFFIX,underlords.com
 DOMAIN-SUFFIX,playartifact.com
+DOMAIN-SUFFIX,video.st.dl.eccdnx.com
 IP-CIDR,45.121.184.0/24,no-resolve
 IP-CIDR,103.10.124.0/23,no-resolve
 IP-CIDR,103.28.54.0/24,no-resolve

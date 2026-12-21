@@ -1,4 +1,4 @@
-# Google 自有服务 IP 段 = goog.json − cloud.json（goog.json syncToken 1797473782441）
+# Google 自有服务 IP 段 = goog.json − cloud.json（goog.json syncToken 1797840451451）
 # 由 scripts/update_asn.py 自动生成，请勿手动编辑
 8.8.4.0/24
 8.8.8.0/24

@@ -28,3 +28,6 @@ domain,play.itunes.apple.com
 
 # 资料库上传 / 匹配
 suffix,blobstore.apple.com
+
+# 自动发现 2026-12-21：多个独立来源一致收录，待审
+domain,amp-api-edge.media.apple.com  # official-web, v2fly

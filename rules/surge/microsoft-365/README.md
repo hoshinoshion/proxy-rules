@@ -19,15 +19,15 @@ Microsoft 365（国际版，含个人版与家庭版）：Outlook / Hotmail 邮�
 | --- | --- |
 | DOMAIN | 3 |
 | DOMAIN-SUFFIX | 44 |
-| IP-CIDR | 9 |
-| IP-CIDR6 | 20 |
-| **合计** | **76** |
+| IP-CIDR | 7 |
+| IP-CIDR6 | 13 |
+| **合计** | **67** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [microsoft-365.list](./microsoft-365.list) | RULE-SET | 76 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft-365/microsoft-365.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft-365/microsoft-365.list) |
+| [microsoft-365.list](./microsoft-365.list) | RULE-SET | 67 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/microsoft-365/microsoft-365.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/microsoft-365/microsoft-365.list) |
 
 ## 使用
 

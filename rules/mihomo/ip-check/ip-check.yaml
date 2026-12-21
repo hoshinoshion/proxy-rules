@@ -1,8 +1,8 @@
 # NAME: IP 查询与检测（海外）
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 109
-# DOMAIN-SUFFIX: 1522
-# TOTAL: 1631
+# DOMAIN-SUFFIX: 1521
+# TOTAL: 1630
 payload:
   - DOMAIN,2ip.kamensky-lab.ru
   - DOMAIN,2ip.telecom24.link
@@ -1581,7 +1581,6 @@ payload:
   - DOMAIN-SUFFIX,whereip.cc
   - DOMAIN-SUFFIX,whoer.com
   - DOMAIN-SUFFIX,whoer.io
-  - DOMAIN-SUFFIX,whoer.live
   - DOMAIN-SUFFIX,whoer.net
   - DOMAIN-SUFFIX,whoer.pro
   - DOMAIN-SUFFIX,whoer.ru

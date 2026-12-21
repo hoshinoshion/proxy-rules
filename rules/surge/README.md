@@ -94,7 +94,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Apple Music](./apple-music/) | Apple Music 曲库、音频与音乐视频 | 11 | 2026-12-10 | [apple-music.list](./apple-music/apple-music.list) |
+| [Apple Music](./apple-music/) | Apple Music 曲库、音频与音乐视频 | 12 | 2026-12-10 | [apple-music.list](./apple-music/apple-music.list) |
 | [Apple Podcasts](./apple-podcasts/) | Apple 播客目录与订阅 | 2 | 2026-12-10 | [apple-podcasts.list](./apple-podcasts/apple-podcasts.list) |
 | [Qobuz](./qobuz/) | Qobuz 高解析度音乐 | 3 | 2026-12-10 | [qobuz.list](./qobuz/qobuz.list) |
 | [Spotify](./spotify/) | Spotify 网页、客户端、API 与音频 CDN | 34 | 2026-12-09 | [spotify.list](./spotify/spotify.list) |
@@ -103,9 +103,9 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 212 | 2026-12-09 | [meta.list](./meta/meta.list) |
+| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 213 | 2026-12-09 | [meta.list](./meta/meta.list) |
 | [Discord](./discord/) | Discord 网页、客户端与语音服务器 | 35 | 2026-12-09 | [discord.list](./discord/discord.list) |
-| [Facebook](./facebook/) | Facebook，含 Messenger | 31 | 2026-12-09 | [facebook.list](./facebook/facebook.list) |
+| [Facebook](./facebook/) | Facebook，含 Messenger | 30 | 2026-12-09 | [facebook.list](./facebook/facebook.list) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | 2026-12-09 | [instagram.list](./instagram/instagram.list) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 6 | 2026-12-09 | [messenger.list](./messenger/messenger.list) |
 | [Meta AI](./meta-ai/) | Meta AI 助手、Muse 智能体、Vibes、Llama | 13 | 2026-12-16 | [meta-ai.list](./meta-ai/meta-ai.list) |
@@ -139,7 +139,7 @@
 | [Nintendo](./nintendo/) | Nintendo 账号、Switch 网络服务、eShop | 40 | 2026-12-11 | [nintendo.list](./nintendo/nintendo.list) |
 | [PlayStation](./playstation/) | PSN 登录、商店、PS Plus、联机 | 8 | 2026-12-11 | [playstation.list](./playstation/playstation.list) |
 | [PlayStation 游戏下载](./playstation-download/) | PS 游戏与系统更新下载（国内有节点，建议直连） | 8 | 2026-12-11 | [playstation-download.list](./playstation-download/playstation-download.list) |
-| [Steam](./steam/) | Steam 商店、社区、登录与 Valve 联机 | 60 | 2026-12-11 | [steam.list](./steam/steam.list) |
+| [Steam](./steam/) | Steam 商店、社区、登录与 Valve 联机 | 61 | 2026-12-11 | [steam.list](./steam/steam.list) |
 | [Steam 游戏下载](./steam-download/) | Steam 游戏下载（国内有节点，建议直连） | 16 | 2026-12-11 | [steam-download.list](./steam-download/steam-download.list) |
 | [Xbox](./xbox/) | Xbox 网络、商店、Game Pass、云游戏 | 12 | 2026-12-11 | [xbox.list](./xbox/xbox.list) |
 | [蒸汽平台](./steam-china/) | 蒸汽平台与 CS2 / Dota 2 国服 | 4 | 2026-12-11 | [steam-china.list](./steam-china/steam-china.list) |
@@ -173,9 +173,9 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 168 | 2026-12-14 | [pt-zh.list](./pt-zh/pt-zh.list) |
+| [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 169 | 2026-12-14 | [pt-zh.list](./pt-zh/pt-zh.list) |
 | [公开 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 286 | 2026-12-14 | [public-tracker.list](./public-tracker/public-tracker.list) |
-| [外文 PT 站](./pt-intl/) | PTP、BTN、RED 等外文 PT | 373 | 2026-12-14 | [pt-intl.list](./pt-intl/pt-intl.list) |
+| [外文 PT 站](./pt-intl/) | PTP、BTN、RED 等外文 PT | 376 | 2026-12-14 | [pt-intl.list](./pt-intl/pt-intl.list) |
 | [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 139 | 2026-12-14 | [torrent-sites.list](./torrent-sites/torrent-sites.list) |
 | [迅雷](./xunlei/) | 迅雷下载、迅雷云盘与迅雷旗下服务 | 41 | 2026-12-16 | [xunlei.list](./xunlei/xunlei.list) |
 
@@ -183,7 +183,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [国际中文媒体](./news-intl-zh/) | 港澳台与海外中文媒体 | 345 | 2026-12-14 | [news-intl-zh.list](./news-intl-zh/news-intl-zh.list) |
+| [国际中文媒体](./news-intl-zh/) | 港澳台与海外中文媒体 | 344 | 2026-12-14 | [news-intl-zh.list](./news-intl-zh/news-intl-zh.list) |
 | [国际外文媒体](./news-intl/) | NYT、BBC、路透、彭博等外文媒体 | 1147 | 2026-12-14 | [news-intl.list](./news-intl/news-intl.list) |
 
 ## 金融
@@ -205,7 +205,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [IP 查询与检测（国内）](./ip-check-cn/) | ip138、ipw.cn 等国内 IP 查询，建议直连 | 54 | 2026-12-14 | [ip-check-cn.list](./ip-check-cn/ip-check-cn.list) |
-| [IP 查询与检测（海外）](./ip-check/) | ipinfo、ping0 等海外 IP 查询与检测 | 1631 | 2026-12-14 | [ip-check.list](./ip-check/ip-check.list) |
+| [IP 查询与检测（海外）](./ip-check/) | ipinfo、ping0 等海外 IP 查询与检测 | 1630 | 2026-12-14 | [ip-check.list](./ip-check/ip-check.list) |
 | [局域网](./lan/) | 私有 IP 段、本地域名、路由器管理页 | 76 | 2026-12-17 | [lan.list](./lan/lan.list) |
 | [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 47 | 2026-12-16 | [speedtest-cn.list](./speedtest-cn/speedtest-cn.list) |
 | [测速（海外）](./speedtest/) | Speedtest、Cloudflare 等海外测速 | 306 | 2026-12-14 | [speedtest.list](./speedtest/speedtest.list) |
@@ -215,8 +215,8 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [国内域名](./cn/) | 国内网站域名兜底，约 11 万条，建议直连 | 110259 | 2026-12-15 | [cn.txt](./cn/cn.txt) |
-| [海外域名](./intl/) | 海外网站与被墙域名兜底，约 2.6 万条 | 26485 | 2026-12-15 | [intl.txt](./intl/intl.txt) |
+| [国内域名](./cn/) | 国内网站域名兜底，约 11 万条，建议直连 | 110104 | 2026-12-15 | [cn.txt](./cn/cn.txt) |
+| [海外域名](./intl/) | 海外网站与被墙域名兜底，约 2.6 万条 | 26532 | 2026-12-15 | [intl.txt](./intl/intl.txt) |
 
 ## 其他
 
@@ -224,14 +224,14 @@
 | --- | --- | --- | --- | --- |
 | [Apple](./apple/)（合集） | Apple 全家合集，建议直连 | 67 | 2026-12-10 | [apple.list](./apple/apple.list) |
 | [Google](./google/)（合集） | Google 全家合集，含 YouTube、Google AI | 1311 | 2026-12-10 | [google.list](./google/google.list) |
-| [Microsoft](./microsoft/)（合集） | 微软全家合集，建议直连 | 295 | 2026-12-11 | [microsoft.list](./microsoft/microsoft.list) |
+| [Microsoft](./microsoft/)（合集） | 微软全家合集，建议直连 | 286 | 2026-12-11 | [microsoft.list](./microsoft/microsoft.list) |
 | [App Store](./app-store/) | App Store 商店页面与购买（不含下载） | 9 | 2026-12-10 | [app-store.list](./app-store/app-store.list) |
 | [Apple News](./apple-news/) | Apple News 内容与地区定位接口 | 8 | 2026-12-10 | [apple-news.list](./apple-news/apple-news.list) |
 | [Apple 推送通知](./apple-push/) | Apple 推送通知（APNs），建议直连 | 4 | 2026-12-10 | [apple-push.list](./apple-push/apple-push.list) |
 | [Apple 系统更新与下载](./apple-update/) | 系统更新、App 下载与开发者下载 | 44 | 2026-12-10 | [apple-update.list](./apple-update/apple-update.list) |
-| [GitHub](./github/)（合集） | GitHub 合集，含 Copilot 与官方 IP 段 | 228 | 2026-12-10 | [github.list](./github/github.list) |
+| [GitHub](./github/)（合集） | GitHub 合集，含 Copilot 与官方 IP 段 | 230 | 2026-12-10 | [github.list](./github/github.list) |
 | [iCloud](./icloud/) | iCloud 同步、照片、云盘、邮件、查找 | 17 | 2026-12-10 | [icloud.list](./icloud/icloud.list) |
-| [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 76 | 2026-12-11 | [microsoft-365.list](./microsoft-365/microsoft-365.list) |
+| [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 67 | 2026-12-11 | [microsoft-365.list](./microsoft-365/microsoft-365.list) |
 | [OneDrive](./onedrive/) | OneDrive 个人版同步与分享 | 14 | 2026-12-11 | [onedrive.list](./onedrive/onedrive.list) |
 | [Proton](./proton/) | Proton Mail、Drive、VPN、Pass 等全部服务 | 25 | 2026-12-16 | [proton.list](./proton/proton.list) |
 | [TestFlight](./testflight/) | TestFlight 测试版分发 | 2 | 2026-12-16 | [testflight.list](./testflight/testflight.list) |

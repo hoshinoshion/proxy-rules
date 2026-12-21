@@ -17,16 +17,16 @@ Steam（Valve）：商店、社区与创意工坊、登录与好友聊天、Stea
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 10 |
-| DOMAIN-SUFFIX | 18 |
+| DOMAIN-SUFFIX | 19 |
 | IP-CIDR | 20 |
 | IP-CIDR6 | 12 |
-| **合计** | **60** |
+| **合计** | **61** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [steam.list](./steam.list) | RULE-SET | 60 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/steam/steam.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/steam/steam.list) |
+| [steam.list](./steam.list) | RULE-SET | 61 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/steam/steam.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/steam/steam.list) |
 
 ## 使用
 

@@ -1,8 +1,8 @@
 # NAME: 外文 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 370
-# TOTAL: 373
+# DOMAIN-SUFFIX: 373
+# TOTAL: 376
 routing.bgp.technology
 ssl.empirehost.me
 localhost.stackoverflow.tech
@@ -376,3 +376,6 @@ localhost.stackoverflow.tech
 +.rocket-hd.cc
 +.cyclingarchive.club
 +.animecove.moe
++.crumbs.wtf
++.jptvts.us
++.lsv3.net

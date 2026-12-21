@@ -17,18 +17,18 @@ Meta 全家桶合集：Facebook、Messenger、Instagram、WhatsApp、Threads、M
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
+| DOMAIN | 1 |
 | DOMAIN-SUFFIX | 67 |
-| IP-CIDR | 81 |
-| IP-CIDR6 | 45 |
+| IP-CIDR | 82 |
+| IP-CIDR6 | 46 |
 | PROCESS-NAME | 17 |
-| **合计** | **212** |
+| **合计** | **213** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [meta.list](./meta.list) | RULE-SET | 212 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/meta/meta.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/meta/meta.list) |
+| [meta.list](./meta.list) | RULE-SET | 213 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/meta/meta.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/meta/meta.list) |
 
 ## 使用
 

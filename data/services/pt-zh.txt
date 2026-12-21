@@ -192,3 +192,6 @@ suffix,pt.zhixing.bjtu.edu.cn  # pt-plugins
 
 # 自动发现 2026-12-17：多个独立来源一致收录，待审
 suffix,our.kelu.ovh  # pt-plugins
+
+# 自动发现 2026-12-21：多个独立来源一致收录，待审
+suffix,stageabove.top  # pt-plugins

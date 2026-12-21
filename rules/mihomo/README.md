@@ -102,7 +102,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Apple Music](./apple-music/) | Apple Music 曲库、音频与音乐视频 | 11 | 2026-12-10 | [apple-music.yaml](./apple-music/apple-music.yaml) · [apple-music_domain.txt](./apple-music/apple-music_domain.txt) |
+| [Apple Music](./apple-music/) | Apple Music 曲库、音频与音乐视频 | 12 | 2026-12-10 | [apple-music.yaml](./apple-music/apple-music.yaml) · [apple-music_domain.txt](./apple-music/apple-music_domain.txt) |
 | [Apple Podcasts](./apple-podcasts/) | Apple 播客目录与订阅 | 2 | 2026-12-10 | [apple-podcasts.yaml](./apple-podcasts/apple-podcasts.yaml) · [apple-podcasts_domain.txt](./apple-podcasts/apple-podcasts_domain.txt) |
 | [Qobuz](./qobuz/) | Qobuz 高解析度音乐 | 3 | 2026-12-10 | [qobuz.yaml](./qobuz/qobuz.yaml) · [qobuz_domain.txt](./qobuz/qobuz_domain.txt) |
 | [Spotify](./spotify/) | Spotify 网页、客户端、API 与音频 CDN | 34 | 2026-12-09 | [spotify.yaml](./spotify/spotify.yaml) · [spotify_domain.txt](./spotify/spotify_domain.txt) |
@@ -111,9 +111,9 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 212 | 2026-12-09 | [meta.yaml](./meta/meta.yaml) · [meta_domain.txt](./meta/meta_domain.txt) · [meta_ipcidr.txt](./meta/meta_ipcidr.txt) |
+| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 213 | 2026-12-09 | [meta.yaml](./meta/meta.yaml) · [meta_domain.txt](./meta/meta_domain.txt) · [meta_ipcidr.txt](./meta/meta_ipcidr.txt) |
 | [Discord](./discord/) | Discord 网页、客户端与语音服务器 | 35 | 2026-12-09 | [discord.yaml](./discord/discord.yaml) · [discord_domain.txt](./discord/discord_domain.txt) · [discord_ipcidr.txt](./discord/discord_ipcidr.txt) |
-| [Facebook](./facebook/) | Facebook，含 Messenger | 31 | 2026-12-09 | [facebook.yaml](./facebook/facebook.yaml) · [facebook_domain.txt](./facebook/facebook_domain.txt) |
+| [Facebook](./facebook/) | Facebook，含 Messenger | 30 | 2026-12-09 | [facebook.yaml](./facebook/facebook.yaml) · [facebook_domain.txt](./facebook/facebook_domain.txt) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | 2026-12-09 | [instagram.yaml](./instagram/instagram.yaml) · [instagram_domain.txt](./instagram/instagram_domain.txt) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 6 | 2026-12-09 | [messenger.yaml](./messenger/messenger.yaml) · [messenger_domain.txt](./messenger/messenger_domain.txt) |
 | [Meta AI](./meta-ai/) | Meta AI 助手、Muse 智能体、Vibes、Llama | 13 | 2026-12-16 | [meta-ai.yaml](./meta-ai/meta-ai.yaml) · [meta-ai_domain.txt](./meta-ai/meta-ai_domain.txt) |
@@ -147,7 +147,7 @@
 | [Nintendo](./nintendo/) | Nintendo 账号、Switch 网络服务、eShop | 40 | 2026-12-11 | [nintendo.yaml](./nintendo/nintendo.yaml) · [nintendo_domain.txt](./nintendo/nintendo_domain.txt) |
 | [PlayStation](./playstation/) | PSN 登录、商店、PS Plus、联机 | 8 | 2026-12-11 | [playstation.yaml](./playstation/playstation.yaml) · [playstation_domain.txt](./playstation/playstation_domain.txt) |
 | [PlayStation 游戏下载](./playstation-download/) | PS 游戏与系统更新下载（国内有节点，建议直连） | 8 | 2026-12-11 | [playstation-download.yaml](./playstation-download/playstation-download.yaml) · [playstation-download_domain.txt](./playstation-download/playstation-download_domain.txt) |
-| [Steam](./steam/) | Steam 商店、社区、登录与 Valve 联机 | 60 | 2026-12-11 | [steam.yaml](./steam/steam.yaml) · [steam_domain.txt](./steam/steam_domain.txt) · [steam_ipcidr.txt](./steam/steam_ipcidr.txt) |
+| [Steam](./steam/) | Steam 商店、社区、登录与 Valve 联机 | 61 | 2026-12-11 | [steam.yaml](./steam/steam.yaml) · [steam_domain.txt](./steam/steam_domain.txt) · [steam_ipcidr.txt](./steam/steam_ipcidr.txt) |
 | [Steam 游戏下载](./steam-download/) | Steam 游戏下载（国内有节点，建议直连） | 16 | 2026-12-11 | [steam-download.yaml](./steam-download/steam-download.yaml) · [steam-download_domain.txt](./steam-download/steam-download_domain.txt) |
 | [Xbox](./xbox/) | Xbox 网络、商店、Game Pass、云游戏 | 12 | 2026-12-11 | [xbox.yaml](./xbox/xbox.yaml) · [xbox_domain.txt](./xbox/xbox_domain.txt) |
 | [蒸汽平台](./steam-china/) | 蒸汽平台与 CS2 / Dota 2 国服 | 4 | 2026-12-11 | [steam-china.yaml](./steam-china/steam-china.yaml) · [steam-china_domain.txt](./steam-china/steam-china_domain.txt) |
@@ -181,9 +181,9 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 168 | 2026-12-14 | [pt-zh.yaml](./pt-zh/pt-zh.yaml) · [pt-zh_domain.txt](./pt-zh/pt-zh_domain.txt) |
+| [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 169 | 2026-12-14 | [pt-zh.yaml](./pt-zh/pt-zh.yaml) · [pt-zh_domain.txt](./pt-zh/pt-zh_domain.txt) |
 | [公开 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 286 | 2026-12-14 | [public-tracker.yaml](./public-tracker/public-tracker.yaml) · [public-tracker_domain.txt](./public-tracker/public-tracker_domain.txt) |
-| [外文 PT 站](./pt-intl/) | PTP、BTN、RED 等外文 PT | 373 | 2026-12-14 | [pt-intl.yaml](./pt-intl/pt-intl.yaml) · [pt-intl_domain.txt](./pt-intl/pt-intl_domain.txt) |
+| [外文 PT 站](./pt-intl/) | PTP、BTN、RED 等外文 PT | 376 | 2026-12-14 | [pt-intl.yaml](./pt-intl/pt-intl.yaml) · [pt-intl_domain.txt](./pt-intl/pt-intl_domain.txt) |
 | [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 139 | 2026-12-14 | [torrent-sites.yaml](./torrent-sites/torrent-sites.yaml) · [torrent-sites_domain.txt](./torrent-sites/torrent-sites_domain.txt) |
 | [迅雷](./xunlei/) | 迅雷下载、迅雷云盘与迅雷旗下服务 | 41 | 2026-12-16 | [xunlei.yaml](./xunlei/xunlei.yaml) · [xunlei_domain.txt](./xunlei/xunlei_domain.txt) |
 
@@ -191,7 +191,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [国际中文媒体](./news-intl-zh/) | 港澳台与海外中文媒体 | 345 | 2026-12-14 | [news-intl-zh.yaml](./news-intl-zh/news-intl-zh.yaml) · [news-intl-zh_domain.txt](./news-intl-zh/news-intl-zh_domain.txt) |
+| [国际中文媒体](./news-intl-zh/) | 港澳台与海外中文媒体 | 344 | 2026-12-14 | [news-intl-zh.yaml](./news-intl-zh/news-intl-zh.yaml) · [news-intl-zh_domain.txt](./news-intl-zh/news-intl-zh_domain.txt) |
 | [国际外文媒体](./news-intl/) | NYT、BBC、路透、彭博等外文媒体 | 1147 | 2026-12-14 | [news-intl.yaml](./news-intl/news-intl.yaml) · [news-intl_domain.txt](./news-intl/news-intl_domain.txt) · [news-intl_domain.mrs](./news-intl/news-intl_domain.mrs) |
 
 ## 金融
@@ -213,7 +213,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [IP 查询与检测（国内）](./ip-check-cn/) | ip138、ipw.cn 等国内 IP 查询，建议直连 | 54 | 2026-12-14 | [ip-check-cn.yaml](./ip-check-cn/ip-check-cn.yaml) · [ip-check-cn_domain.txt](./ip-check-cn/ip-check-cn_domain.txt) |
-| [IP 查询与检测（海外）](./ip-check/) | ipinfo、ping0 等海外 IP 查询与检测 | 1631 | 2026-12-14 | [ip-check.yaml](./ip-check/ip-check.yaml) · [ip-check_domain.txt](./ip-check/ip-check_domain.txt) · [ip-check_domain.mrs](./ip-check/ip-check_domain.mrs) |
+| [IP 查询与检测（海外）](./ip-check/) | ipinfo、ping0 等海外 IP 查询与检测 | 1630 | 2026-12-14 | [ip-check.yaml](./ip-check/ip-check.yaml) · [ip-check_domain.txt](./ip-check/ip-check_domain.txt) · [ip-check_domain.mrs](./ip-check/ip-check_domain.mrs) |
 | [局域网](./lan/) | 私有 IP 段、本地域名、路由器管理页 | 76 | 2026-12-17 | [lan.yaml](./lan/lan.yaml) · [lan_domain.txt](./lan/lan_domain.txt) · [lan_ipcidr.txt](./lan/lan_ipcidr.txt) |
 | [测速（国内）](./speedtest-cn/) | 国内测速网站，建议直连 | 47 | 2026-12-16 | [speedtest-cn.yaml](./speedtest-cn/speedtest-cn.yaml) · [speedtest-cn_domain.txt](./speedtest-cn/speedtest-cn_domain.txt) |
 | [测速（海外）](./speedtest/) | Speedtest、Cloudflare 等海外测速 | 306 | 2026-12-14 | [speedtest.yaml](./speedtest/speedtest.yaml) · [speedtest_domain.txt](./speedtest/speedtest_domain.txt) |
@@ -223,8 +223,8 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [国内域名](./cn/) | 国内网站域名兜底，约 11 万条，建议直连 | 110259 | 2026-12-15 | [cn.mrs](./cn/cn.mrs) · [cn_domain.txt](./cn/cn_domain.txt) |
-| [海外域名](./intl/) | 海外网站与被墙域名兜底，约 2.6 万条 | 26485 | 2026-12-15 | [intl.mrs](./intl/intl.mrs) · [intl_domain.txt](./intl/intl_domain.txt) |
+| [国内域名](./cn/) | 国内网站域名兜底，约 11 万条，建议直连 | 110104 | 2026-12-15 | [cn.mrs](./cn/cn.mrs) · [cn_domain.txt](./cn/cn_domain.txt) |
+| [海外域名](./intl/) | 海外网站与被墙域名兜底，约 2.6 万条 | 26532 | 2026-12-15 | [intl.mrs](./intl/intl.mrs) · [intl_domain.txt](./intl/intl_domain.txt) |
 
 ## 其他
 
@@ -232,14 +232,14 @@
 | --- | --- | --- | --- | --- |
 | [Apple](./apple/)（合集） | Apple 全家合集，建议直连 | 67 | 2026-12-10 | [apple.yaml](./apple/apple.yaml) · [apple_domain.txt](./apple/apple_domain.txt) · [apple_ipcidr.txt](./apple/apple_ipcidr.txt) |
 | [Google](./google/)（合集） | Google 全家合集，含 YouTube、Google AI | 1311 | 2026-12-10 | [google.yaml](./google/google.yaml) · [google_domain.txt](./google/google_domain.txt) · [google_ipcidr.txt](./google/google_ipcidr.txt) |
-| [Microsoft](./microsoft/)（合集） | 微软全家合集，建议直连 | 295 | 2026-12-11 | [microsoft.yaml](./microsoft/microsoft.yaml) · [microsoft_domain.txt](./microsoft/microsoft_domain.txt) · [microsoft_ipcidr.txt](./microsoft/microsoft_ipcidr.txt) |
+| [Microsoft](./microsoft/)（合集） | 微软全家合集，建议直连 | 286 | 2026-12-11 | [microsoft.yaml](./microsoft/microsoft.yaml) · [microsoft_domain.txt](./microsoft/microsoft_domain.txt) · [microsoft_ipcidr.txt](./microsoft/microsoft_ipcidr.txt) |
 | [App Store](./app-store/) | App Store 商店页面与购买（不含下载） | 9 | 2026-12-10 | [app-store.yaml](./app-store/app-store.yaml) · [app-store_domain.txt](./app-store/app-store_domain.txt) |
 | [Apple News](./apple-news/) | Apple News 内容与地区定位接口 | 8 | 2026-12-10 | [apple-news.yaml](./apple-news/apple-news.yaml) · [apple-news_domain.txt](./apple-news/apple-news_domain.txt) |
 | [Apple 推送通知](./apple-push/) | Apple 推送通知（APNs），建议直连 | 4 | 2026-12-10 | [apple-push.yaml](./apple-push/apple-push.yaml) · [apple-push_domain.txt](./apple-push/apple-push_domain.txt) |
 | [Apple 系统更新与下载](./apple-update/) | 系统更新、App 下载与开发者下载 | 44 | 2026-12-10 | [apple-update.yaml](./apple-update/apple-update.yaml) · [apple-update_domain.txt](./apple-update/apple-update_domain.txt) |
-| [GitHub](./github/)（合集） | GitHub 合集，含 Copilot 与官方 IP 段 | 228 | 2026-12-10 | [github.yaml](./github/github.yaml) · [github_domain.txt](./github/github_domain.txt) · [github_ipcidr.txt](./github/github_ipcidr.txt) |
+| [GitHub](./github/)（合集） | GitHub 合集，含 Copilot 与官方 IP 段 | 230 | 2026-12-10 | [github.yaml](./github/github.yaml) · [github_domain.txt](./github/github_domain.txt) · [github_ipcidr.txt](./github/github_ipcidr.txt) |
 | [iCloud](./icloud/) | iCloud 同步、照片、云盘、邮件、查找 | 17 | 2026-12-10 | [icloud.yaml](./icloud/icloud.yaml) · [icloud_domain.txt](./icloud/icloud_domain.txt) |
-| [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 76 | 2026-12-11 | [microsoft-365.yaml](./microsoft-365/microsoft-365.yaml) · [microsoft-365_domain.txt](./microsoft-365/microsoft-365_domain.txt) · [microsoft-365_ipcidr.txt](./microsoft-365/microsoft-365_ipcidr.txt) |
+| [Microsoft 365](./microsoft-365/) | Outlook、Office、Teams、SharePoint（国际版） | 67 | 2026-12-11 | [microsoft-365.yaml](./microsoft-365/microsoft-365.yaml) · [microsoft-365_domain.txt](./microsoft-365/microsoft-365_domain.txt) · [microsoft-365_ipcidr.txt](./microsoft-365/microsoft-365_ipcidr.txt) |
 | [OneDrive](./onedrive/) | OneDrive 个人版同步与分享 | 14 | 2026-12-11 | [onedrive.yaml](./onedrive/onedrive.yaml) · [onedrive_domain.txt](./onedrive/onedrive_domain.txt) |
 | [Proton](./proton/) | Proton Mail、Drive、VPN、Pass 等全部服务 | 25 | 2026-12-16 | [proton.yaml](./proton/proton.yaml) · [proton_domain.txt](./proton/proton_domain.txt) · [proton_ipcidr.txt](./proton/proton_ipcidr.txt) |
 | [TestFlight](./testflight/) | TestFlight 测试版分发 | 2 | 2026-12-16 | [testflight.yaml](./testflight/testflight.yaml) · [testflight_domain.txt](./testflight/testflight_domain.txt) |
