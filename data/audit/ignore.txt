@@ -602,7 +602,7 @@ discovery-plus,discoveryplus.dk  # 丹麦 Discovery+ 2024-12 已关闭，并入 
 discovery-plus,discoveryplus.es  # 西班牙 Discovery+ 2024-12 已关闭，并入 HBO Max；子域名已复查：www（跳转到 discoveryplus.com）
 discovery-plus,discoveryplus.fi  # 芬兰 Discovery+ 2024-12 已关闭，并入 HBO Max；子域名已复查：www（跳转到 discoveryplus.com）
 fox,uplynk.com  # Verizon 的共用视频平台，只收 FOX 专用主机；不复查
-dazn,kochava.com  # 第三方归因平台；不复查
+dazn,kochava.com  # 第三方归因平台；不复查；子域名已复查：control
 dazn,optimizely.com  # 第三方 A/B 测试平台；不复查；子域名已复查：logx
 dazn,intercom.io  # 第三方客服平台；不复查
 dazn,s.yimg.jp  # Yahoo! JAPAN 的共用静态资源；不复查
@@ -710,6 +710,6 @@ apple,akadns.net  # Akamai 平台本身，多家共用；不复查
 dazn,akamaized.net  # Akamai 平台本身，多家共用（DAZN 自己的主机已按子域名收录）；不复查
 dazn,cloudfront.net  # AWS CloudFront 平台本身，多家共用（DAZN 自己的主机已按子域名收录）；不复查
 dazn,adsrvr.cn  # The Trade Desk 广告平台（中国），多家共用；不复查
-dazn,conversionsapigateway.com  # Meta 转化 API 网关，多家网站共用；不复查
+dazn,conversionsapigateway.com  # Meta 转化 API 网关，多家网站共用；不复查；子域名已复查：gw
 dazn,snap-dev.net  # Snap 的开发环境域名，与 DAZN 无关；不复查
 dazn,user.name  # 网页脚本里的变量名，不是域名；不复查
