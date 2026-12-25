@@ -12,7 +12,7 @@ export function load() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* 数据损坏或禁用了存储，当作没有 */ }
   const items = Array.isArray(s.items) ? s.items.filter((x) => typeof x?.id === "string" && typeof x?.policy === "string") : [];
-  return { tool: "mihomo", base: "site", format: "classical", tail: false, final: "PROXY", withGroups: false, ...s, items, groups: Array.isArray(s.groups) ? s.groups : [] };
+  return { tool: "mihomo", base: "site", format: "classical", tail: false, final: "PROXY", withGroups: false, defaults: null, ...s, items, groups: Array.isArray(s.groups) ? s.groups : [] };
 }
 export function save(state) {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* 禁用了存储，只在本页有效 */ }

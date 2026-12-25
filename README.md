@@ -2,6 +2,8 @@
 
 多代理工具分流规则。每个服务只维护**一份**与工具无关的源文件，由脚本编译成各工具的规则文件和说明文档，保证不同工具间的规则一致。
 
+**网站：<https://rules.hoshinoshion.org>**，可以浏览全部规则、查询域名、复制订阅链接，或选好规则后生成整段配置。
+
 ## 规则列表
 
 - [**mihomo (Clash Meta)**](rules/mihomo/)：classical / domain / ipcidr 规则集

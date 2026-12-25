@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { defaultPolicy, findIssues, findRedundant, firstMatch, generate, groupErrors, insertItem, matchList, nodeNames, parseHost, policyError, renameGroup, resolveGroups, sortItems } from "../src/core.js";
+import { MAIN, REGIONS, addToAll, defaultPolicy, findIssues, findRedundant, firstMatch, generate, groupErrors, insertItem, matchList, nodeNames, parseHost, policyError, removeGroup, renameGroup, resolveGroups, setFirst, sortItems } from "../src/core.js";
 
 const data = JSON.parse(readFileSync(new URL("../dist/data.json", import.meta.url)));
 const map = new Map(data.rules.map((r) => [r.id, r]));
@@ -103,6 +103,39 @@ test("策略组：改名同步到规则、其余流量和其他组", () => {
   assert.equal(s.final, "Main");
   assert.deepEqual(s.groups[0].members, ["Main"]);
   assert.deepEqual(names(resolveGroups({ ...s, tail: true })), ["Main", "Netflix"]);
+});
+
+const members = (state) => Object.fromEntries(resolveGroups(state).map((g) => [g.name, g.members.join()]));
+
+test("策略组：默认设置对所有没单独修改的组生效", () => {
+  const own = { name: "YouTube", type: "select", members: ["DIRECT"], all: false, filter: "" };
+  const state = { items: [item("netflix"), item("telegram"), item("youtube")], tail: true, final: "Main", groups: [own], defaults: { type: "select", members: [MAIN, "JP 01"], all: false, filter: "" } };
+  assert.deepEqual(members(state), { Main: "", Netflix: "Main,JP 01", Telegram: "Main,JP 01", YouTube: "DIRECT" });
+  // 只改默认选项的组仍然跟随默认设置
+  const netflix = resolveGroups(state).find((g) => g.name === "Netflix");
+  const groups = setFirst(state.groups, netflix, "JP 01");
+  assert.deepEqual(members({ ...state, groups }).Netflix, "JP 01,Main");
+  assert.deepEqual(members({ ...state, groups, defaults: { ...state.defaults, members: [MAIN, "HK 01", "JP 01"] } }).Netflix, "JP 01,Main,HK 01");
+  // 规则移除后，只记录了默认选项的组不再输出
+  assert.equal(members({ ...state, groups, items: [item("telegram")] }).Netflix, undefined);
+});
+
+test("策略组：地区组加进所有组，移除后不留引用", () => {
+  let state = { items: [item("netflix"), item("telegram")], tail: false, final: "PROXY", groups: [], defaults: null };
+  const before = members(state);
+  for (const r of REGIONS.slice(0, 2)) state = { ...state, ...addToAll(state, { name: r.name, type: "url-test", members: [], all: true, filter: r.filter }) };
+  assert.deepEqual(members(state), { PROXY: "HK,TW", Netflix: "PROXY,HK,TW,DIRECT", Telegram: "PROXY,HK,TW,DIRECT", HK: "", TW: "" });
+  assert.deepEqual(groupErrors(resolveGroups(state)), []);
+  assert.deepEqual(nodeNames(resolveGroups(state)), []);
+  state = { ...state, groups: setFirst(state.groups, resolveGroups(state).find((g) => g.name === "Netflix"), "HK") };
+  for (const r of REGIONS.slice(0, 2)) state = { ...state, ...removeGroup(state, r.name) };
+  assert.deepEqual(members(state), before);
+});
+
+test("地区筛选：匹配常见节点名，不误伤", () => {
+  const test = (code, name) => new RegExp(REGIONS.find((r) => r.name === code).filter).test(name);
+  for (const [code, name] of [["HK", "HK01"], ["HK", "🇭🇰 香港 IEPL"], ["US", "US-LA 1"], ["US", "美国 02"], ["JP", "Tokyo JP_3"], ["SG", "Singapore"]]) assert.ok(test(code, name), name);
+  for (const [code, name] of [["US", "RUSSIA 1"], ["US", "AUS 02"], ["SG", "MSG"]]) assert.ok(!test(code, name), name);
 });
 
 test("策略组：空组和循环引用报错", () => {
