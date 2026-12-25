@@ -29,10 +29,10 @@
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/ip-check/ip-check.list,IP 查询与检测（海外）
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/ip-check/ip-check.list,IP Check
 ```
 
-- 示例里的 `IP 查询与检测（海外）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `IP Check` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

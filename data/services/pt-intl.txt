@@ -1,5 +1,6 @@
 # 外文 PT 站
 @name: 外文 PT 站
+@group: PT Intl
 @category: 下载
 @desc: 外文私有 BT 站（PT 站）的网页与 Tracker：PTP、BTN、HDBits、RED、Orpheus、AnimeBytes、GazelleGames、MyAnonamouse、Bibliotik、TorrentLeech、IPTorrents、FileList、Beyond-HD、Blutopia、AvistaZ 系、nCore、Karagarga 等
 @summary: PTP、BTN、RED 等外文 PT

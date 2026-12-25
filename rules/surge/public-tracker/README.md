@@ -29,10 +29,10 @@
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/public-tracker/public-tracker.list,公开 Tracker
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/public-tracker/public-tracker.list,Public Tracker
 ```
 
-- 示例里的 `公开 Tracker` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Public Tracker` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

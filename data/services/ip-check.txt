@@ -1,5 +1,6 @@
 # IP 查询与检测（海外）
 @name: IP 查询与检测（海外）
+@group: IP Check
 @category: 网络工具
 @desc: 海外的 IP 查询、IP 归属地与质量检测、DNS / WebRTC 泄露检测、IPv6 连通性测试网站与接口：ipinfo、ip.sb、ping0、Scamalytics、IPQualityScore、whoer、ipleak、test-ipv6 等
 @summary: ipinfo、ping0 等海外 IP 查询与检测

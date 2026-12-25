@@ -29,10 +29,10 @@
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/news-intl-zh/news-intl-zh.list,国际中文媒体
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/news-intl-zh/news-intl-zh.list,Chinese News
 ```
 
-- 示例里的 `国际中文媒体` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Chinese News` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

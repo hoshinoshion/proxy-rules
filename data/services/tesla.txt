@@ -1,5 +1,6 @@
 # 特斯拉
 @name: 特斯拉
+@group: Tesla
 @category: 其他
 @desc: 特斯拉（Tesla）国际站：官网、账号登录、Tesla App 与 Fleet API、车辆与能源产品（Powerwall、Wall Connector）的云服务
 @summary: 特斯拉国际站、账号与 App 接口

@@ -1,5 +1,6 @@
 # 蓝奏云
 @name: 蓝奏云
+@group: Lanzou
 @category: 网盘
 @desc: 蓝奏云与蓝奏云优享版：网页版、上传下载，以及分享链接用的大量 lanzou*.com 等域名
 @summary: 蓝奏云网页版、上传下载与分享链接

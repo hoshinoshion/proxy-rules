@@ -30,10 +30,10 @@ Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/blue-archive-global/blue-archive-global.list,蔚蓝档案（国际服）
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/blue-archive-global/blue-archive-global.list,Blue Archive Global
 ```
 
-- 示例里的 `蔚蓝档案（国际服）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Blue Archive Global` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

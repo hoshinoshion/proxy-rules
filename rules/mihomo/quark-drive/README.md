@@ -41,7 +41,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,quark-drive,夸克网盘
+  - RULE-SET,quark-drive,Quark Drive
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -57,10 +57,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,quark-drive-domain,夸克网盘
+  - RULE-SET,quark-drive-domain,Quark Drive
 ```
 
-- 示例里的 `夸克网盘` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Quark Drive` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

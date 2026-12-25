@@ -25,7 +25,7 @@ RAW = "https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules"
 CDN = "https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules"
 
 RULE_TYPES = ("domain", "suffix", "keyword", "ip-cidr", "asn", "ip-list", "domain-list", "process", "include")
-META_KEYS = ("name", "category", "desc", "summary", "url", "policy", "explored", "mrs", "note", "source")
+META_KEYS = ("name", "group", "category", "desc", "summary", "url", "policy", "explored", "mrs", "note", "source")
 CATEGORY_ORDER = ["广告", "流媒体", "直播", "音乐", "社交", "AI", "游戏", "网盘", "下载", "新闻", "金融", "通信", "网络工具", "地区", "其他"]
 
 GENERATED = "<!-- 本文件由 scripts/build.py 自动生成，请勿手动编辑，修改 data/services/ 下的源文件 -->"
@@ -39,11 +39,12 @@ class SourceError(Exception):
 class Service:
     id: str
     name: str = ""
+    group: str = ""    # 配置示例和网站生成的配置里默认的策略组名，用英文；@name 本身是英文时不用写
     category: str = "其他"
     desc: str = ""
     summary: str = ""  # 总览页用的简短说明，不写时用 desc
     url: str = ""
-    policy: str = ""   # 配置示例里的策略，默认用 name 作策略组名
+    policy: str = ""   # 配置示例里的策略，不写时用策略组名（见 target）
     # @mrs: yes：mihomo 额外提供 mrs 二进制格式（<规则>_domain.mrs，有 IP 时还有 <规则>_ipcidr.mrs）。
     # 只给条目上千的规则手动加，不按数量自动增减，免得链接随条目数变化而失效
     mrs: str = ""
@@ -64,6 +65,11 @@ class Service:
     # 展开 include 并去重后的结果
     ip4: list[str] = field(default_factory=list)
     ip6: list[str] = field(default_factory=list)
+
+    @property
+    def target(self) -> str:
+        """配置示例和网站生成的配置里默认的策略。"""
+        return self.policy or self.group or self.name
 
     @property
     def has_ip(self) -> bool:
@@ -169,6 +175,8 @@ def parse(path: Path) -> Service:
             errors.append(f"{where}: {e}")
     if not svc.name:
         errors.append(f"{rel}: 缺少 @name")
+    if not svc.policy and (not svc.target.isascii() or "," in svc.target):
+        errors.append(f"{rel}: 策略组名要用英文、不含逗号，@name 不是英文时请写 @group（如 @group: Bilibili）")
     if svc.mrs not in ("", "yes"):
         errors.append(f"{rel}: @mrs 只能写 yes，现在是 {svc.mrs!r}")
     elif svc.mrs and svc.domain_lists:
@@ -400,7 +408,7 @@ class Target:
         lines += ["## 使用", "", *self.usage(s, files), ""]
         tips = []
         if not s.policy:
-            tips.append(f"示例里的 `{s.name}` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。")
+            tips.append(f"示例里的 `{s.target}` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。")
         if includes:
             tips.append("本规则包含上表「包含」里所有规则的全部内容，所有产品走同一策略时不用再添加它们；想让某个产品走别的策略，把它的细分规则写在本规则之前。")
         if included_by:
@@ -463,14 +471,14 @@ class Mihomo(Target):
             return ["推荐用 mrs 二进制格式，体积小、加载快：", "", "```yaml", "rule-providers:",
                     f"  {s.id}:", "    type: http", "    behavior: domain", "    format: mrs",
                     f"    url: {self.link(s, mrs)}", f"    path: ./rules/{mrs.filename}", "    interval: 86400", "",
-                    "rules:", f"  - RULE-SET,{s.id},{s.policy or s.name}", "```", "",
+                    "rules:", f"  - RULE-SET,{s.id},{s.target}", "```", "",
                     f"也可以用文本格式（内容相同）：把 `format` 改成 `text`，链接和路径换成 `{txt.filename}`。"
                     "本规则不提供 classical 格式：classical 会逐条比对，十几万条会明显拖慢每个连接。"]
         f = files[0]
         out = ["推荐用 classical 规则集，一个文件包含全部规则：", "", "```yaml", "rule-providers:",
                f"  {s.id}:", "    type: http", "    behavior: classical", "    format: yaml",
                f"    url: {self.link(s, f)}", f"    path: ./rules/{f.filename}", "    interval: 86400", "",
-               "rules:", f"  - RULE-SET,{s.id},{s.policy or s.name}", "```"]
+               "rules:", f"  - RULE-SET,{s.id},{s.target}", "```"]
         split = [x for x in files if x.kind in ("domain", "ipcidr")]
         if split:
             lost = [n for n, v in (("关键词规则", s.keyword), ("进程规则", s.process)) if v]
@@ -482,7 +490,7 @@ class Mihomo(Target):
                         f"    url: {self.link(s, x)}", f"    path: ./rules/{x.filename}", "    interval: 86400"]
             out += ["", "rules:"]
             for x in split:
-                out.append(f"  - RULE-SET,{s.id}-{x.kind},{s.policy or s.name}" + (",no-resolve" if x.kind == "ipcidr" else ""))
+                out.append(f"  - RULE-SET,{s.id}-{x.kind},{s.target}" + (",no-resolve" if x.kind == "ipcidr" else ""))
             out.append("```")
             if s.mrs:
                 out += ["", "也可以用 mrs 二进制格式（内容与 txt 相同，体积更小、加载更快）：把 `format` 改成 `mrs`，"
@@ -507,10 +515,10 @@ class Surge(Target):
 
     def usage(self, s: Service, files: list[RuleFile]) -> list[str]:
         if s.large:
-            return ["```ini", "[Rule]", f"DOMAIN-SET,{self.link(s, files[0])},{s.policy or s.name}", "```", "",
+            return ["```ini", "[Rule]", f"DOMAIN-SET,{self.link(s, files[0])},{s.target}", "```", "",
                     "`DOMAIN-SET` 是 Surge 为大型纯域名列表设计的格式。请用外部链接引用，不要把条目直接写进配置文件："
                     "iOS 上写在配置里的规则会全部常驻内存。"]
-        return ["```ini", "[Rule]", f"RULE-SET,{self.link(s, files[0])},{s.policy or s.name}", "```"]
+        return ["```ini", "[Rule]", f"RULE-SET,{self.link(s, files[0])},{s.target}", "```"]
 
 
 TARGETS: list[Target] = [Mihomo(), Surge()]

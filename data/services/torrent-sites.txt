@@ -1,5 +1,6 @@
 # 种子与磁力搜索站
 @name: 种子与磁力搜索站
+@group: Torrent Sites
 @category: 下载
 @desc: 公开的 BT 种子索引与磁力搜索网站：The Pirate Bay、1337x、RuTracker、Nyaa、动漫花园、蜜柑计划、ACG.RIP、萌番组、YTS、EXT、EZTV、LimeTorrents、Knaben、BTDigg 等
 @summary: 海盗湾、1337x、Nyaa、动漫花园等

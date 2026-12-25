@@ -1,5 +1,6 @@
 # Hulu（美国）
 @name: Hulu（美国）
+@group: Hulu
 @category: 流媒体
 @desc: 美国 Hulu（迪士尼旗下）网页、App 接口、图片与视频 CDN，含 Hulu + Live TV
 @summary: 美国 Hulu，含 Hulu + Live TV

@@ -42,7 +42,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,pandatv,PandaTV（韩国）
+  - RULE-SET,pandatv,PandaTV
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -58,10 +58,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,pandatv-domain,PandaTV（韩国）
+  - RULE-SET,pandatv-domain,PandaTV
 ```
 
-- 示例里的 `PandaTV（韩国）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `PandaTV` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 - 已使用 海外流媒体 规则时无需再添加本规则；想让本规则单独走别的策略，把本规则写在 海外流媒体 之前。
 
 ## 注意事项

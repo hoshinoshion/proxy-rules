@@ -1,5 +1,6 @@
 # PandaTV（日本）
 @name: PandaTV（日本）
+@group: PandaTV JP
 @category: 直播
 @desc: PandaTV 日本站 PandaTV K-girl（パンダTV）：网页版与移动网页版
 @summary: PandaTV 日本站（FANZA 内）

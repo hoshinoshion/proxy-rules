@@ -1,5 +1,6 @@
 # 央视频 / CCTV
 @name: 央视频 / CCTV
+@group: CCTV
 @category: 流媒体
 @desc: 中央广播电视总台的网络视频：央视网（CCTV、CNTV）、央视频、熊猫频道 iPanda，以及总台的品牌域名
 @summary: 央视网、央视频

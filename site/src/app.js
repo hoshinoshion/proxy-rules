@@ -56,6 +56,12 @@ function showPicked(items) {
 const RAW = /https:\/\/raw\.githubusercontent\.com\/hoshinoshion\/proxy-rules\/main\/rules\/(mihomo|surge)\/[a-z0-9-]+\//g;
 for (const el of document.querySelectorAll(".code code")) el.textContent = el.textContent.replace(RAW, `${location.origin}/$1/`);
 
+for (const el of document.querySelectorAll("time[datetime]")) {
+  const d = new Date(el.dateTime);
+  const pad = (n) => String(n).padStart(2, "0");
+  el.textContent = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
 document.addEventListener("click", async (e) => {
   const el = e.target.closest("button");
   if (!el) return;

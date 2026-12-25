@@ -1,5 +1,6 @@
 # friDay 影音
 @name: friDay 影音
+@group: friDay Video
 @category: 流媒体
 @desc: 台湾远传电信旗下的流媒体 friDay 影音：网页、App 接口与视频
 @summary: 台湾 friDay 影音

@@ -41,7 +41,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,torrent-sites,种子与磁力搜索站
+  - RULE-SET,torrent-sites,Torrent Sites
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -57,10 +57,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,torrent-sites-domain,种子与磁力搜索站
+  - RULE-SET,torrent-sites-domain,Torrent Sites
 ```
 
-- 示例里的 `种子与磁力搜索站` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Torrent Sites` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

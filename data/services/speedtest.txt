@@ -1,5 +1,6 @@
 # 测速（海外）
 @name: 测速（海外）
+@group: Speedtest
 @category: 网络工具
 @desc: 海外测速网站与测速服务器：Ookla Speedtest（含各地测速节点）、Cloudflare 测速、nPerf、LibreSpeed、M-Lab、Hetzner 等主机商测速点，以及各国运营商、监管机构的测速网站
 @summary: Speedtest、Cloudflare 等海外测速

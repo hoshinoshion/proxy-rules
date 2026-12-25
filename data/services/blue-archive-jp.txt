@@ -1,5 +1,6 @@
 # 蔚蓝档案（日服，Yostar）
 @name: 蔚蓝档案（日服）
+@group: Blue Archive JP
 @category: 游戏
 @desc: Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游戏服务器、资源下载、公告与 Yostar 登录 SDK
 @summary: 蔚蓝档案日服（Yostar）

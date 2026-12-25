@@ -1,7 +1,7 @@
 // 配置生成的纯逻辑，不依赖页面，由 site/test/core.test.mjs 测试。
 // items 是用户排好序的 [{id, policy}]，rules 是 data.json 里规则的 Map（id → 规则），order 是排序约束。
 
-export const defaultPolicy = (rule) => rule.policy || rule.name;
+export const defaultPolicy = (rule) => rule.target;
 
 /** 去掉因为同时选了某个规则而不适用的约束（见 build_site.py 的 ORDER_UNLESS）。 */
 const active = (order, items) => order.filter((c) => !c.unless || !items.some((x) => x.id === c.unless));

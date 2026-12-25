@@ -40,7 +40,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,139-drive,中国移动云盘
+  - RULE-SET,139-drive,China Mobile Cloud
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -56,10 +56,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,139-drive-domain,中国移动云盘
+  - RULE-SET,139-drive-domain,China Mobile Cloud
 ```
 
-- 示例里的 `中国移动云盘` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `China Mobile Cloud` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

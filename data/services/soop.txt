@@ -1,5 +1,6 @@
 # SOOP（原 AfreecaTV）
 @name: SOOP（原 AfreecaTV）
+@group: SOOP
 @category: 直播
 @desc: 韩国直播平台 SOOP（2024 年由 AfreecaTV 改名）：韩国站 sooplive.co.kr、海外站 SOOP Global（sooplive.com）的网页、App 接口、直播与录像视频流
 @summary: 韩国直播平台 SOOP（原 AfreecaTV）

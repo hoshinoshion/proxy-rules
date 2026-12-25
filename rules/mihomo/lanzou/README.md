@@ -40,7 +40,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,lanzou,蓝奏云
+  - RULE-SET,lanzou,Lanzou
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -56,10 +56,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,lanzou-domain,蓝奏云
+  - RULE-SET,lanzou-domain,Lanzou
 ```
 
-- 示例里的 `蓝奏云` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Lanzou` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

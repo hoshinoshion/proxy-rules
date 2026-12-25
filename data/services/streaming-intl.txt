@@ -1,5 +1,6 @@
 # 海外流媒体
 @name: 海外流媒体
+@group: Global Streaming
 @category: 流媒体
 @desc: 海外（含港澳台）视频流媒体与直播平台合集：本仓库所有需要代理的流媒体与直播规则
 @summary: 海外流媒体与直播合集（含港澳台）

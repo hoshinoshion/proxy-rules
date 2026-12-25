@@ -40,7 +40,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,synology-cn,群晖（中国）
+  - RULE-SET,synology-cn,Synology CN
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -56,10 +56,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,synology-cn-domain,群晖（中国）
+  - RULE-SET,synology-cn-domain,Synology CN
 ```
 
-- 示例里的 `群晖（中国）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Synology CN` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

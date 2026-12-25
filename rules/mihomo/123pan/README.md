@@ -40,7 +40,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,123pan,123 云盘
+  - RULE-SET,123pan,123Pan
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -56,10 +56,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,123pan-domain,123 云盘
+  - RULE-SET,123pan-domain,123Pan
 ```
 
-- 示例里的 `123 云盘` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `123Pan` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

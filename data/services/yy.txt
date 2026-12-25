@@ -1,5 +1,6 @@
 # YY 直播
 @name: YY 直播
+@group: YY Live
 @category: 直播
 @desc: YY 直播（yy.com，2021 年起归百度）：网页、App 接口、直播流与静态资源，含多玩游戏网
 @summary: YY 直播

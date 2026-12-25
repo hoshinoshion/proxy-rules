@@ -1,5 +1,6 @@
 # 夸克网盘
 @name: 夸克网盘
+@group: Quark Drive
 @category: 网盘
 @desc: 夸克网盘：网页版、客户端与开放平台接口、上传下载与分享链接
 @summary: 夸克网盘网页版、客户端与上传下载

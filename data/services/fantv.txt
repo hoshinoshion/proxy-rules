@@ -1,5 +1,6 @@
 # 有线 Fantv
 @name: 有线 Fantv
+@group: Fantv
 @category: 流媒体
 @desc: 香港有线电视（i-CABLE）旗下的免费网上平台 Fantv：网页与 App 的直播、点播
 @summary: 香港有线 Fantv

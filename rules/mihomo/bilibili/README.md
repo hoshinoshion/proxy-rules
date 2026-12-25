@@ -43,7 +43,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,bilibili,哔哩哔哩
+  - RULE-SET,bilibili,BiliBili
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集（注意：会少掉进程规则）：
@@ -59,10 +59,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,bilibili-domain,哔哩哔哩
+  - RULE-SET,bilibili-domain,BiliBili
 ```
 
-- 示例里的 `哔哩哔哩` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `BiliBili` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 - 国内流媒体 规则建议设为 `DIRECT`，本规则要走别的策略时，必须写在 国内流媒体 之前，否则会被它先匹配。
 
 ## 注意事项
