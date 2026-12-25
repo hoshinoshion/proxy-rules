@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { defaultPolicy, findIssues, findRedundant, generate, insertItem, policyError, sortItems } from "../src/core.js";
+import { defaultPolicy, findIssues, findRedundant, firstMatch, generate, groupErrors, insertItem, matchList, nodeNames, parseHost, policyError, renameGroup, resolveGroups, sortItems } from "../src/core.js";
 
 const data = JSON.parse(readFileSync(new URL("../dist/data.json", import.meta.url)));
 const map = new Map(data.rules.map((r) => [r.id, r]));
@@ -72,6 +72,86 @@ test("默认配置里只有英文", () => {
   for (const tool of ["mihomo", "surge"]) {
     for (const b of generate(all, map, { ...site, tool, tail: true })) assert.match(b.text, /^[\x20-\x7e\n]+$/);
   }
+});
+
+const names = (groups) => groups.map((g) => g.name);
+
+test("推荐配置：顺序正确、没有多余的规则，策略组齐全", () => {
+  const items = sortItems(data.recommended.map(([id, policy]) => ({ id, policy })), map, data.order);
+  assert.deepEqual(issues(items), []);
+  assert.deepEqual(findRedundant(items, map, data.order), []);
+  const groups = resolveGroups({ items, tail: true, final: "PROXY", groups: [] });
+  assert.equal(groups[0].name, "PROXY");
+  assert.deepEqual(new Set(names(groups)), new Set(items.map((x) => x.policy).filter((p) => !["DIRECT", "REJECT"].includes(p))));
+  assert.deepEqual(groupErrors(groups), []);
+});
+
+test("策略组：默认组、引用到的组、节点名", () => {
+  const items = [item("netflix"), item("lan")];
+  const auto = { name: "Auto", type: "url-test", members: [], all: true, filter: "HK" };
+  const state = { items, tail: false, final: "PROXY", groups: [] };
+  assert.deepEqual(names(resolveGroups(state)), ["PROXY", "Netflix"]);
+  const custom = resolveGroups({ ...state, groups: [{ name: "Netflix", type: "select", members: ["Auto", "JP 01"], all: false, filter: "" }, auto] });
+  assert.deepEqual(names(custom), ["Netflix", "Auto"]);
+  assert.deepEqual(nodeNames(custom), ["JP 01"]);
+  assert.equal(custom.find((g) => g.name === "Auto").used, false);
+});
+
+test("策略组：改名同步到规则、其余流量和其他组", () => {
+  const s = renameGroup({ items: [item("netflix"), item("google", "PROXY")], final: "PROXY", groups: [{ name: "Netflix", type: "select", members: ["PROXY"], all: false, filter: "" }] }, "PROXY", "Main");
+  assert.equal(s.items[1].policy, "Main");
+  assert.equal(s.final, "Main");
+  assert.deepEqual(s.groups[0].members, ["Main"]);
+  assert.deepEqual(names(resolveGroups({ ...s, tail: true })), ["Main", "Netflix"]);
+});
+
+test("策略组：空组和循环引用报错", () => {
+  const g = (name, ...members) => ({ name, type: "select", members, all: false, filter: "" });
+  assert.equal(groupErrors([g("A")]).length, 1);
+  assert.equal(groupErrors([g("A", "B"), g("B", "A")]).length, 2);
+  assert.deepEqual(groupErrors([g("A", "B", "C"), g("B", "C"), g("C", "DIRECT")]), []);
+});
+
+test("策略组的输出", () => {
+  const groups = [{ name: "PROXY", type: "select", members: ["Auto"], all: true, filter: "" }, { name: "Auto", type: "url-test", members: [], all: true, filter: "HK|香港" }, { name: "123", type: "select", members: ["no", "DIRECT"], all: false, filter: "" }];
+  const [m] = generate([item("lan")], map, { ...site, groups });
+  assert.equal(m.text, `proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - Auto
+    include-all: true
+  - name: Auto
+    type: url-test
+    include-all: true
+    filter: 'HK|香港'
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+  - name: '123'
+    type: select
+    proxies:
+      - 'no'
+      - DIRECT`);
+  const [s] = generate([item("lan")], map, { ...site, tool: "surge", groups });
+  assert.equal(s.text, "[Proxy Group]\nPROXY = select, Auto, include-all-proxies=true\nAuto = url-test, include-all-proxies=true, policy-regex-filter=HK|香港\n123 = select, no, DIRECT");
+});
+
+test("域名查询", () => {
+  assert.equal(parseHost(" https://www.Netflix.com:443/browse?a=1 "), "www.netflix.com");
+  assert.equal(parseHost("例子.中国"), "xn--fsqu00a.xn--fiqs8s");
+  assert.equal(parseHost("8.8.8.8"), "");
+  assert.equal(parseHost("a b"), "");
+  const list = { domain: new Set(["a.example.com"]), suffix: new Set(["example.org", "cn"]), keyword: ["speedtest"] };
+  assert.deepEqual(matchList("a.example.com", list), { type: "DOMAIN", value: "a.example.com" });
+  assert.equal(matchList("b.example.com", list), null);
+  assert.deepEqual(matchList("x.example.org", list), { type: "DOMAIN-SUFFIX", value: "example.org" });
+  assert.equal(matchList("notexample.org", list), null);
+  assert.deepEqual(matchList("my-speedtest.net", list), { type: "DOMAIN-KEYWORD", value: "speedtest" });
+  const matches = new Map([["speedtest", { type: "DOMAIN-KEYWORD" }], ["intl", { type: "DOMAIN-SUFFIX" }]]);
+  const items = [item("lan"), item("speedtest"), item("intl")];
+  assert.equal(firstMatch(items, matches, map, { tool: "mihomo", format: "classical" }).id, "speedtest");
+  assert.equal(firstMatch(items, matches, map, { tool: "mihomo", format: "split" }).id, "intl");
+  assert.equal(firstMatch(items, matches, map, { tool: "surge", format: "split" }).id, "speedtest");
 });
 
 test("策略名检查", () => {

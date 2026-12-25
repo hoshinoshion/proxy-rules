@@ -1,6 +1,6 @@
 // 配置生成页
 import { copy, load, loadData, save, toast } from "/app.js";
-import { defaultPolicy, findIssues, findRedundant, generate, insertItem, policyError, sortItems } from "/core.js";
+import { BUILTIN, GROUP_TYPES, defaultPolicy, findIssues, findRedundant, generate, groupErrors, insertItem, nodeNames, policyError, renameGroup, resolveGroups, sortItems } from "/core.js";
 
 const $ = (id) => document.getElementById(id);
 const h = (tag, props = {}, ...kids) => {
@@ -13,7 +13,7 @@ const h = (tag, props = {}, ...kids) => {
 
 let data;
 const state = load();
-const commit = () => { save(state); renderChecks(); renderResult(); };
+const commit = () => { save(state); $("notice").replaceChildren(); renderChecks(); renderGroups(); renderResult(); };
 const name = (id) => data.map.get(id).name;
 
 function setItems(items) {
@@ -103,7 +103,7 @@ function renderList() {
 }
 
 function renderPolicies() {
-  const names = new Set(["PROXY", "DIRECT", "REJECT", ...state.items.map((x) => x.policy.trim())]);
+  const names = new Set(["PROXY", "DIRECT", "REJECT", ...state.items.map((x) => x.policy.trim()), ...state.groups.map((g) => g.name)]);
   $("policies").replaceChildren(...[...names].filter(Boolean).map((value) => h("option", { value })));
 }
 
@@ -143,6 +143,126 @@ function drag(e, from) {
   addEventListener("pointercancel", end);
 }
 
+// ---- 策略组 ----
+const openGroups = new Set();
+
+/** 修改一个策略组；没改过的组先按默认值存下来。 */
+function editGroup(g, change) {
+  const { used, ...rest } = { ...g, ...change };
+  const i = state.groups.findIndex((x) => x.name === g.name);
+  if (i < 0) state.groups.push(rest);
+  else state.groups[i] = rest;
+  commit();
+}
+
+function renderGroups() {
+  $("with-groups").checked = state.withGroups;
+  $("groups").hidden = $("to-groups").hidden = !state.withGroups || !state.items.length;
+  if ($("groups").hidden) return;
+  const focus = document.activeElement?.dataset?.focus;
+  const groups = resolveGroups(state);
+  const names = groups.map((g) => g.name);
+  const add = h("button", { type: "button", className: "btn small", textContent: "新增策略组" });
+  add.addEventListener("click", () => {
+    let n = 1;
+    while (names.includes(`Group ${n}`)) n++;
+    openGroups.add(`Group ${n}`);
+    state.groups.push({ name: `Group ${n}`, type: "url-test", members: [], all: true, filter: "" });
+    commit();
+    $("group-list").querySelector(`[data-focus="name:Group ${n}"]`).select();
+  });
+  $("group-list").replaceChildren(...groups.map((g) => groupCard(g, names)), add,
+    h("p", { className: "hint", textContent: "「全部节点」指你配置里的所有节点。成员也可以填节点名。" }));
+  if (focus) [...$("group-list").querySelectorAll("[data-focus]")].find((el) => el.dataset.focus === focus)?.focus();
+}
+
+function groupCard(g, names) {
+  const key = (k) => ({ focus: `${k}:${g.name}` });
+  const row = (label, ...kids) => h("div", { className: "g-row" }, h("span", { textContent: label }), h("div", {}, ...kids));
+
+  const nameBox = h("input", { value: g.name, autocomplete: "off", ariaLabel: "组名", dataset: key("name") });
+  nameBox.addEventListener("change", () => {
+    const to = nameBox.value.trim();
+    const error = policyError(to) || (to.includes("=") ? "组名不能包含等号" : BUILTIN.has(to) ? "不能和内置策略同名" : to !== g.name && names.includes(to) ? "已有同名的策略组" : "");
+    if (error) { nameBox.value = g.name; return toast(error); }
+    if (to === g.name) return;
+    Object.assign(state, renameGroup(state, g.name, to));
+    if (openGroups.delete(g.name)) openGroups.add(to);
+    $("final").value = state.final;
+    renderList();
+    commit();
+  });
+
+  const type = h("select", { ariaLabel: `${g.name} 的类型`, dataset: key("type") }, ...Object.entries(GROUP_TYPES).map(([value, t]) => h("option", { value, textContent: `${t}（${value}）` })));
+  type.value = g.type;
+  type.addEventListener("change", () => editGroup(g, { type: type.value }));
+
+  const chips = g.members.map((m, i) => {
+    const first = h("button", { type: "button", textContent: m, title: i ? "移到第一个" : "第一个成员", dataset: key(`m-${m}`) });
+    first.addEventListener("click", () => editGroup(g, { members: [m, ...g.members.filter((x) => x !== m)] }));
+    const del = h("button", { type: "button", textContent: "×", ariaLabel: `从 ${g.name} 移除 ${m}` });
+    del.addEventListener("click", () => editGroup(g, { members: g.members.filter((x) => x !== m) }));
+    return h("span", { className: "member" }, first, del);
+  });
+  const candidates = ["DIRECT", "REJECT", ...names].filter((n) => n !== g.name && !g.members.includes(n));
+  const listId = `m-${names.indexOf(g.name)}`;
+  const box = h("input", { placeholder: "组名或节点名", autocomplete: "off", ariaLabel: `给 ${g.name} 添加成员`, dataset: key("add") });
+  box.setAttribute("list", listId);
+  const addMember = () => {
+    const m = box.value.trim();
+    if (!m) return;
+    if (policyError(m)) return toast("成员名不能包含逗号");
+    if (m === g.name || g.members.includes(m)) return toast(m === g.name ? "不能添加自己" : "已经是成员");
+    box.focus(); // 重绘后焦点回到新的输入框
+    editGroup(g, { members: [...g.members, m] });
+  };
+  box.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); addMember(); } });
+  const go = h("button", { type: "button", className: "btn small", textContent: "添加" });
+  go.addEventListener("click", addMember);
+
+  const all = h("input", { type: "checkbox", checked: g.all, dataset: key("all") });
+  all.addEventListener("change", () => editGroup(g, { all: all.checked }));
+  const filter = h("input", { value: g.filter, placeholder: "可选，如 HK|香港", autocomplete: "off", ariaLabel: `${g.name} 的节点筛选`, dataset: key("filter") });
+  filter.addEventListener("change", () => editGroup(g, { filter: filter.value.trim() }));
+
+  const reset = h("button", { type: "button", className: "btn small", textContent: g.used ? "恢复默认" : "删除" });
+  reset.hidden = !state.groups.some((x) => x.name === g.name);
+  reset.addEventListener("click", () => {
+    state.groups = state.groups.filter((x) => x.name !== g.name)
+      .map((x) => (g.used ? x : { ...x, members: x.members.filter((m) => m !== g.name) }));
+    commit();
+  });
+
+  const summary = [...g.members, ...(g.all ? [g.filter ? `节点（${g.filter}）` : "全部节点"] : [])].join("、") || "没有成员";
+  const card = h("details", { open: openGroups.has(g.name) },
+    h("summary", {}, h("b", { textContent: g.name }), h("small", { textContent: `${GROUP_TYPES[g.type]} · ${summary}` })),
+    row("组名", nameBox), row("类型", type),
+    row("成员", h("div", { className: "members" }, ...chips), h("div", { className: "add-member" }, box, go, h("datalist", { id: listId }, ...candidates.map((value) => h("option", { value }))))),
+    row("节点", h("label", { className: "check" }, all, "全部节点"), ...(g.all ? [filter] : [])), reset);
+  card.addEventListener("toggle", () => (card.open ? openGroups.add(g.name) : openGroups.delete(g.name)));
+  return card;
+}
+
+function recommend() {
+  const old = structuredClone({ items: state.items, groups: state.groups, withGroups: state.withGroups, tail: state.tail, final: state.final });
+  const apply = (s) => {
+    Object.assign(state, s);
+    $("tail").checked = state.tail;
+    $("final").value = state.final;
+    setItems(state.items);
+  };
+  openGroups.clear();
+  apply({
+    items: sortItems(data.recommended.map(([id, policy]) => ({ id, policy })), data.map, data.order),
+    tail: true, final: "PROXY", withGroups: true,
+    groups: [{ name: "PROXY", type: "select", members: ["Auto"], all: true, filter: "" }, { name: "Auto", type: "url-test", members: [], all: true, filter: "" }],
+  });
+  const undo = h("button", { type: "button", className: "btn small", textContent: "撤销" });
+  undo.addEventListener("click", () => apply(old));
+  $("notice").replaceChildren(h("div", { className: "note" }, h("div", { className: "head" },
+    h("span", { textContent: `已载入推荐配置${old.items.length ? `，替换了原来的 ${old.items.length} 个规则` : ""}。` }), undo)));
+}
+
 function renderChecks() {
   const issues = findIssues(state.items, data.map, data.order);
   const redundant = findRedundant(state.items, data.map, data.order);
@@ -174,13 +294,17 @@ function renderResult() {
   const bad = errors.filter(([, e]) => e);
   if (bad.length) return $("result").replaceChildren(h("div", { className: "note warn" }, h("ul", {}, ...bad.map(([n, e]) => h("li", { textContent: `${n}：${e}。` })))));
 
+  const groups = state.withGroups ? resolveGroups(state) : null;
+  const broken = groups ? groupErrors(groups) : [];
+  if (broken.length) return $("result").replaceChildren(h("div", { className: "note warn" }, h("ul", {}, ...broken.map((e) => h("li", { textContent: `策略组${e}。` })))));
+
   const base = state.base === "site" ? { site: location.origin } : { url: data.bases[state.base] };
-  const blocks = generate(state.items, data.map, { ...state, base });
+  const blocks = generate(state.items, data.map, { ...state, base, groups });
   const all = h("button", { type: "button", className: "btn primary wide", textContent: "复制全部配置" });
   all.addEventListener("click", () => copy(`${blocks.map((b) => b.text).join("\n\n")}\n`, "已复制配置"));
   const out = [all];
-  const groups = [...new Set([...state.items.map((x) => x.policy.trim()), ...(state.tail ? [state.final.trim()] : [])])].filter((p) => !["DIRECT", "REJECT"].includes(p));
-  if (groups.length) out.push(h("p", { className: "hint", textContent: `配置里需要有这些策略组或节点：${groups.join("、")}` }));
+  const need = groups ? nodeNames(groups) : resolveGroups({ ...state, groups: [] }).filter((g) => g.used).map((g) => g.name);
+  if (need.length) out.push(h("p", { className: "hint", textContent: `配置里需要有这些${groups ? "节点" : "策略组或节点"}：${need.join("、")}` }));
   const lost = state.tool === "mihomo" && state.format === "split" ? state.items.filter((x) => data.map.get(x.id).lost.length) : [];
   if (lost.length) out.push(h("p", { className: "hint", textContent: `分开的格式不含关键词和进程规则，这些规则会少掉一部分内容：${lost.map((x) => name(x.id)).join("、")}` }));
   for (const b of blocks) {
@@ -208,6 +332,8 @@ try {
   $("tail").addEventListener("change", () => { state.tail = $("tail").checked; commit(); });
   for (const b of document.querySelectorAll("[data-tool]")) b.addEventListener("click", () => { state.tool = b.dataset.tool; commit(); });
   $("list").addEventListener("change", renderPolicies);
+  $("with-groups").addEventListener("change", () => { state.withGroups = $("with-groups").checked; commit(); });
+  $("recommend").addEventListener("click", recommend);
   $("sort").addEventListener("click", () => { setItems(sortItems(state.items, data.map, data.order)); toast("已按推荐顺序排列"); });
   $("clear").addEventListener("click", () => { if (state.items.length) setItems([]); });
   $("bulk-go").addEventListener("click", () => {

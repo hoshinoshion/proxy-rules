@@ -12,7 +12,7 @@ export function load() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* 数据损坏或禁用了存储，当作没有 */ }
   const items = Array.isArray(s.items) ? s.items.filter((x) => typeof x?.id === "string" && typeof x?.policy === "string") : [];
-  return { tool: "mihomo", base: "site", format: "classical", tail: false, final: "PROXY", ...s, items };
+  return { tool: "mihomo", base: "site", format: "classical", tail: false, final: "PROXY", withGroups: false, ...s, items, groups: Array.isArray(s.groups) ? s.groups : [] };
 }
 export function save(state) {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* 禁用了存储，只在本页有效 */ }
@@ -82,7 +82,9 @@ document.addEventListener("click", async (e) => {
       ? items.filter((x) => x.id !== id)
       : insertItem(items, { id, policy: defaultPolicy(map.get(id)) }, map, order);
     save(state);
+    dispatchEvent(new Event("picked"));
   }
 });
+export const refreshPicked = () => showPicked(load().items);
 showPicked(load().items);
 addEventListener("pageshow", (e) => e.persisted && showPicked(load().items));

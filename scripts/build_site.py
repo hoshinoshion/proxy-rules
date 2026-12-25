@@ -26,6 +26,18 @@ DIST = b.ROOT / "site" / "dist"
 SITE_NAME = "代理分流规则"
 TOOL_LABEL = {"mihomo": "mihomo", "surge": "Surge"}
 FILES_WARN, FILES_MAX = 19500, 20000  # Cloudflare 免费版每次部署最多 20,000 个文件，超过会部署失败，提前警告
+# 配置生成页「推荐配置」载入的规则和策略，顺序由排序约束决定
+RECOMMENDED = {
+    "DIRECT": ["lan", "steam-download", "microsoft", "apple", "streaming-cn", "cn"],
+    "REJECT": ["ads"],
+    "AI": ["openai", "anthropic", "google-ai", "xai", "perplexity", "microsoft-copilot"],
+    "YouTube": ["youtube"],
+    "Netflix": ["netflix"],
+    "Streaming": ["streaming-intl"],
+    "Telegram": ["telegram"],
+    "Social": ["x", "meta", "discord"],
+    "PROXY": ["google", "github", "steam", "intl"],
+}
 LARGE_PREVIEW = 200  # cn / intl 有十几万条，详情页只显示开头这些
 
 # 规则在配置里的固定位置，数字小的写在前面；没列出的都是 2
@@ -242,7 +254,7 @@ def page(path: str, title: str, desc: str, body: str, scripts: tuple[str, ...] =
     nav = "".join(
         f'<a href="{href}"{" aria-current=page" if href == path else ""}>{label}</a>'
         for href, label in (("/", "规则"), ("/config/", '配置生成<span class="badge" data-picked hidden></span>'),
-                            ("/guide/", "使用说明"), (b.REPO, "GitHub")))
+                            ("/lookup/", "域名查询"), ("/guide/", "使用说明"), (b.REPO, "GitHub")))
     full = SITE_NAME if path == "/" else f"{title} · {SITE_NAME}"
     tags = "".join(f'<script type="module" src="/{s}"></script>' for s in ("app.js", *scripts))
     return f"""<!DOCTYPE html>
@@ -305,7 +317,8 @@ def index_page(services: list[b.Service], files: dict, updated: str) -> str:
 <div><div class="filter"><input type="search" id="q" placeholder="搜索规则，如 Netflix、网盘" aria-label="搜索规则" autocomplete="off">
 <div class="tool-pick"><span id="t-label">复制链接用于</span><div class="seg" role="group" aria-labelledby="t-label">{tools}</div></div></div>
 {"".join(groups)}
-<p class="empty" id="none" hidden>没有符合的规则。</p></div></div>"""
+<p class="empty" id="none" hidden>没有符合的规则。</p>
+<p id="to-lookup" hidden><a href="/lookup/"></a></p></div></div>"""
 
 
 def rule_page(s: b.Service, services: dict[str, b.Service], files: dict, constraints: list[dict]) -> str:
@@ -389,7 +402,9 @@ def guide_page(services: dict[str, b.Service]) -> str:
 <p>部分规则还有其他格式，在各规则的详情页查看。国内域名和海外域名两个大型规则只提供纯域名格式。</p>
 <h2>生成配置</h2>
 <ul><li>在规则列表或<a href="/config/">配置生成</a>页加入规则，新加入的规则会自动放到合适的位置，也可以拖动调整。</li>
-<li>策略填写你配置里已有的策略组名，或 <code>DIRECT</code>、<code>REJECT</code>。生成的内容不含策略组和节点。</li>
+<li>点「推荐配置」可以载入一套常见组合，再自己增减。</li>
+<li>策略填写策略组名，或 <code>DIRECT</code>、<code>REJECT</code>。勾选「同时生成策略组」后，可以设置每个组的名称、类型和成员；节点仍要写在你自己的配置里。</li>
+<li>不确定某个网站走哪条规则时，用<a href="/lookup/">域名查询</a>。</li>
 <li>顺序会影响结果时，页面会给出提示并提供自动排序。</li>
 <li>选择只保存在当前浏览器里，不会上传。</li></ul>
 <h2>排列顺序</h2>
@@ -407,18 +422,27 @@ CONFIG_BODY = """<div class="intro"><h1>配置生成</h1><p>选择规则、排�
 <section class="pick" aria-labelledby="h-pick"><h2 id="h-pick">选择规则</h2>
 <input type="search" id="pq" placeholder="搜索规则" aria-label="搜索规则" autocomplete="off"><div id="picker"></div></section>
 <section class="order" aria-labelledby="h-order"><div class="head"><h2 id="h-order">顺序与策略</h2><span class="tools">
-<button type="button" class="btn small" id="sort">自动排序</button><button type="button" class="btn small" id="clear">清空</button></span></div>
-<div id="issues" aria-live="polite"></div>
-<ol id="list"></ol><p class="empty" id="blank">还没有选择规则。</p>
+<button type="button" class="btn small" id="recommend">推荐配置</button><button type="button" class="btn small" id="sort">自动排序</button><button type="button" class="btn small" id="clear">清空</button></span></div>
+<div id="notice" aria-live="polite"></div><div id="issues" aria-live="polite"></div>
+<ol id="list"></ol><p class="empty" id="blank">还没有选择规则。可以从左侧或上方的列表里选，也可以点「推荐配置」载入一套常见组合，再自己增减。</p>
 <div class="bulk" id="bulk"><label>没有固定策略的规则统一改为 <input id="bulk-policy" list="policies" value="PROXY" autocomplete="off"></label><button type="button" class="btn small" id="bulk-go">应用</button></div>
-<datalist id="policies"></datalist></section>
+<datalist id="policies"></datalist>
+<div class="groups" id="groups"><h2>策略组</h2><div id="group-list"></div></div></section>
 <section class="out" aria-labelledby="h-out"><h2 id="h-out">生成结果</h2>
 <div class="seg" role="group" aria-label="代理工具"><button type="button" data-tool="mihomo">mihomo</button><button type="button" data-tool="surge">Surge</button></div>
 <div class="opts"><label>订阅来源 <select id="base"><option value="site">本站</option><option value="raw">GitHub raw</option><option value="cdn">jsDelivr</option></select></label>
 <label id="fmt-wrap">规则格式 <select id="format"><option value="classical">完整（classical）</option><option value="split">域名与 IP 分开</option></select></label>
+<label class="check"><input type="checkbox" id="with-groups"> 同时生成策略组</label><a href="#groups" id="to-groups">设置策略组</a>
 <label class="check"><input type="checkbox" id="tail"> 附带结尾规则</label><label id="final-wrap">其余流量走 <input id="final" list="policies" autocomplete="off"></label></div>
 <div id="result"></div></section>
 </div>"""
+
+
+LOOKUP_BODY = """<div class="intro"><h1>域名查询</h1><p>查询一个域名会被哪些规则匹配，以及按你在配置生成页的选择会走哪个策略。查询在浏览器里完成，不会上传。</p></div>
+<noscript><p class="empty">域名查询需要启用 JavaScript。</p></noscript>
+<form id="lookup" class="lookup"><input type="search" id="d" placeholder="域名或网址，如 www.netflix.com" aria-label="域名或网址" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">查询</button></form>
+<div id="found" aria-live="polite"></div>
+<p class="hint">只比对域名规则。直接连接 IP 的流量和按进程匹配的规则不在查询范围内。</p>"""
 
 
 def main() -> int:
@@ -426,6 +450,8 @@ def main() -> int:
     b.resolve(services)
     files = {t.id: {s.id: t.files(s) for s in services.values()} for t in b.TARGETS}
     constraints = order_constraints(services)
+    if missing := [i for ids in RECOMMENDED.values() for i in ids if i not in services]:
+        raise SiteError(f"RECOMMENDED 里有不存在的规则：{'、'.join(missing)}")
 
     # 只清空内容、保留目录本身，正在运行的 wrangler dev 才能继续监视它
     DIST.mkdir(exist_ok=True)
@@ -474,6 +500,7 @@ def main() -> int:
     for s in services.values():
         put(f"/rules/{s.id}/", s.name, s.summary or s.desc, rule_page(s, services, files, constraints), "rule.js")
     put("/config/", "配置生成", "选择分流规则并排序，生成 mihomo 或 Surge 配置", CONFIG_BODY, "config.js")
+    put("/lookup/", "域名查询", "查询一个域名会被哪些分流规则匹配", LOOKUP_BODY, "lookup.js")
     put("/guide/", "使用说明", "订阅链接、排列顺序与合集的用法", guide_page(services))
     write("404.html", page("/404", "页面不存在", "页面不存在",
                            '<div class="intro"><h1>页面不存在</h1><p>规则可能已改名或删除，请在<a href="/">规则列表</a>里查找。</p></div>', (), version))
@@ -488,8 +515,13 @@ def main() -> int:
             "files": {t: [[f.filename, f.kind] for f in files[t][s.id]] for t in files},
         } for cat, items in b.by_category(list(services.values())) for s in items],
         "order": constraints,
+        "recommended": [[sid, policy] for policy, ids in RECOMMENDED.items() for sid in ids],
     }
     write("data.json", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    write("lookup.json", json.dumps({
+        "small": {s.id: [s.domain, s.suffix, s.keyword] for s in services.values() if not s.large},
+        "large": [[s.id, f"/mihomo/{s.id}_domain.txt"] for s in services.values() if s.large],
+    }, ensure_ascii=False, separators=(",", ":")))
     total = sum(p.is_file() for p in DIST.rglob("*"))
     if total > FILES_WARN:
         warn(f"网站共 {total:,} 个文件，接近或超过 Cloudflare 免费版的上限（{FILES_MAX:,}），超过后部署会失败，请减少文件或升级付费版")

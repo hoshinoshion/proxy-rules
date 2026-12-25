@@ -1,5 +1,6 @@
 // 规则列表页：搜索、分类筛选（写进网址，返回时保留）、长分类先收起、选择复制哪个工具的链接
 import { load, save } from "/app.js";
+import { parseHost } from "/core.js";
 
 const q = document.getElementById("q");
 const chips = [...document.querySelectorAll(".chip")];
@@ -29,6 +30,12 @@ function apply() {
   }
   for (const c of chips) c.setAttribute("aria-pressed", c.dataset.cat === cat);
   document.getElementById("none").hidden = any;
+  // 搜的像是域名时，引导到域名查询
+  const host = /\.[a-z]{2,}/i.test(q.value) ? parseHost(q.value) : "";
+  const tip = document.getElementById("to-lookup");
+  tip.hidden = !host;
+  tip.querySelector("a").href = `/lookup/?d=${encodeURIComponent(host)}`;
+  tip.querySelector("a").textContent = `查询 ${host} 匹配哪些规则`;
   const p = new URLSearchParams();
   if (q.value) p.set("q", q.value);
   if (cat) p.set("cat", cat);

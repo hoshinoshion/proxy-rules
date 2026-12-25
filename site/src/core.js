@@ -83,8 +83,107 @@ export function policyError(policy) {
   return "";
 }
 
+// ---- 策略组 ----
+// 用户改过或新加的策略组存成 {name, type, members, all, filter}；没改过的按默认值即时生成。
+
+export const GROUP_TYPES = { select: "手动选择", "url-test": "自动测速", fallback: "故障转移", "load-balance": "负载均衡" };
+export const BUILTIN = new Set(["DIRECT", "REJECT", "REJECT-DROP"]);
+
+/** 主策略组：其余流量走的那个组，其他组默认把它放在第一个。 */
+export const mainGroup = (final) => (final.trim() && !BUILTIN.has(final.trim()) ? final.trim() : "PROXY");
+
+export function defaultGroup(name, main) {
+  return name === main
+    ? { name, type: "select", members: [], all: true, filter: "" }
+    : { name, type: "select", members: [main, "DIRECT"], all: false, filter: "" };
+}
+
+/** 需要写进配置的策略组：规则用到的、它们的成员引用到的，以及用户新加的。used 表示规则直接用到，不能删除。 */
+export function resolveGroups({ items, tail, final, groups }) {
+  const main = mainGroup(final);
+  const stored = new Map(groups.map((g) => [g.name, g]));
+  const used = new Set([...items.map((x) => x.policy.trim()), ...(tail ? [final.trim()] : [])].filter((p) => p && !BUILTIN.has(p)));
+  const out = new Map();
+  const visit = (name) => {
+    if (out.has(name) || BUILTIN.has(name)) return;
+    const known = stored.has(name) || used.has(name) || name === main;
+    if (!known) return; // 不是策略组，当作节点名
+    const g = stored.get(name) || defaultGroup(name, main);
+    out.set(name, { ...g, used: used.has(name) });
+    g.members.forEach(visit);
+  };
+  for (const name of [...used, ...stored.keys()]) visit(name);
+  const list = [...out.values()];
+  return [...list.filter((g) => g.name === main), ...list.filter((g) => g.name !== main)];
+}
+
+/** 组成员里既不是策略组也不是内置策略的名字，即需要用户自己有的节点。 */
+export function nodeNames(groups) {
+  const names = new Set(groups.map((g) => g.name));
+  return [...new Set(groups.flatMap((g) => g.members))].filter((m) => !names.has(m) && !BUILTIN.has(m));
+}
+
+export function groupErrors(groups) {
+  const out = [];
+  const map = new Map(groups.map((g) => [g.name, g]));
+  for (const g of groups) {
+    if (!g.members.length && !g.all) out.push(`「${g.name}」没有成员`);
+    if (g.all && /[,"\n]/.test(g.filter)) out.push(`「${g.name}」的节点筛选不能包含逗号或引号`);
+    const seen = new Set();
+    const todo = [...g.members];
+    while (todo.length) {
+      const m = todo.pop();
+      if (m === g.name) { out.push(`「${g.name}」经过成员又引用了自己`); break; }
+      if (!seen.has(m)) { seen.add(m); todo.push(...(map.get(m)?.members || [])); }
+    }
+  }
+  return out;
+}
+
+/** 改组名，同时更新规则、其余流量和其他组里的引用。返回要合并进状态的字段。 */
+export function renameGroup({ items, final, groups }, from, to) {
+  const swap = (x) => (x.trim() === from ? to : x);
+  return {
+    items: items.map((x) => ({ ...x, policy: swap(x.policy) })),
+    final: swap(final),
+    groups: groups.map((g) => ({ ...g, name: swap(g.name), members: g.members.map(swap) })),
+  };
+}
+
+// ---- 域名查询 ----
+
+/** 从输入里取出域名，可以是网址；不是域名时返回空。 */
+export function parseHost(input) {
+  try {
+    const { hostname } = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(input.trim()) ? input.trim() : `http://${input.trim()}`);
+    const host = hostname.replace(/\.$/, "");
+    return /^(\d+\.){3}\d+$/.test(host) || !/^[a-z0-9_-]+(\.[a-z0-9_-]+)*$/.test(host) ? "" : host;
+  } catch { return ""; }
+}
+
+/** 规则里匹配 host 的条目，没有时返回 null。list 是 {domain, suffix, keyword}，前两个可以是 Set。 */
+export function matchList(host, { domain, suffix, keyword }) {
+  if (domain.has(host)) return { type: "DOMAIN", value: host };
+  const parts = host.split(".");
+  for (let i = 0; i < parts.length; i++) {
+    const s = parts.slice(i).join(".");
+    if (suffix.has(s)) return { type: "DOMAIN-SUFFIX", value: s };
+  }
+  const k = keyword.find((x) => host.includes(x));
+  return k ? { type: "DOMAIN-KEYWORD", value: k } : null;
+}
+
+/** 按当前配置的顺序，host 会命中哪条。matches 是 Map（规则 id → matchList 的结果）。 */
+export function firstMatch(items, matches, rules, { tool, format }) {
+  const split = tool === "mihomo" && format === "split"; // 分开的格式不含关键词规则
+  return items.find((x) => matches.has(x.id) && !(split && !rules.get(x.id).large && matches.get(x.id).type === "DOMAIN-KEYWORD"));
+}
+
 // YAML 普通标量里不能出现的写法才加引号
 const yaml = (s) => (/: |:$| #|^[\s'"&*!|>%@`{}[\]#?-]|\s$/.test(s) ? `'${s.replaceAll("'", "''")}'` : s);
+
+// 单独成值的名字：除了常见写法一律加引号，避免被当成数字、布尔值
+const yamlName = (s) => (/^(?!(?:true|false|yes|no|on|off|null|y|n)$)[A-Za-z][\w .-]*$/i.test(s) && !/\s$/.test(s) ? s : `'${s.replaceAll("'", "''")}'`);
 
 const url = (base, tool, id, file) => (base.site ? `${base.site}/${tool}/${file}` : `${base.url}/${tool}/${id}/${file}`);
 
@@ -99,8 +198,22 @@ function mihomoFiles(rule, format) {
   return ["domain", "ipcidr"].flatMap((kind) => (find(kind) ? [entry(find(kind), `${rule.id}-${kind}`)] : []));
 }
 
-/** 返回 [{title, text}]，每段可以单独复制。base 是 {site: 域名} 或 {url: 前缀}。 */
-export function generate(items, rules, { tool, base, format, tail, final }) {
+function groupBlock(groups, tool) {
+  if (tool === "surge") {
+    return { title: "[Proxy Group]", text: ["[Proxy Group]", ...groups.map((g) => `${g.name} = ${[g.type, ...g.members,
+      ...(g.all ? ["include-all-proxies=true", ...(g.filter ? [`policy-regex-filter=${g.filter}`] : [])] : [])].join(", ")}`)].join("\n") };
+  }
+  return { title: "proxy-groups", text: ["proxy-groups:", ...groups.flatMap((g) => [
+    `  - name: ${yamlName(g.name)}`, `    type: ${g.type}`,
+    ...(g.members.length ? ["    proxies:", ...g.members.map((m) => `      - ${yamlName(m)}`)] : []),
+    ...(g.all ? ["    include-all: true", ...(g.filter ? [`    filter: '${g.filter.replaceAll("'", "''")}'`] : [])] : []),
+    ...(g.type === "select" ? [] : ["    url: https://www.gstatic.com/generate_204", "    interval: 300"]),
+  ])].join("\n") };
+}
+
+/** 返回 [{title, text}]，每段可以单独复制。base 是 {site: 域名} 或 {url: 前缀}；groups 是 resolveGroups 的结果，不生成时不传。 */
+export function generate(items, rules, { tool, base, format, tail, final, groups }) {
+  const head = groups?.length ? [groupBlock(groups, tool)] : [];
   if (tool === "surge") {
     const lines = items.map(({ id, policy }) => {
       const rule = rules.get(id);
@@ -108,7 +221,7 @@ export function generate(items, rules, { tool, base, format, tail, final }) {
       return `${kind},${url(base, "surge", id, file)},${policy.trim()}`;
     });
     if (tail) lines.push("GEOIP,CN,DIRECT", `FINAL,${final.trim()}`);
-    return [{ title: "[Rule]", text: ["[Rule]", ...lines].join("\n") }];
+    return [...head, { title: "[Rule]", text: ["[Rule]", ...lines].join("\n") }];
   }
   const providers = ["rule-providers:"];
   const list = ["rules:"];
@@ -121,5 +234,5 @@ export function generate(items, rules, { tool, base, format, tail, final }) {
     }
   }
   if (tail) list.push("  - GEOIP,CN,DIRECT", `  - ${yaml(`MATCH,${final.trim()}`)}`);
-  return [{ title: "rule-providers", text: providers.join("\n") }, { title: "rules", text: list.join("\n") }];
+  return [...head, { title: "rule-providers", text: providers.join("\n") }, { title: "rules", text: list.join("\n") }];
 }
