@@ -1,0 +1,80 @@
+// 所有页面共用：复制、加入配置、把示例里的 GitHub raw 链接换成本站链接
+import { defaultPolicy, insertItem } from "/core.js";
+
+const KEY = "proxy-rules";
+let dataPromise;
+export const loadData = () => (dataPromise ??= fetch("/data.json").then((r) => {
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}).then((d) => ({ ...d, map: new Map(d.rules.map((r) => [r.id, r])) })).catch((e) => { dataPromise = undefined; throw e; }));
+
+export function load() {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* 数据损坏或禁用了存储，当作没有 */ }
+  const items = Array.isArray(s.items) ? s.items.filter((x) => typeof x?.id === "string" && typeof x?.policy === "string") : [];
+  return { tool: "mihomo", base: "site", format: "classical", tail: false, final: "PROXY", ...s, items };
+}
+export function save(state) {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* 禁用了存储，只在本页有效 */ }
+  showPicked(state.items);
+}
+
+let timer;
+export function toast(text) {
+  const el = document.getElementById("toast");
+  el.textContent = text;
+  el.classList.add("on");
+  clearTimeout(timer);
+  timer = setTimeout(() => el.classList.remove("on"), 2200);
+}
+export async function copy(text, done = "已复制") {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch { // 非 HTTPS 或浏览器不允许时的退路
+    const t = document.createElement("textarea");
+    t.value = text;
+    t.className = "offscreen";
+    document.body.append(t);
+    t.select();
+    const ok = document.execCommand("copy");
+    t.remove();
+    if (!ok) return toast("复制失败，请手动选择文本复制");
+  }
+  toast(done);
+}
+
+function showPicked(items) {
+  const ids = new Set(items.map((x) => x.id));
+  for (const el of document.querySelectorAll("[data-picked]")) { el.hidden = !ids.size; el.textContent = ids.size; }
+  for (const el of document.querySelectorAll("[data-add]")) {
+    const on = ids.has(el.dataset.add);
+    el.setAttribute("aria-pressed", on);
+    el.textContent = on ? "已加入" : "加入配置";
+  }
+}
+
+const RAW = /https:\/\/raw\.githubusercontent\.com\/hoshinoshion\/proxy-rules\/main\/rules\/(mihomo|surge)\/[a-z0-9-]+\//g;
+for (const el of document.querySelectorAll(".code code")) el.textContent = el.textContent.replace(RAW, `${location.origin}/$1/`);
+
+document.addEventListener("click", async (e) => {
+  const el = e.target.closest("button");
+  if (!el) return;
+  if (el.dataset.copyPath) copy(location.origin + el.dataset.copyPath, "已复制订阅链接");
+  else if ("copyCode" in el.dataset) copy(el.parentElement.querySelector("code").textContent);
+  else if (el.dataset.add) {
+    const id = el.dataset.add;
+    const state = load();
+    if (state.items.some((x) => x.id === id)) {
+      state.items = state.items.filter((x) => x.id !== id);
+    } else {
+      try {
+        const { map, order } = await loadData();
+        const items = state.items.filter((x) => map.has(x.id));
+        state.items = insertItem(items, { id, policy: defaultPolicy(map.get(id)) }, map, order);
+      } catch { return toast("规则数据加载失败，请重试"); }
+    }
+    save(state);
+  }
+});
+showPicked(load().items);
+addEventListener("pageshow", (e) => e.persisted && showPicked(load().items));

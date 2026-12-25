@@ -93,6 +93,8 @@ FINAL,PROXY
 - mihomo 还提供只含域名 / 只含 IP 的规则集，匹配更快，用法见各规则目录的说明。
 - 规则的变更都经过审核后才合并到 `main`，客户端按 `interval`（上例为一天）自动拉取。
 
+也可以在规则网站上浏览全部规则、复制订阅链接，或选好规则后生成整段配置，见下方「网站」。
+
 ## 合集与细分规则
 
 合集包含其细分规则的全部内容（IP 段通常只在合集里），**所有产品走同一策略时只写合集**；想让某个产品走不同策略，就把它的细分规则写在合集**之前**。
@@ -175,6 +177,7 @@ FINAL,PROXY
 
 ```
 .github/workflows/build.yml  # CI 校验、每周审计与 ASN 刷新
+.github/workflows/site.yml   # 网站的构建检查与部署
 .github/pull_request_template.md  # PR 模板（含新增规则检查清单）
 data/
   services/<规则>.txt      # 规则源文件（人工维护）
@@ -190,7 +193,13 @@ scripts/
   build.py                 # 源文件 → rules/；--check 用于 CI 校验
   audit.py                 # 多来源对比、归属验证、DNS 存活检查
   sources.py               # 上游规则下载与解析（audit.py 使用）
+  build_site.py            # 生成规则网站到 site/dist/（不提交）
+  check_site.py            # 核对网站上的订阅文件与 rules/ 完全一致
   import_log.py            # 从 Surge / mihomo 请求日志中找出未覆盖的域名
+site/
+  src/                     # 网页的样式与脚本
+  test/                    # 配置生成与排序检查的测试
+  wrangler.jsonc           # Cloudflare Workers 配置
 reports/audit.md           # 最近一次审计报告（自动生成）
 docs/audit.md              # 审计方法、数据来源、抓包补充说明
 rules/                     # 生成产物（勿手改）
@@ -260,3 +269,50 @@ rules/                     # 生成产物（勿手改）
 - ASN 前缀：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)
 
 各来源的用法和取舍规则见 [docs/audit.md](docs/audit.md)。
+
+## 网站
+
+网站是纯静态页面，由 `scripts/build_site.py` 从 `data/services/` 和本文件的「合集与细分规则」一节生成，托管在 Cloudflare Workers，没有服务端代码。规则文件随网站一起发布，内容与 GitHub raw 相同：
+
+| 工具 | 订阅链接 |
+| --- | --- |
+| mihomo | `https://<网站域名>/mihomo/<规则>.yaml`（其他格式把文件名换成规则目录里对应的文件名） |
+| Surge | `https://<网站域名>/surge/<规则>.list`（`cn`、`intl` 为 `.txt`） |
+
+**排序检查**：配置生成页的先后关系由构建脚本根据规则内容和包含关系计算，新增规则后自动更新。计算结果与规则说明不一致时，在 `build_site.py` 的 `ORDER_OVERRIDES` 里指定；构建日志中出现「互相覆盖」或「形成循环」的警告时也在这里处理。
+
+**文件数**：Cloudflare 免费版每次部署最多 20,000 个文件，超过 19,500 个时构建日志会给出警告。
+
+**本地预览**：
+
+```sh
+python3 scripts/build_site.py
+node --test site/test/*.test.mjs
+cd site && npx wrangler dev        # 打开 http://localhost:8787
+```
+
+**部署**：两种方式选一种，都会在 `main` 更新后自动部署。先把网站代码合并到 `main`，再做下面的设置。
+
+方式一：在 Cloudflare 后台关联本仓库（Workers 和 Pages → 创建 → 导入仓库），填写：
+
+| 设置 | 值 |
+| --- | --- |
+| Worker 名称 | `proxy-rules`（与 `site/wrangler.jsonc` 里的 `name` 一致） |
+| 生产分支 | `main` |
+| 非生产分支构建 | 关闭 |
+| 根目录 | `site` |
+| 构建命令 | `python3 ../scripts/build_site.py` |
+| 部署命令 | `npx wrangler deploy`（默认值） |
+| 环境变量 | 不需要 |
+
+本仓库使用 SHA-256 对象格式，Cloudflare 的文档没有说明是否支持；如果构建在拉取代码时失败，改用方式二。
+
+方式二：由 GitHub Actions（`site.yml`）部署。
+
+1. 在 Cloudflare 后台「我的个人资料 → API 令牌」用「编辑 Cloudflare Workers」模板创建令牌，并复制账户 ID。
+2. 在本仓库 Settings → Secrets and variables → Actions 的 Secrets 里添加 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`，然后手动运行一次 `site`。
+3. 可选：在同一页的 Variables 里添加 `SITE_URL`（如 `https://rules.example.com`），以后每次部署完会自动核对线上的全部订阅文件。
+
+使用方式一时不要添加这两个 Secrets：没有它们时 `site.yml` 只构建和测试，不会重复部署。
+
+部署成功后，在 Cloudflare 后台的 `proxy-rules` Worker → 设置 → 域和路由里添加自定义域名。

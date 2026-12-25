@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // 只托管静态文件，没有 Worker 代码。dist/ 由 scripts/build_site.py 生成
+  "name": "proxy-rules",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
