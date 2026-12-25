@@ -1,5 +1,6 @@
 # 公开 Tracker
 @name: 公开 Tracker
+@group: Public Tracker
 @category: 下载
 @desc: 公开 BT Tracker 服务器：opentrackr、Stealth.si、demonii、torrent.eu.org、itzmx 等，以及各大公开 Tracker 列表里常年可用的 Tracker 主机
 @summary: 公开 BT Tracker 服务器

@@ -437,10 +437,10 @@ def main() -> int:
     commit = subprocess.run(["git", "log", "-1", "--format=%H %ct"], cwd=b.ROOT, capture_output=True, text=True).stdout.split()
     version = f'<a href="{b.REPO}" rel="noopener">hoshinoshion/proxy-rules</a>'
     updated = ""
-    if commit:  # 网站随 main 的每次更新重新部署，构建时的最新提交就是 main 的最近一次更新
+    if commit:  # 网站随 main 的每次更新重新部署，构建时的最新提交就是 main 的最近一次更新。页面脚本会换成访问者的本地时间
         beijing = datetime.timezone(datetime.timedelta(hours=8))
         when = datetime.datetime.fromtimestamp(int(commit[1]), beijing)
-        updated = (f'main 分支更新于 <time datetime="{when.isoformat()}">{when:%Y-%m-%d %H:%M}</time>（北京时间）'
+        updated = (f'更新于 <time datetime="{when.isoformat()}">{when:%Y-%m-%d %H:%M}（北京时间）</time>'
                    f' <a href="{b.REPO}/commit/{commit[0]}" rel="noopener">{commit[0][:7]}</a>')
         version += f"<span>{updated}</span>"
 
@@ -477,7 +477,7 @@ def main() -> int:
     data = {
         "bases": {"raw": b.RAW, "cdn": b.CDN},
         "rules": [{
-            "id": s.id, "name": s.name, "category": cat, "summary": s.summary or s.desc, "policy": s.policy,
+            "id": s.id, "name": s.name, "target": s.target, "category": cat, "summary": s.summary or s.desc, "policy": s.policy,
             "count": sum(b.counts(s).values()), "collection": b.is_collection(s), "large": s.large,
             "tier": TIERS.get(s.id, 2), "includes": b.Target.closure(s, services, "includes"),
             "lost": [n for n, v in (("关键词", s.keyword), ("进程", s.process)) if v],

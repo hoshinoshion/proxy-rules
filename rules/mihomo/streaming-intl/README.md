@@ -48,7 +48,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,streaming-intl,海外流媒体
+  - RULE-SET,streaming-intl,Global Streaming
 ```
 
 追求匹配性能时，可改用分开的 domain + ipcidr 规则集（注意：会少掉关键词规则和进程规则）：
@@ -71,11 +71,11 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,streaming-intl-domain,海外流媒体
-  - RULE-SET,streaming-intl-ipcidr,海外流媒体,no-resolve
+  - RULE-SET,streaming-intl-domain,Global Streaming
+  - RULE-SET,streaming-intl-ipcidr,Global Streaming,no-resolve
 ```
 
-- 示例里的 `海外流媒体` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Global Streaming` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 - 本规则包含上表「包含」里所有规则的全部内容，所有产品走同一策略时不用再添加它们；想让某个产品走别的策略，把它的细分规则写在本规则之前。
 
 ## 注意事项

@@ -1,5 +1,6 @@
 # 阿里云盘
 @name: 阿里云盘
+@group: Aliyun Drive
 @category: 网盘
 @desc: 阿里云盘：网页版、客户端与开放平台接口、登录、上传下载与分享链接
 @summary: 阿里云盘网页版、客户端与上传下载

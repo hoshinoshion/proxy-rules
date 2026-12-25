@@ -1,5 +1,6 @@
 # X（Twitter）
 @name: X（Twitter）
+@group: X
 @category: 社交
 @desc: X（原 Twitter）网页版、App、API、图片与视频 CDN、短链接 t.co、X 里的 Grok 入口、TweetDeck（X Pro）、Periscope 旧域名，以及 X 自有的 IP 段
 @summary: X（Twitter）网页、App、API 与 CDN

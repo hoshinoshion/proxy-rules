@@ -29,10 +29,10 @@
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tesla/tesla.list,特斯拉
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/tesla/tesla.list,Tesla
 ```
 
-- 示例里的 `特斯拉` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Tesla` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

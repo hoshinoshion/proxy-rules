@@ -28,10 +28,10 @@
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/synology/synology.list,群晖
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/synology/synology.list,Synology
 ```
 
-- 示例里的 `群晖` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Synology` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

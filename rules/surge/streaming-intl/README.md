@@ -35,10 +35,10 @@
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/streaming-intl/streaming-intl.list,海外流媒体
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/streaming-intl/streaming-intl.list,Global Streaming
 ```
 
-- 示例里的 `海外流媒体` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Global Streaming` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 - 本规则包含上表「包含」里所有规则的全部内容，所有产品走同一策略时不用再添加它们；想让某个产品走别的策略，把它的细分规则写在本规则之前。
 
 ## 注意事项

@@ -1,5 +1,6 @@
 # CHZZK（치지직）
 @name: CHZZK（치지직）
+@group: CHZZK
 @category: 直播
 @desc: Naver 旗下的游戏直播平台 CHZZK（치지직）：网页与 App 接口
 @summary: 韩国 Naver 直播平台 CHZZK

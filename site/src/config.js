@@ -175,7 +175,8 @@ try {
   data = await loadData();
   const known = state.items.filter((x) => data.map.has(x.id));
   if (known.length < state.items.length) toast("部分已选规则已改名或删除，已从列表移除");
-  state.items = known;
+  // 早期版本默认用中文规则名作策略组名，换成现在的英文名
+  state.items = known.map((x) => (x.policy === data.map.get(x.id).name ? { ...x, policy: defaultPolicy(data.map.get(x.id)) } : x));
   renderPicker();
   renderList();
   for (const id of ["base", "format", "final"]) {

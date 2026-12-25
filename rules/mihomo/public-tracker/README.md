@@ -41,7 +41,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,public-tracker,公开 Tracker
+  - RULE-SET,public-tracker,Public Tracker
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -57,10 +57,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,public-tracker-domain,公开 Tracker
+  - RULE-SET,public-tracker-domain,Public Tracker
 ```
 
-- 示例里的 `公开 Tracker` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Public Tracker` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

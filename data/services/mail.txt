@@ -1,5 +1,6 @@
 # 邮件收发
 @name: 邮件收发
+@group: Mail
 @category: 其他
 @desc: 海外邮箱的客户端收发服务器（SMTP / IMAP / POP）：Gmail、Outlook / Microsoft 365、iCloud 邮件、Yahoo（含日本）、AOL、Yandex、Zoho、GMX、WEB.DE、mail.com、Mail.ru，以及只做邮件的 Proton Mail、Tuta、Fastmail 全站
 @summary: Gmail、Outlook 等邮箱的客户端收发

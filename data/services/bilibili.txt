@@ -1,5 +1,6 @@
 # 哔哩哔哩
 @name: 哔哩哔哩
+@group: BiliBili
 @category: 流媒体
 @desc: 哔哩哔哩（bilibili.com，中国大陆主站）：网页、App 接口、视频 / 图片 CDN、直播、番剧、游戏中心、会员购，含 2026 年重新面向全球推出的「bilibili 国际版」App（与主站同一套内容和服务器），以及旗下哔哩哔哩漫画、猫耳FM
 @summary: B 站中国大陆主站，含国际版 App、漫画、猫耳FM

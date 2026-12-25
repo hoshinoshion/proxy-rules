@@ -41,7 +41,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,anticensorship,翻墙与隐私工具
+  - RULE-SET,anticensorship,Anti-Censorship
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -57,10 +57,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,anticensorship-domain,翻墙与隐私工具
+  - RULE-SET,anticensorship-domain,Anti-Censorship
 ```
 
-- 示例里的 `翻墙与隐私工具` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Anti-Censorship` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

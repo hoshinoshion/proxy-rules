@@ -1,5 +1,6 @@
 # 蔚蓝档案（国际服，Nexon）
 @name: 蔚蓝档案（国际服）
+@group: Blue Archive Global
 @category: 游戏
 @desc: Blue Archive 国际服（Nexon 运营，含台港澳、韩服、泰国、北美 / 欧服等地区）：官网、游戏服务器、资源 CDN 与 Nexon 登录 / 反作弊
 @summary: 蔚蓝档案国际服（Nexon）

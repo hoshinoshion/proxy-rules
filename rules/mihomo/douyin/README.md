@@ -41,7 +41,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,douyin,抖音
+  - RULE-SET,douyin,Douyin
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集（注意：会少掉进程规则）：
@@ -57,10 +57,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,douyin-domain,抖音
+  - RULE-SET,douyin-domain,Douyin
 ```
 
-- 示例里的 `抖音` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Douyin` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

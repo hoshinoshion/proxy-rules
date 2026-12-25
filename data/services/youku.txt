@@ -1,5 +1,6 @@
 # 优酷
 @name: 优酷
+@group: Youku
 @category: 流媒体
 @desc: 阿里巴巴旗下的优酷：网页、App 接口、视频与图片 CDN、直播，含土豆、搜库和电视端酷喵
 @summary: 优酷，含土豆、酷喵

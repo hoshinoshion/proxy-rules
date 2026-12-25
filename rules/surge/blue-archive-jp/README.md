@@ -30,10 +30,10 @@ Blue Archive 日服（ブルーアーカイブ，Yostar 运营）：官网、游
 
 ```ini
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/blue-archive-jp/blue-archive-jp.list,蔚蓝档案（日服）
+RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/blue-archive-jp/blue-archive-jp.list,Blue Archive JP
 ```
 
-- 示例里的 `蔚蓝档案（日服）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Blue Archive JP` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

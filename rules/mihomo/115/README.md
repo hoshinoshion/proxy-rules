@@ -41,7 +41,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,115,115 网盘
+  - RULE-SET,115,115
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -57,10 +57,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,115-domain,115 网盘
+  - RULE-SET,115-domain,115
 ```
 
-- 示例里的 `115 网盘` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `115` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

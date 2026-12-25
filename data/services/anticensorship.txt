@@ -1,5 +1,6 @@
 # 翻墙与隐私工具
 @name: 翻墙与隐私工具
+@group: Anti-Censorship
 @category: 网络工具
 @desc: 翻墙与隐私工具的官网、文档和下载：Tor、Lantern、Psiphon、自由门 / 无界浏览、VPN Gate、Outline、WireGuard、OpenVPN、V2Ray / sing-box / Clash 系客户端、GreatFire、OONI、EFF，各家 VPN 与代理服务商的官网，以及 IPFS 网关等
 @summary: Tor、各类代理客户端与 VPN 服务商官网

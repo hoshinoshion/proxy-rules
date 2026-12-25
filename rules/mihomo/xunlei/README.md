@@ -41,7 +41,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,xunlei,迅雷
+  - RULE-SET,xunlei,Xunlei
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集（注意：会少掉进程规则）：
@@ -57,10 +57,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,xunlei-domain,迅雷
+  - RULE-SET,xunlei-domain,Xunlei
 ```
 
-- 示例里的 `迅雷` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Xunlei` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

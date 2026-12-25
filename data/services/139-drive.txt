@@ -1,5 +1,6 @@
 # 中国移动云盘
 @name: 中国移动云盘
+@group: China Mobile Cloud
 @category: 网盘
 @desc: 中国移动云盘（原和彩云）：网页版、客户端接口、上传下载与分享链接
 @summary: 中国移动云盘网页版、客户端与上传下载

@@ -1,5 +1,6 @@
 # 四季线上 4gTV
 @name: 四季线上 4gTV
+@group: 4gTV
 @category: 流媒体
 @desc: 台湾流媒体四季线上 4gTV：网页、App 接口、电视直播与点播
 @summary: 台湾四季线上 4gTV

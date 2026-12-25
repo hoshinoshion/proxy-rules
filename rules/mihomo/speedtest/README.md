@@ -42,7 +42,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,speedtest,测速（海外）
+  - RULE-SET,speedtest,Speedtest
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集（注意：会少掉关键词规则）：
@@ -58,10 +58,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,speedtest-domain,测速（海外）
+  - RULE-SET,speedtest-domain,Speedtest
 ```
 
-- 示例里的 `测速（海外）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Speedtest` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

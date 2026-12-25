@@ -41,7 +41,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,crypto,加密货币交易所与钱包
+  - RULE-SET,crypto,Crypto
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -57,10 +57,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,crypto-domain,加密货币交易所与钱包
+  - RULE-SET,crypto-domain,Crypto
 ```
 
-- 示例里的 `加密货币交易所与钱包` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Crypto` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

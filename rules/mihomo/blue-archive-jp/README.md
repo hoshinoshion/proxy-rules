@@ -42,7 +42,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,blue-archive-jp,蔚蓝档案（日服）
+  - RULE-SET,blue-archive-jp,Blue Archive JP
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集（注意：会少掉进程规则）：
@@ -58,10 +58,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,blue-archive-jp-domain,蔚蓝档案（日服）
+  - RULE-SET,blue-archive-jp-domain,Blue Archive JP
 ```
 
-- 示例里的 `蔚蓝档案（日服）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Blue Archive JP` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

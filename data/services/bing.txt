@@ -1,5 +1,6 @@
 # 必应
 @name: 必应
+@group: Bing
 @category: 其他
 @desc: 必应国际版（Bing）：搜索、图片、视频、新闻、词典与翻译、必应地图、Bing Image Creator、必应接口，以及必应的图片和静态资源 CDN
 @summary: 必应国际版搜索与 CDN

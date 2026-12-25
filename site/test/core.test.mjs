@@ -56,7 +56,7 @@ test("mihomo 配置", () => {
   const [p, r] = generate([item("115"), item("cn")], map, site);
   assert.match(p.text, /^rule-providers:\n {2}"115":\n {4}type: http\n {4}behavior: classical\n {4}format: yaml\n {4}url: https:\/\/example\.com\/mihomo\/115\.yaml\n/);
   assert.match(p.text, /behavior: domain\n {4}format: mrs\n {4}url: https:\/\/example\.com\/mihomo\/cn\.mrs/);
-  assert.equal(r.text, `rules:\n  - RULE-SET,115,${map.get("115").name}\n  - RULE-SET,cn,DIRECT`);
+  assert.equal(r.text, `rules:\n  - RULE-SET,115,115\n  - RULE-SET,cn,DIRECT`);
   const [sp, sr] = generate([item("netflix", "A: B")], map, { ...site, format: "split", base: { url: data.bases.raw }, tail: true });
   assert.match(sp.text, /url: https:\/\/raw\.githubusercontent\.com\/hoshinoshion\/proxy-rules\/main\/rules\/mihomo\/netflix\/netflix_domain\.txt/);
   assert.deepEqual(sr.text.split("\n"), ["rules:", "  - 'RULE-SET,netflix-domain,A: B'", "  - 'RULE-SET,netflix-ipcidr,A: B,no-resolve'", "  - GEOIP,CN,DIRECT", "  - MATCH,PROXY"]);
@@ -65,6 +65,13 @@ test("mihomo 配置", () => {
 test("Surge 配置", () => {
   const [b] = generate([item("netflix"), item("cn")], map, { ...site, tool: "surge", tail: true });
   assert.equal(b.text, "[Rule]\nRULE-SET,https://example.com/surge/netflix.list,Netflix\nDOMAIN-SET,https://example.com/surge/cn.txt,DIRECT\nGEOIP,CN,DIRECT\nFINAL,PROXY");
+});
+
+test("默认配置里只有英文", () => {
+  const all = data.rules.map((r) => item(r.id));
+  for (const tool of ["mihomo", "surge"]) {
+    for (const b of generate(all, map, { ...site, tool, tail: true })) assert.match(b.text, /^[\x20-\x7e\n]+$/);
+  }
 });
 
 test("策略名检查", () => {

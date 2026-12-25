@@ -1,5 +1,6 @@
 # 网易 CC 直播
 @name: 网易 CC 直播
+@group: CC Live
 @category: 直播
 @desc: 网易旗下的游戏直播平台 CC 直播（cc.163.com）：网页与 App 接口
 @summary: 网易 CC 直播

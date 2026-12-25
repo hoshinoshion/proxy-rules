@@ -46,7 +46,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,x,X（Twitter）
+  - RULE-SET,x,X
 ```
 
 追求匹配性能时，可改用分开的 domain + ipcidr 规则集（注意：会少掉进程规则）：
@@ -69,11 +69,11 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,x-domain,X（Twitter）
-  - RULE-SET,x-ipcidr,X（Twitter）,no-resolve
+  - RULE-SET,x-domain,X
+  - RULE-SET,x-ipcidr,X,no-resolve
 ```
 
-- 示例里的 `X（Twitter）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `X` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

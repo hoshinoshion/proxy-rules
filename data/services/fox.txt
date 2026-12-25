@@ -1,5 +1,6 @@
 # FOX 流媒体
 @name: FOX 流媒体
+@group: FOX
 @category: 流媒体
 @desc: 福克斯旗下的流媒体 App 与网页：FOX One、FOX 网页版与 App（原 FOX Now）、Fox Nation、FOX Sports、Fox News / Fox Business 直播（Fox News Go 等），以及 Fox Soccer Plus
 @summary: FOX One、Fox Nation 等福克斯流媒体

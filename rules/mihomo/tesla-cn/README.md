@@ -40,7 +40,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,tesla-cn,特斯拉（中国）
+  - RULE-SET,tesla-cn,Tesla CN
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集：
@@ -56,10 +56,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,tesla-cn-domain,特斯拉（中国）
+  - RULE-SET,tesla-cn-domain,Tesla CN
 ```
 
-- 示例里的 `特斯拉（中国）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Tesla CN` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 

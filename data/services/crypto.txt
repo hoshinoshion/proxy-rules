@@ -1,5 +1,6 @@
 # 加密货币交易所与钱包
 @name: 加密货币交易所与钱包
+@group: Crypto
 @category: 金融
 @desc: 加密货币交易所（币安、OKX、Bybit、Coinbase、Kraken、Gate、HTX、KuCoin、Bitget、MEXC 等）、去中心化交易所（Uniswap、PancakeSwap、Hyperliquid、dYdX 等）、OpenSea、Polymarket、钱包（MetaMask、Trust Wallet、Phantom、OKX / Bitget 钱包、imToken、TokenPocket、Ledger、Trezor、OneKey、SafePal 等）、钱包连接与节点服务（WalletConnect / Reown、Infura 等），以及 RedotPay 等加密货币卡
 @summary: 币安、OKX 等交易所与常用钱包

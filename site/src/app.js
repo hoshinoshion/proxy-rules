@@ -56,6 +56,12 @@ function showPicked(items) {
 const RAW = /https:\/\/raw\.githubusercontent\.com\/hoshinoshion\/proxy-rules\/main\/rules\/(mihomo|surge)\/[a-z0-9-]+\//g;
 for (const el of document.querySelectorAll(".code code")) el.textContent = el.textContent.replace(RAW, `${location.origin}/$1/`);
 
+for (const el of document.querySelectorAll("time[datetime]")) {
+  const d = new Date(el.dateTime);
+  const pad = (n) => String(n).padStart(2, "0");
+  el.textContent = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
 document.addEventListener("click", async (e) => {
   const el = e.target.closest("button");
   if (!el) return;
@@ -63,16 +69,15 @@ document.addEventListener("click", async (e) => {
   else if ("copyCode" in el.dataset) copy(el.parentElement.querySelector("code").textContent);
   else if (el.dataset.add) {
     const id = el.dataset.add;
+    let data;
+    try { data = await loadData(); } catch { return toast("规则数据加载失败，请重试"); }
+    // 等数据加载完再读取已选规则：首次加载较慢时连续点几个规则，先读会互相覆盖
     const state = load();
-    if (state.items.some((x) => x.id === id)) {
-      state.items = state.items.filter((x) => x.id !== id);
-    } else {
-      try {
-        const { map, order } = await loadData();
-        const items = state.items.filter((x) => map.has(x.id));
-        state.items = insertItem(items, { id, policy: defaultPolicy(map.get(id)) }, map, order);
-      } catch { return toast("规则数据加载失败，请重试"); }
-    }
+    const { map, order } = data;
+    const items = state.items.filter((x) => map.has(x.id));
+    state.items = items.some((x) => x.id === id)
+      ? items.filter((x) => x.id !== id)
+      : insertItem(items, { id, policy: defaultPolicy(map.get(id)) }, map, order);
     save(state);
   }
 });

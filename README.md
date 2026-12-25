@@ -93,7 +93,7 @@ FINAL,PROXY
 - mihomo 还提供只含域名 / 只含 IP 的规则集，匹配更快，用法见各规则目录的说明。
 - 规则的变更都经过审核后才合并到 `main`，客户端按 `interval`（上例为一天）自动拉取。
 
-也可以在规则网站上浏览全部规则、复制订阅链接，或选好规则后生成整段配置，见下方「网站」。
+也可以在[规则网站](https://rules.hoshinoshion.org)上浏览全部规则、复制订阅链接，或选好规则后生成整段配置，见下方「网站」。
 
 ## 合集与细分规则
 
@@ -217,12 +217,13 @@ rules/                     # 生成产物（勿手改）
 
 | 键 | 含义 |
 | --- | --- |
-| `@name` | 显示名（必填），也是配置示例里的策略组名 |
+| `@name` | 显示名（必填） |
+| `@group` | 配置示例和网站生成的配置里默认的策略组名，用英文。`@name` 本身是英文时不用写 |
 | `@category` | 分类，总览页按它分组 |
 | `@desc` | 一句话说明，显示在规则 README 开头 |
 | `@summary` | 总览页用的简短说明（十几个字），不写时用 `@desc` |
 | `@url` | 官网 |
-| `@policy` | 配置示例里使用的策略（如 `REJECT`），默认用 `@name` 作策略组名 |
+| `@policy` | 配置示例里使用的策略（如 `REJECT`），不写时用策略组名（`@group` 或 `@name`） |
 | `@explored` | 探索时间（必填，`YYYY-MM-DD`，北京时间），何时更新见下方「维护流程」 |
 | `@mrs` | 写 `yes` 时 mihomo 额外提供 mrs 二进制格式（`<规则>_domain.mrs`，有 IP 时还有 `<规则>_ipcidr.mrs`）。只给条目上千的规则加，加上后不随条目数自动取消 |
 | `@note` | 注意事项，可写多行 |
@@ -272,12 +273,12 @@ rules/                     # 生成产物（勿手改）
 
 ## 网站
 
-网站是纯静态页面，由 `scripts/build_site.py` 从 `data/services/` 和本文件的「合集与细分规则」一节生成，托管在 Cloudflare Workers，没有服务端代码。规则文件随网站一起发布，内容与 GitHub raw 相同：
+网站地址是 <https://rules.hoshinoshion.org>。它是纯静态页面，由 `scripts/build_site.py` 从 `data/services/` 和本文件的「合集与细分规则」一节生成，托管在 Cloudflare Workers，没有服务端代码。规则文件随网站一起发布，内容与 GitHub raw 相同：
 
 | 工具 | 订阅链接 |
 | --- | --- |
-| mihomo | `https://<网站域名>/mihomo/<规则>.yaml`（其他格式把文件名换成规则目录里对应的文件名） |
-| Surge | `https://<网站域名>/surge/<规则>.list`（`cn`、`intl` 为 `.txt`） |
+| mihomo | `https://rules.hoshinoshion.org/mihomo/<规则>.yaml`（其他格式把文件名换成规则目录里对应的文件名） |
+| Surge | `https://rules.hoshinoshion.org/surge/<规则>.list`（`cn`、`intl` 为 `.txt`） |
 
 **排序检查**：配置生成页的先后关系由构建脚本根据规则内容和包含关系计算，新增规则后自动更新。计算结果与规则说明不一致时，在 `build_site.py` 的 `ORDER_OVERRIDES` 里指定；构建日志中出现「互相覆盖」或「形成循环」的警告时也在这里处理。
 
@@ -305,7 +306,7 @@ cd site && npx wrangler dev        # 打开 http://localhost:8787
 | 部署命令 | `npx wrangler deploy`（默认值） |
 | 环境变量 | 不需要 |
 
-本仓库使用 SHA-256 对象格式，Cloudflare 的文档没有说明是否支持；如果构建在拉取代码时失败，改用方式二。
+目前使用这种方式。
 
 方式二：由 GitHub Actions（`site.yml`）部署。
 

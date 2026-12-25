@@ -1,5 +1,6 @@
 # PandaTV（韩国）
 @name: PandaTV（韩国）
+@group: PandaTV
 @category: 直播
 @desc: 韩国直播平台 PandaTV（팬더티비，PandaLive）韩国站：网页、App 接口与静态资源，以及与日本站共用的 CDN、接口
 @summary: 韩国直播平台 PandaTV（韩国站）

@@ -1,5 +1,6 @@
 # 群晖（中国）
 @name: 群晖（中国）
+@group: Synology CN
 @category: 网盘
 @desc: 群晖中国（中国大陆版）：synology.cn 官网与群晖中国账户、中国区套件与系统更新、QuickConnect 中国区中继
 @summary: 群晖中国站、账户与 QuickConnect 中国区

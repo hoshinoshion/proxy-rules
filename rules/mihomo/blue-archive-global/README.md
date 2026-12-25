@@ -42,7 +42,7 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,blue-archive-global,蔚蓝档案（国际服）
+  - RULE-SET,blue-archive-global,Blue Archive Global
 ```
 
 追求匹配性能时，可改用分开的 domain 规则集（注意：会少掉进程规则）：
@@ -58,10 +58,10 @@ rule-providers:
     interval: 86400
 
 rules:
-  - RULE-SET,blue-archive-global-domain,蔚蓝档案（国际服）
+  - RULE-SET,blue-archive-global-domain,Blue Archive Global
 ```
 
-- 示例里的 `蔚蓝档案（国际服）` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
+- 示例里的 `Blue Archive Global` 是策略组名，请换成你配置里实际的策略组（或 `PROXY`、`DIRECT` 等）。
 
 ## 注意事项
 
