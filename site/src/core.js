@@ -84,37 +84,83 @@ export function policyError(policy) {
 }
 
 // ---- 策略组 ----
-// 用户改过或新加的策略组存成 {name, type, members, all, filter}；没改过的按默认值即时生成。
+// 规则用到的组默认跟随同一份「默认设置」（defaults），改一次全部生效。groups 里只存例外：
+// {name, type, members, all, filter} 是单独修改过或新加的组；{name, follow: true, first} 仍跟随默认设置，只把 first 排到第一个。
 
 export const GROUP_TYPES = { select: "手动选择", "url-test": "自动测速", fallback: "故障转移", "load-balance": "负载均衡" };
 export const BUILTIN = new Set(["DIRECT", "REJECT", "REJECT-DROP"]);
+export const MAIN = "@main"; // 默认设置里代表主策略组，主策略组改名后不用跟着改
+export const DEFAULTS = { type: "select", members: [MAIN, "DIRECT"], all: false, filter: "" };
+
+const region = (code, names) => ({ name: code, label: names[0], filter: [`(?<![A-Za-z])${code}(?![A-Za-z])`, ...names].join("|") });
+export const REGIONS = [
+  region("HK", ["香港", "Hong Kong"]), region("TW", ["台湾", "Taiwan"]), region("JP", ["日本", "Japan"]),
+  region("SG", ["新加坡", "Singapore"]), region("KR", ["韩国", "Korea"]), region("US", ["美国", "United States"]),
+];
 
 /** 主策略组：其余流量走的那个组，其他组默认把它放在第一个。 */
 export const mainGroup = (final) => (final.trim() && !BUILTIN.has(final.trim()) ? final.trim() : "PROXY");
 
-export function defaultGroup(name, main) {
-  return name === main
-    ? { name, type: "select", members: [], all: true, filter: "" }
-    : { name, type: "select", members: [main, "DIRECT"], all: false, filter: "" };
-}
+const toFirst = (members, first) => (members.includes(first) ? [first, ...members.filter((m) => m !== first)] : members);
 
-/** 需要写进配置的策略组：规则用到的、它们的成员引用到的，以及用户新加的。used 表示规则直接用到，不能删除。 */
-export function resolveGroups({ items, tail, final, groups }) {
+/** 需要写进配置的策略组：规则用到的、它们的成员引用到的，以及用户新加的。
+ *  used 表示规则直接用到，不能删除；follow 表示跟随默认设置。 */
+export function resolveGroups({ items, tail, final, groups, defaults }) {
   const main = mainGroup(final);
-  const stored = new Map(groups.map((g) => [g.name, g]));
+  const own = new Map(groups.filter((g) => !g.follow).map((g) => [g.name, g]));
+  const first = new Map(groups.filter((g) => g.follow).map((g) => [g.name, g.first]));
   const used = new Set([...items.map((x) => x.policy.trim()), ...(tail ? [final.trim()] : [])].filter((p) => p && !BUILTIN.has(p)));
+  const build = (name) => {
+    if (own.has(name)) return own.get(name);
+    if (name === main) return { name, type: "select", members: [], all: true, filter: "" };
+    const base = defaults || DEFAULTS;
+    const members = [...new Set(base.members.map((m) => (m === MAIN ? main : m)))].filter((m) => m !== name);
+    return { ...base, name, members: toFirst(members, first.get(name)), follow: true };
+  };
   const out = new Map();
   const visit = (name) => {
     if (out.has(name) || BUILTIN.has(name)) return;
-    const known = stored.has(name) || used.has(name) || name === main;
-    if (!known) return; // 不是策略组，当作节点名
-    const g = stored.get(name) || defaultGroup(name, main);
+    if (!own.has(name) && !used.has(name) && name !== main) return; // 不是策略组，当作节点名
+    const g = build(name);
     out.set(name, { ...g, used: used.has(name) });
     g.members.forEach(visit);
   };
-  for (const name of [...used, ...stored.keys()]) visit(name);
+  for (const name of [...used, ...own.keys()]) visit(name);
   const list = [...out.values()];
   return [...list.filter((g) => g.name === main), ...list.filter((g) => g.name !== main)];
+}
+
+/** 把某个成员排到第一个。跟随默认设置的组仍然跟随。返回新的 groups。 */
+export function setFirst(groups, g, first) {
+  const next = g.follow ? { name: g.name, follow: true, first }
+    : { name: g.name, type: g.type, members: toFirst(g.members, first), all: g.all, filter: g.filter };
+  return [...groups.filter((x) => x.name !== g.name), next];
+}
+
+/** 添加一个组，同时放进默认设置和主策略组，所有组都能选到它。 */
+export function addToAll(state, group) {
+  const main = resolveGroups({ ...state, tail: true, final: mainGroup(state.final) })[0];
+  const { used, follow, ...rest } = main;
+  const defaults = state.defaults || DEFAULTS;
+  // 放在 DIRECT、REJECT 之前
+  const insert = (members) => {
+    const i = members.findIndex((m) => BUILTIN.has(m));
+    return i < 0 ? [...members, group.name] : [...members.slice(0, i), group.name, ...members.slice(i)];
+  };
+  return {
+    groups: [...state.groups.filter((g) => g.name !== main.name && g.name !== group.name), { ...rest, members: insert(rest.members) }, group],
+    defaults: { ...defaults, members: insert(defaults.members) },
+  };
+}
+
+/** 删除一个组以及其他地方对它的引用。 */
+export function removeGroup({ groups, defaults }, name) {
+  const drop = (members) => members.filter((m) => m !== name);
+  const left = defaults && { ...defaults, members: drop(defaults.members) };
+  return {
+    groups: groups.filter((g) => g.name !== name && !(g.follow && g.first === name)).map((g) => (g.follow ? g : { ...g, members: drop(g.members) })),
+    defaults: left && (left.members.length || left.all) ? left : null,
+  };
 }
 
 /** 组成员里既不是策略组也不是内置策略的名字，即需要用户自己有的节点。 */
@@ -141,12 +187,13 @@ export function groupErrors(groups) {
 }
 
 /** 改组名，同时更新规则、其余流量和其他组里的引用。返回要合并进状态的字段。 */
-export function renameGroup({ items, final, groups }, from, to) {
+export function renameGroup({ items, final, groups, defaults }, from, to) {
   const swap = (x) => (x.trim() === from ? to : x);
   return {
     items: items.map((x) => ({ ...x, policy: swap(x.policy) })),
     final: swap(final),
-    groups: groups.map((g) => ({ ...g, name: swap(g.name), members: g.members.map(swap) })),
+    groups: groups.map((g) => (g.follow ? { ...g, name: swap(g.name), first: swap(g.first) } : { ...g, name: swap(g.name), members: g.members.map(swap) })),
+    defaults: defaults && { ...defaults, members: defaults.members.map(swap) },
   };
 }
 
