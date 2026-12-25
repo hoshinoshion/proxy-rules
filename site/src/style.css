@@ -88,7 +88,7 @@ input[type=checkbox] { accent-color: var(--blue); width: 1.05em; height: 1.05em;
 .facts dd { margin: 0; min-width: 0; }
 .facts .hint { display: block; line-height: 1.4; }
 main > section { margin-top: 36px; }
-main > section > ul, .prose { max-width: 56em; }
+main > section > ul:not(.rules), .prose { max-width: 56em; }
 .scroll { overflow-x: auto; margin: 10px 0; }
 table { border-collapse: collapse; width: 100%; font-size: .94rem; }
 th { text-align: left; font-weight: 500; color: var(--dim); white-space: nowrap; }
