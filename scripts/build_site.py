@@ -115,8 +115,8 @@ def order_constraints(services: dict[str, b.Service]) -> list[dict]:
                 shared = x_same
             else:
                 continue
-            more = f" 等 {len(shared)} 条" if len(shared) > 1 else ""
-            add(first.id, then.id, f"{shared[0]}{more or " "}也会被「{then.name}」匹配")
+            more = f" 等 {len(shared)} 条" if len(shared) > 1 else " "
+            add(first.id, then.id, f"{shared[0]}{more}也会被「{then.name}」匹配")
     return drop_cycles(out, included)
 
 

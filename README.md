@@ -291,9 +291,28 @@ node --test site/test/*.test.mjs
 cd site && npx wrangler dev        # 打开 http://localhost:8787
 ```
 
-**部署**：`main` 有更新时由 GitHub Actions（`site.yml`）自动部署，也可以在 Actions 页面手动运行。首次部署前的设置：
+**部署**：两种方式选一种，都会在 `main` 更新后自动部署。先把网站代码合并到 `main`，再做下面的设置。
 
-1. 在 Cloudflare 后台「管理账户 → 账户 API 令牌」（或「我的个人资料 → API 令牌」）用「编辑 Cloudflare Workers」模板创建令牌，并复制账户 ID。
-2. 在本仓库 Settings → Secrets and variables → Actions 的 Secrets 里添加 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`。没有设置时只构建、不部署。
-3. 手动运行一次 `site`，然后在 Cloudflare 后台的 `proxy-rules` Worker → 设置 → 域和路由里添加自定义域名。
-4. 可选：在同一页的 Variables 里添加 `SITE_URL`（如 `https://rules.example.com`），以后每次部署完会自动核对线上的全部订阅文件。
+方式一：在 Cloudflare 后台关联本仓库（Workers 和 Pages → 创建 → 导入仓库），填写：
+
+| 设置 | 值 |
+| --- | --- |
+| Worker 名称 | `proxy-rules`（与 `site/wrangler.jsonc` 里的 `name` 一致） |
+| 生产分支 | `main` |
+| 非生产分支构建 | 关闭 |
+| 根目录 | `site` |
+| 构建命令 | `python3 ../scripts/build_site.py` |
+| 部署命令 | `npx wrangler deploy`（默认值） |
+| 环境变量 | 不需要 |
+
+本仓库使用 SHA-256 对象格式，Cloudflare 的文档没有说明是否支持；如果构建在拉取代码时失败，改用方式二。
+
+方式二：由 GitHub Actions（`site.yml`）部署。
+
+1. 在 Cloudflare 后台「我的个人资料 → API 令牌」用「编辑 Cloudflare Workers」模板创建令牌，并复制账户 ID。
+2. 在本仓库 Settings → Secrets and variables → Actions 的 Secrets 里添加 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`，然后手动运行一次 `site`。
+3. 可选：在同一页的 Variables 里添加 `SITE_URL`（如 `https://rules.example.com`），以后每次部署完会自动核对线上的全部订阅文件。
+
+使用方式一时不要添加这两个 Secrets：没有它们时 `site.yml` 只构建和测试，不会重复部署。
+
+部署成功后，在 Cloudflare 后台的 `proxy-rules` Worker → 设置 → 域和路由里添加自定义域名。
