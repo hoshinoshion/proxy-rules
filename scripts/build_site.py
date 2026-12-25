@@ -33,6 +33,7 @@ RECOMMENDED = {
     "AI": ["openai", "anthropic", "google-ai", "xai", "perplexity", "microsoft-copilot"],
     "YouTube": ["youtube"],
     "Netflix": ["netflix"],
+    "Spotify": ["spotify"],
     "Streaming": ["streaming-intl"],
     "Telegram": ["telegram"],
     "Social": ["x", "meta", "discord"],
