@@ -1,31 +1,66 @@
-// 规则列表页的搜索与分类筛选，状态写进网址，返回时保留
+// 规则列表页：搜索、分类筛选（写进网址，返回时保留）、长分类先收起、选择复制哪个工具的链接
+import { load, save } from "/app.js";
+import { parseHost } from "/core.js";
+
 const q = document.getElementById("q");
 const chips = [...document.querySelectorAll(".chip")];
-const groups = [...document.querySelectorAll(".group")];
+const groups = [...document.querySelectorAll(".group")].map((el) => ({
+  el, cat: el.dataset.cat, items: [...el.querySelectorAll(".rule")], more: el.querySelector(".more"), open: false,
+}));
+const narrow = matchMedia("(max-width: 760px)");
 const params = new URLSearchParams(location.search);
 q.value = params.get("q") || "";
 let cat = chips.some((c) => c.dataset.cat === params.get("cat")) ? params.get("cat") : "";
 
 function apply() {
   const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const limit = narrow.matches ? 4 : 9;
   let any = false;
   for (const g of groups) {
-    let shown = false;
-    for (const li of g.querySelectorAll(".rule")) {
-      const text = `${li.dataset.search} ${g.dataset.cat.toLowerCase()}`;
-      li.hidden = !words.every((w) => text.includes(w));
-      shown ||= !li.hidden;
-    }
-    g.hidden = !shown || (cat !== "" && g.dataset.cat !== cat);
-    any ||= !g.hidden;
+    const hits = g.items.filter((li) => words.every((w) => `${li.dataset.search} ${g.cat.toLowerCase()}`.includes(w)));
+    // 只在浏览全部时收起；只多出两三个的不值得收起
+    const fold = !words.length && !cat && hits.length > limit + 3;
+    const shown = new Set(fold && !g.open ? hits.slice(0, limit) : hits);
+    for (const li of g.items) li.hidden = !shown.has(li);
+    g.more.hidden = !fold;
+    g.more.textContent = g.open ? "收起" : `显示其余 ${hits.length - limit} 个`;
+    g.more.setAttribute("aria-expanded", g.open);
+    g.el.hidden = !hits.length || (cat !== "" && g.cat !== cat);
+    any ||= !g.el.hidden;
   }
   for (const c of chips) c.setAttribute("aria-pressed", c.dataset.cat === cat);
   document.getElementById("none").hidden = any;
+  // 搜的像是域名时，引导到域名查询
+  const host = /\.[a-z]{2,}/i.test(q.value) ? parseHost(q.value) : "";
+  const tip = document.getElementById("to-lookup");
+  tip.hidden = !host;
+  tip.querySelector("a").href = `/lookup/?d=${encodeURIComponent(host)}`;
+  tip.querySelector("a").textContent = `查询 ${host} 匹配哪些规则`;
   const p = new URLSearchParams();
   if (q.value) p.set("q", q.value);
   if (cat) p.set("cat", cat);
   history.replaceState(null, "", p.size ? `?${p}` : location.pathname);
 }
+
+for (const g of groups) {
+  g.more.addEventListener("click", () => {
+    g.open = !g.open;
+    apply();
+    if (!g.open) g.el.scrollIntoView({ block: "nearest" });
+  });
+}
 q.addEventListener("input", apply);
-for (const c of chips) c.addEventListener("click", () => { cat = c.dataset.cat; apply(); });
-if (q.value || cat) apply();
+narrow.addEventListener("change", apply);
+for (const c of chips) {
+  c.addEventListener("click", () => {
+    cat = c.dataset.cat;
+    apply();
+    if (scrollY > q.getBoundingClientRect().top + scrollY) q.scrollIntoView({ block: "center" });
+  });
+}
+apply();
+
+const tools = [...document.querySelectorAll("[data-tool]")];
+const showTool = () => { for (const b of tools) b.setAttribute("aria-pressed", b.dataset.tool === load().tool); };
+for (const b of tools) b.addEventListener("click", () => { save({ ...load(), tool: b.dataset.tool }); showTool(); });
+showTool();
