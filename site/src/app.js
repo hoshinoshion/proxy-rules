@@ -49,7 +49,7 @@ function showPicked(items) {
   for (const el of document.querySelectorAll("[data-add]")) {
     const on = ids.has(el.dataset.add);
     el.setAttribute("aria-pressed", on);
-    el.textContent = on ? "已加入" : "加入配置";
+    el.textContent = on ? "已加入" : "short" in el.dataset ? "加入" : "加入配置";
   }
 }
 
@@ -66,7 +66,10 @@ document.addEventListener("click", async (e) => {
   const el = e.target.closest("button");
   if (!el) return;
   if (el.dataset.copyPath) copy(location.origin + el.dataset.copyPath, "已复制订阅链接");
-  else if ("copyCode" in el.dataset) copy(el.parentElement.querySelector("code").textContent);
+  else if ("copyRule" in el.dataset) {
+    const { tool } = load();
+    copy(location.origin + el.dataset[tool], `已复制 ${tool === "surge" ? "Surge" : "mihomo"} 订阅链接`);
+  } else if ("copyCode" in el.dataset) copy(el.parentElement.querySelector("code").textContent);
   else if (el.dataset.add) {
     const id = el.dataset.add;
     let data;

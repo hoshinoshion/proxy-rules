@@ -19,7 +19,7 @@ const name = (id) => data.map.get(id).name;
 function setItems(items) {
   state.items = items;
   renderList();
-  for (const box of $("picker").querySelectorAll("input")) box.checked = items.some((x) => x.id === box.value);
+  syncPicker();
   commit();
 }
 
@@ -27,23 +27,43 @@ function renderPicker() {
   const groups = new Map();
   for (const r of data.rules) groups.set(r.category, [...(groups.get(r.category) || []), r]);
   for (const [cat, rules] of groups) {
-    $("picker").append(h("fieldset", {}, h("legend", { textContent: cat }), ...rules.map((r) => {
-      const box = h("input", { type: "checkbox", value: r.id, checked: state.items.some((x) => x.id === r.id) });
+    const picked = h("b");
+    $("picker").append(h("details", {}, h("summary", {}, h("span", { textContent: cat }), picked, h("small", { textContent: rules.length })), ...rules.map((r) => {
+      const box = h("input", { type: "checkbox", value: r.id });
       box.addEventListener("change", () => setItems(box.checked
         ? insertItem(state.items, { id: r.id, policy: defaultPolicy(r) }, data.map, data.order)
         : state.items.filter((x) => x.id !== r.id)));
-      return h("label", { title: r.summary, dataset: { search: `${r.id} ${r.name} ${r.summary} ${cat}`.toLowerCase() } },
+      return h("label", { title: r.summary, dataset: { search: `${r.id} ${r.name} ${r.target} ${r.summary} ${cat}`.toLowerCase() } },
         box, h("span", { textContent: r.name }), ...(r.collection ? [h("span", { className: "tag", textContent: "合集" })] : []));
     })));
   }
+  const none = h("p", { className: "empty", textContent: "没有符合的规则。", hidden: true });
+  $("picker").append(none);
+  let searching = false;
   $("pq").addEventListener("input", () => {
     const words = $("pq").value.toLowerCase().split(/\s+/).filter(Boolean);
-    for (const f of $("picker").children) {
+    const groups = [...$("picker").querySelectorAll("details")];
+    if (words.length && !searching) for (const g of groups) g.dataset.open = g.open;
+    for (const g of groups) {
       let any = false;
-      for (const l of f.querySelectorAll("label")) { l.hidden = !words.every((w) => l.dataset.search.includes(w)); any ||= !l.hidden; }
-      f.hidden = !any;
+      for (const l of g.querySelectorAll("label")) { l.hidden = !words.every((w) => l.dataset.search.includes(w)); any ||= !l.hidden; }
+      g.hidden = !any;
+      if (words.length) g.open = true; // 搜索时展开，清空后恢复原来的展开状态
+      else if (searching) g.open = g.dataset.open === "true";
     }
+    none.hidden = groups.some((g) => !g.hidden);
+    searching = words.length > 0;
   });
+  syncPicker();
+}
+
+function syncPicker() {
+  const ids = new Set(state.items.map((x) => x.id));
+  for (const g of $("picker").querySelectorAll("details")) {
+    let n = 0;
+    for (const box of g.querySelectorAll("input")) { box.checked = ids.has(box.value); n += box.checked; }
+    g.querySelector("b").textContent = n ? `已选 ${n}` : "";
+  }
 }
 
 function move(from, to) {

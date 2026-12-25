@@ -275,33 +275,37 @@ def copy_btn(path: str, label: str, title: str) -> str:
 
 def index_page(services: list[b.Service], files: dict, updated: str) -> str:
     cats = b.by_category(services)
-    chips = '<button type="button" class="chip" data-cat="" aria-pressed="true">全部</button>' + "".join(
+    chips = f'<button type="button" class="chip" data-cat="" aria-pressed="true">全部<small>{len(services)}</small></button>' + "".join(
         f'<button type="button" class="chip" data-cat="{esc(c)}" aria-pressed="false">{esc(c)}<small>{len(i)}</small></button>'
         for c, i in cats)
     groups = []
     for cat, items in cats:
-        rows = []
+        cells = []
         for s in items:
-            n = sum(b.counts(s).values())
+            summary = s.summary or s.desc
             tag = '<span class="tag">合集</span>' if b.is_collection(s) else ""
-            copies = "".join(copy_btn(f"/{t}/{files[t][s.id][0].filename}", f"复制 {TOOL_LABEL[t]}", f"复制 {s.name} 的 {TOOL_LABEL[t]} 订阅链接")
-                             for t in files)
-            search = esc(f"{s.id} {s.name} {s.summary or s.desc}".lower())
-            rows.append(
-                f'<li class="rule" data-search="{search}">'
-                f'<div class="r-name"><a href="/rules/{s.id}/">{esc(s.name)}</a>{tag}<code>{s.id}</code></div>'
-                f'<div class="r-sum">{esc(s.summary or s.desc)}</div>'
-                f'<div class="r-num"><b>{n:,}</b> 条</div>'
-                f'<div class="r-act">{copies}<button type="button" class="btn small add" data-add="{s.id}" '
-                f'aria-pressed="false" aria-label="把 {esc(s.name)} 加入配置">加入配置</button></div></li>')
-        groups.append(f'<section class="group" data-cat="{esc(cat)}"><h2>{esc(cat)}</h2><ul class="rules">{"".join(rows)}</ul></section>')
+            paths = " ".join(f'data-{t}="/{t}/{files[t][s.id][0].filename}"' for t in files)
+            cells.append(
+                f'<li class="rule" data-search="{esc(f"{s.id} {s.name} {s.group} {summary}".lower())}">'
+                f'<div class="r-name"><a href="/rules/{s.id}/">{esc(s.name)}</a>{tag}</div>'
+                f'<div class="r-act"><button type="button" class="btn small" data-copy-rule {paths} '
+                f'aria-label="复制 {esc(s.name)} 的订阅链接">复制</button>'
+                f'<button type="button" class="btn small add" data-add="{s.id}" data-short '
+                f'aria-pressed="false" aria-label="把 {esc(s.name)} 加入配置">加入</button></div>'
+                f'<div class="r-sum" title="{esc(summary)}">{esc(summary)}</div>'
+                f'<div class="r-num">{sum(b.counts(s).values()):,} 条</div></li>')
+        groups.append(f'<section class="group" data-cat="{esc(cat)}"><h2>{esc(cat)}<small>{len(items)}</small></h2>'
+                      f'<ul class="rules">{"".join(cells)}</ul><button type="button" class="more" hidden></button></section>')
+    tools = "".join(f'<button type="button" data-tool="{t}" aria-pressed="{str(i == 0).lower()}">{TOOL_LABEL[t]}</button>'
+                    for i, t in enumerate(files))
     return f"""<div class="intro"><h1>代理分流规则</h1>
 <p>{len(services)} 个规则，适用于 mihomo 和 Surge。复制订阅链接直接使用，或选好规则后<a href="/config/">生成整段配置</a>。</p>
 {f'<p class="hint">{updated}</p>' if updated else ""}</div>
-<div class="filter"><input type="search" id="q" placeholder="搜索规则，如 Netflix、网盘" aria-label="搜索规则" autocomplete="off">
-<div class="chips" role="group" aria-label="按分类筛选">{chips}</div></div>
+<div class="home"><div class="chips" role="group" aria-label="按分类筛选">{chips}</div>
+<div><div class="filter"><input type="search" id="q" placeholder="搜索规则，如 Netflix、网盘" aria-label="搜索规则" autocomplete="off">
+<div class="tool-pick"><span id="t-label">复制链接用于</span><div class="seg" role="group" aria-labelledby="t-label">{tools}</div></div></div>
 {"".join(groups)}
-<p class="empty" id="none" hidden>没有符合的规则。</p>"""
+<p class="empty" id="none" hidden>没有符合的规则。</p></div></div>"""
 
 
 def rule_page(s: b.Service, services: dict[str, b.Service], files: dict, constraints: list[dict]) -> str:
