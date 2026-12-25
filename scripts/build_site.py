@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import datetime
 import html
 import json
 import re
@@ -24,6 +25,7 @@ SRC = b.ROOT / "site" / "src"
 DIST = b.ROOT / "site" / "dist"
 SITE_NAME = "代理分流规则"
 TOOL_LABEL = {"mihomo": "mihomo", "surge": "Surge"}
+FILES_WARN, FILES_MAX = 19500, 20000  # Cloudflare 免费版每次部署最多 20,000 个文件，超过会部署失败，提前警告
 LARGE_PREVIEW = 200  # cn / intl 有十几万条，详情页只显示开头这些
 
 # 规则在配置里的固定位置，数字小的写在前面；没列出的都是 2
@@ -271,7 +273,7 @@ def copy_btn(path: str, label: str, title: str) -> str:
     return f'<button type="button" class="btn small" data-copy-path="{path}" title="{esc(title)}">{label}</button>'
 
 
-def index_page(services: list[b.Service], files: dict) -> str:
+def index_page(services: list[b.Service], files: dict, updated: str) -> str:
     cats = b.by_category(services)
     chips = '<button type="button" class="chip" data-cat="" aria-pressed="true">全部</button>' + "".join(
         f'<button type="button" class="chip" data-cat="{esc(c)}" aria-pressed="false">{esc(c)}<small>{len(i)}</small></button>'
@@ -294,7 +296,8 @@ def index_page(services: list[b.Service], files: dict) -> str:
                 f'aria-pressed="false" aria-label="把 {esc(s.name)} 加入配置">加入配置</button></div></li>')
         groups.append(f'<section class="group" data-cat="{esc(cat)}"><h2>{esc(cat)}</h2><ul class="rules">{"".join(rows)}</ul></section>')
     return f"""<div class="intro"><h1>代理分流规则</h1>
-<p>{len(services)} 个规则，适用于 mihomo 和 Surge。复制订阅链接直接使用，或选好规则后<a href="/config/">生成整段配置</a>。</p></div>
+<p>{len(services)} 个规则，适用于 mihomo 和 Surge。复制订阅链接直接使用，或选好规则后<a href="/config/">生成整段配置</a>。</p>
+{f'<p class="hint">{updated}</p>' if updated else ""}</div>
 <div class="filter"><input type="search" id="q" placeholder="搜索规则，如 Netflix、网盘" aria-label="搜索规则" autocomplete="off">
 <div class="chips" role="group" aria-label="按分类筛选">{chips}</div></div>
 {"".join(groups)}
@@ -431,10 +434,15 @@ def main() -> int:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
 
-    commit = subprocess.run(["git", "log", "-1", "--format=%H %cs"], cwd=b.ROOT, capture_output=True, text=True).stdout.split()
+    commit = subprocess.run(["git", "log", "-1", "--format=%H %ct"], cwd=b.ROOT, capture_output=True, text=True).stdout.split()
     version = f'<a href="{b.REPO}" rel="noopener">hoshinoshion/proxy-rules</a>'
-    if commit:
-        version += f'<span>规则版本 <a href="{b.REPO}/commit/{commit[0]}" rel="noopener">{commit[0][:7]}</a>（{commit[1]}）</span>'
+    updated = ""
+    if commit:  # 网站随 main 的每次更新重新部署，构建时的最新提交就是 main 的最近一次更新
+        beijing = datetime.timezone(datetime.timedelta(hours=8))
+        when = datetime.datetime.fromtimestamp(int(commit[1]), beijing)
+        updated = (f'main 分支更新于 <time datetime="{when.isoformat()}">{when:%Y-%m-%d %H:%M}</time>（北京时间）'
+                   f' <a href="{b.REPO}/commit/{commit[0]}" rel="noopener">{commit[0][:7]}</a>')
+        version += f"<span>{updated}</span>"
 
     def put(path: str, title: str, desc: str, body: str, *scripts: str) -> None:
         write(path.strip("/") + "/index.html" if path != "/" else "index.html",
@@ -458,7 +466,7 @@ def main() -> int:
             headers.append(f"/{tool}/*.{ext}\n  Content-Type: {kind}\n  Access-Control-Allow-Origin: *\n")
     write("_headers", "\n".join(headers))
 
-    put("/", SITE_NAME, f"{len(services)} 个 mihomo 与 Surge 分流规则，可直接订阅或生成配置", index_page(list(services.values()), files), "list.js")
+    put("/", SITE_NAME, f"{len(services)} 个 mihomo 与 Surge 分流规则，可直接订阅或生成配置", index_page(list(services.values()), files, updated), "list.js")
     for s in services.values():
         put(f"/rules/{s.id}/", s.name, s.summary or s.desc, rule_page(s, services, files, constraints), "rule.js")
     put("/config/", "配置生成", "选择分流规则并排序，生成 mihomo 或 Surge 配置", CONFIG_BODY, "config.js")
@@ -478,7 +486,10 @@ def main() -> int:
         "order": constraints,
     }
     write("data.json", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
-    print(f"{len(services)} 个规则，{n} 个订阅文件，{len(constraints)} 条排序约束 → {DIST.relative_to(b.ROOT)}")
+    total = sum(p.is_file() for p in DIST.rglob("*"))
+    if total > FILES_WARN:
+        warn(f"网站共 {total:,} 个文件，接近或超过 Cloudflare 免费版的上限（{FILES_MAX:,}），超过后部署会失败，请减少文件或升级付费版")
+    print(f"{len(services)} 个规则，{n} 个订阅文件，共 {total:,} 个文件，{len(constraints)} 条排序约束 → {DIST.relative_to(b.ROOT)}")
     return 0
 
 
