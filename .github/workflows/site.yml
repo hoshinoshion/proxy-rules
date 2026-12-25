@@ -1,0 +1,67 @@
+name: site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WRANGLER_VERSION: 4.177.0
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # 部署按顺序进行，新的提交会取代还在排队的旧部署
+    concurrency:
+      group: site-${{ github.ref }}
+    steps:
+      # 仓库使用 SHA-256 对象格式，actions/checkout 会按 sha1 初始化而无法拉取，故手动 clone
+      - name: Checkout
+        env:
+          TOKEN: ${{ github.token }}
+          REF: ${{ github.head_ref || github.ref_name }}
+        run: git clone --depth 1 --branch "$REF" "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 生成网站
+        run: python3 scripts/build_site.py
+      - name: 测试配置生成与排序检查
+        run: node --test site/test/*.test.mjs
+      - name: 本地运行并核对订阅文件
+        working-directory: site
+        run: |
+          npx --yes "wrangler@${WRANGLER_VERSION}" dev --port 8787 > "$RUNNER_TEMP/wrangler.log" 2>&1 &
+          pid=$!
+          curl -sSf --retry 60 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:8787/ 2>/dev/null \
+            || { cat "$RUNNER_TEMP/wrangler.log"; exit 1; }
+          python3 ../scripts/check_site.py http://localhost:8787
+          kill "$pid"
+      - name: 部署到 Cloudflare Workers
+        if: github.ref == 'refs/heads/main'
+        id: deploy
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::没有设置 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID，跳过部署（设置方法见 README「网站」）"
+            exit 0
+          fi
+          npx --yes "wrangler@${WRANGLER_VERSION}" deploy
+          echo "done=yes" >> "$GITHUB_OUTPUT"
+      - name: 核对线上的订阅文件
+        if: steps.deploy.outputs.done == 'yes' && vars.SITE_URL != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: sleep 20 && python3 scripts/check_site.py "$SITE_URL"
