@@ -221,6 +221,26 @@ export function matchList(host, { domain, suffix, keyword }) {
 }
 
 /** 按当前配置的顺序，host 会命中哪条。matches 是 Map（规则 id → matchList 的结果）。 */
+/** 收录了含有 q 的条目：总数，以及最相关的几条（某一级以 q 开头的在前，其次短的在前）。 */
+export function searchList(q, { domain, suffix, keyword }, limit = 4) {
+  const top = [];
+  let count = 0;
+  const visit = (value) => {
+    const i = value.indexOf(q);
+    if (i < 0) return;
+    count++;
+    const rank = (i === 0 || value[i - 1] === "." ? 0 : 1000) + value.length;
+    if (top.length === limit && rank >= top[limit - 1].rank) return;
+    if (top.some((x) => x.value === value)) return;
+    top.push({ value, rank });
+    top.sort((a, b) => a.rank - b.rank);
+    top.length = Math.min(top.length, limit);
+  };
+  suffix.forEach(visit);
+  domain.forEach(visit);
+  keyword.forEach(visit);
+  return { count, top: top.map((x) => x.value) };
+}
 export function firstMatch(items, matches, rules, { tool, format }) {
   const split = tool === "mihomo" && format === "split"; // 分开的格式不含关键词规则
   return items.find((x) => matches.has(x.id) && !(split && !rules.get(x.id).large && matches.get(x.id).type === "DOMAIN-KEYWORD"));

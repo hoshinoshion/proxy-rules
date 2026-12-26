@@ -36,7 +36,7 @@ function renderPicker() {
   for (const r of data.rules) groups.set(r.category, [...(groups.get(r.category) || []), r]);
   for (const [cat, rules] of groups) {
     const picked = h("b");
-    $("picker").append(h("details", {}, h("summary", {}, h("span", { textContent: cat }), picked, h("small", { textContent: rules.length })), ...rules.map((r) => {
+    $("picker").append(h("details", {}, h("summary", {}, h("span", { textContent: cat }), picked), ...rules.map((r) => {
       const box = h("input", { type: "checkbox", value: r.id });
       box.addEventListener("change", () => setItems(box.checked
         ? insertItem(state.items, { id: r.id, policy: defaultPolicy(r) }, data.map, data.order)
@@ -70,7 +70,7 @@ function syncPicker() {
   for (const g of $("picker").querySelectorAll("details")) {
     let n = 0;
     for (const box of g.querySelectorAll("input")) { box.checked = ids.has(box.value); n += box.checked; }
-    g.querySelector("b").textContent = n ? `已选 ${n}` : "";
+    g.querySelector("b").textContent = n || "";
   }
 }
 
@@ -105,7 +105,7 @@ function renderList() {
     const grip = h("span", { className: "grip", ariaHidden: "true", title: "拖动排序" });
     grip.addEventListener("pointerdown", (e) => drag(e, i));
     return h("li", { dataset: { id: item.id } }, grip, h("a", { href: `/rules/${item.id}/`, textContent: n }), policy,
-      h("span", { className: "row-tools" }, btn("上移", "↑", i - 1), btn("下移", "↓", i + 1), del));
+      h("span", { className: "row-tools" }, h("span", { className: "nudge" }, btn("上移", "↑", i - 1), btn("下移", "↓", i + 1)), del));
   }));
   paint();
   const empty = !state.items.length;
@@ -176,7 +176,7 @@ const button = (text, props, onClick) => {
 
 function renderGroups() {
   $("with-groups").checked = state.withGroups;
-  $("groups").hidden = $("to-groups").hidden = !state.withGroups || !state.items.length;
+  $("groups").hidden = !state.withGroups || !state.items.length;
   if ($("groups").hidden) return;
   const focus = document.activeElement?.dataset?.focus;
   const groups = resolveGroups(state);
@@ -415,6 +415,22 @@ try {
   for (const b of document.querySelectorAll("[data-tool]")) b.addEventListener("click", () => { state.tool = b.dataset.tool; commit(); });
   $("list").addEventListener("change", renderPolicies);
   $("with-groups").addEventListener("change", () => { state.withGroups = $("with-groups").checked; commit(); });
+  const views = document.querySelectorAll("[data-view]");
+  const showView = (view) => {
+    for (const b of views) b.setAttribute("aria-pressed", b.dataset.view === view);
+    $("view-rules").hidden = document.querySelector(".tools").hidden = view !== "rules";
+    $("view-groups").hidden = view !== "groups";
+  };
+  for (const b of views) b.addEventListener("click", () => showView(b.dataset.view));
+  showView("rules");
+  // 窄屏一次只显示一步
+  const steps = document.querySelectorAll("button[data-step]");
+  const showStep = (step) => {
+    $("gen").dataset.step = step;
+    for (const b of steps) b.setAttribute("aria-pressed", b.dataset.step === step);
+  };
+  for (const b of steps) b.addEventListener("click", () => { showStep(b.dataset.step); scrollTo(0, 0); });
+  showStep(state.items.length ? "order" : "pick");
   $("recommend").addEventListener("click", recommend);
   $("sort").addEventListener("click", () => { setItems(sortItems(state.items, data.map, data.order)); toast("已按推荐顺序排列"); });
   $("clear").addEventListener("click", () => { if (state.items.length) setItems([]); });

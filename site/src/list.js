@@ -14,7 +14,7 @@ let cat = chips.some((c) => c.dataset.cat === params.get("cat")) ? params.get("c
 
 function apply() {
   const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-  const limit = narrow.matches ? 4 : 9;
+  const limit = narrow.matches ? 5 : 12;
   let any = false;
   for (const g of groups) {
     const hits = g.items.filter((li) => words.every((w) => `${li.dataset.search} ${g.cat.toLowerCase()}`.includes(w)));
@@ -60,7 +60,8 @@ for (const c of chips) {
   c.addEventListener("click", () => {
     cat = c.dataset.cat;
     apply();
-    if (q.getBoundingClientRect().bottom < 0) document.querySelector(".home").scrollIntoView();
+    const list = document.querySelector(".list");
+    if (list.getBoundingClientRect().top < 0) list.scrollIntoView();
   });
 }
 apply();
