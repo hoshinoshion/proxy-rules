@@ -281,8 +281,8 @@ def page(path: str, title: str, desc: str, body: str, scripts: tuple[str, ...] =
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="theme-color" content="#f3eef3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1e161e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eaddea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#352738" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
