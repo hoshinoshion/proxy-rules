@@ -498,14 +498,12 @@ def main() -> int:
         warn("标题字体缺少「" + "".join(lost) + "」，会用正文字体显示。补字方法见 site/src/style.css 开头")
 
     commit = subprocess.run(["git", "log", "-1", "--format=%H %ct"], cwd=b.ROOT, capture_output=True, text=True).stdout.split()
-    version = f'<a href="{b.REPO}" rel="noopener">hoshinoshion/proxy-rules</a>'
-    updated = ""
+    version = ""
     if commit:  # 网站随 main 的每次更新重新部署，构建时的最新提交就是 main 的最近一次更新。页面脚本会换成访问者的本地时间
         beijing = datetime.timezone(datetime.timedelta(hours=8))
         when = datetime.datetime.fromtimestamp(int(commit[1]), beijing)
-        updated = (f'更新于 <time datetime="{when.isoformat()}">{when:%Y-%m-%d %H:%M}（北京时间）</time>'
-                   f' <a href="{b.REPO}/commit/{commit[0]}" rel="noopener">{commit[0][:7]}</a>')
-        version += f"<span>{updated}</span>"
+        version = (f'<span>更新于 <time datetime="{when.isoformat()}">{when:%Y-%m-%d %H:%M}（北京时间）</time>'
+                   f' <a href="{b.REPO}/commit/{commit[0]}" rel="noopener">{commit[0][:7]}</a></span>')
 
     def put(path: str, title: str, desc: str, body: str, *scripts: str, hero: str = "", cls: str = "") -> None:
         write(path.strip("/") + "/index.html" if path != "/" else "index.html",
