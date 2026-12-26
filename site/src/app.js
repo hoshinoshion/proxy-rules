@@ -49,7 +49,8 @@ function showPicked(items) {
   for (const el of document.querySelectorAll("[data-add]")) {
     const on = ids.has(el.dataset.add);
     el.setAttribute("aria-pressed", on);
-    el.textContent = on ? "已加入" : "short" in el.dataset ? "加入" : "加入配置";
+    if ("icon" in el.dataset) el.title = on ? "从配置移除" : "加入配置";
+    else el.textContent = on ? "已加入" : "short" in el.dataset ? "加入" : "加入配置";
   }
 }
 

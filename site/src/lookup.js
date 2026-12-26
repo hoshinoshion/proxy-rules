@@ -59,10 +59,9 @@ function show(host, { rules, map, order }, lists) {
   } else {
     const hit = firstMatch(items, matches, map, state);
     if (hit) {
-      const stop = (label, ...kids) => h("li", {}, h("small", { textContent: label }), h("b", {}, ...kids));
-      const r = map.get(hit.id);
-      mine.append(h("ol", { className: `trip ${r.line}` }, stop("访问", host), stop("匹配规则", link(r)), stop("走策略", hit.policy)));
-      mine.classList.add("has-trip");
+      mine.append(h("p", { className: "answer" }, h("span", { textContent: host }), " 走 ", h("strong", { textContent: hit.policy })),
+        h("p", { className: "hint" }, "由「", link(map.get(hit.id)), "」匹配"));
+      mine.classList.add("has-answer");
     } else mine.append(h("p", {}, "你当前的配置里没有规则匹配 ", h("b", { textContent: host }),
       state.tail ? `，国内 IP 走 DIRECT，其余走 ${state.final}。` : "，由你配置里后面的规则决定。"));
   }
@@ -74,7 +73,7 @@ function show(host, { rules, map, order }, lists) {
     ? h("ul", { className: "matches" }, ...sorted.map((r) => {
       const add = h("button", { type: "button", className: "btn small add" });
       add.dataset.add = r.id;
-      return h("li", { className: r.line }, h("div", {}, link(r), ...(r.collection ? [h("span", { className: "tag", textContent: "合集" })] : []), h("small", { textContent: r.category })), entry(matches.get(r.id)), add);
+      return h("li", {}, h("div", {}, link(r), ...(r.collection ? [h("span", { className: "tag", textContent: "合集" })] : []), h("small", { textContent: r.category })), entry(matches.get(r.id)), add);
     }))
     : h("p", { className: "empty", textContent: "没有规则收录这个域名。" }));
   if (sorted.length > 1) list.append(h("p", { className: "hint", textContent: "按推荐的先后排列。同时使用多个规则时，写在前面的生效。" }));
