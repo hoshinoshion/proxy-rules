@@ -1,6 +1,6 @@
-/* 标题字体：得意黑 v2.0.1 的子集，只含 site/title-chars.txt 里的字，缺的字用正文字体。
-   补字：把字加进该文件，用 pyftsubset SmileySans-Oblique.ttf --text-file=site/title-chars.txt --flavor=woff2 --layout-features='*' 重新生成，
-   再把字体内部名称改为 ProxyRulesTitle（许可证保留了原名） */
+/* 标题字体：霞鹜漫黑（LXGW Marker Gothic，取自 Google Fonts）的子集，只含 site/title-chars.txt 里的字，缺的字（包括原字体没有的韩文）用正文字体。
+   补字：把字加进该文件，用 pyftsubset LXGWMarkerGothic-Regular.ttf --text-file=site/title-chars.txt --flavor=woff2 --layout-features='*' 重新生成，
+   再把字体内部名称改为 ProxyRulesTitle，与原字体区分 */
 @font-face { font-family: Title; src: url(/fonts/title.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Geist; src: url(/fonts/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url(/fonts/geist-mono.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
