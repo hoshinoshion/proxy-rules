@@ -19,6 +19,29 @@ export function save(state) {
   showPicked(state.items);
 }
 
+// 外观：自动（跟随系统）→ 浅色 → 深色
+const THEMES = { auto: "自动", light: "浅色", dark: "深色" };
+const themeButton = document.getElementById("theme");
+function showTheme() {
+  const now = document.documentElement.dataset.theme || "auto";
+  themeButton.dataset.now = now;
+  themeButton.title = `外观：${THEMES[now]}`;
+  themeButton.setAttribute("aria-label", themeButton.title);
+  const metas = [...document.querySelectorAll("meta[name=theme-color]")];
+  for (const m of metas) m.dataset.own ??= m.content;
+  metas.forEach((m, i) => { m.content = (metas[{ auto: i, light: 0, dark: 1 }[now]]).dataset.own; });
+}
+themeButton.addEventListener("click", () => {
+  const names = Object.keys(THEMES);
+  const next = names[(names.indexOf(themeButton.dataset.now) + 1) % names.length];
+  if (next === "auto") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = next;
+  try { if (next === "auto") localStorage.removeItem("theme"); else localStorage.setItem("theme", next); } catch { /* 禁用了存储，只在本页有效 */ }
+  showTheme();
+  toast(`外观：${THEMES[next]}`);
+});
+showTheme();
+
 let timer;
 export function toast(text) {
   const el = document.getElementById("toast");

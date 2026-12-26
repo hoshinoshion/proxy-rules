@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { MAIN, REGIONS, addToAll, defaultPolicy, findIssues, findRedundant, firstMatch, generate, groupErrors, insertItem, matchList, nodeNames, parseHost, policyError, removeGroup, renameGroup, resolveGroups, setFirst, sortItems } from "../src/core.js";
+import { MAIN, REGIONS, addToAll, defaultPolicy, findIssues, findRedundant, firstMatch, generate, groupErrors, insertItem, matchList, nodeNames, parseHost, policyError, removeGroup, renameGroup, resolveGroups, setFirst, searchList, sortItems } from "../src/core.js";
 
 const data = JSON.parse(readFileSync(new URL("../dist/data.json", import.meta.url)));
 const map = new Map(data.rules.map((r) => [r.id, r]));
@@ -191,4 +191,13 @@ test("策略名检查", () => {
   assert.equal(policyError("香港节点"), "");
   assert.ok(policyError(" "));
   assert.ok(policyError("a,b"));
+});
+
+test("域名查询：输入一部分也能找到", () => {
+  const list = { domain: new Set(["api.mynetflix.test"]), suffix: new Set(["netflix.com", "netflix.net", "nflxvideo.net", "cdn.netflix.com.example"]), keyword: ["netflix"] };
+  const { count, top } = searchList("netflix", list, 3);
+  assert.equal(count, 5);
+  assert.deepEqual(top, ["netflix", "netflix.com", "netflix.net"]);
+  assert.deepEqual(searchList("video", list), { count: 1, top: ["nflxvideo.net"] });
+  assert.equal(searchList("spotify", list).count, 0);
 });

@@ -14,7 +14,7 @@ let cat = chips.some((c) => c.dataset.cat === params.get("cat")) ? params.get("c
 
 function apply() {
   const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-  const limit = narrow.matches ? 4 : 9;
+  const limit = narrow.matches ? 5 : 12;
   let any = false;
   for (const g of groups) {
     const hits = g.items.filter((li) => words.every((w) => `${li.dataset.search} ${g.cat.toLowerCase()}`.includes(w)));
@@ -60,10 +60,27 @@ for (const c of chips) {
   c.addEventListener("click", () => {
     cat = c.dataset.cat;
     apply();
-    if (q.getBoundingClientRect().bottom < 0) document.querySelector(".home").scrollIntoView();
+    const list = document.querySelector(".list");
+    if (list.getBoundingClientRect().top < 0) list.scrollIntoView();
   });
 }
 apply();
+// 首屏图形里的分类：筛选并滚动到列表
+const toRules = (behavior) => document.getElementById("rules").scrollIntoView({ behavior });
+for (const a of document.querySelectorAll("[data-go]")) {
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    cat = a.dataset.go;
+    q.value = "";
+    apply();
+    showChip();
+    toRules(matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+  });
+}
+if (q.value || cat) toRules("auto");
+const row = document.querySelector(".chips"); // 手机上分类横向排列，让选中的露出来
+const showChip = () => { const c = chips.find((x) => x.dataset.cat === cat); row.scrollLeft = c.offsetLeft - row.offsetLeft - 60; };
+showChip();
 
 const tools = [...document.querySelectorAll("[data-tool]")];
 const showTool = () => { for (const b of tools) b.setAttribute("aria-pressed", b.dataset.tool === load().tool); };
