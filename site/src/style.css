@@ -152,9 +152,9 @@ kbd { position: absolute; right: 11px; top: 50%; width: 24px; height: 24px; marg
 .more:hover { color: var(--ink); }
 
 /* 首屏 */
-.hero { padding: 72px 40px 76px; background: var(--lilac); }
-.hero h1 { font-size: clamp(3.2rem, 6vw, 5.8rem); white-space: nowrap; }
-.hero p { margin: 16px 0 26px; color: var(--on-sheet); font-size: 1.1rem; }
+.hero { padding: 52px 40px 56px; background: var(--lilac); }
+.hero h1 { font-size: clamp(2.5rem, 3.6vw, 3.3rem); white-space: nowrap; }
+.hero p { margin: 12px 0 22px; color: var(--on-sheet); font-size: 1.05rem; }
 .go { display: flex; gap: 10px; }
 .go .btn { padding: 11px 24px; }
 
