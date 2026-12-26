@@ -65,6 +65,22 @@ for (const c of chips) {
   });
 }
 apply();
+// 首屏图形里的分类：筛选并滚动到列表
+const toRules = (behavior) => document.getElementById("rules").scrollIntoView({ behavior });
+for (const a of document.querySelectorAll("[data-go]")) {
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    cat = a.dataset.go;
+    q.value = "";
+    apply();
+    showChip();
+    toRules(matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+  });
+}
+if (q.value || cat) toRules("auto");
+const row = document.querySelector(".chips"); // 手机上分类横向排列，让选中的露出来
+const showChip = () => { const c = chips.find((x) => x.dataset.cat === cat); row.scrollLeft = c.offsetLeft - row.offsetLeft - 60; };
+showChip();
 
 const tools = [...document.querySelectorAll("[data-tool]")];
 const showTool = () => { for (const b of tools) b.setAttribute("aria-pressed", b.dataset.tool === load().tool); };
