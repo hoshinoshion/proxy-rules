@@ -1,4 +1,6 @@
-/* 标题字体：得意黑 v2.0.1 的子集，只含网站标题和规则名用到的字，缺的字用正文字体 */
+/* 标题字体：得意黑 v2.0.1 的子集，只含 site/title-chars.txt 里的字，缺的字用正文字体。
+   补字：把字加进该文件，用 pyftsubset SmileySans-Oblique.ttf --text-file=site/title-chars.txt --flavor=woff2 --layout-features='*' 重新生成，
+   再把字体内部名称改为 ProxyRulesTitle（许可证保留了原名） */
 @font-face { font-family: Title; src: url(/fonts/title.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Geist; src: url(/fonts/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url(/fonts/geist-mono.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -19,7 +21,6 @@
   --mauve-line: light-dark(#d2c1d8, #57455e);
   --on-sheet: light-dark(#5a4358, #d6c4d3);
   --warn-bg: light-dark(#eee0cf, #483930);
-  --f0: light-dark(#dcbcc8, #6a4455);
   --radius: 14px;
   --title: Title, Geist, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
@@ -183,10 +184,10 @@ kbd { position: absolute; right: 11px; top: 50%; width: 24px; height: 24px; marg
 .toc a:hover { background: color-mix(in srgb, var(--paper) 45%, transparent); color: var(--ink); }
 .blank { display: grid; place-items: center; min-height: 60vh; }
 #found:not(:empty) + .blank { display: none; }
-.mark { width: min(46vw, 420px); }
-.mark circle { fill: var(--f0); }
-.mark path { fill: var(--rose); }
-.mark path + path { fill: var(--mauve); }
+.mark { width: min(40vw, 260px); }
+.mark path { fill: var(--line); }
+.mark path + path { fill: var(--rose); }
+.mark path + path + path { fill: var(--mauve); }
 .sections > section + section { margin-top: 56px; }
 .prose > section { display: grid; grid-template-columns: 180px minmax(0, 60em); }
 .prose > section > :not(h2) { grid-column: 2; min-width: 0; }

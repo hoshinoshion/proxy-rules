@@ -307,7 +307,10 @@ def copy_btn(path: str, label: str, title: str) -> str:
 
 HERO = """<section class="hero"><h1>代理分流规则</h1><p>直接订阅，或生成 mihomo、Surge 配置</p>
 <div class="go"><a class="btn primary" href="/config/">生成配置</a><a class="btn" href="#rules" data-go="">浏览规则</a></div></section>"""
-MARK = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9.3" cy="16" r="4.3"/><path d="M15.5 15A10.5 10 0 0 1 26 5V15Z"/><path d="M15.5 17A10.5 10 0 0 0 26 27V17Z"/></svg>'
+MARK = ('<svg class="mark" viewBox="5 5 22 23" aria-hidden="true">'
+        '<path d="M14.7 5.5h2.6v21.5h-2.6z"/>'
+        '<path d="M8 7.5H21.6L25.8 11.2L21.6 14.9H8A1.3 1.3 0 0 1 6.7 13.6V8.8A1.3 1.3 0 0 1 8 7.5Z"/>'
+        '<path d="M24 16.5H10.4L6.2 20.2L10.4 23.9H24A1.3 1.3 0 0 0 25.3 22.6V17.8A1.3 1.3 0 0 0 24 16.5Z"/></svg>')
 
 
 def index_page(services: list[b.Service], files: dict) -> str:
@@ -489,6 +492,10 @@ def main() -> int:
         p = DIST / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
+
+    have = set((SRC.parent / "title-chars.txt").read_text(encoding="utf-8"))
+    if lost := sorted({c for s in services.values() for c in s.name + s.category} - have):
+        warn("标题字体缺少「" + "".join(lost) + "」，会用正文字体显示。补字方法见 site/src/style.css 开头")
 
     commit = subprocess.run(["git", "log", "-1", "--format=%H %ct"], cwd=b.ROOT, capture_output=True, text=True).stdout.split()
     version = f'<a href="{b.REPO}" rel="noopener">hoshinoshion/proxy-rules</a>'
