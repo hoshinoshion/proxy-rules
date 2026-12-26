@@ -305,13 +305,8 @@ def copy_btn(path: str, label: str, title: str) -> str:
     return f'<button type="button" class="btn small" data-copy-path="{path}" title="{esc(title)}">{label}</button>'
 
 
-def home_hero(total: int) -> str:
-    """首屏：左边标题，右边是放大的 logo 图形，圆点里写规则总数。"""
-    return f"""<section class="hero"><div class="say"><h1>代理分流规则</h1><p>直接订阅，或生成 mihomo、Surge 配置</p>{HERO_ACTIONS}</div>
-<svg class="art" viewBox="20 0 476 480" role="img" aria-label="{total} 个规则"><circle cx="126" cy="240" r="106"/><path d="M270 226A226 226 0 0 1 496 0V226Z"/><path d="M270 254A226 226 0 0 0 496 480V254Z"/><text x="126" y="264" text-anchor="middle">{total}</text></svg></section>"""
-
-
-HERO_ACTIONS = '<div class="go"><a class="btn primary" href="/config/">生成配置</a><a class="btn" href="#rules" data-go="">浏览规则</a></div>'
+HERO = """<section class="hero"><h1>代理分流规则</h1><p>直接订阅，或生成 mihomo、Surge 配置</p>
+<div class="go"><a class="btn primary" href="/config/">生成配置</a><a class="btn" href="#rules" data-go="">浏览规则</a></div></section>"""
 MARK = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9.3" cy="16" r="4.3"/><path d="M15.5 15A10.5 10 0 0 1 26 5V15Z"/><path d="M15.5 17A10.5 10 0 0 0 26 27V17Z"/></svg>'
 
 
@@ -338,7 +333,7 @@ def index_page(services: list[b.Service], files: dict) -> str:
                       f'<ul class="rules">{"".join(cells)}</ul><button type="button" class="more" hidden></button></section>')
     tools = "".join(f'<button type="button" data-tool="{t}" aria-pressed="{str(i == 0).lower()}">{TOOL_LABEL[t]}</button>'
                     for i, t in enumerate(files))
-    return f"""{home_hero(len(services))}
+    return f"""{HERO}
 <div class="panes split" id="rules"><aside class="side">
 <div class="find"><input type="search" id="q" placeholder="搜索" aria-label="搜索规则" autocomplete="off"><kbd>/</kbd></div>
 <div class="tool-pick"><span id="t-label">链接格式</span><div class="seg" role="group" aria-labelledby="t-label">{tools}</div></div>

@@ -15,6 +15,7 @@
   --on-brand: light-dark(#faf7fa, #271d26);
   --rose: light-dark(#e6d3da, #4b3540);
   --mauve: light-dark(#e2d4e1, #473646);
+  --mist: light-dark(#cdd8de, #34454f);
   --mauve-line: light-dark(#d2c1d8, #57455e);
   --on-sheet: light-dark(#5a4358, #d6c4d3);
   --warn-bg: light-dark(#eee0cf, #483930);
@@ -150,14 +151,9 @@ kbd { position: absolute; right: 11px; top: 50%; width: 24px; height: 24px; marg
 .more:hover { color: var(--ink); }
 
 /* 首屏 */
-.say p { margin: 16px 0 26px; color: var(--on-sheet); font-size: 1.1rem; }
-.say h1 { font-size: clamp(3rem, 5.3vw, 5.4rem); white-space: nowrap; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px; height: min(640px, 100vh - 150px); min-height: 480px; padding: 0 40px; }
-.art { width: 100%; max-width: 560px; max-height: 76%; justify-self: center; }
-.art circle { fill: var(--brand); }
-.art path { fill: var(--rose); }
-.art path + path { fill: var(--mauve); }
-.art text { fill: var(--on-brand); font: 82px var(--title); }
+.hero { padding: 72px 40px 76px; background: var(--mist); }
+.hero h1 { font-size: clamp(3.2rem, 6vw, 5.8rem); white-space: nowrap; }
+.hero p { margin: 16px 0 26px; color: var(--on-sheet); font-size: 1.1rem; }
 .go { display: flex; gap: 10px; }
 .go .btn { padding: 11px 24px; }
 
@@ -372,10 +368,9 @@ mark { background: none; color: var(--ink); font-weight: 600; }
   .split .side { position: static; height: auto; padding: 24px 18px 14px; }
   .content { padding: 28px 18px 48px; }
   .blank { min-height: 44vh; }
+  .hero { padding: 40px 18px 42px; }
+  .hero p { margin: 12px 0 22px; font-size: 1rem; }
   .toc { display: flex; margin-top: 12px; }
-  .hero { display: block; height: auto; min-height: 0; padding: 34px 18px 30px; }
-  .art { display: block; max-height: none; margin-top: 30px; }
-  .say p { margin: 10px 0 20px; font-size: 1rem; }
   kbd { display: none; }
   .chips { display: flex; margin: 14px -18px 0; padding-inline: 12px; overflow-x: auto; scrollbar-width: none; }
   .chip { flex: none; gap: 5px; padding: 6px 12px; }
