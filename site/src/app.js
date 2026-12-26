@@ -41,6 +41,13 @@ export async function copy(text, done = "已复制") {
     if (!ok) return toast("复制失败，请手动选择文本复制");
   }
   toast(done);
+  return true;
+}
+/** 复制成功后，图标短暂变成对勾。 */
+async function copyFrom(button, text, done) {
+  if (!await copy(text, done)) return;
+  button.classList.add("done");
+  setTimeout(() => button.classList.remove("done"), 1400);
 }
 
 function showPicked(items) {
@@ -66,15 +73,15 @@ for (const el of document.querySelectorAll("time[datetime]")) {
 document.addEventListener("click", async (e) => {
   const el = e.target.closest("button");
   if (!el) return;
-  if (el.dataset.copyPath) copy(location.origin + el.dataset.copyPath, "已复制订阅链接");
+  if (el.dataset.copyPath) copyFrom(el, location.origin + el.dataset.copyPath, "已复制链接");
   else if ("copyRule" in el.dataset) {
     const { tool } = load();
-    copy(location.origin + el.dataset[tool], `已复制 ${tool === "surge" ? "Surge" : "mihomo"} 订阅链接`);
+    copyFrom(el, location.origin + el.dataset[tool], `已复制 ${tool === "surge" ? "Surge" : "mihomo"} 链接`);
   } else if ("copyCode" in el.dataset) copy(el.parentElement.querySelector("code").textContent);
   else if (el.dataset.add) {
     const id = el.dataset.add;
     let data;
-    try { data = await loadData(); } catch { return toast("规则数据加载失败，请重试"); }
+    try { data = await loadData(); } catch { return toast("加载失败，请重试"); }
     // 等数据加载完再读取已选规则：首次加载较慢时连续点几个规则，先读会互相覆盖
     const state = load();
     const { map, order } = data;

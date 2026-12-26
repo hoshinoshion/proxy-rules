@@ -256,8 +256,8 @@ def page(path: str, title: str, desc: str, body: str, scripts: tuple[str, ...] =
          hero: str = "", cls: str = "") -> str:
     nav = "".join(
         f'<a href="{href}"{" aria-current=page" if href == path else ""}>{label}</a>'
-        for href, label in (("/", "规则"), ("/config/", '配置生成<span class="badge" data-picked hidden></span>'),
-                            ("/lookup/", "域名查询"), ("/guide/", "使用说明"), (b.REPO, "GitHub")))
+        for href, label in (("/", "规则"), ("/config/", '配置<span class="badge" data-picked hidden></span>'),
+                            ("/lookup/", "查询"), ("/guide/", "说明"), (b.REPO, "GitHub")))
     full = SITE_NAME if path == "/" else f"{title} · {SITE_NAME}"
     tags = "".join(f'<script type="module" src="/{s}"></script>' for s in ("app.js", *scripts))
     return f"""<!DOCTYPE html>
@@ -267,6 +267,8 @@ def page(path: str, title: str, desc: str, body: str, scripts: tuple[str, ...] =
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="theme-color" content="#f3eef3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e161e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -291,7 +293,7 @@ def copy_btn(path: str, label: str, title: str) -> str:
 
 
 ICONS = {
-    "copy": '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/>',
+    "copy": '<rect class="v" x="8" y="8" width="12" height="12" rx="2.5"/><path class="v" d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/><path class="ok" d="m5 12.5 4.5 4.5L19 7.5"/>',
     "add": '<path class="v" d="M12 5v14"/><path class="v" d="M5 12h14"/><path class="ok" d="m5 12.5 4.5 4.5L19 7.5"/>',
 }
 
@@ -324,14 +326,14 @@ def index_page(services: list[b.Service], files: dict) -> tuple[str, str]:
                       f'<div><ul class="rules">{"".join(cells)}</ul><button type="button" class="more" hidden></button></div></section>')
     tools = "".join(f'<button type="button" data-tool="{t}" aria-pressed="{str(i == 0).lower()}">{TOOL_LABEL[t]}</button>'
                     for i, t in enumerate(files))
-    hero = f"""<div class="hero wrap"><h1>代理分流规则</h1>
-<p>{len(services)} 个规则，复制链接直接订阅，或<a href="/config/">生成整段配置</a>。</p>
-<input type="search" id="q" placeholder="搜索规则，如 Netflix、网盘" aria-label="搜索规则" autocomplete="off">
-<div class="tool-pick"><span id="t-label">复制的链接用于</span><div class="seg" role="group" aria-labelledby="t-label">{tools}</div></div></div>
+    hero = f"""<div class="hero"><div class="wrap"><h1>代理分流规则</h1>
+<p>{len(services)} 个规则，支持 mihomo 和 Surge</p>
+<div class="find"><input type="search" id="q" placeholder="搜索规则" aria-label="搜索规则" autocomplete="off"><kbd>/</kbd></div>
+<div class="tool-pick"><span id="t-label">链接格式</span><div class="seg" role="group" aria-labelledby="t-label">{tools}</div></div></div></div>
 """
     return hero, f"""<div class="home"><div class="chips" role="group" aria-label="按分类筛选">{chips}</div>
 {"".join(groups)}
-<p class="empty" id="none" hidden>没有符合的规则。</p>
+<p class="empty" id="none" hidden>没有找到</p>
 <p id="to-lookup" hidden><a href="/lookup/"></a></p></div>"""
 
 
@@ -339,8 +341,9 @@ def rule_page(s: b.Service, services: dict[str, b.Service], files: dict, constra
     """详情页的页头和正文。"""
     link = lambda i: f'<a href="/rules/{i}/">{esc(services[i].name)}</a>'
     c = b.counts(s)
-    facts = [("分类", esc(s.category)), ("规则 ID", f"<code>{s.id}</code>"),
-             ("建议策略", f"<code>{esc(s.policy)}</code>" if s.policy else "自行选择策略组")]
+    facts = [("分类", esc(s.category)), ("规则 ID", f"<code>{s.id}</code>")]
+    if s.policy:
+        facts.append(("建议策略", f"<code>{esc(s.policy)}</code>"))
     if s.url:
         facts.append(("官网", f'<a href="{esc(s.url)}" rel="noopener">{esc(re.sub("^https?://(www[.])?", "", s.url).split("/")[0])}</a>'))
     if inc := b.Target.closure(s, services, "includes"):
@@ -349,7 +352,7 @@ def rule_page(s: b.Service, services: dict[str, b.Service], files: dict, constra
         facts.append(("被包含于", "、".join(map(link, by))))
     if s.asn:
         facts.append(("ASN", "、".join(f"AS{a}" for a in s.asn)))
-    facts += [("探索时间", f'{s.explored}<span class="hint">最近一次人工查找来源与域名的日期</span>'),
+    facts += [("探索时间", f'<span title="最近一次人工查找来源与域名的日期">{s.explored}</span>'),
               ("源文件", f'<a href="{b.REPO}/blob/main/data/services/{s.id}.txt" rel="noopener">{s.id}.txt</a>')]
     facts_html = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
 
@@ -358,7 +361,7 @@ def rule_page(s: b.Service, services: dict[str, b.Service], files: dict, constra
         for f in files[t.id][s.id]:
             path = f"/{t.id}/{f.filename}"
             rows.append(f'<tr><td>{TOOL_LABEL[t.id]}</td><td><a href="{path}">{f.filename}</a></td><td>{f.kind}</td>'
-                        f'<td class="num">{f.count:,}</td><td>{copy_btn(path, "复制链接", f"复制 {f.filename} 的订阅链接")}</td></tr>')
+                        f'<td class="num">{f.count:,}</td><td>{copy_btn(path, "复制", f"复制 {f.filename} 的订阅链接")}</td></tr>')
 
     usage = "".join(f"<h3>{TOOL_LABEL[t.id]}</h3>" + md_block(
         [l for x in t.usage(s, files[t.id][s.id]) for l in x.split("\n")], services) for t in b.TARGETS)
@@ -371,7 +374,7 @@ def rule_page(s: b.Service, services: dict[str, b.Service], files: dict, constra
                       "intl": f"写在所有服务规则之后、{link('cn')}之前。", "cn": f"写在所有服务规则和{link('intl')}之后。"}[s.id])
     order += [f"写在「{link(x['after'])}」之前：{esc(x['why'])}。" for x in before]
     order += [f"写在「{link(x['before'])}」之后：{esc(x['why'])}。" for x in after]
-    order_html = ("<section><h2>排列顺序</h2><p>规则从上到下匹配，先匹配先生效。和下列规则一起使用、并且策略不同时，需要注意顺序。</p>"
+    order_html = ("<section><h2>顺序</h2><p>和这些规则策略不同时，注意先后：</p>"
                   + ("<details><summary>" + f"共 {len(order)} 条</summary>" if len(order) > 8 else "")
                   + "<ul>" + "".join(f"<li>{x}</li>" for x in order) + "</ul>"
                   + ("</details>" if len(order) > 8 else "") + "</section>") if order else ""
@@ -383,86 +386,83 @@ def rule_page(s: b.Service, services: dict[str, b.Service], files: dict, constra
         if not items:
             continue
         shown = items[:LARGE_PREVIEW] if s.large else items
-        more = f'<p class="hint">只显示前 {len(shown)} 条，完整内容见上方文件。</p>' if len(shown) < len(items) else ""
+        more = f'<p class="hint">只显示前 {len(shown)} 条，完整内容见规则文件</p>' if len(shown) < len(items) else ""
         is_open = " open" if len(shown) <= 60 else ""
         blocks.append(f'<details class="entries"{is_open}><summary>{kind}<b>{len(items):,}</b></summary>{more}<ul>'
                       + "".join(f"<li>{esc(x)}</li>" for x in shown) + "</ul></details>")
     total = sum(c.values())
-    finder = ('<input type="search" id="find" placeholder="在本规则中查找" aria-label="在本规则中查找" autocomplete="off">'
+    finder = ('<input type="search" id="find" placeholder="查找" aria-label="在本规则中查找" autocomplete="off">'
               if total > 20 and not s.large else "")
 
-    notes = "<section><h2>注意事项</h2><ul>" + "".join(f"<li>{md_inline(n, services)}</li>" for n in s.notes) + "</ul></section>" if s.notes else ""
+    notes = "<section><h2>注意</h2><ul>" + "".join(f"<li>{md_inline(n, services)}</li>" for n in s.notes) + "</ul></section>" if s.notes else ""
     sources = "<section><h2>数据来源</h2><ul>" + "".join(f"<li>{md_inline(n, services)}</li>" for n in s.sources) + "</ul></section>" if s.sources else ""
     tag = '<span class="tag">合集</span>' if b.is_collection(s) else ""
     links = "".join(f'<div class="sub"><span>{TOOL_LABEL[t.id]}</span><code>{SITE_HOST}/{t.id}/<b>{(f := files[t.id][s.id][0]).filename}</b></code>'
                     f'<button type="button" class="btn small" data-copy-path="/{t.id}/{f.filename}">复制</button></div>' for t in b.TARGETS)
-    hero = f"""<div class="hero wrap"><div><p class="crumb"><a href="/">全部规则</a> / <a href="/?cat={esc(s.category)}">{esc(s.category)}</a></p>
+    hero = f"""<div class="hero"><div class="wrap"><div class="who"><p class="crumb"><a href="/">全部规则</a> / <a href="/?cat={esc(s.category)}">{esc(s.category)}</a></p>
 <h1>{esc(s.name)}{tag}</h1>
 <p class="lead">{md_inline(s.desc, services)}</p>
 <button type="button" class="btn primary add" data-add="{s.id}" aria-pressed="false">加入配置</button></div>
-<div class="subs">{links}</div></div>
+<div class="subs">{links}</div></div></div>
 """
     return hero, f"""<div class="detail"><dl class="facts">{facts_html}</dl>
 <div class="sections"><section><h2>全部文件</h2><div class="scroll"><table class="files"><thead><tr><th>工具</th><th>文件</th><th>类型</th><th class="num">条数</th><th></th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>
 {notes}
 {order_html}
 <section class="usage"><h2>配置示例</h2>{usage}</section>
-<section><div class="head"><h2>规则内容<small>{total:,} 条</small></h2>{finder}</div>{"".join(blocks)}<p class="empty" id="none" hidden>没有符合的条目。</p></section>
+<section><div class="head"><h2>规则内容<small>{total:,} 条</small></h2>{finder}</div>{"".join(blocks)}<p class="empty" id="none" hidden>没有找到</p></section>
 {sources}</div></div>"""
 
 
 def guide_page(services: dict[str, b.Service]) -> str:
     collections = md_block(readme_section("合集与细分规则"), services)
     return f"""<article class="prose"><h1>使用说明</h1>
-<h2>订阅链接</h2>
-<p>链接格式固定，内容和 GitHub 仓库里的规则文件完全相同。规则合并到主分支后，网站会自动重新部署。</p>
-<div class="scroll"><table><thead><tr><th>工具</th><th>链接</th><th>引用方式</th></tr></thead><tbody>
+<h2>订阅</h2>
+<div class="scroll"><table><thead><tr><th>工具</th><th>链接</th><th>写法</th></tr></thead><tbody>
 <tr><td>mihomo</td><td><code>/mihomo/&lt;规则 ID&gt;.yaml</code></td><td><code>rule-providers</code>，<code>behavior: classical</code></td></tr>
 <tr><td>Surge</td><td><code>/surge/&lt;规则 ID&gt;.list</code></td><td><code>RULE-SET</code></td></tr></tbody></table></div>
-<p>部分规则还有其他格式，在各规则的详情页查看。国内域名和海外域名两个大型规则只提供纯域名格式。</p>
+<p>内容与 GitHub 仓库一致，仓库更新后自动同步。其他格式见各规则的详情页。</p>
 <h2>生成配置</h2>
-<ul><li>在规则列表或<a href="/config/">配置生成</a>页加入规则，新加入的规则会自动放到合适的位置，也可以拖动调整。</li>
-<li>点「推荐配置」可以载入一套常见组合，再自己增减。</li>
-<li>策略填写策略组名，或 <code>DIRECT</code>、<code>REJECT</code>。勾选「同时生成策略组」后，各组共用一份「默认设置」，改一次全部生效；点选地区组可以添加按地区自动测速的组；需要例外的组再单独修改。节点仍要写在你自己的配置里。</li>
-<li>不确定某个网站走哪条规则时，用<a href="/lookup/">域名查询</a>。</li>
-<li>顺序会影响结果时，页面会给出提示并提供自动排序。</li>
-<li>选择只保存在当前浏览器里，不会上传。</li></ul>
-<h2>排列顺序</h2>
-<p>规则从上到下匹配，先匹配先生效。推荐顺序：</p>
-<ol class="route"><li><a href="/rules/lan/">局域网</a></li><li><a href="/rules/ads/">广告</a></li><li>细分规则</li><li>合集</li>
-<li><a href="/rules/intl/">海外域名</a>，然后是<a href="/rules/cn/">国内域名</a></li><li><code>GEOIP,CN</code> 和最终规则</li></ol>
-<h2>合集与细分规则</h2>
+<ul><li>在<a href="/">规则列表</a>点加号，或在<a href="/config/">配置</a>页勾选，规则会自动排到合适的位置。</li>
+<li>策略填策略组名、<code>DIRECT</code> 或 <code>REJECT</code>。节点写在你自己的配置里。</li>
+<li>策略组共用一份默认设置，需要例外时再单独修改。</li>
+<li>选择只保存在当前浏览器。</li></ul>
+<h2>顺序</h2>
+<p>从上到下匹配，先匹配先生效。</p>
+<ol class="steps"><li><a href="/rules/lan/">局域网</a></li><li><a href="/rules/ads/">广告</a></li><li>细分规则</li><li>合集</li>
+<li><a href="/rules/intl/">海外域名</a>、<a href="/rules/cn/">国内域名</a></li><li><code>GEOIP,CN</code> 和最终规则</li></ol>
+<h2>合集</h2>
 {collections}
 </article>"""
 
 
-CONFIG_BODY = """<div class="intro"><h1>配置生成</h1><p>选择规则、排好顺序，复制生成的配置。选择会保存在当前浏览器里。</p></div>
-<noscript><p class="empty">配置生成需要启用 JavaScript。</p></noscript>
+CONFIG_BODY = """<div class="intro"><h1>生成配置</h1></div>
+<noscript><p class="empty">请启用 JavaScript</p></noscript>
 <div class="gen" id="gen" hidden>
-<section class="pick" aria-labelledby="h-pick"><h2 id="h-pick">选择规则</h2>
+<section class="pick" aria-labelledby="h-pick"><h2 id="h-pick">规则</h2>
 <input type="search" id="pq" placeholder="搜索规则" aria-label="搜索规则" autocomplete="off"><div id="picker"></div></section>
-<section class="order" aria-labelledby="h-order"><div class="head"><h2 id="h-order">顺序与策略</h2><span class="tools">
+<section class="order" aria-labelledby="h-order"><div class="head"><h2 id="h-order">顺序</h2><span class="tools">
 <button type="button" class="btn small" id="recommend">推荐配置</button><button type="button" class="btn small" id="sort">自动排序</button><button type="button" class="btn small" id="clear">清空</button></span></div>
 <div id="notice" aria-live="polite"></div><div id="issues" aria-live="polite"></div>
-<ol id="list"></ol><p class="empty" id="blank">还没有选择规则。可以从左侧或上方的列表里选，也可以点「推荐配置」载入一套常见组合，再自己增减。</p>
-<div class="bulk" id="bulk"><label>没有固定策略的规则统一改为 <input id="bulk-policy" list="policies" value="PROXY" autocomplete="off"></label><button type="button" class="btn small" id="bulk-go">应用</button></div>
+<ol id="list"></ol><p class="empty" id="blank">先选规则，或载入推荐配置</p>
+<div class="bulk" id="bulk"><label>代理规则统一走 <input id="bulk-policy" list="policies" value="PROXY" autocomplete="off"></label><button type="button" class="btn small" id="bulk-go">应用</button></div>
 <datalist id="policies"></datalist>
 <div class="groups" id="groups"><h2>策略组</h2><div id="group-list"></div></div></section>
-<section class="out" aria-labelledby="h-out"><h2 id="h-out">生成结果</h2>
+<section class="out" aria-labelledby="h-out"><h2 id="h-out">配置</h2>
 <div class="seg" role="group" aria-label="代理工具"><button type="button" data-tool="mihomo">mihomo</button><button type="button" data-tool="surge">Surge</button></div>
-<div class="opts"><label>订阅来源 <select id="base"><option value="site">本站</option><option value="raw">GitHub raw</option><option value="cdn">jsDelivr</option></select></label>
-<label id="fmt-wrap">规则格式 <select id="format"><option value="classical">完整（classical）</option><option value="split">域名与 IP 分开</option></select></label>
-<label class="check"><input type="checkbox" id="with-groups"> 同时生成策略组</label><a href="#groups" id="to-groups">设置策略组</a>
-<label class="check"><input type="checkbox" id="tail"> 附带结尾规则</label><label id="final-wrap">其余流量走 <input id="final" list="policies" autocomplete="off"></label></div>
+<div class="opts"><div><label>链接 <select id="base"><option value="site">本站</option><option value="raw">GitHub raw</option><option value="cdn">jsDelivr</option></select></label>
+<label id="fmt-wrap">格式 <select id="format"><option value="classical">完整</option><option value="split">域名、IP 分开</option></select></label></div>
+<div><span class="check"><label class="check"><input type="checkbox" id="with-groups"> 策略组</label><a href="#groups" id="to-groups">设置</a></span>
+<label class="check"><input type="checkbox" id="tail"> 结尾规则</label><label id="final-wrap">其余走 <input id="final" list="policies" autocomplete="off"></label></div></div>
 <div id="result"></div></section>
 </div>"""
 
 
-LOOKUP_BODY = """<div class="intro"><h1>域名查询</h1><p>查询一个域名会被哪些规则匹配，以及按你在配置生成页的选择会走哪个策略。查询在浏览器里完成，不会上传。</p></div>
-<noscript><p class="empty">域名查询需要启用 JavaScript。</p></noscript>
-<form id="lookup" class="lookup"><input type="search" id="d" placeholder="域名或网址，如 www.netflix.com" aria-label="域名或网址" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">查询</button></form>
+LOOKUP_BODY = """<div class="intro"><h1>查询域名</h1></div>
+<noscript><p class="empty">请启用 JavaScript</p></noscript>
+<form id="lookup" class="lookup"><input type="search" id="d" placeholder="域名或网址" aria-label="域名或网址" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">查询</button></form>
 <div id="found" aria-live="polite"></div>
-<p class="hint">只比对域名规则。直接连接 IP 的流量和按进程匹配的规则不在查询范围内。</p>"""
+<p class="hint">只匹配域名规则，不含 IP 和进程规则</p>"""
 
 
 def main() -> int:
@@ -521,11 +521,11 @@ def main() -> int:
     for s in services.values():
         hero, body = rule_page(s, services, files, constraints)
         put(f"/rules/{s.id}/", s.name, s.summary or s.desc, body, "rule.js", hero=hero, cls="is-rule")
-    put("/config/", "配置生成", "选择分流规则并排序，生成 mihomo 或 Surge 配置", CONFIG_BODY, "config.js")
-    put("/lookup/", "域名查询", "查询一个域名会被哪些分流规则匹配", LOOKUP_BODY, "lookup.js")
+    put("/config/", "生成配置", "选择分流规则并排序，生成 mihomo 或 Surge 配置", CONFIG_BODY, "config.js")
+    put("/lookup/", "查询域名", "查询一个域名会被哪些分流规则匹配", LOOKUP_BODY, "lookup.js")
     put("/guide/", "使用说明", "订阅链接、排列顺序与合集的用法", guide_page(services))
     write("404.html", page("/404", "页面不存在", "页面不存在",
-                           '<div class="intro"><h1>页面不存在</h1><p>规则可能已改名或删除，请在<a href="/">规则列表</a>里查找。</p></div>', (), version))
+                           '<div class="intro"><h1>页面不存在</h1><p><a href="/">查看全部规则</a></p></div>', (), version))
 
     data = {
         "bases": {"raw": b.RAW, "cdn": b.CDN},

@@ -45,7 +45,7 @@ function renderPicker() {
         box, h("span", { textContent: r.name }), ...(r.collection ? [h("span", { className: "tag", textContent: "合集" })] : []));
     })));
   }
-  const none = h("p", { className: "empty", textContent: "没有符合的规则。", hidden: true });
+  const none = h("p", { className: "empty", textContent: "没有找到", hidden: true });
   $("picker").append(none);
   let searching = false;
   $("pq").addEventListener("input", () => {
@@ -198,15 +198,15 @@ function renderGroups() {
   const same = JSON.stringify(state.defaults || DEFAULTS) === JSON.stringify(initial || DEFAULTS);
   const defaults = groupCard({
     g: shown, id: DEFAULT_CARD, edit: setDefaults,
-    note: `用于 ${following.length} 个组，改这里会一起生效`,
+    note: `${following.length} 个组共用`,
     candidates: ["DIRECT", "REJECT", ...groups.filter((g) => !g.follow).map((g) => g.name)],
     refuse: (m) => (following.some((g) => g.name === m) ? "这个组本身跟随默认设置，不能作为默认成员" : ""),
     extra: [
-      ...(changed.length ? [button(`让单独修改过的 ${changed.length} 个组也用默认设置`, {}, () => {
+      ...(changed.length ? [button(`重置 ${changed.length} 个单独修改的组`, {}, () => {
         state.groups = state.groups.filter((x) => !changed.some((g) => g.name === x.name));
         commit();
       })] : []),
-      ...(same ? [] : [button("恢复初始设置", {}, () => { state.defaults = initial; commit(); })]),
+      ...(same ? [] : [button("恢复初始", {}, () => { state.defaults = initial; commit(); })]),
     ],
   });
   defaults.classList.add("g-default");
@@ -232,7 +232,7 @@ function renderGroups() {
     $("group-list").querySelector(`[data-focus="name:Group ${n}"]`).select();
   });
   $("group-list").replaceChildren(defaults, regions,
-    h("p", { className: "hint", textContent: "点选后会新增该地区的自动测速组，并加进所有跟随默认设置的组。只选你有节点的地区。每个组右侧的下拉框决定它默认走哪个。" }),
+    h("p", { className: "hint", textContent: "添加后可在各组里选用；右侧下拉框是默认选项" }),
     ...groups.map((g) => ruleGroupCard(g, names)), add);
   if (focus) [...$("group-list").querySelectorAll("[data-focus]")].find((el) => el.dataset.focus === focus)?.focus();
 }
@@ -256,7 +256,7 @@ function ruleGroupCard(g, names) {
     candidates: ["DIRECT", "REJECT", ...names].filter((n) => n !== g.name),
     refuse: (m) => (m === g.name ? "不能添加自己" : ""),
     extra: [
-      ...(g.follow ? [h("p", { className: "hint", textContent: "正在跟随默认设置。改动类型、成员或节点后，这个组就不再跟随。" })] : []),
+      ...(g.follow ? [h("p", { className: "hint", textContent: "跟随默认设置，修改后独立" })] : []),
       ...(stored ? [g.used ? button("恢复默认", {}, () => { state.groups = state.groups.filter((x) => x.name !== g.name); commit(); })
         : button("删除", {}, () => { Object.assign(state, removeGroup(state, g.name)); commit(); })] : []),
     ],
@@ -315,12 +315,12 @@ function groupCard({ g, id, note, edit, rename, first, candidates, refuse, extra
 
   const all = h("input", { type: "checkbox", checked: g.all, dataset: key("all") });
   all.addEventListener("change", () => edit({ all: all.checked }));
-  const filter = h("input", { value: g.filter, placeholder: "按名称筛选，可选，如 HK|香港", autocomplete: "off", ariaLabel: `${g.name}的节点筛选`, dataset: key("filter") });
+  const filter = h("input", { value: g.filter, placeholder: "筛选，如 HK|香港", autocomplete: "off", ariaLabel: `${g.name}的节点筛选`, dataset: key("filter") });
   filter.addEventListener("change", () => edit({ filter: filter.value.trim() }));
 
   body.append(row("类型", type),
     row("成员", h("div", { className: "members" }, ...chips), h("div", { className: "add-member" }, box, button("添加", {}, addMember), h("datalist", { id: listId }, ...options))),
-    row("节点", h("label", { className: "check" }, all, "包含你配置里的全部节点"), ...(g.all ? [filter] : [])),
+    row("节点", h("label", { className: "check" }, all, "全部节点"), ...(g.all ? [filter] : [])),
     h("div", { className: "g-extra" }, ...extra));
   return card;
 }
@@ -342,7 +342,7 @@ function recommend() {
   const undo = h("button", { type: "button", className: "btn small", textContent: "撤销" });
   undo.addEventListener("click", () => apply(old));
   $("notice").replaceChildren(h("div", { className: "note" }, h("div", { className: "head" },
-    h("span", { textContent: `已载入推荐配置${old.items.length ? `，替换了原来的 ${old.items.length} 个规则` : ""}。` }), undo)));
+    h("span", { textContent: `已载入推荐配置${old.items.length ? `，替换了原有的 ${old.items.length} 个规则` : ""}` }), undo)));
 }
 
 function renderChecks() {
@@ -355,13 +355,13 @@ function renderChecks() {
     const fix = h("button", { type: "button", className: "btn small primary", textContent: "一键修正" });
     fix.addEventListener("click", () => { setItems(sortItems(state.items, data.map, data.order)); toast("已修正顺序"); $("sort").focus(); });
     out.push(h("div", { className: "note warn" }, h("div", { className: "head" }, h("strong", { textContent: `${issues.length} 处顺序有问题` }), fix),
-      h("ul", {}, ...issues.map((x) => h("li", { textContent: `「${name(x.before)}」要写在「${name(x.after)}」之前：${x.why}。` })))));
+      h("ul", {}, ...issues.map((x) => h("li", { textContent: `「${name(x.before)}」应在「${name(x.after)}」之前：${x.why}` })))));
   }
   if (redundant.length) {
     const drop = h("button", { type: "button", className: "btn small", textContent: "全部移除" });
     drop.addEventListener("click", () => setItems(state.items.filter((x) => !redundant.some((r) => r.id === x.id))));
     out.push(h("div", { className: "note" }, h("div", { className: "head" }, h("strong", { textContent: `${redundant.length} 个规则可以省略` }), drop),
-      h("ul", {}, ...redundant.map((x) => h("li", { textContent: `${name(x.id)}：已包含在「${name(x.parent)}」里，策略也相同。` })))));
+      h("ul", {}, ...redundant.map((x) => h("li", { textContent: `${name(x.id)}：已包含在「${name(x.parent)}」里` })))));
   }
   $("issues").replaceChildren(...out);
 }
@@ -370,9 +370,9 @@ function renderResult() {
   for (const b of document.querySelectorAll("[data-tool]")) b.setAttribute("aria-pressed", b.dataset.tool === state.tool);
   $("fmt-wrap").hidden = state.tool !== "mihomo";
   $("final-wrap").hidden = !state.tail;
-  if (!state.items.length) return $("result").replaceChildren(h("p", { className: "empty", textContent: "选择规则后，这里会显示配置。" }));
+  if (!state.items.length) return $("result").replaceChildren(h("p", { className: "empty", textContent: "还没有选择规则" }));
   const errors = state.items.map((x) => [name(x.id), policyError(x.policy)]);
-  if (state.tail) errors.push(["其余流量", policyError(state.final)]);
+  if (state.tail) errors.push(["其余", policyError(state.final)]);
   const bad = errors.filter(([, e]) => e);
   if (bad.length) return $("result").replaceChildren(h("div", { className: "note warn" }, h("ul", {}, ...bad.map(([n, e]) => h("li", { textContent: `${n}：${e}。` })))));
 
@@ -382,13 +382,13 @@ function renderResult() {
 
   const base = state.base === "site" ? { site: location.origin } : { url: data.bases[state.base] };
   const blocks = generate(state.items, data.map, { ...state, base, groups });
-  const all = h("button", { type: "button", className: "btn primary wide", textContent: "复制全部配置" });
+  const all = h("button", { type: "button", className: "btn primary wide", textContent: "复制配置" });
   all.addEventListener("click", () => copy(`${blocks.map((b) => b.text).join("\n\n")}\n`, "已复制配置"));
   const out = [all];
   const need = groups ? nodeNames(groups) : resolveGroups({ ...state, groups: [], defaults: null }).filter((g) => g.used).map((g) => g.name);
-  if (need.length) out.push(h("p", { className: "hint", textContent: `配置里需要有这些${groups ? "节点" : "策略组或节点"}：${need.join("、")}` }));
+  if (need.length) out.push(h("p", { className: "hint", textContent: `需要这些${groups ? "节点" : "策略组或节点"}：${need.join("、")}` }));
   const lost = state.tool === "mihomo" && state.format === "split" ? state.items.filter((x) => data.map.get(x.id).lost.length) : [];
-  if (lost.length) out.push(h("p", { className: "hint", textContent: `分开的格式不含关键词和进程规则，这些规则会少掉一部分内容：${lost.map((x) => name(x.id)).join("、")}` }));
+  if (lost.length) out.push(h("p", { className: "hint", textContent: `以下规则缺少关键词或进程部分：${lost.map((x) => name(x.id)).join("、")}` }));
   for (const b of blocks) {
     const btn = h("button", { type: "button", className: "btn small", textContent: "复制" });
     btn.addEventListener("click", () => copy(b.text, `已复制 ${b.title}`));
@@ -400,7 +400,7 @@ function renderResult() {
 try {
   data = await loadData();
   const known = state.items.filter((x) => data.map.has(x.id));
-  if (known.length < state.items.length) toast("部分已选规则已改名或删除，已从列表移除");
+  if (known.length < state.items.length) toast("已移除失效的规则");
   // 早期版本默认用中文规则名作策略组名，换成现在的英文名
   state.items = known.map((x) => (x.policy === data.map.get(x.id).name ? { ...x, policy: defaultPolicy(data.map.get(x.id)) } : x));
   renderPicker();
@@ -427,5 +427,5 @@ try {
   $("gen").hidden = false;
 } catch (e) {
   console.error(e);
-  $("gen").replaceWith(h("p", { className: "empty", textContent: "规则数据加载失败，请刷新重试。" }));
+  $("gen").replaceWith(h("p", { className: "empty", textContent: "加载失败，请刷新重试" }));
 }

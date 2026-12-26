@@ -23,7 +23,7 @@ function apply() {
     const shown = new Set(fold && !g.open ? hits.slice(0, limit) : hits);
     for (const li of g.items) li.hidden = !shown.has(li);
     g.more.hidden = !fold;
-    g.more.textContent = g.open ? "收起" : `显示其余 ${hits.length - limit} 个`;
+    g.more.textContent = g.open ? "收起" : `还有 ${hits.length - limit} 个`;
     g.more.setAttribute("aria-expanded", g.open);
     g.el.hidden = !hits.length || (cat !== "" && g.cat !== cat);
     any ||= !g.el.hidden;
@@ -35,7 +35,7 @@ function apply() {
   const tip = document.getElementById("to-lookup");
   tip.hidden = !host;
   tip.querySelector("a").href = `/lookup/?d=${encodeURIComponent(host)}`;
-  tip.querySelector("a").textContent = `查询 ${host} 匹配哪些规则`;
+  tip.querySelector("a").textContent = `查询 ${host}`;
   const p = new URLSearchParams();
   if (q.value) p.set("q", q.value);
   if (cat) p.set("cat", cat);
@@ -50,6 +50,11 @@ for (const g of groups) {
   });
 }
 q.addEventListener("input", apply);
+addEventListener("keydown", (e) => { // 按 / 开始搜索
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, select, textarea")) return;
+  e.preventDefault();
+  q.focus();
+});
 narrow.addEventListener("change", apply);
 for (const c of chips) {
   c.addEventListener("click", () => {
