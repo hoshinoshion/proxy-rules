@@ -35,15 +35,15 @@ async function run() {
   if (!input.trim()) return $("found").replaceChildren();
   const host = parseHost(input);
   history.replaceState(null, "", `?d=${encodeURIComponent(host || input)}`);
-  if (!host) return $("found").replaceChildren(h("p", { className: "empty", textContent: "请输入域名或网址，例如 www.netflix.com。暂不支持查询 IP。" }));
-  $("found").replaceChildren(h("p", { className: "empty", textContent: "正在查询…" }));
+  if (!host) return $("found").replaceChildren(h("p", { className: "empty", textContent: "请输入域名或网址，不支持 IP" }));
+  $("found").replaceChildren(h("p", { className: "empty", textContent: "查询中…" }));
   try {
     const [data, lists] = await Promise.all([loadData(), loadLists()]);
     if (seq !== latest) return;
     show(host, data, lists);
   } catch (e) {
     console.error(e);
-    if (seq === latest) $("found").replaceChildren(h("p", { className: "empty", textContent: "规则数据加载失败，请重试。" }));
+    if (seq === latest) $("found").replaceChildren(h("p", { className: "empty", textContent: "加载失败，请重试" }));
   }
 }
 
@@ -53,16 +53,17 @@ function show(host, { rules, map, order }, lists) {
   const items = state.items.filter((x) => map.has(x.id));
   const entry = (m) => h("code", { textContent: `${m.type},${m.value}` });
 
-  const mine = h("div", { className: "note verdict" });
-  if (!items.length) {
-    mine.append(h("p", {}, "还没有选择规则。", h("a", { href: "/config/", textContent: "生成配置" }), "后，这里会显示该域名走哪个策略。"));
+  const mine = h("div", { className: "verdict" });
+  const hit = firstMatch(items, matches, map, state);
+  if (hit) {
+    mine.append(h("div", {}, h("small", { textContent: "域名" }), h("b", { textContent: host })),
+      h("div", {}, h("small", {}, "走策略，由「", link(map.get(hit.id)), "」匹配"), h("b", { textContent: hit.policy })));
   } else {
-    const hit = firstMatch(items, matches, map, state);
-    if (hit) mine.append(h("p", {}, "按你当前的配置，", h("b", { textContent: host }), " 走 ", h("strong", { textContent: hit.policy }), "，由「", link(map.get(hit.id)), "」匹配。"));
-    else mine.append(h("p", {}, "你当前的配置里没有规则匹配 ", h("b", { textContent: host }),
-      state.tail ? `，国内 IP 走 DIRECT，其余走 ${state.final}。` : "，由你配置里后面的规则决定。"));
+    mine.classList.add("note");
+    if (!items.length) mine.append(h("a", { href: "/config/", textContent: "选好规则" }), "后，这里显示它走哪个策略");
+    else mine.append(state.tail ? `你的配置里没有匹配的规则：国内 IP 走 DIRECT，其余走 ${state.final}` : "你的配置里没有匹配的规则");
   }
-  const out = [h("section", {}, h("h2", { textContent: "当前配置" }), mine)];
+  const out = [h("section", {}, h("h2", { textContent: "你的配置" }), mine)];
 
   const sorted = sortItems(rules.filter((r) => matches.has(r.id)).map((r) => ({ id: r.id, policy: defaultPolicy(r) })), map, order).map((x) => map.get(x.id));
   const list = h("section", {}, h("h2", { textContent: "匹配的规则" }));
@@ -72,8 +73,8 @@ function show(host, { rules, map, order }, lists) {
       add.dataset.add = r.id;
       return h("li", {}, h("div", {}, link(r), ...(r.collection ? [h("span", { className: "tag", textContent: "合集" })] : []), h("small", { textContent: r.category })), entry(matches.get(r.id)), add);
     }))
-    : h("p", { className: "empty", textContent: "没有规则收录这个域名。" }));
-  if (sorted.length > 1) list.append(h("p", { className: "hint", textContent: "按推荐的先后排列。同时使用多个规则时，写在前面的生效。" }));
+    : h("p", { className: "empty", textContent: "没有匹配的规则" }));
+  if (sorted.length > 1) list.append(h("p", { className: "hint", textContent: "同时使用时，靠前的生效" }));
   out.push(list);
   $("found").replaceChildren(...out);
   refreshPicked();
