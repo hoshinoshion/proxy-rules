@@ -305,19 +305,10 @@ def copy_btn(path: str, label: str, title: str) -> str:
     return f'<button type="button" class="btn small" data-copy-path="{path}" title="{esc(title)}">{label}</button>'
 
 
-def flow_hero(cats: list, total: int) -> str:
-    """首页：一个圆点（全部规则）分成多条色带，每条通向一个分类。色带粗细按规则数分三档。"""
-    weights = [2 if len(i) < 6 else 3 if len(i) < 14 else 4 for _, i in cats]
-    height, y, bands = sum(weights), 0, []
-    top, trunk = height * .44, height * .12
-    for k, w in enumerate(weights):
-        a, z = top + trunk * y / height, top + trunk * (y + w) / height
-        bands.append(f'<path class="c{k % 6}" d="M0 {a:.2f}C36 {a:.2f} 30 {y} 68 {y}H100V{y + w}H68C30 {y + w} 36 {z:.2f} 0 {z:.2f}Z"/>')
-        y += w
-    links = "".join(f'<li class="w{w}"><a href="/?cat={esc(c)}" data-go="{esc(c)}">{esc(c)}<small>{len(i)}</small></a></li>'
-                    for (c, i), w in zip(cats, weights))
-    return f"""<section class="hero flow"><div class="say"><h1>代理分流规则</h1><p>直接订阅，或生成 mihomo、Surge 配置</p>{HERO_ACTIONS}</div>
-<div class="fan"><svg viewBox="0 0 100 {height}" preserveAspectRatio="none" aria-hidden="true">{"".join(bands)}</svg><b class="dot">{total}</b><ul>{links}</ul></div></section>"""
+def home_hero(total: int) -> str:
+    """首屏：左边标题，右边是放大的 logo 图形，圆点里写规则总数。"""
+    return f"""<section class="hero"><div class="say"><h1>代理分流规则</h1><p>直接订阅，或生成 mihomo、Surge 配置</p>{HERO_ACTIONS}</div>
+<svg class="art" viewBox="20 0 476 480" role="img" aria-label="{total} 个规则"><circle cx="126" cy="240" r="106"/><path d="M270 226A226 226 0 0 1 496 0V226Z"/><path d="M270 254A226 226 0 0 0 496 480V254Z"/><text x="126" y="264" text-anchor="middle">{total}</text></svg></section>"""
 
 
 HERO_ACTIONS = '<div class="go"><a class="btn primary" href="/config/">生成配置</a><a class="btn" href="#rules" data-go="">浏览规则</a></div>'
@@ -347,7 +338,7 @@ def index_page(services: list[b.Service], files: dict) -> str:
                       f'<ul class="rules">{"".join(cells)}</ul><button type="button" class="more" hidden></button></section>')
     tools = "".join(f'<button type="button" data-tool="{t}" aria-pressed="{str(i == 0).lower()}">{TOOL_LABEL[t]}</button>'
                     for i, t in enumerate(files))
-    return f"""{flow_hero(cats, len(services))}
+    return f"""{home_hero(len(services))}
 <div class="panes split" id="rules"><aside class="side">
 <div class="find"><input type="search" id="q" placeholder="搜索" aria-label="搜索规则" autocomplete="off"><kbd>/</kbd></div>
 <div class="tool-pick"><span id="t-label">链接格式</span><div class="seg" role="group" aria-labelledby="t-label">{tools}</div></div>
@@ -461,17 +452,17 @@ def guide_page(services: dict[str, b.Service]) -> str:
 CONFIG_BODY = """<h1 class="offscreen">生成配置</h1>
 <noscript><p class="empty wrap">请启用 JavaScript</p></noscript>
 <div class="gen" id="gen" data-step="pick" hidden>
-<div class="seg steps-nav" role="group" aria-label="步骤"><button type="button" data-step="pick">选规则</button><button type="button" data-step="order">排顺序</button><button type="button" data-step="out">拿配置</button></div>
+<div class="seg steps-nav" role="group" aria-label="步骤"><button type="button" data-step="pick">选择</button><button type="button" data-step="order">排序</button><button type="button" data-step="out">生成</button></div>
 <div class="panes">
-<section class="side pick" aria-label="选规则"><div class="find"><input type="search" id="pq" placeholder="搜索" aria-label="搜索规则" autocomplete="off"></div><div id="picker"></div></section>
-<section class="order" aria-label="排顺序"><div class="head"><div class="tabs" role="group" aria-label="切换"><button type="button" data-view="rules">顺序</button><button type="button" data-view="groups">策略组</button></div>
+<section class="side pick" aria-label="选择"><div class="find"><input type="search" id="pq" placeholder="搜索" aria-label="搜索规则" autocomplete="off"></div><div id="picker"></div></section>
+<section class="order" aria-label="排序"><div class="head"><div class="tabs" role="group" aria-label="切换"><button type="button" data-view="rules">顺序</button><button type="button" data-view="groups">策略组</button></div>
 <span class="tools"><button type="button" class="btn small" id="recommend">推荐配置</button><button type="button" class="btn small" id="sort">自动排序</button><button type="button" class="btn small" id="clear">清空</button></span></div>
 <div id="view-rules"><div id="notice" aria-live="polite"></div><div id="issues" aria-live="polite"></div>
 <ol id="list"></ol><p class="empty" id="blank">先选规则，或载入推荐配置</p>
 <div class="bulk" id="bulk"><label>代理规则统一走 <input id="bulk-policy" list="policies" value="PROXY" autocomplete="off"></label><button type="button" class="btn small" id="bulk-go">应用</button></div>
 <datalist id="policies"></datalist></div>
 <div id="view-groups" hidden><label class="check"><input type="checkbox" id="with-groups"> 生成策略组</label><div class="groups" id="groups"><div id="group-list"></div></div></div></section>
-<section class="out" aria-label="拿配置"><div class="seg" role="group" aria-label="代理工具"><button type="button" data-tool="mihomo">mihomo</button><button type="button" data-tool="surge">Surge</button></div>
+<section class="out" aria-label="生成"><div class="seg" role="group" aria-label="代理工具"><button type="button" data-tool="mihomo">mihomo</button><button type="button" data-tool="surge">Surge</button></div>
 <details class="opts"><summary>选项</summary><div><label>链接 <select id="base"><option value="site">本站</option><option value="raw">GitHub raw</option><option value="cdn">jsDelivr</option></select></label>
 <label id="fmt-wrap">格式 <select id="format"><option value="classical">完整</option><option value="split">域名、IP 分开</option></select></label>
 <label class="check"><input type="checkbox" id="tail"> 结尾规则</label><label id="final-wrap">其余走 <input id="final" list="policies" autocomplete="off"></label></div></details>

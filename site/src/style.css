@@ -18,7 +18,7 @@
   --mauve-line: light-dark(#d2c1d8, #57455e);
   --on-sheet: light-dark(#5a4358, #d6c4d3);
   --warn-bg: light-dark(#eee0cf, #483930);
-  --f0: light-dark(#dcbcc8, #6a4455); --f1: light-dark(#cdbfd9, #54476a); --f2: light-dark(#bccad3, #3f5361); --f3: light-dark(#c5cdb9, #4a5644); --f4: light-dark(#dfd0b8, #63533c); --f5: light-dark(#d9b9ae, #6b4a40);
+  --f0: light-dark(#dcbcc8, #6a4455);
   --radius: 14px;
   --title: Title, Geist, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
@@ -61,8 +61,10 @@ li + li { margin-top: .35em; }
 .top nav a[aria-current] { background: var(--hover); color: var(--ink); font-weight: 600; }
 .top-tools { display: flex; gap: 2px; margin-right: -7px; }
 .top-tools .icon:hover { background: var(--hover); }
-.top-tools svg { width: 20px; height: 20px; stroke-width: 1.7; }
-.top-tools .i-github { width: 19px; height: 19px; fill: currentColor; stroke: none; }
+/* 各图标在画布里的留白不同，分别设宽度，让看上去都是 17px */
+.top-tools .icon svg { width: 23px; height: 23px; stroke-width: 1.7; }
+.top-tools .icon .i-light { width: 21px; height: 21px; }
+.top-tools .icon .i-github { width: 17px; height: 17px; fill: currentColor; stroke: none; }
 #theme svg { display: none; }
 #theme:not([data-now]) .i-auto, #theme[data-now=auto] .i-auto, #theme[data-now=light] .i-light, #theme[data-now=dark] .i-dark { display: block; }
 .badge { display: inline-block; min-width: 1.6em; margin-left: .4em; padding: 0 .45em; border-radius: 1em; background: var(--brand); color: var(--on-brand); font-size: .74rem; line-height: 1.6; text-align: center; font-weight: 600; }
@@ -148,27 +150,16 @@ kbd { position: absolute; right: 11px; top: 50%; width: 24px; height: 24px; marg
 .more:hover { color: var(--ink); }
 
 /* 首屏 */
-.c0 { --f: var(--f0); } .c1 { --f: var(--f1); } .c2 { --f: var(--f2); } .c3 { --f: var(--f3); } .c4 { --f: var(--f4); } .c5 { --f: var(--f5); }
-.hero ul { list-style: none; margin: 0; padding: 0; }
-.hero li { margin: 0; }
-.hero a { text-decoration: none; }
-.hero small { font: .88rem/1 Geist, sans-serif; font-variant-numeric: tabular-nums; opacity: .75; }
 .say p { margin: 16px 0 26px; color: var(--on-sheet); font-size: 1.1rem; }
 .say h1 { font-size: clamp(3rem, 5.3vw, 5.4rem); white-space: nowrap; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px; height: min(640px, 100vh - 150px); min-height: 480px; padding: 0 40px; }
+.art { width: 100%; max-width: 560px; max-height: 76%; justify-self: center; }
+.art circle { fill: var(--brand); }
+.art path { fill: var(--rose); }
+.art path + path { fill: var(--mauve); }
+.art text { fill: var(--on-brand); font: 82px var(--title); }
 .go { display: flex; gap: 10px; }
 .go .btn { padding: 11px 24px; }
-.flow { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); height: min(680px, 100vh - 150px); min-height: 540px; }
-.flow .say { align-self: center; padding: 0 90px 0 40px; }
-.fan { position: relative; min-width: 0; }
-.fan svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: flow 1s cubic-bezier(.3, 0, .2, 1) both; }
-.fan path { fill: var(--f); }
-@keyframes flow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-.dot { position: absolute; left: 0; top: 50%; width: 132px; height: 132px; margin: -66px; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: var(--on-brand); font: 400 3.1rem/1 var(--title); }
-.fan ul { position: absolute; inset: 0 0 0 auto; width: 34%; display: flex; flex-direction: column; }
-.fan li { flex-basis: 0; min-height: 0; }
-.w2 { flex-grow: 2; } .w3 { flex-grow: 3; } .w4 { flex-grow: 4; }
-.fan a { display: flex; align-items: center; justify-content: space-between; height: 100%; padding-right: 40px; font: 400 1.15rem/1 var(--title); transition: transform .15s; }
-.fan a:hover { transform: translateX(-8px); }
 
 /* 规则详情 */
 .crumb { color: var(--on-sheet); font-size: .9rem; margin: 0 0 12px; }
@@ -365,10 +356,6 @@ mark { background: none; color: var(--ink); font-weight: 600; }
   .prose > section > h2 { margin-bottom: 8px; }
   .tool-pick .seg button { padding-inline: 9px; }
   .content { padding-inline: 28px; }
-  .flow .say { padding: 0 80px 0 28px; }
-  .flow .say h1 { font-size: 2.7rem; }
-  .fan ul { width: 40%; }
-  .fan a { padding-right: 24px; }
 }
 @media (max-width: 760px) {
   .wrap { padding-inline: 18px; }
@@ -386,15 +373,9 @@ mark { background: none; color: var(--ink); font-weight: 600; }
   .content { padding: 28px 18px 48px; }
   .blank { min-height: 44vh; }
   .toc { display: flex; margin-top: 12px; }
-  .hero { height: auto !important; min-height: 0 !important; }
-  .hero .say { padding: 34px 18px 26px; }
+  .hero { display: block; height: auto; min-height: 0; padding: 34px 18px 30px; }
+  .art { display: block; max-height: none; margin-top: 30px; }
   .say p { margin: 10px 0 20px; font-size: 1rem; }
-  .flow { display: block; }
-  .flow .say h1 { font-size: 3.2rem; }
-  .fan { height: 520px; margin-left: 46px; }
-  .dot { width: 92px; height: 92px; margin: -46px; font-size: 2.2rem; }
-  .fan ul { width: 45%; }
-  .fan a { padding-right: 18px; font-size: 1.02rem; }
   kbd { display: none; }
   .chips { display: flex; margin: 14px -18px 0; padding-inline: 12px; overflow-x: auto; scrollbar-width: none; }
   .chip { flex: none; gap: 5px; padding: 6px 12px; }
