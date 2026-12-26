@@ -15,7 +15,7 @@
   --on-brand: light-dark(#faf7fa, #271d26);
   --rose: light-dark(#e6d3da, #4b3540);
   --mauve: light-dark(#e2d4e1, #473646);
-  --mist: light-dark(#cdd8de, #34454f);
+  --lilac: light-dark(#cfb8d1, #604867);
   --mauve-line: light-dark(#d2c1d8, #57455e);
   --on-sheet: light-dark(#5a4358, #d6c4d3);
   --warn-bg: light-dark(#eee0cf, #483930);
@@ -151,7 +151,7 @@ kbd { position: absolute; right: 11px; top: 50%; width: 24px; height: 24px; marg
 .more:hover { color: var(--ink); }
 
 /* 首屏 */
-.hero { padding: 72px 40px 76px; background: var(--mist); }
+.hero { padding: 72px 40px 76px; background: var(--lilac); }
 .hero h1 { font-size: clamp(3.2rem, 6vw, 5.8rem); white-space: nowrap; }
 .hero p { margin: 16px 0 26px; color: var(--on-sheet); font-size: 1.1rem; }
 .go { display: flex; gap: 10px; }
