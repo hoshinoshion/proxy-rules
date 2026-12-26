@@ -248,10 +248,64 @@ def readme_section(title: str) -> list[str]:
 
 
 # ---------------------------------------------------------------------------
+# 线路图
+# ---------------------------------------------------------------------------
+
+# 首页线路图：每条线是一个分类，线上的站点是其中的几个规则，从上到下排列
+LINE_MAP = [
+    ("社交", ["telegram", "x", "discord", "instagram"]),
+    ("AI", ["openai", "anthropic", "google-ai", "perplexity"]),
+    ("流媒体", ["netflix", "disney-plus", "youtube", "hbo-max"]),
+    ("音乐", ["spotify", "apple-music", "qobuz"]),
+    ("游戏", ["steam", "playstation", "nintendo", "xbox"]),
+    ("网盘", ["pikpak", "onedrive", "dropbox"]),
+]
+
+
+def line_class(category: str) -> str:
+    """分类对应的线路颜色，见 style.css 的 .l0、.l1……"""
+    order = b.CATEGORY_ORDER
+    return f"l{order.index(category) if category in order else len(order) - 1}"
+
+
+def bend(x0: float, y0: float, x: float, y1: float, x1: float, r: float = 14) -> str:
+    """从 (x0, y0) 水平走到 x，按 45° 转到高度 y1，再水平走到 x1，转角处是圆角。"""
+    dy = y1 - y0
+    k = min(r, abs(dy) / 2)
+    d, sy = k * 0.7071, 1 if dy > 0 else -1
+    x2 = x + abs(dy)
+    return (f"M{x0:g} {y0:g}H{x - k:g}Q{x:g} {y0:g} {x + d:.1f} {y0 + sy * d:.1f}"
+            f"L{x2 - d:.1f} {y1 - sy * d:.1f}Q{x2:g} {y1:g} {x2 + k:g} {y1:g}H{x1:g}")
+
+
+def line_map(services: dict[str, b.Service], cls: str, *, width: int, gap: int, trunk: float, turn: float,
+             first: float, step: float, end: float, stops: int) -> str:
+    """几条线并排进入，再各自分开。trunk 是并排时最上面一条的高度，turn 是开始分开的位置。"""
+    pitch, top = 11, 34
+    paths, marks = [], []
+    for i, (cat, ids) in enumerate(LINE_MAP):
+        y0, y = trunk + i * pitch, top + i * gap
+        x = turn + (i if y < y0 else len(LINE_MAP) - 1 - i) * pitch * 0.414
+        lc = line_class(cat)
+        paths.append(f'<path class="{lc}" d="{bend(-2400, y0, x, y, end)}"/>')
+        for n, sid in enumerate(ids[:stops]):
+            cx = first + n * step
+            marks.append(f'<a class="{lc}" href="/rules/{sid}/"><circle cx="{cx:g}" cy="{y}" r="7.5"/>'
+                         f'<text x="{cx:g}" y="{y - 16}" text-anchor="middle">{esc(re.sub("（.*）", "", services[sid].name))}</text></a>')
+        w = 66
+        marks.append(f'<a class="end {lc}" href="/?cat={esc(cat)}"><rect x="{end:g}" y="{y - 14}" width="{w}" height="28" rx="6"/>'
+                     f'<text x="{end + w / 2:g}" y="{y + 5.5}" text-anchor="middle">{esc(cat)}</text></a>')
+    height = top + gap * (len(LINE_MAP) - 1) + 20
+    return (f'<svg class="map {cls}" viewBox="0 0 {width} {height}" role="group" aria-label="规则线路图">'
+            f'{"".join(paths)}{"".join(marks)}</svg>')
+
+
+# ---------------------------------------------------------------------------
 # 页面
 # ---------------------------------------------------------------------------
 
-def page(path: str, title: str, desc: str, body: str, scripts: tuple[str, ...] = (), version: str = "") -> str:
+def page(path: str, title: str, desc: str, body: str, scripts: tuple[str, ...] = (), version: str = "",
+         hero: str = "", cls: str = "") -> str:
     nav = "".join(
         f'<a href="{href}"{" aria-current=page" if href == path else ""}>{label}</a>'
         for href, label in (("/", "规则"), ("/config/", '配置生成<span class="badge" data-picked hidden></span>'),
@@ -266,16 +320,18 @@ def page(path: str, title: str, desc: str, body: str, scripts: tuple[str, ...] =
 <title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 {tags}
 </head>
-<body>
+<body{f' class="{cls}"' if cls else ""}>
 <a class="skip" href="#main">跳到正文</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">{SITE_NAME}</a><nav aria-label="主导航">{nav}</nav></div></header>
-<main id="main" class="wrap">
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30">{SITE_NAME}</a><nav aria-label="主导航">{nav}</nav></div></header>
+<main id="main">
+{hero}<div class="wrap body">
 {body}
-</main>
-<footer class="wrap">{version}</footer>
+</div></main>
+<footer><div class="wrap">{version}</div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
@@ -286,10 +342,20 @@ def copy_btn(path: str, label: str, title: str) -> str:
     return f'<button type="button" class="btn small" data-copy-path="{path}" title="{esc(title)}">{label}</button>'
 
 
-def index_page(services: list[b.Service], files: dict, updated: str) -> str:
+def index_hero(services: dict[str, b.Service]) -> str:
+    wide = line_map(services, "wide", width=1240, gap=49, trunk=224, turn=400, first=672, step=130, end=1174, stops=4)
+    narrow = line_map(services, "narrow", width=358, gap=44, trunk=112, turn=8, first=146, step=88, end=292, stops=2)
+    return f"""<div class="hero"><div class="wrap"><div class="hero-text"><h1>代理分流规则</h1>
+<p>{len(services)} 个规则，适用于 mihomo 和 Surge。</p>
+<div class="cta"><a class="btn primary" href="/config/">生成配置</a><a class="btn" href="/lookup/">查询域名</a></div></div>
+{wide}{narrow}</div></div>
+"""
+
+
+def index_page(services: list[b.Service], files: dict) -> str:
     cats = b.by_category(services)
     chips = f'<button type="button" class="chip" data-cat="" aria-pressed="true">全部<small>{len(services)}</small></button>' + "".join(
-        f'<button type="button" class="chip" data-cat="{esc(c)}" aria-pressed="false">{esc(c)}<small>{len(i)}</small></button>'
+        f'<button type="button" class="chip {line_class(c)}" data-cat="{esc(c)}" aria-pressed="false">{esc(c)}<small>{len(i)}</small></button>'
         for c, i in cats)
     groups = []
     for cat, items in cats:
@@ -307,14 +373,11 @@ def index_page(services: list[b.Service], files: dict, updated: str) -> str:
                 f'aria-pressed="false" aria-label="把 {esc(s.name)} 加入配置">加入</button></div>'
                 f'<div class="r-sum" title="{esc(summary)}">{esc(summary)}</div>'
                 f'<div class="r-num">{sum(b.counts(s).values()):,} 条</div></li>')
-        groups.append(f'<section class="group" data-cat="{esc(cat)}"><h2>{esc(cat)}<small>{len(items)}</small></h2>'
+        groups.append(f'<section class="group {line_class(cat)}" data-cat="{esc(cat)}"><h2><span class="sign">{esc(cat)}</span><small>{len(items)}</small></h2>'
                       f'<ul class="rules">{"".join(cells)}</ul><button type="button" class="more" hidden></button></section>')
     tools = "".join(f'<button type="button" data-tool="{t}" aria-pressed="{str(i == 0).lower()}">{TOOL_LABEL[t]}</button>'
                     for i, t in enumerate(files))
-    return f"""<div class="intro"><h1>代理分流规则</h1>
-<p>{len(services)} 个规则，适用于 mihomo 和 Surge。复制订阅链接直接使用，或选好规则后<a href="/config/">生成整段配置</a>。</p>
-{f'<p class="hint">{updated}</p>' if updated else ""}</div>
-<div class="home"><div class="chips" role="group" aria-label="按分类筛选">{chips}</div>
+    return f"""<div class="home"><div class="chips" role="group" aria-label="按分类筛选">{chips}</div>
 <div><div class="filter"><input type="search" id="q" placeholder="搜索规则，如 Netflix、网盘" aria-label="搜索规则" autocomplete="off">
 <div class="tool-pick"><span id="t-label">复制链接用于</span><div class="seg" role="group" aria-labelledby="t-label">{tools}</div></div></div>
 {"".join(groups)}
@@ -322,7 +385,8 @@ def index_page(services: list[b.Service], files: dict, updated: str) -> str:
 <p id="to-lookup" hidden><a href="/lookup/"></a></p></div></div>"""
 
 
-def rule_page(s: b.Service, services: dict[str, b.Service], files: dict, constraints: list[dict]) -> str:
+def rule_page(s: b.Service, services: dict[str, b.Service], files: dict, constraints: list[dict]) -> tuple[str, str]:
+    """详情页的页头和正文。"""
     link = lambda i: f'<a href="/rules/{i}/">{esc(services[i].name)}</a>'
     c = b.counts(s)
     facts = [("分类", esc(s.category)), ("规则 ID", f"<code>{s.id}</code>"),
@@ -336,7 +400,7 @@ def rule_page(s: b.Service, services: dict[str, b.Service], files: dict, constra
     if s.asn:
         facts.append(("ASN", "、".join(f"AS{a}" for a in s.asn)))
     facts += [("探索时间", f'{s.explored}<span class="hint">最近一次人工查找来源与域名的日期</span>'),
-              ("源文件", f'<a href="{b.REPO}/blob/main/data/services/{s.id}.txt" rel="noopener">data/services/{s.id}.txt</a>')]
+              ("源文件", f'<a href="{b.REPO}/blob/main/data/services/{s.id}.txt" rel="noopener">{s.id}.txt</a>')]
     facts_html = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
 
     rows = []
@@ -380,16 +444,20 @@ def rule_page(s: b.Service, services: dict[str, b.Service], files: dict, constra
     notes = "<section><h2>注意事项</h2><ul>" + "".join(f"<li>{md_inline(n, services)}</li>" for n in s.notes) + "</ul></section>" if s.notes else ""
     sources = "<section><h2>数据来源</h2><ul>" + "".join(f"<li>{md_inline(n, services)}</li>" for n in s.sources) + "</ul></section>" if s.sources else ""
     tag = '<span class="tag">合集</span>' if b.is_collection(s) else ""
-    return f"""<p class="crumb"><a href="/">全部规则</a> / {esc(s.category)}</p>
-<div class="head"><h1>{esc(s.name)}{tag}</h1><button type="button" class="btn primary add" data-add="{s.id}" aria-pressed="false">加入配置</button></div>
+    copies = "".join(f'<button type="button" class="btn" data-copy-path="/{t.id}/{files[t.id][s.id][0].filename}">复制 {TOOL_LABEL[t.id]} 链接</button>'
+                     for t in b.TARGETS)
+    hero = f"""<div class="hero"><div class="wrap"><p class="crumb"><a href="/">全部规则</a> / <a href="/?cat={esc(s.category)}">{esc(s.category)}</a></p>
+<h1>{esc(s.name)}{tag}</h1>
 <p class="lead">{md_inline(s.desc, services)}</p>
-<dl class="facts">{facts_html}</dl>
-<section><h2>订阅链接</h2><div class="scroll"><table class="files"><thead><tr><th>工具</th><th>文件</th><th>类型</th><th class="num">条数</th><th></th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>
+<div class="cta"><button type="button" class="btn primary add" data-add="{s.id}" aria-pressed="false">加入配置</button>{copies}</div></div></div>
+"""
+    return hero, f"""<div class="detail"><dl class="facts">{facts_html}</dl>
+<div class="sections"><section><h2>订阅链接</h2><div class="scroll"><table class="files"><thead><tr><th>工具</th><th>文件</th><th>类型</th><th class="num">条数</th><th></th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>
 {notes}
 {order_html}
 <section class="usage"><h2>配置示例</h2>{usage}</section>
 <section><div class="head"><h2>规则内容<small>{total:,} 条</small></h2>{finder}</div>{"".join(blocks)}<p class="empty" id="none" hidden>没有符合的条目。</p></section>
-{sources}"""
+{sources}</div></div>"""
 
 
 def guide_page(services: dict[str, b.Service]) -> str:
@@ -410,7 +478,7 @@ def guide_page(services: dict[str, b.Service]) -> str:
 <li>选择只保存在当前浏览器里，不会上传。</li></ul>
 <h2>排列顺序</h2>
 <p>规则从上到下匹配，先匹配先生效。推荐顺序：</p>
-<ol><li><a href="/rules/lan/">局域网</a></li><li><a href="/rules/ads/">广告</a></li><li>细分规则</li><li>合集</li>
+<ol class="route"><li><a href="/rules/lan/">局域网</a></li><li><a href="/rules/ads/">广告</a></li><li>细分规则</li><li>合集</li>
 <li><a href="/rules/intl/">海外域名</a>，然后是<a href="/rules/cn/">国内域名</a></li><li><code>GEOIP,CN</code> 和最终规则</li></ol>
 <h2>合集与细分规则</h2>
 {collections}
@@ -475,9 +543,9 @@ def main() -> int:
                    f' <a href="{b.REPO}/commit/{commit[0]}" rel="noopener">{commit[0][:7]}</a>')
         version += f"<span>{updated}</span>"
 
-    def put(path: str, title: str, desc: str, body: str, *scripts: str) -> None:
+    def put(path: str, title: str, desc: str, body: str, *scripts: str, hero: str = "", cls: str = "") -> None:
         write(path.strip("/") + "/index.html" if path != "/" else "index.html",
-              page(path, title, desc, body, scripts, version))
+              page(path, title, desc, body, scripts, version, hero, cls))
 
     n = 0
     headers = [HEADERS]
@@ -497,9 +565,11 @@ def main() -> int:
             headers.append(f"/{tool}/*.{ext}\n  Content-Type: {kind}\n  Access-Control-Allow-Origin: *\n")
     write("_headers", "\n".join(headers))
 
-    put("/", SITE_NAME, f"{len(services)} 个 mihomo 与 Surge 分流规则，可直接订阅或生成配置", index_page(list(services.values()), files, updated), "list.js")
+    put("/", SITE_NAME, f"{len(services)} 个 mihomo 与 Surge 分流规则，可直接订阅或生成配置", index_page(list(services.values()), files), "list.js",
+        hero=index_hero(services), cls="is-home")
     for s in services.values():
-        put(f"/rules/{s.id}/", s.name, s.summary or s.desc, rule_page(s, services, files, constraints), "rule.js")
+        hero, body = rule_page(s, services, files, constraints)
+        put(f"/rules/{s.id}/", s.name, s.summary or s.desc, body, "rule.js", hero=hero, cls=f"is-rule {line_class(s.category)}")
     put("/config/", "配置生成", "选择分流规则并排序，生成 mihomo 或 Surge 配置", CONFIG_BODY, "config.js")
     put("/lookup/", "域名查询", "查询一个域名会被哪些分流规则匹配", LOOKUP_BODY, "lookup.js")
     put("/guide/", "使用说明", "订阅链接、排列顺序与合集的用法", guide_page(services))
@@ -511,7 +581,7 @@ def main() -> int:
         "rules": [{
             "id": s.id, "name": s.name, "target": s.target, "category": cat, "summary": s.summary or s.desc, "policy": s.policy,
             "count": sum(b.counts(s).values()), "collection": b.is_collection(s), "large": s.large,
-            "tier": TIERS.get(s.id, 2), "includes": b.Target.closure(s, services, "includes"),
+            "tier": TIERS.get(s.id, 2), "line": line_class(cat), "includes": b.Target.closure(s, services, "includes"),
             "lost": [n for n, v in (("关键词", s.keyword), ("进程", s.process)) if v],
             "files": {t: [[f.filename, f.kind] for f in files[t][s.id]] for t in files},
         } for cat, items in b.by_category(list(services.values())) for s in items],

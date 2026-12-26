@@ -55,7 +55,7 @@ for (const c of chips) {
   c.addEventListener("click", () => {
     cat = c.dataset.cat;
     apply();
-    if (scrollY > q.getBoundingClientRect().top + scrollY) q.scrollIntoView({ block: "center" });
+    if (q.getBoundingClientRect().top < 0) document.querySelector(".home").scrollIntoView();
   });
 }
 apply();

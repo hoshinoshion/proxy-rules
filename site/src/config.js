@@ -14,6 +14,14 @@ const h = (tag, props = {}, ...kids) => {
 let data;
 const state = load();
 const commit = () => { save(state); $("notice").replaceChildren(); renderChecks(); renderGroups(); renderResult(); };
+/** 策略对应的线路颜色：DIRECT、REJECT 固定，其他策略按出现的先后分配。 */
+function policyLine(policy) {
+  const p = policy.trim();
+  if (p === "DIRECT") return "direct";
+  if (p.startsWith("REJECT")) return "reject";
+  const names = [...new Set(state.items.map((x) => x.policy.trim()).filter((x) => !BUILTIN.has(x)))];
+  return names.includes(p) ? String(names.indexOf(p) % 8) : "none";
+}
 const name = (id) => data.map.get(id).name;
 
 function setItems(items) {
@@ -28,7 +36,7 @@ function renderPicker() {
   for (const r of data.rules) groups.set(r.category, [...(groups.get(r.category) || []), r]);
   for (const [cat, rules] of groups) {
     const picked = h("b");
-    $("picker").append(h("details", {}, h("summary", {}, h("span", { textContent: cat }), picked, h("small", { textContent: rules.length })), ...rules.map((r) => {
+    $("picker").append(h("details", { className: rules[0].line }, h("summary", {}, h("span", { textContent: cat }), picked, h("small", { textContent: rules.length })), ...rules.map((r) => {
       const box = h("input", { type: "checkbox", value: r.id });
       box.addEventListener("change", () => setItems(box.checked
         ? insertItem(state.items, { id: r.id, policy: defaultPolicy(r) }, data.map, data.order)
@@ -72,14 +80,17 @@ function move(from, to) {
   setItems(items);
 }
 
+/** 给每一站涂上所走策略的颜色。改一个策略可能影响其他策略的颜色，所以整列重涂。 */
+function paint() {
+  [...$("list").children].forEach((li, i) => { li.dataset.line = policyLine(state.items[i].policy); });
+}
+
 function renderList() {
   $("list").replaceChildren(...state.items.map((item, i) => {
     const n = name(item.id);
     const policy = h("input", { value: item.policy, autocomplete: "off", ariaLabel: `${n} 的策略`, className: "policy" });
     policy.setAttribute("list", "policies");
-    const mark = () => { policy.dataset.kind = { DIRECT: "direct", REJECT: "reject" }[item.policy.trim()] || "proxy"; };
-    mark();
-    policy.addEventListener("input", () => { item.policy = policy.value; mark(); commit(); });
+    policy.addEventListener("input", () => { item.policy = policy.value; paint(); commit(); });
     const btn = (label, text, to) => {
       const el = h("button", { type: "button", className: "icon", textContent: text, ariaLabel: `${label} ${n}`, title: label, disabled: to < 0 || to >= state.items.length });
       el.addEventListener("click", () => {
@@ -96,6 +107,7 @@ function renderList() {
     return h("li", { dataset: { id: item.id } }, grip, h("a", { href: `/rules/${item.id}/`, textContent: n }), policy,
       h("span", { className: "row-tools" }, btn("上移", "↑", i - 1), btn("下移", "↓", i + 1), del));
   }));
+  paint();
   const empty = !state.items.length;
   $("blank").hidden = !empty;
   $("bulk").hidden = $("sort").hidden = $("clear").hidden = empty;
@@ -266,7 +278,7 @@ function groupCard({ g, id, note, edit, rename, first, candidates, refuse, extra
     pick.addEventListener("change", () => first(pick.value));
     head.append(pick);
   }
-  const card = h("div", { className: "g-card" }, head);
+  const card = h("div", { className: "g-card", dataset: { line: policyLine(g.name) } }, head);
   if (!open) return card;
 
   const body = h("div", { className: "g-body" });
