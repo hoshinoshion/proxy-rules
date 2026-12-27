@@ -270,7 +270,7 @@ def page(path: str, title: str, desc: str, body: str, scripts: tuple[str, ...] =
          hero: str = "", cls: str = "") -> str:
     nav = "".join(
         f'<a href="{href}"{" aria-current=page" if path.startswith(href) else ""}>{label}</a>'
-        for href, label in (("/rules/", "规则"), ("/config/", '配置<span class="badge" data-picked hidden></span>'),
+        for href, label in (("/rules/", "规则"), ("/config/", "配置"),
                             ("/lookup/", "查询"), ("/guide/", "说明")))
     full = SITE_NAME if path == "/" else f"{title} · {SITE_NAME}"
     tags = "".join(f'<script type="module" src="/{s}"></script>' for s in ("app.js", *scripts))
@@ -294,7 +294,7 @@ def page(path: str, title: str, desc: str, body: str, scripts: tuple[str, ...] =
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span>{SITE_NAME}</span></a><nav aria-label="主导航">{nav}</nav><div class="top-tools"><button type="button" class="icon" id="theme">{icon("auto")}{icon("light")}{icon("dark")}</button><a class="icon" href="{b.REPO}" rel="noopener" title="GitHub" aria-label="GitHub">{icon("github")}</a></div></div></header>
 <main id="main">
 {hero}{f'<div class="wrap body">{body}</div>' if body else ""}</main>
-<footer><div class="wrap">{version}</div></footer>
+{f'<footer><div class="wrap">{version}</div></footer>' if version else ""}
 <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
@@ -327,7 +327,7 @@ def home_page() -> str:
            '<path class="p5" d="M0 830C300 780 620 800 860 770S1240 700 1440 730V900H0Z"/>'
            '<path class="p4" d="M1011 400h18v366h-18z"/>' + board(935, 430, 196, 70, True, "p3") + board(908, 518, 196, 70, False, "p6") + "</svg>")
     return f"""<div class="front"><section class="hero"><h1>代理分流规则</h1><p>直接订阅，或生成 mihomo、Surge 配置</p>
-<div class="go"><a class="btn primary" href="/config/">生成配置</a><a class="btn" href="/rules/">浏览规则</a></div></section></div>
+<div class="go"><a class="btn" href="/rules/">浏览规则</a><a class="btn primary" href="/config/">生成配置</a></div></section></div>
 {art}"""
 
 
@@ -524,7 +524,7 @@ def main() -> int:
 
     def put(path: str, title: str, desc: str, body: str, *scripts: str, hero: str = "", cls: str = "") -> None:
         write(path.strip("/") + "/index.html" if path != "/" else "index.html",
-              page(path, title, desc, body, scripts, version, hero, cls))
+              page(path, title, desc, body, scripts, "" if path == "/" else version, hero, cls))  # 首页不显示更新时间
 
     n = 0
     headers = [HEADERS]

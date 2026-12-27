@@ -75,7 +75,6 @@ async function copyFrom(button, text, done) {
 
 function showPicked(items) {
   const ids = new Set(items.map((x) => x.id));
-  for (const el of document.querySelectorAll("[data-picked]")) { el.hidden = !ids.size; el.textContent = ids.size; }
   for (const el of document.querySelectorAll("[data-add]")) {
     const on = ids.has(el.dataset.add);
     el.setAttribute("aria-pressed", on);
