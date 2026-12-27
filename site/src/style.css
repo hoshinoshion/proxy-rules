@@ -55,7 +55,6 @@ li + li { margin-top: .35em; }
 
 .top { position: sticky; top: 0; z-index: 5; background: var(--lilac); }
 .top .wrap { display: flex; align-items: center; gap: 20px; height: 60px; max-width: none; }
-.brand { display: flex; align-items: center; gap: 10px; font: 400 1.25rem/1 var(--title); text-decoration: none; white-space: nowrap; }
 .brand img { display: block; }
 .top nav { display: flex; gap: 2px; margin-right: auto; }
 .top nav a { padding: 5px 13px; border-radius: 99px; color: var(--dim); font-size: .95rem; text-decoration: none; white-space: nowrap; }
@@ -379,7 +378,6 @@ mark { background: none; color: var(--ink); font-weight: 600; }
   .wrap { padding-inline: 18px; }
   .body { padding-block: 28px 64px; }
   .top .wrap { gap: 8px; height: 56px; padding-inline: 14px; }
-  .brand span { position: absolute; left: -999px; }
   .top nav { gap: 0; }
   .top nav a { padding: 5px 10px; }
   .steps-nav { top: 56px; padding-inline: 14px; }

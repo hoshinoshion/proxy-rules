@@ -291,7 +291,7 @@ def page(path: str, title: str, desc: str, body: str, scripts: tuple[str, ...] =
 </head>
 <body{f' class="{cls}"' if cls else ""}>
 <a class="skip" href="#main">跳到正文</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span>{SITE_NAME}</span></a><nav aria-label="主导航">{nav}</nav><div class="top-tools"><button type="button" class="icon" id="theme">{icon("auto")}{icon("light")}{icon("dark")}</button><a class="icon" href="{b.REPO}" rel="noopener" title="GitHub" aria-label="GitHub">{icon("github")}</a></div></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/" title="首页"><img src="/favicon.svg" alt="{SITE_NAME}首页" width="28" height="28"></a><nav aria-label="主导航">{nav}</nav><div class="top-tools"><button type="button" class="icon" id="theme">{icon("auto")}{icon("light")}{icon("dark")}</button><a class="icon" href="{b.REPO}" rel="noopener" title="GitHub" aria-label="GitHub">{icon("github")}</a></div></div></header>
 <main id="main">
 {hero}{f'<div class="wrap body">{body}</div>' if body else ""}</main>
 {f'<footer><div class="wrap">{version}</div></footer>' if version else ""}
