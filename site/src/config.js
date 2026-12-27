@@ -382,9 +382,12 @@ function renderResult() {
 
   const base = state.base === "site" ? { site: location.origin } : { url: data.bases[state.base] };
   const blocks = generate(state.items, data.map, { ...state, base, groups });
-  const all = h("button", { type: "button", className: "btn primary wide", textContent: "复制配置" });
-  all.addEventListener("click", () => copy(`${blocks.map((b) => b.text).join("\n\n")}\n`, "已复制配置"));
-  const out = [all];
+  const out = [];
+  if (blocks.length === 1 || !blocks[0].section) { // Surge 有两段时只能分段复制：不带段名连在一起没法用
+    const all = h("button", { type: "button", className: "btn primary wide", textContent: "复制配置" });
+    all.addEventListener("click", () => copy(`${blocks.map((b) => b.text).join("\n\n")}\n`, "已复制配置"));
+    out.push(all);
+  }
   const need = groups ? nodeNames(groups) : resolveGroups({ ...state, groups: [], defaults: null }).filter((g) => g.used).map((g) => g.name);
   if (need.length) out.push(h("p", { className: "hint", textContent: `需要这些${groups ? "节点" : "策略组或节点"}：${need.join("、")}` }));
   const lost = state.tool === "mihomo" && state.format === "split" ? state.items.filter((x) => data.map.get(x.id).lost.length) : [];
@@ -392,7 +395,7 @@ function renderResult() {
   for (const b of blocks) {
     const btn = h("button", { type: "button", className: "btn small", textContent: "复制" });
     btn.addEventListener("click", () => copy(b.text, `已复制 ${b.title}`));
-    out.push(h("div", { className: "code" }, btn, h("pre", { tabIndex: 0, ariaLabel: b.title }, h("code", { textContent: b.text }))));
+    out.push(h("div", { className: "code" }, btn, ...(b.section ? [h("code", { className: "section", textContent: b.title })] : []), h("pre", { tabIndex: 0, ariaLabel: b.title }, h("code", { textContent: b.text }))));
   }
   $("result").replaceChildren(...out);
 }
