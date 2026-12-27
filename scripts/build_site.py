@@ -291,7 +291,7 @@ def page(path: str, title: str, desc: str, body: str, scripts: tuple[str, ...] =
 </head>
 <body{f' class="{cls}"' if cls else ""}>
 <a class="skip" href="#main">跳到正文</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span>{SITE_NAME}</span></a><nav aria-label="主导航">{nav}</nav><div class="top-tools"><button type="button" class="icon" id="theme">{icon("auto")}{icon("light")}{icon("dark")}</button><a class="icon" href="{b.REPO}" rel="noopener" title="GitHub" aria-label="GitHub">{icon("github")}</a></div></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/" title="首页"><img src="/favicon.svg" alt="{SITE_NAME}首页" width="28" height="28"></a><nav aria-label="主导航">{nav}</nav><div class="top-tools"><button type="button" class="icon" id="theme">{icon("auto")}{icon("light")}{icon("dark")}</button><a class="icon" href="{b.REPO}" rel="noopener" title="GitHub" aria-label="GitHub">{icon("github")}</a></div></div></header>
 <main id="main">
 {hero}{f'<div class="wrap body">{body}</div>' if body else ""}</main>
 {f'<footer><div class="wrap">{version}</div></footer>' if version else ""}
@@ -323,10 +323,10 @@ def home_page() -> str:
     """首页：标题，背景是山丘和一块路牌（与 logo 同形）。画面随高度缩放，窗口更宽时只拉长山丘，太阳和路牌不变形。"""
     fixed = '<svg x="20.83%" viewBox="1019.5 60 1 840" preserveAspectRatio="xMidYMax" overflow="visible">'  # 以路牌柱子（x=1020，宽度的 70.83%）为中心
     art = (f'<svg class="art" aria-hidden="true">{fixed}<circle class="p0" cx="1130" cy="330" r="190"/></svg>'
-           '<svg viewBox="0 60 1440 840" preserveAspectRatio="none">'
-           '<path class="p1" d="M0 640C200 560 380 560 600 610S1000 470 1200 480S1380 520 1440 500V900H0Z"/>'
-           '<path class="p2" d="M0 740C260 660 480 690 720 700S1160 580 1440 620V900H0Z"/>'
-           '<path class="p5" d="M0 830C300 780 620 800 860 770S1240 700 1440 730V900H0Z"/></svg>'
+           '<svg viewBox="0 60 1440 840" preserveAspectRatio="none" overflow="visible">'  # 山丘四周多画一点，边缘不露缝
+           '<path class="p1" d="M-10 640H0C200 560 380 560 600 610S1000 470 1200 480S1380 520 1440 500H1450V910H-10Z"/>'
+           '<path class="p2" d="M-10 740H0C260 660 480 690 720 700S1160 580 1440 620H1450V910H-10Z"/>'
+           '<path class="p5" d="M-10 830H0C300 780 620 800 860 770S1240 700 1440 730H1450V910H-10Z"/></svg>'
            f'{fixed}<path class="p4" d="M1011 400h18v366h-18z"/>' + board(935, 430, 196, 70, True, "p3") + board(908, 518, 196, 70, False, "p6") + "</svg></svg>")
     return f"""<div class="front"><section class="hero"><h1>代理分流规则</h1><p>订阅分流规则，或生成 mihomo、Surge 配置</p>
 <div class="go"><a class="btn primary" href="/rules/">浏览规则</a><a class="btn" href="/config/">生成配置</a></div></section></div>
