@@ -320,13 +320,15 @@ def board(x: int, y: int, w: int, h: int, right: bool, cls: str) -> str:
 
 
 def home_page() -> str:
-    """首页：标题，背景是山丘和一块路牌（与 logo 同形）。"""
-    art = ('<svg class="art" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle class="p0" cx="1130" cy="330" r="190"/>'
+    """首页：标题，背景是山丘和一块路牌（与 logo 同形）。画面随高度缩放，窗口更宽时只拉长山丘，太阳和路牌不变形。"""
+    fixed = '<svg x="20.83%" viewBox="1019.5 60 1 840" preserveAspectRatio="xMidYMax" overflow="visible">'  # 以路牌柱子（x=1020，宽度的 70.83%）为中心
+    art = (f'<svg class="art" aria-hidden="true">{fixed}<circle class="p0" cx="1130" cy="330" r="190"/></svg>'
+           '<svg viewBox="0 60 1440 840" preserveAspectRatio="none">'
            '<path class="p1" d="M0 640C200 560 380 560 600 610S1000 470 1200 480S1380 520 1440 500V900H0Z"/>'
            '<path class="p2" d="M0 740C260 660 480 690 720 700S1160 580 1440 620V900H0Z"/>'
-           '<path class="p5" d="M0 830C300 780 620 800 860 770S1240 700 1440 730V900H0Z"/>'
-           '<path class="p4" d="M1011 400h18v366h-18z"/>' + board(935, 430, 196, 70, True, "p3") + board(908, 518, 196, 70, False, "p6") + "</svg>")
-    return f"""<div class="front"><section class="hero"><h1>代理分流规则</h1><p>直接订阅，或生成 mihomo、Surge 配置</p>
+           '<path class="p5" d="M0 830C300 780 620 800 860 770S1240 700 1440 730V900H0Z"/></svg>'
+           f'{fixed}<path class="p4" d="M1011 400h18v366h-18z"/>' + board(935, 430, 196, 70, True, "p3") + board(908, 518, 196, 70, False, "p6") + "</svg></svg>")
+    return f"""<div class="front"><section class="hero"><h1>代理分流规则</h1><p>订阅分流规则，或生成 mihomo、Surge 配置</p>
 <div class="go"><a class="btn primary" href="/rules/">浏览规则</a><a class="btn" href="/config/">生成配置</a></div></section></div>
 {art}"""
 
@@ -452,6 +454,7 @@ def guide_page(services: dict[str, b.Service]) -> str:
 <ul><li>在<a href="/rules/">规则列表</a>点加号，或在<a href="/config/">配置</a>页勾选，规则会自动排到合适的位置。</li>
 <li>策略填策略组名、<code>DIRECT</code> 或 <code>REJECT</code>。节点写在你自己的配置里。</li>
 <li>策略组共用一份默认设置，需要例外时再单独修改。</li>
+<li>复制 Surge 配置时不含段名，粘贴到对应的段落里即可。</li>
 <li>选择只保存在当前浏览器。</li></ul>
 </section>
 <section id="order"><h2>顺序</h2>

@@ -267,8 +267,8 @@ function mihomoFiles(rule, format) {
 
 function groupBlock(groups, tool) {
   if (tool === "surge") {
-    return { title: "[Proxy Group]", text: ["[Proxy Group]", ...groups.map((g) => `${g.name} = ${[g.type, ...g.members,
-      ...(g.all ? ["include-all-proxies=true", ...(g.filter ? [`policy-regex-filter=${g.filter}`] : [])] : [])].join(", ")}`)].join("\n") };
+    return { title: "[Proxy Group]", section: true, text: groups.map((g) => `${g.name} = ${[g.type, ...g.members,
+      ...(g.all ? ["include-all-proxies=true", ...(g.filter ? [`policy-regex-filter=${g.filter}`] : [])] : [])].join(", ")}`).join("\n") };
   }
   return { title: "proxy-groups", text: ["proxy-groups:", ...groups.flatMap((g) => [
     `  - name: ${yamlName(g.name)}`, `    type: ${g.type}`,
@@ -278,7 +278,7 @@ function groupBlock(groups, tool) {
   ])].join("\n") };
 }
 
-/** 返回 [{title, text}]，每段可以单独复制。base 是 {site: 域名} 或 {url: 前缀}；groups 是 resolveGroups 的结果，不生成时不传。 */
+/** 返回 [{title, text}]，每段可以单独复制。Surge 的段名只在 title 里（section 为 true），用户的配置里通常已有这些段。base 是 {site: 域名} 或 {url: 前缀}；groups 是 resolveGroups 的结果，不生成时不传。 */
 export function generate(items, rules, { tool, base, format, tail, final, groups }) {
   const head = groups?.length ? [groupBlock(groups, tool)] : [];
   if (tool === "surge") {
@@ -288,7 +288,7 @@ export function generate(items, rules, { tool, base, format, tail, final, groups
       return `${kind},${url(base, "surge", id, file)},${policy.trim()}`;
     });
     if (tail) lines.push("GEOIP,CN,DIRECT", `FINAL,${final.trim()}`);
-    return [...head, { title: "[Rule]", text: ["[Rule]", ...lines].join("\n") }];
+    return [...head, { title: "[Rule]", section: true, text: lines.join("\n") }];
   }
   const providers = ["rule-providers:"];
   const list = ["rules:"];

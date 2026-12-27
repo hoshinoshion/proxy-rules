@@ -164,7 +164,7 @@ kbd { position: absolute; right: 11px; top: 50%; width: 24px; height: 24px; marg
 .is-front { position: relative; background: var(--lilac); }
 .is-front main { display: grid; }
 .front { position: relative; z-index: 1; display: grid; align-items: center; padding: 24px 40px 40px; }
-.art { position: absolute; inset: 60px 0 0; width: 100%; height: calc(100% - 60px); pointer-events: none; }
+.art { position: absolute; right: 0; bottom: 0; height: calc(100% - 60px); aspect-ratio: 1440 / 840; min-width: 100%; pointer-events: none; }
 .p0 { fill: light-dark(#efe2ea, #3f2d3f); }
 .p1 { fill: light-dark(#dfcfe1, #413146); }
 .p2 { fill: light-dark(#d5c1d8, #4d3a52); }
@@ -322,6 +322,8 @@ pre { margin: 0; padding: 18px 20px; background: var(--paper); border-radius: va
 .check { display: flex; align-items: center; gap: 8px; }
 .out pre { padding: 14px 0 0; border-radius: 0; background: none; font-size: .82rem; }
 .out .code { margin: 14px 0 0; border-top: 1px solid var(--mauve-line); }
+.out .code .section { display: block; padding: 14px 80px 0 0; font-weight: 600; }
+.out .code .section + pre { padding-top: 12px; }
 .out .code .btn { right: 0; background: var(--paper); }
 .out .code .btn:hover { background: var(--hover); }
 .out .hint, .out .empty { color: var(--on-sheet); }
@@ -388,7 +390,7 @@ mark { background: none; color: var(--ink); font-weight: 600; }
   .content { padding: 28px 18px 48px; }
   .blank { min-height: 44vh; }
   .front { align-items: start; padding: 16svh 18px 28px; }
-  .art { top: auto; height: 56%; overflow: visible; }
+  .art { height: 52%; }
   .hero p { margin: 12px 0 22px; font-size: 1rem; }
   .toc { display: flex; margin-top: 12px; }
   kbd { display: none; }

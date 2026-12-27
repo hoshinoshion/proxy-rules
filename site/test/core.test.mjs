@@ -64,7 +64,8 @@ test("mihomo 配置", () => {
 
 test("Surge 配置", () => {
   const [b] = generate([item("netflix"), item("cn")], map, { ...site, tool: "surge", tail: true });
-  assert.equal(b.text, "[Rule]\nRULE-SET,https://example.com/surge/netflix.list,Netflix\nDOMAIN-SET,https://example.com/surge/cn.txt,DIRECT\nGEOIP,CN,DIRECT\nFINAL,PROXY");
+  assert.equal(b.text, "RULE-SET,https://example.com/surge/netflix.list,Netflix\nDOMAIN-SET,https://example.com/surge/cn.txt,DIRECT\nGEOIP,CN,DIRECT\nFINAL,PROXY");
+  assert.equal(b.title, "[Rule]");
 });
 
 test("默认配置里只有英文", () => {
@@ -166,7 +167,7 @@ test("策略组的输出", () => {
       - 'no'
       - DIRECT`);
   const [s] = generate([item("lan")], map, { ...site, tool: "surge", groups });
-  assert.equal(s.text, "[Proxy Group]\nPROXY = select, Auto, include-all-proxies=true\nAuto = url-test, include-all-proxies=true, policy-regex-filter=HK|香港\n123 = select, no, DIRECT");
+  assert.equal(s.text, "PROXY = select, Auto, include-all-proxies=true\nAuto = url-test, include-all-proxies=true, policy-regex-filter=HK|香港\n123 = select, no, DIRECT");
 });
 
 test("域名查询", () => {
