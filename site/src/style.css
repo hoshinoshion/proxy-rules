@@ -116,7 +116,7 @@ kbd { position: absolute; right: 11px; top: 50%; width: 24px; height: 24px; marg
 #q:focus ~ kbd, #q:not(:placeholder-shown) ~ kbd { display: none; }
 
 .is-app footer .wrap { max-width: none; }
-.is-app:not(.is-home, .is-config) main { display: grid; }
+.is-app:not(.is-config) main { display: grid; }
 .split { grid-template-columns: var(--side) minmax(0, 1fr); }
 /* 左栏的底色一直铺到页面底部，底栏内容放在右侧。配置页宽屏时不显示底栏，不用处理 */
 @media (min-width: 761px) {
@@ -162,9 +162,23 @@ kbd { position: absolute; right: 11px; top: 50%; width: 24px; height: 24px; marg
 .more:hover { color: var(--ink); }
 
 /* 首屏 */
-.hero { padding: 52px 40px 56px; background: var(--lilac); }
+.is-front { background: var(--lilac); }
+.is-front main { display: grid; }
+.is-front footer .wrap { max-width: none; padding-inline: 40px; }
+.front { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; padding: 24px 40px 40px; }
 .hero h1 { font-size: clamp(2.5rem, 3.6vw, 3.3rem); white-space: nowrap; }
 .hero p { margin: 12px 0 22px; color: var(--on-sheet); font-size: 1.05rem; }
+.beside { width: 100%; max-width: 560px; justify-self: end; margin-right: clamp(0px, 4vw, 80px); }
+.ask { padding: 32px; border-radius: 22px; background: var(--paper); }
+.ask .find { display: flex; gap: 8px; margin: 18px 0 14px; }
+.ask .find input { background: var(--bg); }
+.ask ul { list-style: none; margin: 0; padding: 0; }
+.ask li { margin: 0; }
+.ask li + li { border-top: 1px solid var(--line); }
+.ask li a { display: flex; justify-content: space-between; gap: 16px; padding: 12px 2px; text-decoration: none; }
+.ask li a:hover code { text-decoration: underline; }
+.ask code { color: var(--dim); }
+.ask b { font-weight: 600; }
 .go { display: flex; gap: 10px; }
 .go .btn { padding: 11px 24px; }
 
@@ -357,6 +371,7 @@ mark { background: none; color: var(--ink); font-weight: 600; }
   [data-step=pick] .pick, [data-step=order] .order, [data-step=out] .out { display: block !important; }
   .list { padding-inline: 28px; }
   .rules { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+  .front { gap: 32px; padding-inline: 28px; }
   .cols { grid-template-columns: minmax(0, 1fr); }
   .prose > section { display: block; }
   .prose > section > h2 { margin-bottom: 8px; }
@@ -373,12 +388,15 @@ mark { background: none; color: var(--ink); font-weight: 600; }
   .badge { margin-left: .25em; }
   .steps-nav { top: 56px; padding-inline: 14px; }
   .intro { margin-bottom: 22px; }
-  .is-app:not(.is-home, .is-config) main { display: block; }
+  .is-app:not(.is-config) main { display: block; }
   .split { display: block; }
   .split .side { position: static; max-height: none; padding: 24px 18px 14px; }
   .content { padding: 28px 18px 48px; }
   .blank { min-height: 44vh; }
-  .hero { padding: 40px 18px 42px; }
+  .front { display: block; padding: 40px 18px 28px; }
+  .beside { max-width: none; margin: 44px 0 0; }
+  .ask { padding: 24px 20px; }
+  .is-front footer .wrap { padding-inline: 18px; }
   .hero p { margin: 12px 0 22px; font-size: 1rem; }
   .toc { display: flex; margin-top: 12px; }
   kbd { display: none; }
