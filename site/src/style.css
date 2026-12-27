@@ -387,8 +387,8 @@ mark { background: none; color: var(--ink); font-weight: 600; }
   .split .side { position: static; max-height: none; padding: 24px 18px 14px; }
   .content { padding: 28px 18px 48px; }
   .blank { min-height: 44vh; }
-  .front { align-items: start; padding: 40px 18px 28px; }
-  .art { top: auto; height: 56%; }
+  .front { align-items: start; padding: 16svh 18px 28px; }
+  .art { top: auto; height: 56%; overflow: visible; }
   .hero p { margin: 12px 0 22px; font-size: 1rem; }
   .toc { display: flex; margin-top: 12px; }
   kbd { display: none; }

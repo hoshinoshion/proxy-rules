@@ -327,7 +327,7 @@ def home_page() -> str:
            '<path class="p5" d="M0 830C300 780 620 800 860 770S1240 700 1440 730V900H0Z"/>'
            '<path class="p4" d="M1011 400h18v366h-18z"/>' + board(935, 430, 196, 70, True, "p3") + board(908, 518, 196, 70, False, "p6") + "</svg>")
     return f"""<div class="front"><section class="hero"><h1>代理分流规则</h1><p>直接订阅，或生成 mihomo、Surge 配置</p>
-<div class="go"><a class="btn" href="/rules/">浏览规则</a><a class="btn primary" href="/config/">生成配置</a></div></section></div>
+<div class="go"><a class="btn primary" href="/rules/">浏览规则</a><a class="btn" href="/config/">生成配置</a></div></section></div>
 {art}"""
 
 
