@@ -60,7 +60,7 @@ HEADERS = """\
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
 """
 
 
@@ -311,14 +311,24 @@ MARK = ('<svg class="mark" viewBox="5 5 22 23" aria-hidden="true">'
         '<path d="M24 16.5H10.4L6.2 20.2L10.4 23.9H24A1.3 1.3 0 0 0 25.3 22.6V17.8A1.3 1.3 0 0 0 24 16.5Z"/></svg>')
 
 
-def home_page(services: dict[str, b.Service]) -> str:
-    """首页：左边标题，右边查询域名。"""
-    rows = "".join(f'<li><a href="/lookup/?d={d}"><code>{d}</code><b>{esc(services[i].name)}</b></a></li>'
-                   for d, i in (("netflix.com", "netflix"), ("chatgpt.com", "openai"), ("bilibili.com", "bilibili"), ("store.steampowered.com", "steam")))
-    side = f"""<section class="ask"><h2>查询域名</h2><form action="/lookup/" class="find"><input type="search" name="d" placeholder="输入域名" aria-label="域名" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">查询</button></form><ul>{rows}</ul></section>"""
+def board(x: int, y: int, w: int, h: int, right: bool, cls: str) -> str:
+    """一块路牌：一端尖、一端圆角，和 logo 同形。"""
+    t, r = h * .5, h * .16
+    d = (f"M{x + r:.0f} {y}H{x + w - t:.0f}L{x + w} {y + h / 2:.0f}L{x + w - t:.0f} {y + h}H{x + r:.0f}A{r:.0f} {r:.0f} 0 0 1 {x} {y + h - r:.0f}V{y + r:.0f}A{r:.0f} {r:.0f} 0 0 1 {x + r:.0f} {y}Z" if right else
+         f"M{x + w - r:.0f} {y}H{x + t:.0f}L{x} {y + h / 2:.0f}L{x + t:.0f} {y + h}H{x + w - r:.0f}A{r:.0f} {r:.0f} 0 0 0 {x + w} {y + h - r:.0f}V{y + r:.0f}A{r:.0f} {r:.0f} 0 0 0 {x + w - r:.0f} {y}Z")
+    return f'<path class="{cls}" d="{d}"/>'
+
+
+def home_page() -> str:
+    """首页：标题，背景是山丘和一块路牌（与 logo 同形）。"""
+    art = ('<svg class="art" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle class="p0" cx="1130" cy="330" r="190"/>'
+           '<path class="p1" d="M0 640C200 560 380 560 600 610S1000 470 1200 480S1380 520 1440 500V900H0Z"/>'
+           '<path class="p2" d="M0 740C260 660 480 690 720 700S1160 580 1440 620V900H0Z"/>'
+           '<path class="p5" d="M0 830C300 780 620 800 860 770S1240 700 1440 730V900H0Z"/>'
+           '<path class="p4" d="M1011 400h18v366h-18z"/>' + board(935, 430, 196, 70, True, "p3") + board(908, 518, 196, 70, False, "p6") + "</svg>")
     return f"""<div class="front"><section class="hero"><h1>代理分流规则</h1><p>直接订阅，或生成 mihomo、Surge 配置</p>
-<div class="go"><a class="btn primary" href="/config/">生成配置</a><a class="btn" href="/rules/">浏览规则</a></div></section>
-<div class="beside">{side}</div></div>"""
+<div class="go"><a class="btn primary" href="/config/">生成配置</a><a class="btn" href="/rules/">浏览规则</a></div></section></div>
+{art}"""
 
 
 def index_page(services: list[b.Service], files: dict) -> str:
@@ -534,7 +544,7 @@ def main() -> int:
             headers.append(f"/{tool}/*.{ext}\n  Content-Type: {kind}\n  Access-Control-Allow-Origin: *\n")
     write("_headers", "\n".join(headers))
 
-    put("/", SITE_NAME, f"{len(services)} 个 mihomo 与 Surge 分流规则，可直接订阅或生成配置", "", "home.js", hero=home_page(services), cls="is-front")
+    put("/", SITE_NAME, f"{len(services)} 个 mihomo 与 Surge 分流规则，可直接订阅或生成配置", "", "home.js", hero=home_page(), cls="is-front")
     put("/rules/", "规则", f"{len(services)} 个 mihomo 与 Surge 分流规则，按分类浏览、搜索和订阅", "", "list.js",
         hero=index_page(list(services.values()), files), cls="is-app")
     for s in services.values():
