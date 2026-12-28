@@ -6,7 +6,7 @@ on:
   pull_request:
   schedule:
     # 错开整点：GitHub 在整点高负载时可能丢弃定时任务（2026-12-14 那次就没触发）
-    - cron: "17 3 * * 1" # 每周一 03:17 UTC（北京时间 11:17）自动审计
+    - cron: "17 19 * * 0" # 每周日 19:17 UTC（北京时间周一 03:17）自动审计
   workflow_dispatch:
     inputs:
       dry_run:
@@ -58,6 +58,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       BRANCH: auto/weekly-audit
+      TZ: Asia/Shanghai # 触发时 UTC 还是周日，PR 标题和报告里的日期按北京时间写
     steps:
       # 仓库使用 SHA-256 对象格式，actions/checkout 会按 sha1 初始化而无法拉取，故手动 clone
       - name: Checkout
@@ -114,7 +115,7 @@ jobs:
           git init -q --object-format=sha256 -b audit-cache .
           git add verdicts.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "审计判定结果缓存 $(date -u +%F)"
+            commit -qm "审计判定结果缓存 $(date +%F)"
           git push -qf "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" audit-cache
       - name: 重新生成规则
         run: python3 scripts/build.py
@@ -159,11 +160,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add -A data rules reports
-          git commit -m "chore: 每周规则审计 $(date -u +%F)"
+          git commit -m "chore: 每周规则审计 $(date +%F)"
           git push -f origin "$BRANCH"
 
           {
-            echo "每周自动审计（$(date -u +%F)）。**请审核后再合并**：多来源一致收录、或单一来源但已验证归属的新域名，以及已失效的域名已经写进本 PR，其余发现只列在报告里。"
+            echo "每周自动审计（$(date +%F)）。**请审核后再合并**：多来源一致收录、或单一来源但已验证归属的新域名，以及已失效的域名已经写进本 PR，其余发现只列在报告里。"
             echo
             echo "- 不该收录的条目：在本 PR 里删掉那一行，并把它加到 \`data/audit/ignore.txt\`，以后就不会再被提议。"
             echo "- 本 PR 由 GitHub Actions 创建，不会自动触发 check 任务；规则文件已在审计任务中重新生成。"
@@ -176,7 +177,7 @@ jobs:
             gh api -X PATCH "repos/$REPO/pulls/$PR" -F body=@"$RUNNER_TEMP/body.md" --silent
             echo "已更新 PR #$PR"
           else
-            gh api -X POST "repos/$REPO/pulls" -f title="每周规则审计 $(date -u +%F)" -f head="$BRANCH" -f base=main \
+            gh api -X POST "repos/$REPO/pulls" -f title="每周规则审计 $(date +%F)" -f head="$BRANCH" -f base=main \
               -F body=@"$RUNNER_TEMP/body.md" --jq '.html_url' || {
               echo "::error::开 PR 失败。请在仓库 Settings → Actions → General → Workflow permissions 勾选「Allow GitHub Actions to create and approve pull requests」。分支 $BRANCH 已推送，可手动开 PR。"
               exit 1
