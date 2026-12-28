@@ -1,0 +1,45 @@
+# NAME: Rockstar Games
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# ASN: AS46555, AS202021
+# DOMAIN: 12
+# DOMAIN-SUFFIX: 27
+# TOTAL: 39
+media-rockstargames-com.akamaized.net
+videos-rockstargames-com.akamaized.net
+gamedownloads-rockstargames-com.akamaized.net
+cfx-downloads.akamaized.net
+cfx-content.akamaized.net
+forum-cfx-re.akamaized.net
+api.t2gp.take2games.com
+beacon.take2games.com
+rockstar-api.arkoselabs.com
+gtavithealbum.zendesk.com
+o432808.ingest.sentry.io
+o432808.ingest.us.sentry.io
++.rockstargames.com
++.rsg.sc
++.rsg.ms
++.rockstarnorth.com
++.circolocorecords.com
++.gtavi-thealbum.com
++.cfx.re
++.cfx-services.net
++.fivem.net
++.redm.net
++.redm.gg
++.rockstar.com
++.rockstarwarehouse.com
++.lifeinvader.com
++.bawsaq.com
++.grandtheftauto.com
++.gta4.com
++.gtaiv.com
++.gta5.com
++.gtav.com
++.gtavi.com
++.gtasanandreas.com
++.vicecity.com
++.reddeadredemption.com
++.reddeadonline.com
++.maxpayne.com
++.maxpayne3.com

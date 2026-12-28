@@ -1,0 +1,3 @@
+# AS202021 RSOE-EU - Take-Two Interactive Software Inc.
+# 由 scripts/update_asn.py 自动生成，请勿手动编辑
+185.56.64.0/22

@@ -3395,7 +3395,9 @@
           "family": "speedtest-cn-nodes"
         }
       ],
-      "trusted": ["speedtest-cn-nodes"]
+      "trusted": [
+        "speedtest-cn-nodes"
+      ]
     },
     "ip-check": {
       "mode": "category",
@@ -3627,7 +3629,10 @@
     "pt-zh": {
       "mode": "category",
       "retired": true,
-      "trusted": ["prowlarr", "pt-plugins"],
+      "trusted": [
+        "prowlarr",
+        "pt-plugins"
+      ],
       "sources": {
         "v2fly": "category-pt",
         "blackmatrix7": "PrivateTracker",
@@ -3638,7 +3643,10 @@
     "pt-intl": {
       "mode": "category",
       "retired": true,
-      "trusted": ["prowlarr", "pt-plugins"],
+      "trusted": [
+        "prowlarr",
+        "pt-plugins"
+      ],
       "sources": {
         "v2fly": "category-pt",
         "blackmatrix7": "PrivateTracker",
@@ -6646,6 +6654,141 @@
         "terramaster",
         "terra-master",
         "tnas"
+      ]
+    },
+    "rockstar-games": {
+      "sources": {
+        "v2fly": "rockstar",
+        "metacubex": "rockstar",
+        "blackmatrix7": "Rockstar",
+        "adguard-services": "rockstar_games"
+      },
+      "extra": [
+        {
+          "title": "citizenfx/fivem（客户端更新与授权接口）",
+          "page": "https://github.com/citizenfx/fivem/blob/master/code/client/shared/CnlEndpoint.h",
+          "url": "https://raw.githubusercontent.com/citizenfx/fivem/master/code/client/shared/CnlEndpoint.h",
+          "format": "text",
+          "family": "cfx-official",
+          "match": "(^|\\.)(rockstargames\\.com|rsg\\.(sc|ms)|cfx\\.re|cfx-services\\.net|fivem\\.net|redm\\.net)$|(^cfx-[a-z]+|-cfx-re|-rockstargames-com)\\.akamaized\\.net$"
+        },
+        {
+          "title": "citizenfx/fivem（崩溃上报）",
+          "page": "https://github.com/citizenfx/fivem/blob/master/code/client/launcher/MiniDump.cpp",
+          "url": "https://raw.githubusercontent.com/citizenfx/fivem/master/code/client/launcher/MiniDump.cpp",
+          "format": "text",
+          "family": "cfx-official",
+          "match": "(^|\\.)(rockstargames\\.com|rsg\\.(sc|ms)|cfx\\.re|cfx-services\\.net|fivem\\.net|redm\\.net)$|(^cfx-[a-z]+|-cfx-re|-rockstargames-com)\\.akamaized\\.net$"
+        },
+        {
+          "title": "citizenfx/fivem（联机组件）",
+          "page": "https://github.com/citizenfx/fivem/blob/master/code/components/net/src/NetLibrary.cpp",
+          "url": "https://raw.githubusercontent.com/citizenfx/fivem/master/code/components/net/src/NetLibrary.cpp",
+          "format": "text",
+          "family": "cfx-official",
+          "match": "(^|\\.)(rockstargames\\.com|rsg\\.(sc|ms)|cfx\\.re|cfx-services\\.net|fivem\\.net|redm\\.net)$|(^cfx-[a-z]+|-cfx-re|-rockstargames-com)\\.akamaized\\.net$"
+        },
+        {
+          "title": "citizenfx/fivem（服务器列表接口）",
+          "page": "https://github.com/citizenfx/fivem/blob/master/code/components/citizen-server-impl/src/GameServer.cpp",
+          "url": "https://raw.githubusercontent.com/citizenfx/fivem/master/code/components/citizen-server-impl/src/GameServer.cpp",
+          "format": "text",
+          "family": "cfx-official",
+          "match": "(^|\\.)(rockstargames\\.com|rsg\\.(sc|ms)|cfx\\.re|cfx-services\\.net|fivem\\.net|redm\\.net)$|(^cfx-[a-z]+|-cfx-re|-rockstargames-com)\\.akamaized\\.net$"
+        },
+        {
+          "title": "GameNative（Rockstar 登录接口）",
+          "page": "https://github.com/utkarshdalal/GameNative",
+          "url": "https://raw.githubusercontent.com/utkarshdalal/GameNative/HEAD/app/src/main/java/app/gamenative/service/rockstar/RockstarConstants.kt",
+          "format": "text",
+          "family": "gamenative",
+          "match": "(^|\\.)(rockstargames\\.com|rsg\\.(sc|ms)|cfx\\.re|cfx-services\\.net|fivem\\.net|redm\\.net)$|(^cfx-[a-z]+|-cfx-re|-rockstargames-com)\\.akamaized\\.net$"
+        },
+        {
+          "title": "Galaxy-Plugin-Rockstar（游戏清单地址）",
+          "page": "https://github.com/tylerbrawl/Galaxy-Plugin-Rockstar",
+          "url": "https://raw.githubusercontent.com/tylerbrawl/Galaxy-Plugin-Rockstar/HEAD/src/consts.py",
+          "format": "text",
+          "family": "galaxy-plugin-rockstar",
+          "match": "(^|\\.)(rockstargames\\.com|rsg\\.(sc|ms)|cfx\\.re|cfx-services\\.net|fivem\\.net|redm\\.net)$|(^cfx-[a-z]+|-cfx-re|-rockstargames-com)\\.akamaized\\.net$"
+        },
+        {
+          "title": "xiao-mantou/hosts（GTA Online 主机名）",
+          "page": "https://github.com/xiao-mantou/hosts/blob/HEAD/GTAOnline",
+          "url": "https://raw.githubusercontent.com/xiao-mantou/hosts/HEAD/GTAOnline",
+          "format": "text",
+          "family": "xiao-mantou",
+          "match": "(^|\\.)(rockstargames\\.com|rsg\\.(sc|ms)|cfx\\.re|cfx-services\\.net|fivem\\.net|redm\\.net)$|(^cfx-[a-z]+|-cfx-re|-rockstargames-com)\\.akamaized\\.net$"
+        },
+        {
+          "title": "uklans/cache-domains（rockstar）",
+          "page": "https://github.com/uklans/cache-domains/blob/master/rockstar.txt",
+          "url": "https://raw.githubusercontent.com/uklans/cache-domains/master/rockstar.txt",
+          "format": "text",
+          "family": "uklans",
+          "match": "(^|\\.)(rockstargames\\.com|rsg\\.(sc|ms)|cfx\\.re|cfx-services\\.net|fivem\\.net|redm\\.net)$|(^cfx-[a-z]+|-cfx-re|-rockstargames-com)\\.akamaized\\.net$"
+        },
+        {
+          "title": "官方网页版（www.rockstargames.com、登录页与旗下站点）",
+          "page": "https://www.rockstargames.com/",
+          "url": "https://www.rockstargames.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://www.rockstargames.com/VI",
+            "https://www.rockstargames.com/gta-online",
+            "https://www.rockstargames.com/reddeadonline",
+            "https://www.rockstargames.com/downloads",
+            "https://www.rockstargames.com/gta-plus",
+            "https://signin.rockstargames.com/",
+            "https://circolocorecords.com/",
+            "https://www.rockstarnorth.com/"
+          ]
+        },
+        {
+          "title": "官方网页版（store.rockstargames.com）",
+          "page": "https://store.rockstargames.com/",
+          "url": "https://store.rockstargames.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://store.rockstargames.com/cart",
+            "https://store.rockstargames.com/game/buy-gta-vi"
+          ]
+        },
+        {
+          "title": "官方网页版（Cfx.re、FiveM、RedM）",
+          "page": "https://fivem.net/",
+          "url": "https://fivem.net/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://cfx.re/",
+            "https://redm.net/",
+            "https://servers.fivem.net/",
+            "https://portal.cfx.re/",
+            "https://marketplace.cfx.re/",
+            "https://forum.cfx.re/",
+            "https://docs.fivem.net/docs/"
+          ]
+        }
+      ],
+      "asn_owner": [
+        "take-two",
+        "rsoe"
+      ],
+      "owner": [
+        "Rockstar Games",
+        "Take-Two Interactive"
+      ],
+      "brands": [
+        "rockstargames",
+        "rockstar",
+        "grandtheftauto",
+        "reddeadredemption",
+        "fivem",
+        "redm",
+        "socialclub"
       ]
     }
   }

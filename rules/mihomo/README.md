@@ -12,7 +12,7 @@
 | `<规则>.mrs` | `domain` | 仅域名的二进制格式，只有「地区」分类的大型规则提供（它们不提供 classical） |
 | `<规则>_domain.mrs`、`<规则>_ipcidr.mrs` | `domain`、`ipcidr` | 与对应 txt 内容相同的二进制格式，只有条目上千的规则提供 |
 
-共 170 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 171 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -150,6 +150,7 @@
 | [Nintendo](./nintendo/) | Nintendo 账号、Switch 网络服务、eShop | 42 | 2026-12-11 | [nintendo.yaml](./nintendo/nintendo.yaml) · [nintendo_domain.txt](./nintendo/nintendo_domain.txt) |
 | [PlayStation](./playstation/) | PSN 登录、商店、PS Plus、联机 | 8 | 2026-12-11 | [playstation.yaml](./playstation/playstation.yaml) · [playstation_domain.txt](./playstation/playstation_domain.txt) |
 | [PlayStation 游戏下载](./playstation-download/) | PS 游戏与系统更新下载（国内有节点，建议直连） | 8 | 2026-12-11 | [playstation-download.yaml](./playstation-download/playstation-download.yaml) · [playstation-download_domain.txt](./playstation-download/playstation-download_domain.txt) |
+| [Rockstar Games](./rockstar-games/) | R 星账号、启动器、GTA Online、FiveM | 44 | 2026-12-28 | [rockstar-games.yaml](./rockstar-games/rockstar-games.yaml) · [rockstar-games_domain.txt](./rockstar-games/rockstar-games_domain.txt) · [rockstar-games_ipcidr.txt](./rockstar-games/rockstar-games_ipcidr.txt) |
 | [Steam](./steam/) | Steam 商店、社区、登录与 Valve 联机 | 61 | 2026-12-11 | [steam.yaml](./steam/steam.yaml) · [steam_domain.txt](./steam/steam_domain.txt) · [steam_ipcidr.txt](./steam/steam_ipcidr.txt) |
 | [Steam 游戏下载](./steam-download/) | Steam 游戏下载（国内有节点，建议直连） | 16 | 2026-12-11 | [steam-download.yaml](./steam-download/steam-download.yaml) · [steam-download_domain.txt](./steam-download/steam-download_domain.txt) |
 | [Xbox](./xbox/) | Xbox 网络、商店、Game Pass、云游戏 | 13 | 2026-12-11 | [xbox.yaml](./xbox/xbox.yaml) · [xbox_domain.txt](./xbox/xbox_domain.txt) |
