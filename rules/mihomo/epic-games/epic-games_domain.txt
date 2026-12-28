@@ -1,0 +1,63 @@
+# NAME: Epic Games
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# ASN: AS4356, AS200126, AS207845, AS207870, AS393326, AS395701, AS397645
+# DOMAIN: 13
+# DOMAIN-SUFFIX: 44
+# TOTAL: 57
+fortnite-vod.akamaized.net
+d3kjluh73b9h9o.cloudfront.net
+d1ap1mz92jnks1.cloudfront.net
+d36pxzepxft5wp.cloudfront.net
+d2scrgl0r5bgsd.cloudfront.net
+d1rs3px2gf3dlr.cloudfront.net
+us-west-2-epicgames.graphassets.com
+epicgames.questionpro.com
+epicgames.hyperwallet.com
+o10593.ingest.sentry.io
+o10593.ingest.us.sentry.io
+o268426.ingest.sentry.io
+o516361.ingest.sentry.io
++.epicgames.com
++.epicgames.net
++.epic.gm
++.epicgamesstore.com
++.epicgamescdn.com
++.epicgames.dev
++.easy.ac
++.easyanticheat.net
++.eac-cdn.com
++.kidswebservices.com
++.fortnite.com
++.rocketleague.com
++.psyonix.com
++.psynet.gg
++.fallguys.com
++.oncatapult.com
++.mediatonicgames.com
++.unrealengine.com
++.fab.com
++.quixel.com
++.quixel.se
++.megascans.se
++.metahuman.com
++.metahumancreator.com
++.twinmotion.com
++.realityscan.com
++.capturingreality.com
++.radgametools.com
++.lore.org
++.3lateral.com
++.cubicmotion.com
++.meshcapade.com
++.harmonixmusic.com
++.rockband.com
++.rockband4.com
++.aquiris.com
++.aquiris.com.br
++.horizonchase2.com
++.unrealtournament.com
++.paragon.com
++.playparagon.com
++.battlebreakers.com
++.roborecall.com
++.shadowcomplex.com

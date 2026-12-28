@@ -1,0 +1,13 @@
+# NAME: 铁威马
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 3
+# DOMAIN-SUFFIX: 5
+# TOTAL: 8
+tos-downloads.oss-cn-hongkong.aliyuncs.com
+terramasterus.myshopify.com
+ad4o45ecl3-dsn.algolia.net
++.terra-master.com
++.terramaster.cn
++.tnas.online
++.tnas.link
++.tnas2.link

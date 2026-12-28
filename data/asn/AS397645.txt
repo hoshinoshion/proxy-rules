@@ -1,0 +1,4 @@
+# AS397645 EPICGA-DC1-AS - Epic Games Inc.
+# 由 scripts/update_asn.py 自动生成，请勿手动编辑
+148.78.112.0/24
+148.78.121.0/24
