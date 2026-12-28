@@ -1,6 +1,6 @@
 // 配置生成页
 import { copy, load, loadData, save, toast } from "/app.js";
-import { BUILTIN, DEFAULTS, GROUP_TYPES, MAIN, REGIONS, addToAll, defaultPolicy, findIssues, findRedundant, findShared, generate, groupErrors, insertItem, mainGroup, nodeNames, policyError, removeGroup, renameGroup, resolveGroups, setFirst, sortItems } from "/core.js";
+import { BUILTIN, DEFAULTS, GROUP_TYPES, MAIN, PRESETS, SPECIAL, addToAll, defaultPolicy, findIssues, findRedundant, findShared, generate, groupErrors, insertItem, insertMember, isPreset, mainGroup, nodeNames, policyError, refreshFilters, removeGroup, renameGroup, resolveGroups, setFirst, sortItems } from "/core.js";
 
 const $ = (id) => document.getElementById(id);
 const h = (tag, props = {}, ...kids) => {
@@ -156,8 +156,14 @@ function drag(e, from) {
 }
 
 // ---- 策略组 ----
-const openGroups = new Set();
-const DEFAULT_CARD = "\0"; // 默认设置那张卡片的展开状态
+const DEFAULT_ID = "\0"; // 编辑窗口里代表「默认设置」
+let editing = null; // 正在编辑的组名，或 DEFAULT_ID
+let filtering = false; // 刚选了「按名称筛选」、还没填筛选词
+// 在输入框里改完直接点按钮时，先触发 change 再触发 click。这时重绘会换掉正要点的按钮，点击就丢了，所以等松开后再重绘
+let pressed = false;
+let hold = false;
+let stale = false; // 有推迟的重绘
+const editText = (change) => { hold = pressed; try { change(); } finally { hold = false; } };
 
 /** 单独修改一个组，之后不再跟随默认设置。 */
 function editGroup(g, change) {
@@ -173,156 +179,242 @@ const button = (text, props, onClick) => {
   el.addEventListener("click", onClick);
   return el;
 };
+const PENCIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></svg>';
+const editButton = (id, label) => button("", { className: "icon", innerHTML: PENCIL, ariaLabel: `编辑${label}`, title: "编辑", dataset: { focus: `edit:${id}` } }, () => openEditor(id));
+const seg = (label, options, value, onChange) => {
+  const el = h("div", { className: "seg", ariaLabel: label }, ...options.map(([v, text]) => {
+    const b = h("button", { type: "button", textContent: text, dataset: { focus: `seg:${label}:${v}` } });
+    b.setAttribute("aria-pressed", v === value);
+    b.addEventListener("click", () => onChange(v));
+    return b;
+  }));
+  el.setAttribute("role", "group");
+  return el;
+};
+
+/** 节点组：预设的，以及自己新加、规则没有直接用到的。其余是分流组。 */
+const isNode = (g, main) => isPreset(g) || (g.name !== main && !g.used);
+const isRegion = (g) => isPreset(g) && g.name !== SPECIAL.name;
+
+/** 重绘后把焦点放回原来的控件。 */
+function redraw(box, ...kids) {
+  const focus = box.contains(document.activeElement) && document.activeElement.dataset.focus;
+  box.replaceChildren(...kids);
+  if (focus) [...box.querySelectorAll("[data-focus]")].find((el) => el.dataset.focus === focus)?.focus();
+}
 
 function renderGroups() {
   $("with-groups").checked = state.withGroups;
-  $("groups").hidden = !state.withGroups || !state.items.length;
-  if ($("groups").hidden) return;
-  const focus = document.activeElement?.dataset?.focus;
+  const empty = !state.items.length;
+  $("groups-blank").hidden = !empty;
+  $("groups-off").hidden = empty || state.withGroups;
+  $("groups").hidden = empty || !state.withGroups;
+  if ($("groups").hidden) { if ($("editor").open) $("editor").close(); return; }
+
   const groups = resolveGroups(state);
   const names = groups.map((g) => g.name);
   const main = mainGroup(state.final);
+  const section = (title, tools, ...kids) => h("section", { className: "g-section" }, h("div", { className: "head" }, h("h3", { textContent: title }), tools), ...kids);
 
+  // 节点组：预设的可以勾选，自己新加的直接列出
+  const regionType = state.regionType || groups.find(isRegion)?.type || "select";
+  const setRegionType = (type) => {
+    state.regionType = type;
+    state.groups = state.groups.map((g) => (isRegion(g) ? { ...g, type } : g));
+    commit();
+  };
+  const tile = (g, label, code, box) => h("div", { className: "tile" },
+    h("label", {}, ...(box ? [box] : []), h("span", { textContent: label }), h("small", { textContent: [code, ...(g && g.type !== "select" ? [GROUP_TYPES[g.type]] : [])].filter(Boolean).join(" · ") })),
+    ...(g ? [editButton(g.name, label)] : []));
+  const presets = PRESETS.map((p) => {
+    const g = groups.find((x) => x.name === p.name && isPreset(x));
+    const box = h("input", { type: "checkbox", checked: !!g, dataset: { focus: `preset:${p.name}` } });
+    box.addEventListener("change", () => {
+      if (!g && names.includes(p.name)) { box.checked = false; return toast(`已有名为 ${p.name} 的策略组`); }
+      Object.assign(state, g ? removeGroup(state, p.name)
+        : addToAll(state, { name: p.name, type: p === SPECIAL ? "select" : regionType, members: [], all: true, filter: p.filter }));
+      commit();
+    });
+    return tile(g, p.label, p.name, box);
+  });
+  const add = button("新增", {}, () => {
+    let n = 1;
+    while (names.includes(`Group ${n}`)) n++;
+    Object.assign(state, addToAll(state, { name: `Group ${n}`, type: "select", members: [], all: true, filter: "" }));
+    commit();
+    openEditor(`Group ${n}`);
+    $("editor").querySelector('[data-focus="name"]').select();
+  });
+
+  // 分流组：规则用到的组
+  const row = (g) => {
+    const more = g.name === main ? "主策略组" : g.follow ? "" : g.type === "select" ? "单独设置" : `单独设置，${GROUP_TYPES[g.type]}`;
+    const el = h("div", { className: "g-item", dataset: { color: policyColor(g.name) } }, h("b", { textContent: g.name }), h("small", { textContent: more }));
+    if (g.type === "select" && g.members.length > 1) el.append(firstPicker(g, `first:${g.name}`, (m) => { state.groups = setFirst(state.groups, g, m); commit(); }));
+    el.append(editButton(g.name, g.name));
+    return el;
+  };
+  redraw($("groups"),
+    section("节点组", h("div", { className: "g-tools" }, h("span", { textContent: "地区组" }),
+      seg("地区组", [["select", "手动选择"], ["url-test", "自动测速"]], regionType, setRegionType), add),
+    h("div", { className: "tiles" }, ...presets, ...groups.filter((g) => isNode(g, main) && !isPreset(g)).map((g) => tile(g, g.name, "")))),
+    section("分流组", button("默认设置", { dataset: { focus: `edit:${DEFAULT_ID}` } }, () => openEditor(DEFAULT_ID)),
+      h("div", {}, ...groups.filter((g) => !isNode(g, main)).map(row))));
+  if (editing !== null) hold ? stale = true : renderEditor(groups);
+}
+
+function firstPicker(g, focus, onChange) {
+  const pick = h("select", { ariaLabel: `${g.name}默认走`, title: "默认走", dataset: { focus } }, ...g.members.map((m) => h("option", { value: m, textContent: m })));
+  pick.addEventListener("change", () => onChange(pick.value));
+  return pick;
+}
+
+// ---- 编辑窗口：默认设置和各个组共用，改动立即生效 ----
+function openEditor(id) {
+  editing = id;
+  filtering = false;
+  renderEditor(resolveGroups(state));
+  $("editor").showModal();
+  $("editor").focus(); // 不自动进入输入框，免得手机弹出键盘
+}
+
+function closeEditor() {
+  const id = editing;
+  editing = null;
+  [...$("groups").querySelectorAll("[data-focus]")].find((el) => el.dataset.focus === `edit:${id}`)?.focus();
+}
+
+/** 按最新的状态取编辑窗口的内容，窗口里的控件都通过它修改；组已不存在时返回空。 */
+function currentForm(groups = resolveGroups(state)) {
+  if (editing === DEFAULT_ID) return defaultsForm(groups);
+  const g = groups.find((x) => x.name === editing);
+  return g && groupForm(g, groups.map((x) => x.name));
+}
+
+/** 默认设置当作一个组来编辑。 */
+function defaultsForm(groups) {
+  const main = mainGroup(state.final);
   const following = groups.filter((g) => g.follow);
-  const changed = groups.filter((g) => g.used && !g.follow && g.name !== main);
+  const changed = groups.filter((g) => g.used && !g.follow && !isPreset(g) && g.name !== main);
   const base = state.defaults || DEFAULTS;
-  const shown = { ...base, name: "默认设置", members: base.members.map((m) => (m === MAIN ? main : m)) };
-  const setDefaults = (change) => {
-    const next = { ...shown, ...change };
+  const g = { ...base, name: "默认设置", members: base.members.map((m) => (m === MAIN ? main : m)) };
+  const edit = (change) => {
+    const next = { ...g, ...change };
     state.defaults = { type: next.type, members: next.members.map((m) => (m === main ? MAIN : m)), all: next.all, filter: next.filter };
     commit();
   };
-  // 恢复时保留已点选的地区组，否则按钮显示已选，各组里却没有
-  const picked = REGIONS.map((r) => r.name).filter((n) => state.groups.some((g) => g.name === n && !g.follow));
-  const initial = picked.length ? { ...DEFAULTS, members: [MAIN, ...picked, "DIRECT"] } : null;
-  const same = JSON.stringify(state.defaults || DEFAULTS) === JSON.stringify(initial || DEFAULTS);
-  const defaults = groupCard({
-    g: shown, id: DEFAULT_CARD, edit: setDefaults,
-    note: `${following.length} 个组共用`,
-    candidates: ["DIRECT", "REJECT", ...groups.filter((g) => !g.follow).map((g) => g.name)],
-    refuse: (m) => (following.some((g) => g.name === m) ? "这个组本身跟随默认设置，不能作为默认成员" : ""),
-    extra: [
-      ...(changed.length ? [button(`重置 ${changed.length} 个单独修改的组`, {}, () => {
-        state.groups = state.groups.filter((x) => !changed.some((g) => g.name === x.name));
+  // 恢复时保留已勾选的节点组，否则页面显示已勾选，各组里却没有
+  const initial = { ...DEFAULTS, members: groups.filter(isPreset).reduce((list, x) => insertMember(list, x.name), DEFAULTS.members) };
+  return {
+    g, edit,
+    first: (m) => edit({ members: [m, ...g.members.filter((x) => x !== m)] }),
+    hint: `${following.length} 个分流组共用这份设置`,
+    refuse: (m) => (following.some((x) => x.name === m) ? "这个组跟随默认设置，不能作为它的选项" : ""),
+    actions: [
+      ...(changed.length ? [button(`重置 ${changed.length} 个单独设置的组`, {}, () => {
+        state.groups = state.groups.filter((x) => !changed.some((c) => c.name === x.name));
         commit();
       })] : []),
-      ...(same ? [] : [button("恢复初始", {}, () => { state.defaults = initial; commit(); })]),
+      ...(JSON.stringify(base) === JSON.stringify(initial) ? [] : [button("恢复初始设置", {}, () => { state.defaults = initial; commit(); })]),
     ],
-  });
-  defaults.classList.add("g-default");
-
-  const regions = h("div", { className: "regions" }, h("span", { textContent: "地区组" }), ...REGIONS.map((r) => {
-    const on = picked.includes(r.name);
-    const el = button(r.label, { dataset: { focus: `region:${r.name}` }, title: `${r.name}：在名称含 ${r.label} 的节点里自动测速` }, () => {
-      if (!on && names.includes(r.name)) return toast(`已有名为 ${r.name} 的策略组`);
-      Object.assign(state, on ? removeGroup(state, r.name)
-        : addToAll(state, { name: r.name, type: "url-test", members: [], all: true, filter: r.filter }));
-      commit();
-    });
-    el.setAttribute("aria-pressed", on);
-    return el;
-  }));
-
-  const add = button("新增策略组", {}, () => {
-    let n = 1;
-    while (names.includes(`Group ${n}`)) n++;
-    openGroups.add(`Group ${n}`);
-    Object.assign(state, addToAll(state, { name: `Group ${n}`, type: "url-test", members: [], all: true, filter: "" }));
-    commit();
-    $("group-list").querySelector(`[data-focus="name:Group ${n}"]`).select();
-  });
-  $("group-list").replaceChildren(defaults, regions,
-    h("p", { className: "hint", textContent: "添加后可在各组里选用；右侧下拉框是默认选项" }),
-    ...groups.map((g) => ruleGroupCard(g, names)), add);
-  if (focus) [...$("group-list").querySelectorAll("[data-focus]")].find((el) => el.dataset.focus === focus)?.focus();
-}
-
-function ruleGroupCard(g, names) {
-  const rename = (to) => {
-    const error = policyError(to) || (to.includes("=") || to.startsWith("@") ? "组名不能包含等号或以 @ 开头" : BUILTIN.has(to) ? "不能和内置策略同名" : names.includes(to) ? "已有同名的策略组" : "");
-    if (error) { toast(error); return false; }
-    Object.assign(state, renameGroup(state, g.name, to));
-    if (openGroups.delete(g.name)) openGroups.add(to);
-    $("final").value = state.final;
-    renderList();
-    commit();
-    return true;
   };
-  const stored = state.groups.some((x) => x.name === g.name && !x.follow);
-  return groupCard({
-    g, id: g.name, rename, edit: (change) => editGroup(g, change),
-    first: (m) => { state.groups = setFirst(state.groups, g, m); commit(); },
-    note: g.follow ? "" : `${GROUP_TYPES[g.type]} · ${[...g.members, ...(g.all ? [g.filter ? "筛选的节点" : "全部节点"] : [])].join("、") || "没有成员"}`,
-    candidates: ["DIRECT", "REJECT", ...names].filter((n) => n !== g.name),
-    refuse: (m) => (m === g.name ? "不能添加自己" : ""),
-    extra: [
-      ...(g.follow ? [h("p", { className: "hint", textContent: "跟随默认设置，修改后独立" })] : []),
-      ...(stored ? [g.used ? button("恢复默认", {}, () => { state.groups = state.groups.filter((x) => x.name !== g.name); commit(); })
-        : button("删除", {}, () => { Object.assign(state, removeGroup(state, g.name)); commit(); })] : []),
-    ],
-  });
 }
 
-/** 一张可展开的编辑卡片，默认设置和各个组共用。没有 rename / first 时不显示对应的控件。 */
-function groupCard({ g, id, note, edit, rename, first, candidates, refuse, extra }) {
-  const key = (k) => ({ focus: `${k}:${id}` });
-  const row = (label, ...kids) => h("div", { className: "g-row" }, h("span", { textContent: label }), h("div", {}, ...kids));
-  const open = openGroups.has(id);
+function groupForm(g, names) {
+  const stored = state.groups.some((x) => x.name === g.name && !x.follow);
+  return {
+    g, edit: (change) => editGroup(g, change),
+    first: (m) => { state.groups = setFirst(state.groups, g, m); commit(); },
+    hint: g.follow ? "跟随默认设置，修改选项后改为单独设置" : "",
+    refuse: (m) => (m === g.name ? "不能添加自己" : ""),
+    rename: (to) => {
+      const error = policyError(to) || (to.includes("=") || to.startsWith("@") ? "名称不能包含等号或以 @ 开头" : BUILTIN.has(to) ? "不能和内置策略同名" : names.includes(to) ? "已有同名的策略组" : "");
+      if (error) return error;
+      editing = to;
+      Object.assign(state, renameGroup(state, g.name, to));
+      $("final").value = state.final;
+      renderList();
+      commit();
+      return "";
+    },
+    actions: !stored ? [] : g.used
+      ? [button("恢复默认设置", {}, () => { state.groups = state.groups.filter((x) => x.name !== editing); commit(); })]
+      : [button("删除", {}, () => { const name = editing; $("editor").close(); Object.assign(state, removeGroup(state, name)); commit(); })],
+  };
+}
 
-  const toggle = h("button", { type: "button", className: "g-toggle", dataset: key("toggle") }, h("b", { textContent: g.name }), h("small", { textContent: note }));
-  toggle.setAttribute("aria-expanded", open);
-  toggle.addEventListener("click", () => { if (!openGroups.delete(id)) openGroups.add(id); renderGroups(); });
-  const head = h("div", { className: "g-head" }, toggle);
-  if (first && g.type === "select" && g.members.length > 1) {
-    const pick = h("select", { ariaLabel: `${g.name} 默认走`, title: "默认走哪个", dataset: key("first") }, ...g.members.map((m) => h("option", { value: m, textContent: m })));
-    pick.addEventListener("change", () => first(pick.value));
-    head.append(pick);
-  }
-  const card = h("div", { className: "g-card", dataset: { color: policyColor(g.name) } }, head);
-  if (!open) return card;
+function renderEditor(groups) {
+  stale = false;
+  const form = currentForm(groups);
+  if (!form) return $("editor").close();
+  const { g, hint, refuse, rename, actions } = form;
+  const target = editing !== DEFAULT_ID;
+  const names = groups.map((x) => x.name);
+  const edit = (change) => currentForm().edit(change);
+  const main = mainGroup(state.final);
+  const error = h("p", { className: "err" });
+  error.setAttribute("role", "alert");
+  const field = (label, ...kids) => h("div", { className: "field" }, h("span", { textContent: label }), h("div", {}, ...kids));
 
-  const body = h("div", { className: "g-body" });
-  card.append(body);
+  const fields = [];
   if (rename) {
-    const box = h("input", { value: g.name, autocomplete: "off", ariaLabel: "组名", dataset: key("name") });
-    box.addEventListener("change", () => { const to = box.value.trim(); if (to === g.name || !rename(to)) box.value = g.name; });
-    body.append(row("组名", box));
+    const box = h("input", { value: g.name, autocomplete: "off", ariaLabel: "名称", dataset: { focus: "name" } });
+    box.addEventListener("change", () => {
+      const to = box.value.trim();
+      let problem = "";
+      if (to !== g.name) editText(() => { problem = rename(to); });
+      if (problem || to === g.name) { box.value = g.name; error.textContent = problem; }
+    });
+    fields.push(field("名称", box));
   }
-  const type = h("select", { ariaLabel: `${g.name} 的类型`, dataset: key("type") }, ...Object.entries(GROUP_TYPES).map(([value, t]) => h("option", { value, textContent: `${t}（${value}）` })));
+  const type = h("select", { ariaLabel: "类型", dataset: { focus: "type" } }, ...Object.entries(GROUP_TYPES).map(([value, t]) => h("option", { value, textContent: `${t}（${value}）` })));
   type.value = g.type;
   type.addEventListener("change", () => edit({ type: type.value }));
+  fields.push(field("类型", type));
 
-  const chips = g.members.map((m, i) => {
-    const front = h("button", { type: "button", textContent: m, title: i ? "移到第一个" : "第一个成员", dataset: key(`m-${m}`) });
-    front.addEventListener("click", () => (first ? first(m) : edit({ members: [m, ...g.members.filter((x) => x !== m)] })));
-    const del = h("button", { type: "button", textContent: "×", ariaLabel: `从${g.name}移除 ${m}` });
-    del.addEventListener("click", () => edit({ members: g.members.filter((x) => x !== m) }));
-    return h("span", { className: "member" }, front, del);
+  // 分流组常用的选项直接点选，其他分流组和节点名用输入框添加；节点组主要靠筛选节点，只列出已有的成员
+  const node = target && isNode(g, main);
+  const common = node ? [] : [main, ...groups.filter((x) => isNode(x, main)).map((x) => x.name), "DIRECT", "REJECT"];
+  const shown = [...new Set([...common, ...g.members])].filter((m) => m !== g.name);
+  const chips = shown.map((m) => {
+    const on = g.members.includes(m);
+    const chip = h("button", { type: "button", textContent: m, dataset: { focus: `m:${m}` } });
+    chip.setAttribute("aria-pressed", on);
+    chip.addEventListener("click", () => { const { members } = currentForm().g; edit({ members: on ? members.filter((x) => x !== m) : insertMember(members, m) }); });
+    return chip;
   });
-  const listId = `members-${[...openGroups].indexOf(id)}`;
-  const box = h("input", { placeholder: "组名或节点名", autocomplete: "off", ariaLabel: `给${g.name}添加成员`, dataset: key("add") });
-  box.setAttribute("list", listId);
+  const box = h("input", { placeholder: node ? "策略组或节点名" : "其他策略组或节点名", autocomplete: "off", ariaLabel: "添加选项", dataset: { focus: "add" } });
+  box.setAttribute("list", "editor-names");
   const addMember = () => {
     const m = box.value.trim();
     if (!m) return;
-    const error = policyError(m) || refuse(m) || (g.members.includes(m) ? "已经是成员" : "");
-    if (error) return toast(error);
+    const problem = policyError(m) || refuse(m) || (g.members.includes(m) ? "已经选了" : "");
+    if (problem) { error.textContent = problem; return; }
     box.focus(); // 重绘后焦点回到新的输入框
-    edit({ members: [...g.members, m] });
+    edit({ members: insertMember(currentForm().g.members, m) });
   };
   box.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); addMember(); } });
-  const options = candidates.filter((n) => !g.members.includes(n)).map((value) => h("option", { value }));
+  const others = names.filter((n) => !shown.includes(n) && !refuse(n)).map((value) => h("option", { value }));
+  const options = [field(node ? "其他成员" : "选项", h("div", { className: "toggles" }, ...chips),
+    h("div", { className: "add-member" }, box, button("添加", {}, addMember), h("datalist", { id: "editor-names" }, ...others)))];
+  if (g.type === "select" && g.members.length > 1) options.push(field("默认走", firstPicker(g, "first", (m) => currentForm().first(m))));
 
-  const all = h("input", { type: "checkbox", checked: g.all, dataset: key("all") });
-  all.addEventListener("change", () => edit({ all: all.checked }));
-  const filter = h("input", { value: g.filter, placeholder: "筛选，如 HK|香港", autocomplete: "off", ariaLabel: `${g.name}的节点筛选`, dataset: key("filter") });
-  filter.addEventListener("change", () => edit({ filter: filter.value.trim() }));
+  const mode = !g.all ? "none" : g.filter || filtering ? "filter" : "all";
+  const nodes = h("select", { ariaLabel: "节点", dataset: { focus: "nodes" } }, ...[["none", "不加入"], ["all", "全部节点"], ["filter", "按名称筛选"]].map(([value, text]) => h("option", { value, textContent: text })));
+  nodes.value = mode;
+  nodes.addEventListener("change", () => { filtering = nodes.value === "filter"; edit({ all: nodes.value !== "none", filter: filtering ? currentForm().g.filter : "" }); });
+  const kids = [nodes];
+  if (mode === "filter") {
+    const filter = h("textarea", { value: g.filter, rows: g.filter.length > 40 ? 4 : 1, placeholder: "如 香港|HK", spellcheck: false, ariaLabel: "筛选", dataset: { focus: "filter" } });
+    filter.addEventListener("change", () => editText(() => edit({ filter: filter.value.replace(/\s*\n\s*/g, "").trim() })));
+    kids.push(filter, h("p", { className: "hint", textContent: "用 | 分隔多个关键字，支持正则" }));
+  }
+  fields.push(...(node ? [field("节点", ...kids), ...options] : [...options, field("节点", ...kids)]));
 
-  body.append(row("类型", type),
-    row("成员", h("div", { className: "members" }, ...chips), h("div", { className: "add-member" }, box, button("添加", {}, addMember), h("datalist", { id: listId }, ...options))),
-    row("节点", h("label", { className: "check" }, all, "全部节点"), ...(g.all ? [filter] : [])),
-    h("div", { className: "g-extra" }, ...extra));
-  return card;
+  const done = button("完成", { className: "btn small primary", dataset: { focus: "done" } }, () => $("editor").close());
+  redraw($("editor"), h("div", { className: "form" }, h("h2", { id: "editor-title", textContent: (target && isPreset(g) && PRESETS.find((p) => p.name === g.name).label) || g.name }),
+    ...(hint ? [h("p", { className: "hint", textContent: hint })] : []), ...fields, error,
+    h("div", { className: "actions" }, ...actions, done)));
 }
 
 function recommend() {
@@ -333,7 +425,6 @@ function recommend() {
     $("final").value = state.final;
     setItems(state.items);
   };
-  openGroups.clear();
   apply({
     items: sortItems(data.recommended.map(([id, policy]) => ({ id, policy })), data.map, data.order, true),
     tail: true, final: "PROXY", withGroups: true, defaults: null,
@@ -376,7 +467,7 @@ function renderChecks() {
 function renderResult() {
   for (const b of document.querySelectorAll("[data-tool]")) b.setAttribute("aria-pressed", b.dataset.tool === state.tool);
   $("fmt-wrap").hidden = state.tool !== "mihomo";
-  $("final-wrap").hidden = !state.tail;
+  $("final").disabled = !state.tail;
   if (!state.items.length) return $("result").replaceChildren(h("p", { className: "empty", textContent: "还没有选择规则" }));
   const errors = state.items.map((x) => [name(x.id), policyError(x.policy)]);
   if (state.tail) errors.push(["其余", policyError(state.final)]);
@@ -413,6 +504,7 @@ try {
   if (known.length < state.items.length) toast("已移除失效的规则");
   // 早期版本默认用中文规则名作策略组名，换成现在的英文名
   state.items = known.map((x) => (x.policy === data.map.get(x.id).name ? { ...x, policy: defaultPolicy(data.map.get(x.id)) } : x));
+  state.groups = refreshFilters(state.groups);
   renderPicker();
   renderList();
   for (const id of ["base", "format", "final"]) {
@@ -425,6 +517,17 @@ try {
   for (const b of document.querySelectorAll("[data-tool]")) b.addEventListener("click", () => { state.tool = b.dataset.tool; commit(); });
   $("list").addEventListener("change", renderPolicies);
   $("with-groups").addEventListener("change", () => { state.withGroups = $("with-groups").checked; commit(); });
+  $("groups-on").addEventListener("click", () => { state.withGroups = true; commit(); });
+  $("editor").addEventListener("close", closeEditor);
+  let outside = false; // 在窗口外按下并松开才关闭，拖选文字时不会误关
+  $("editor").addEventListener("pointerdown", (e) => { pressed = true; outside = e.target === $("editor"); }, true);
+  $("editor").addEventListener("keydown", () => { pressed = false; }, true);
+  $("editor").addEventListener("click", (e) => { if (outside && e.target === $("editor")) $("editor").close(); });
+  addEventListener("pointerup", () => {
+    if (!pressed) return;
+    pressed = false;
+    setTimeout(() => { if (stale && editing !== null) renderEditor(resolveGroups(state)); }); // 等 click 处理完
+  });
   const views = document.querySelectorAll("[data-view]");
   const showView = (view) => {
     for (const b of views) b.setAttribute("aria-pressed", b.dataset.view === view);

@@ -137,14 +137,39 @@ export const DEFAULTS = { type: "select", members: [MAIN, "DIRECT"], all: false,
 
 const region = (code, names) => ({ name: code, label: names[0], filter: [`(?<![A-Za-z])${code}(?![A-Za-z])`, ...names].join("|") });
 export const REGIONS = [
-  region("HK", ["香港", "Hong Kong"]), region("TW", ["台湾", "Taiwan"]), region("JP", ["日本", "Japan"]),
-  region("SG", ["新加坡", "Singapore"]), region("KR", ["韩国", "Korea"]), region("US", ["美国", "United States"]),
+  region("HK", ["香港", "Hong Kong", "🇭🇰"]),
+  region("JP", ["日本", "Japan", "🇯🇵", "东京", "大阪", "Tokyo", "Osaka"]),
+  region("US", ["美国", "United States", "🇺🇸", "美國", "洛杉矶", "硅谷", "圣何塞", "西雅图", "纽约", "芝加哥"]),
+  region("SG", ["新加坡", "Singapore", "🇸🇬", "狮城"]),
+  region("TW", ["台湾", "Taiwan", "🇹🇼", "台灣", "臺灣"]),
+  region("KR", ["韩国", "Korea", "🇰🇷", "韓國", "首尔", "Seoul"]),
 ];
+// 机场放在节点列表里的提示条目（剩余流量、到期时间等），不是能用的节点
+const INFO = "剩余|已用|流量[:：]|到期|过期|重置|套餐|官网|Traffic|Expire";
+REGIONS.push({ name: "Others", label: "其他地区", filter: `^(?!.*(?:${REGIONS.map((r) => r.filter).join("|")}|${INFO}))` });
+/** 家宽、商宽、星链、蜂窝网络等特殊线路。5G 后面不能是字母、前面不能是数字，避免匹配到 5Gbps、15G 流量。 */
+export const SPECIAL = {
+  name: "Special", label: "特殊节点",
+  filter: "家宽|家寬|家庭|住宅|商宽|商寬|商业宽带|星链|星鏈|蜂窝|Starlink|StarLink|Residential|(?<![A-Za-z])(?:ISP|LTE)(?![A-Za-z])|(?<![0-9.])[45]G(?![A-Za-z])",
+};
+/** 可以直接勾选的节点组，页面上按这里的顺序显示，生成的配置按勾选的先后排列。 */
+export const PRESETS = [...REGIONS, SPECIAL];
+
+/** 早期版本保存的地区筛选词较少，换成现在的；用户自己改过的不动。 */
+export function refreshFilters(groups) {
+  return groups.map((g) => {
+    const r = REGIONS.find((x) => x.name === g.name);
+    return !g.follow && r && g.filter?.includes(r.label) && r.filter.startsWith(g.filter) ? { ...g, filter: r.filter } : g;
+  });
+}
 
 /** 主策略组：其余流量走的那个组，其他组默认把它放在第一个。 */
 export const mainGroup = (final) => (final.trim() && !BUILTIN.has(final.trim()) ? final.trim() : "PROXY");
 
 const toFirst = (members, first) => (members.includes(first) ? [first, ...members.filter((m) => m !== first)] : members);
+
+/** 是不是从预设里勾选的节点组。同名但跟随默认设置的是规则用到的普通组。 */
+export const isPreset = (g) => !g.follow && PRESETS.some((p) => p.name === g.name);
 
 /** 需要写进配置的策略组：规则用到的、它们的成员引用到的，以及用户新加的。
  *  used 表示规则直接用到，不能删除；follow 表示跟随默认设置。 */
@@ -169,8 +194,9 @@ export function resolveGroups({ items, tail, final, groups, defaults }) {
     g.members.forEach(visit);
   };
   for (const name of [...used, ...own.keys()]) visit(name);
-  const list = [...out.values()];
-  return [...list.filter((g) => g.name === main), ...list.filter((g) => g.name !== main)];
+  // 主策略组、规则用到的组、自己新加的组、预设的节点组；同一类按出现的先后
+  const place = (g) => (g.name === main ? 0 : isPreset(g) ? 3 : g.used ? 1 : 2);
+  return [...out.values()].sort((a, b) => place(a) - place(b));
 }
 
 /** 把某个成员排到第一个。跟随默认设置的组仍然跟随。返回新的 groups。 */
@@ -180,19 +206,20 @@ export function setFirst(groups, g, first) {
   return [...groups.filter((x) => x.name !== g.name), next];
 }
 
+/** 把 name 加进成员：按加入的先后排，放在 DIRECT、REJECT 之前。 */
+export function insertMember(members, name) {
+  const i = members.findIndex((m) => BUILTIN.has(m));
+  return i < 0 ? [...members, name] : [...members.slice(0, i), name, ...members.slice(i)];
+}
+
 /** 添加一个组，同时放进默认设置和主策略组，所有组都能选到它。 */
 export function addToAll(state, group) {
   const main = resolveGroups({ ...state, tail: true, final: mainGroup(state.final) })[0];
   const { used, follow, ...rest } = main;
   const defaults = state.defaults || DEFAULTS;
-  // 放在 DIRECT、REJECT 之前
-  const insert = (members) => {
-    const i = members.findIndex((m) => BUILTIN.has(m));
-    return i < 0 ? [...members, group.name] : [...members.slice(0, i), group.name, ...members.slice(i)];
-  };
   return {
-    groups: [...state.groups.filter((g) => g.name !== main.name && g.name !== group.name), { ...rest, members: insert(rest.members) }, group],
-    defaults: { ...defaults, members: insert(defaults.members) },
+    groups: [...state.groups.filter((g) => g.name !== main.name && g.name !== group.name), { ...rest, members: insertMember(rest.members, group.name) }, group],
+    defaults: { ...defaults, members: insertMember(defaults.members, group.name) },
   };
 }
 
