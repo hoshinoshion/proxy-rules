@@ -144,13 +144,15 @@ export const REGIONS = [
   region("TW", ["台湾", "Taiwan", "🇹🇼", "台灣", "臺灣"]),
   region("KR", ["韩国", "Korea", "🇰🇷", "韓國", "首尔", "Seoul"]),
 ];
-REGIONS.push({ name: "Others", label: "其他地区", filter: `^(?!.*(?:${REGIONS.map((r) => r.filter).join("|")}))` });
+// 机场放在节点列表里的提示条目（剩余流量、到期时间等），不是能用的节点
+const INFO = "剩余|已用|流量[:：]|到期|过期|重置|套餐|官网|Traffic|Expire";
+REGIONS.push({ name: "Others", label: "其他地区", filter: `^(?!.*(?:${REGIONS.map((r) => r.filter).join("|")}|${INFO}))` });
 /** 家宽、商宽、星链、蜂窝网络等特殊线路。5G 后面不能是字母、前面不能是数字，避免匹配到 5Gbps、15G 流量。 */
 export const SPECIAL = {
   name: "Special", label: "特殊节点",
   filter: "家宽|家寬|家庭|住宅|商宽|商寬|商业宽带|星链|星鏈|蜂窝|Starlink|StarLink|Residential|(?<![A-Za-z])(?:ISP|LTE)(?![A-Za-z])|(?<![0-9.])[45]G(?![A-Za-z])",
 };
-/** 可以直接勾选的节点组，按这里的顺序排列。 */
+/** 可以直接勾选的节点组，页面上按这里的顺序显示，生成的配置按勾选的先后排列。 */
 export const PRESETS = [...REGIONS, SPECIAL];
 
 /** 早期版本保存的地区筛选词较少，换成现在的；用户自己改过的不动。 */
@@ -192,8 +194,8 @@ export function resolveGroups({ items, tail, final, groups, defaults }) {
     g.members.forEach(visit);
   };
   for (const name of [...used, ...own.keys()]) visit(name);
-  // 主策略组、规则用到的组、自己新加的组、预设的节点组
-  const place = (g) => (g.name === main ? 0 : isPreset(g) ? 3 + PRESETS.findIndex((p) => p.name === g.name) : g.used ? 1 : 2);
+  // 主策略组、规则用到的组、自己新加的组、预设的节点组；同一类按出现的先后
+  const place = (g) => (g.name === main ? 0 : isPreset(g) ? 3 : g.used ? 1 : 2);
   return [...out.values()].sort((a, b) => place(a) - place(b));
 }
 
@@ -204,12 +206,9 @@ export function setFirst(groups, g, first) {
   return [...groups.filter((x) => x.name !== g.name), next];
 }
 
-/** 把 name 加进成员：预设的节点组按固定顺序排，都在 DIRECT、REJECT 之前；不改变已有的默认选项（第一个）。 */
+/** 把 name 加进成员：按加入的先后排，放在 DIRECT、REJECT 之前。 */
 export function insertMember(members, name) {
-  const rank = (m) => (BUILTIN.has(m) ? 1000 : PRESETS.some((p) => p.name === m) ? PRESETS.findIndex((p) => p.name === m) : 500);
-  const ranks = members.map(rank);
-  const chosen = ranks[0] === 500 || ranks.some((r, i) => i && r < ranks[i - 1]); // 第一个是特意选的，不能插到它前面
-  const i = ranks.findIndex((r, k) => k >= (chosen ? 1 : 0) && r !== 500 && r > rank(name));
+  const i = members.findIndex((m) => BUILTIN.has(m));
   return i < 0 ? [...members, name] : [...members.slice(0, i), name, ...members.slice(i)];
 }
 

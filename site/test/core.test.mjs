@@ -191,11 +191,11 @@ test("地区筛选：匹配常见节点名，不误伤", () => {
   for (const [code, name] of [["US", "RUSSIA 1"], ["US", "AUS 02"], ["SG", "MSG"]]) assert.ok(!test(code, name), name);
 });
 
-test("其他地区：不含前面几个地区的节点", () => {
+test("其他地区：不含前面几个地区的节点和流量、到期等提示条目", () => {
   const others = new RegExp(REGIONS.at(-1).filter);
   assert.deepEqual(REGIONS.map((r) => r.name), ["HK", "JP", "US", "SG", "TW", "KR", "Others"]);
   for (const name of ["英国 01", "🇩🇪 法兰克福", "RUSSIA 1", "AUS 02", "马来西亚 家宽"]) assert.ok(others.test(name), name);
-  for (const name of ["HK01", "🇯🇵 东京", "IEPL 美国 02", "狮城 1", "台灣", "Seoul 3"]) assert.ok(!others.test(name), name);
+  for (const name of ["HK01", "🇯🇵 东京", "IEPL 美国 02", "狮城 1", "台灣", "Seoul 3", "剩余流量：15G", "套餐到期：2027-01-01", "距离下次重置 5 天", "流量：3GB", "Traffic: 3GB"]) assert.ok(!others.test(name), name);
 });
 
 test("特殊节点：匹配家宽、星链、住宅、蜂窝等，不误伤", () => {
@@ -204,14 +204,12 @@ test("特殊节点：匹配家宽、星链、住宅、蜂窝等，不误伤", ()
   for (const name of ["香港 01", "剩余流量：15G", "日本 5Gbps", "套餐 1.5G", "CRISP"]) assert.ok(!special.test(name), name);
 });
 
-test("节点组：不论勾选先后都按固定顺序排，不改变已选的默认选项", () => {
-  const add = (list, ...names) => names.reduce(insertMember, list);
-  assert.deepEqual(add([MAIN, "DIRECT"], "Special", "KR", "HK", "Others", "JP"), [MAIN, "HK", "JP", "KR", "Others", "Special", "DIRECT"]);
-  assert.deepEqual(add([], "JP", "HK"), ["HK", "JP"]);
-  assert.deepEqual(add(["Auto", "DIRECT"], "HK"), ["Auto", "HK", "DIRECT"]);
-  assert.deepEqual(add(["US", "PROXY", "JP", "DIRECT"], "HK"), ["US", "PROXY", "HK", "JP", "DIRECT"]);
-  const groups = [...PRESETS].reverse().map((p) => ({ name: p.name, type: "select", members: [], all: true, filter: p.filter }));
-  assert.deepEqual(names(resolveGroups({ items: [item("netflix")], tail: false, final: "PROXY", groups })), ["PROXY", "Netflix", ...PRESETS.map((p) => p.name)]);
+test("节点组：按勾选的先后排列，在 DIRECT 之前", () => {
+  let state = { items: [item("netflix")], tail: false, final: "PROXY", groups: [], defaults: null };
+  for (const code of ["US", "Special", "HK"]) state = { ...state, ...addToAll(state, { name: code, type: "select", members: [], all: true, filter: PRESETS.find((p) => p.name === code).filter }) };
+  assert.deepEqual(members(state), { PROXY: "US,Special,HK", Netflix: "PROXY,US,Special,HK,DIRECT", US: "", Special: "", HK: "" });
+  assert.deepEqual(names(resolveGroups(state)), ["PROXY", "Netflix", "US", "Special", "HK"]);
+  assert.deepEqual(insertMember(["PROXY", "DIRECT", "REJECT"], "JP"), ["PROXY", "JP", "DIRECT", "REJECT"]);
 });
 
 test("早期版本保存的地区筛选换成现在的，自己改过的不动", () => {
