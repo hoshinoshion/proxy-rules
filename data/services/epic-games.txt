@@ -15,7 +15,7 @@
 @source: [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar)（Epic Games, Inc. 实体）、[Netify：Epic Games](https://www.netify.ai/resources/applications/epic-games)（人工核对）
 @source: 社区：[legendary](https://github.com/derrod/legendary)（Epic Games 开源启动器，商店与下载接口）、[rlapi](https://github.com/dank/rlapi)（Rocket League 的 PsyNet 接口）
 @source: IP：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（登记在 Epic Games 名下的 ASN）
-@source: 官方网页版：[www.fab.com](https://www.fab.com/)、[www.realityscan.com](https://www.realityscan.com/)、[www.metahuman.com](https://www.metahuman.com/)、[dev.epicgames.com](https://dev.epicgames.com/docs)、[create.fortnite.com](https://create.fortnite.com/)、[communities.epicgames.com](https://communities.epicgames.com/)、[lore.org](https://lore.org/)、[www.fallguys.com](https://www.fallguys.com/)、[www.psyonix.com](https://www.psyonix.com/) 等
+@source: 官方网页版：[www.fab.com](https://www.fab.com/)、[www.realityscan.com](https://www.realityscan.com/)、[metahuman.unrealengine.com](https://metahuman.unrealengine.com/)、[dev.epicgames.com](https://dev.epicgames.com/docs)、[create.fortnite.com](https://create.fortnite.com/)、[www.fallguys.com](https://www.fallguys.com/)、[www.psyonix.com](https://www.psyonix.com/) 等；www.metahuman.com、communities.epicgames.com、lore.org、meshcapade.com 审计读取不了，人工核对
 
 # 官网、商店、账号、启动器、Fortnite 后端接口（*.ol / *.on / store / accounts / dev / legal）
 suffix,epicgames.com
@@ -87,8 +87,10 @@ domain,d1rs3px2gf3dlr.cloudfront.net
 domain,us-west-2-epicgames.graphassets.com
 domain,epicgames.questionpro.com
 domain,epicgames.hyperwallet.com
-# 错误上报（Epic Communities、MetaHuman Creator 的 Sentry 项目主机）
+# 错误上报（Fab、Fortnite、Fall Guys、开发者文档、MetaHuman Creator 的 Sentry 项目主机）
+domain,o10593.ingest.sentry.io
 domain,o10593.ingest.us.sentry.io
+domain,o268426.ingest.sentry.io
 domain,o516361.ingest.sentry.io
 
 # Epic 自有网段

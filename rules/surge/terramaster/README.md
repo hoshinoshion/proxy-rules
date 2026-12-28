@@ -44,4 +44,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 
 - 官方：[TNAS.online 远程访问故障排查指南](https://help.terra-master.com/faq/TNAS/network-servies/remote_access_guide)（列出远程访问使用的全部服务节点域名）、[TOS 帮助中心](https://help.terra-master.com/)（系统安装包、应用与工具的下载地址）、[TOS 应用开发文档](https://github.com/TerraMasterOfficial/app-pkg-tools)
 - 国内节点：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf)（`terra-master.com`、`tnas.online`、`tnas.link`）
-- 官方网页版：[www.terra-master.com](https://www.terra-master.com/)、[www.terramaster.cn](https://www.terramaster.cn/)、[help.terra-master.com](https://help.terra-master.com/)、[tnas.online](https://tnas.online/)
+- 官方网页版：[www.terra-master.com](https://www.terra-master.com/)、[help.terra-master.com](https://help.terra-master.com/)、[tnas.online](https://tnas.online/)；中国站 [www.terramaster.cn](https://www.terramaster.cn/) 由脚本渲染，审计读取不了，人工核对

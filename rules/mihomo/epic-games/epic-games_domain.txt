@@ -1,9 +1,9 @@
 # NAME: Epic Games
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # ASN: AS4356, AS200126, AS207845, AS207870, AS393326, AS395701, AS397645
-# DOMAIN: 11
+# DOMAIN: 13
 # DOMAIN-SUFFIX: 44
-# TOTAL: 55
+# TOTAL: 57
 fortnite-vod.akamaized.net
 d3kjluh73b9h9o.cloudfront.net
 d1ap1mz92jnks1.cloudfront.net
@@ -13,7 +13,9 @@ d1rs3px2gf3dlr.cloudfront.net
 us-west-2-epicgames.graphassets.com
 epicgames.questionpro.com
 epicgames.hyperwallet.com
+o10593.ingest.sentry.io
 o10593.ingest.us.sentry.io
+o268426.ingest.sentry.io
 o516361.ingest.sentry.io
 +.epicgames.com
 +.epicgames.net

@@ -145,7 +145,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Epic Games](./epic-games/) | Epic 商店、账号、Fortnite、虚幻引擎 | 61 | 2026-12-28 | [epic-games.yaml](./epic-games/epic-games.yaml) · [epic-games_domain.txt](./epic-games/epic-games_domain.txt) · [epic-games_ipcidr.txt](./epic-games/epic-games_ipcidr.txt) |
+| [Epic Games](./epic-games/) | Epic 商店、账号、Fortnite、虚幻引擎 | 63 | 2026-12-28 | [epic-games.yaml](./epic-games/epic-games.yaml) · [epic-games_domain.txt](./epic-games/epic-games_domain.txt) · [epic-games_ipcidr.txt](./epic-games/epic-games_ipcidr.txt) |
 | [Epic Games 游戏下载](./epic-games-download/) | Epic 游戏下载（国内有节点，建议直连） | 11 | 2026-12-28 | [epic-games-download.yaml](./epic-games-download/epic-games-download.yaml) · [epic-games-download_domain.txt](./epic-games-download/epic-games-download_domain.txt) |
 | [Nintendo](./nintendo/) | Nintendo 账号、Switch 网络服务、eShop | 42 | 2026-12-11 | [nintendo.yaml](./nintendo/nintendo.yaml) · [nintendo_domain.txt](./nintendo/nintendo_domain.txt) |
 | [PlayStation](./playstation/) | PSN 登录、商店、PS Plus、联机 | 8 | 2026-12-11 | [playstation.yaml](./playstation/playstation.yaml) · [playstation_domain.txt](./playstation/playstation_domain.txt) |

@@ -16,16 +16,16 @@ Epic Games：Epic 账号、Epic Games Store 与启动器、Fortnite（堡垒之�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 11 |
+| DOMAIN | 13 |
 | DOMAIN-SUFFIX | 44 |
 | IP-CIDR | 6 |
-| **合计** | **61** |
+| **合计** | **63** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [epic-games.list](./epic-games.list) | RULE-SET | 61 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/epic-games/epic-games.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/epic-games/epic-games.list) |
+| [epic-games.list](./epic-games.list) | RULE-SET | 63 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/epic-games/epic-games.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/epic-games/epic-games.list) |
 
 ## 使用
 
@@ -51,4 +51,4 @@ RULE-SET,https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/s
 - [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar)（Epic Games, Inc. 实体）、[Netify：Epic Games](https://www.netify.ai/resources/applications/epic-games)（人工核对）
 - 社区：[legendary](https://github.com/derrod/legendary)（Epic Games 开源启动器，商店与下载接口）、[rlapi](https://github.com/dank/rlapi)（Rocket League 的 PsyNet 接口）
 - IP：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（登记在 Epic Games 名下的 ASN）
-- 官方网页版：[www.fab.com](https://www.fab.com/)、[www.realityscan.com](https://www.realityscan.com/)、[www.metahuman.com](https://www.metahuman.com/)、[dev.epicgames.com](https://dev.epicgames.com/docs)、[create.fortnite.com](https://create.fortnite.com/)、[communities.epicgames.com](https://communities.epicgames.com/)、[lore.org](https://lore.org/)、[www.fallguys.com](https://www.fallguys.com/)、[www.psyonix.com](https://www.psyonix.com/) 等
+- 官方网页版：[www.fab.com](https://www.fab.com/)、[www.realityscan.com](https://www.realityscan.com/)、[metahuman.unrealengine.com](https://metahuman.unrealengine.com/)、[dev.epicgames.com](https://dev.epicgames.com/docs)、[create.fortnite.com](https://create.fortnite.com/)、[www.fallguys.com](https://www.fallguys.com/)、[www.psyonix.com](https://www.psyonix.com/) 等；www.metahuman.com、communities.epicgames.com、lore.org、meshcapade.com 审计读取不了，人工核对

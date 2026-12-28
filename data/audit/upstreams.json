@@ -6490,33 +6490,29 @@
           "match": "(^|\\.)psynet\\.gg$"
         },
         {
-          "title": "官方网页版（Fab、Quixel、MetaHuman、RealityScan）",
+          "title": "官方网页版（Fab、Quixel、RealityScan）",
           "page": "https://www.fab.com/",
           "url": "https://www.fab.com/",
           "format": "web",
           "family": "official-web",
           "more": [
             "https://quixel.com/",
-            "https://www.metahuman.com/",
-            "https://metahuman.unrealengine.com/",
-            "https://www.realityscan.com/",
-            "https://forums.unrealengine.com/"
+            "https://www.realityscan.com/"
           ],
           "follow": "/download|/news$|/license|/support"
         },
         {
-          "title": "官方网页版（Epic 开发者、社区与安全中心）",
+          "title": "官方网页版（Epic 开发者、论坛、MetaHuman 与安全中心）",
           "page": "https://dev.epicgames.com/docs",
           "url": "https://dev.epicgames.com/docs",
           "format": "web",
           "family": "official-web",
           "more": [
-            "https://onlineservices.epicgames.com/",
+            "https://metahuman.unrealengine.com/",
+            "https://forums.unrealengine.com/",
             "https://create.fortnite.com/",
-            "https://communities.epicgames.com/",
             "https://safety.epicgames.com/",
             "https://sac.epicgames.com/",
-            "https://lore.org/",
             "https://status.epicgames.com/"
           ]
         },
@@ -6531,10 +6527,9 @@
             "https://www.mediatonicgames.com/",
             "https://www.3lateral.com/",
             "https://www.harmonixmusic.com/",
-            "https://www.aquiris.com.br/",
-            "https://meshcapade.com/"
+            "https://www.aquiris.com.br/"
           ],
-          "follow": "/news$|/games|/support"
+          "follow": "/news$|/games/?$|/support"
         }
       ],
       "asn_owner": [
@@ -6639,14 +6634,8 @@
             "https://tnas.online/",
             "https://www.tnas.online/"
           ],
-          "follow": "/docs/TOS7/|/faq/category/"
-        },
-        {
-          "title": "官方网页版（www.terramaster.cn）",
-          "page": "https://www.terramaster.cn/",
-          "url": "https://www.terramaster.cn/",
-          "format": "web",
-          "family": "official-web"
+          "follow": "/docs/TOS7/|/faq/category/",
+          "scripts": "^https://(account|developer)\\.terra-master\\.com/|tnas\\.online/"
         }
       ],
       "owner": [

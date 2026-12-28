@@ -137,7 +137,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Epic Games](./epic-games/) | Epic 商店、账号、Fortnite、虚幻引擎 | 61 | 2026-12-28 | [epic-games.list](./epic-games/epic-games.list) |
+| [Epic Games](./epic-games/) | Epic 商店、账号、Fortnite、虚幻引擎 | 63 | 2026-12-28 | [epic-games.list](./epic-games/epic-games.list) |
 | [Epic Games 游戏下载](./epic-games-download/) | Epic 游戏下载（国内有节点，建议直连） | 11 | 2026-12-28 | [epic-games-download.list](./epic-games-download/epic-games-download.list) |
 | [Nintendo](./nintendo/) | Nintendo 账号、Switch 网络服务、eShop | 42 | 2026-12-11 | [nintendo.list](./nintendo/nintendo.list) |
 | [PlayStation](./playstation/) | PSN 登录、商店、PS Plus、联机 | 8 | 2026-12-11 | [playstation.list](./playstation/playstation.list) |
