@@ -1,0 +1,4 @@
+# AS207845 EPICGA-DC5-AS - Epic Games International S.a r.l.
+# 由 scripts/update_asn.py 自动生成，请勿手动编辑
+148.78.115.0/24
+148.78.118.0/24

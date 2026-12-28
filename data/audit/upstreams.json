@@ -6455,6 +6455,209 @@
       "brands": [
         "jetbrains"
       ]
+    },
+    "epic-games": {
+      "sources": {
+        "metacubex": "epicgames",
+        "blackmatrix7": "Epic",
+        "acl4ssr": "Epic",
+        "ddg": "Epic Games, Inc.",
+        "adguard-services": "epic_games"
+      },
+      "extra": [
+        {
+          "title": "v2fly/domain-list-community（epicgames，不含已出售的 Sketchfab）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/epicgames",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/epicgames",
+          "format": "text",
+          "family": "v2fly",
+          "match": "^(?!(.*\\.)?sketchfab\\.com$)"
+        },
+        {
+          "title": "legendary（Epic Games 开源启动器）",
+          "page": "https://github.com/derrod/legendary",
+          "url": "https://raw.githubusercontent.com/derrod/legendary/HEAD/legendary/api/egs.py",
+          "format": "text",
+          "family": "legendary",
+          "match": "(^|\\.)epicgames\\.(com|dev|net)$"
+        },
+        {
+          "title": "rlapi（Rocket League PsyNet 接口）",
+          "page": "https://github.com/dank/rlapi",
+          "url": "https://raw.githubusercontent.com/dank/rlapi/HEAD/README.md",
+          "format": "text",
+          "family": "rlapi",
+          "match": "(^|\\.)psynet\\.gg$"
+        },
+        {
+          "title": "官方网页版（Fab、Quixel、MetaHuman、RealityScan）",
+          "page": "https://www.fab.com/",
+          "url": "https://www.fab.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://quixel.com/",
+            "https://www.metahuman.com/",
+            "https://metahuman.unrealengine.com/",
+            "https://www.realityscan.com/",
+            "https://forums.unrealengine.com/"
+          ],
+          "follow": "/download|/news$|/license|/support"
+        },
+        {
+          "title": "官方网页版（Epic 开发者、社区与安全中心）",
+          "page": "https://dev.epicgames.com/docs",
+          "url": "https://dev.epicgames.com/docs",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://onlineservices.epicgames.com/",
+            "https://create.fortnite.com/",
+            "https://communities.epicgames.com/",
+            "https://safety.epicgames.com/",
+            "https://sac.epicgames.com/",
+            "https://lore.org/",
+            "https://status.epicgames.com/"
+          ]
+        },
+        {
+          "title": "官方网页版（Fall Guys、Psyonix 与旗下工作室）",
+          "page": "https://www.fallguys.com/",
+          "url": "https://www.fallguys.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://www.psyonix.com/",
+            "https://www.mediatonicgames.com/",
+            "https://www.3lateral.com/",
+            "https://www.harmonixmusic.com/",
+            "https://www.aquiris.com.br/",
+            "https://meshcapade.com/"
+          ],
+          "follow": "/news$|/games|/support"
+        }
+      ],
+      "asn_owner": [
+        "epic games",
+        "epicga"
+      ],
+      "owner": [
+        "Epic Games"
+      ],
+      "brands": [
+        "epicgames",
+        "fortnite",
+        "unrealengine",
+        "easyanticheat",
+        "psyonix",
+        "rocketleague",
+        "fallguys",
+        "metahuman",
+        "quixel"
+      ]
+    },
+    "epic-games-download": {
+      "extra": [
+        {
+          "title": "uklans/cache-domains（epicgames）",
+          "page": "https://github.com/uklans/cache-domains/blob/master/epicgames.txt",
+          "url": "https://raw.githubusercontent.com/uklans/cache-domains/master/epicgames.txt",
+          "format": "text",
+          "family": "lancache",
+          "match": "^(epicgames-download\\d(-\\d+\\.file\\.myqcloud\\.com|\\.akamaized\\.net)|cdn\\d-epicgames-\\d+\\.file\\.myqcloud\\.com|egdownload\\.fastly-edge\\.com|(fastly-)?download\\d?\\.epicgames\\.com|[a-z0-9-]+\\.epicgamescdn\\.com)$"
+        },
+        {
+          "title": "v2fly/domain-list-community（epicgames 下载节点）",
+          "page": "https://github.com/v2fly/domain-list-community/blob/master/data/epicgames",
+          "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/epicgames",
+          "format": "text",
+          "family": "v2fly",
+          "match": "^(epicgames-download\\d(-\\d+\\.file\\.myqcloud\\.com|\\.akamaized\\.net)|cdn\\d-epicgames-\\d+\\.file\\.myqcloud\\.com|egdownload\\.fastly-edge\\.com|(fastly-)?download\\d?\\.epicgames\\.com|[a-z0-9-]+\\.epicgamescdn\\.com)$"
+        }
+      ],
+      "owner": [
+        "Epic Games"
+      ],
+      "brands": [
+        "epicgames"
+      ]
+    },
+    "terramaster": {
+      "extra": [
+        {
+          "title": "铁威马官方：TNAS.online 远程访问故障排查指南",
+          "page": "https://help.terra-master.com/faq/TNAS/network-servies/remote_access_guide",
+          "url": "https://help.terra-master.com/faq/TNAS/network-servies/remote_access_guide",
+          "format": "text",
+          "family": "terramaster-official",
+          "match": "(^|\\.)(terra-master\\.(com|cn|net)|terramaster[a-z]*\\.(com|cn|net|link)|tnas\\d*\\.(online|link)|terramasterus\\.myshopify\\.com)$|^tos-[a-z-]+\\.oss-[a-z-]+\\.aliyuncs\\.com$"
+        },
+        {
+          "title": "铁威马官方：系统初始化与引导镜像下载",
+          "page": "https://help.terra-master.com/faq/TNAS/begin/initialization-bootloader",
+          "url": "https://help.terra-master.com/faq/TNAS/begin/initialization-bootloader",
+          "format": "text",
+          "family": "terramaster-official",
+          "match": "(^|\\.)(terra-master\\.(com|cn|net)|terramaster[a-z]*\\.(com|cn|net|link)|tnas\\d*\\.(online|link)|terramasterus\\.myshopify\\.com)$|^tos-[a-z-]+\\.oss-[a-z-]+\\.aliyuncs\\.com$"
+        },
+        {
+          "title": "铁威马官方：TOS 应用开发文档",
+          "page": "https://github.com/TerraMasterOfficial/app-pkg-tools",
+          "url": "https://raw.githubusercontent.com/TerraMasterOfficial/app-pkg-tools/HEAD/README.md",
+          "format": "text",
+          "family": "terramaster-official",
+          "match": "(^|\\.)(terra-master\\.(com|cn|net)|terramaster[a-z]*\\.(com|cn|net|link)|tnas\\d*\\.(online|link)|terramasterus\\.myshopify\\.com)$|^tos-[a-z-]+\\.oss-[a-z-]+\\.aliyuncs\\.com$"
+        },
+        {
+          "title": "felixonmars/dnsmasq-china-list（铁威马）",
+          "page": "https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf",
+          "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
+          "format": "text",
+          "family": "felixonmars",
+          "match": "(^|\\.)(terra-master\\.(com|cn|net)|terramaster[a-z]*\\.(com|cn|net|link)|tnas\\d*\\.(online|link)|terramasterus\\.myshopify\\.com)$|^tos-[a-z-]+\\.oss-[a-z-]+\\.aliyuncs\\.com$"
+        },
+        {
+          "title": "官方网页版（www.terra-master.com）",
+          "page": "https://www.terra-master.com/",
+          "url": "https://www.terra-master.com/",
+          "format": "web",
+          "family": "official-web",
+          "follow": "/pages/(about|contact|support|video|download|tos)|/collections/"
+        },
+        {
+          "title": "官方网页版（help.terra-master.com、账号与开发者平台）",
+          "page": "https://help.terra-master.com/",
+          "url": "https://help.terra-master.com/",
+          "format": "web",
+          "family": "official-web",
+          "more": [
+            "https://help.terra-master.com/download/",
+            "https://help.terra-master.com/docs/TOS7/terramaster-account",
+            "https://help.terra-master.com/docs/TOS7/app-center",
+            "https://account.terra-master.com/",
+            "https://developer.terra-master.com/",
+            "https://tnas.online/",
+            "https://www.tnas.online/"
+          ],
+          "follow": "/docs/TOS7/|/faq/category/"
+        },
+        {
+          "title": "官方网页版（www.terramaster.cn）",
+          "page": "https://www.terramaster.cn/",
+          "url": "https://www.terramaster.cn/",
+          "format": "web",
+          "family": "official-web"
+        }
+      ],
+      "owner": [
+        "TerraMaster",
+        "图美电子"
+      ],
+      "brands": [
+        "terramaster",
+        "terra-master",
+        "tnas"
+      ]
     }
   }
 }

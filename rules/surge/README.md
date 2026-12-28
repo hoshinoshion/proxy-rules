@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。「地区」分类的大型规则改为提供 `<规则>.txt`，用 `DOMAIN-SET` 引用。
 
-共 167 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 170 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -137,6 +137,8 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
+| [Epic Games](./epic-games/) | Epic 商店、账号、Fortnite、虚幻引擎 | 61 | 2026-12-28 | [epic-games.list](./epic-games/epic-games.list) |
+| [Epic Games 游戏下载](./epic-games-download/) | Epic 游戏下载（国内有节点，建议直连） | 11 | 2026-12-28 | [epic-games-download.list](./epic-games-download/epic-games-download.list) |
 | [Nintendo](./nintendo/) | Nintendo 账号、Switch 网络服务、eShop | 42 | 2026-12-11 | [nintendo.list](./nintendo/nintendo.list) |
 | [PlayStation](./playstation/) | PSN 登录、商店、PS Plus、联机 | 8 | 2026-12-11 | [playstation.list](./playstation/playstation.list) |
 | [PlayStation 游戏下载](./playstation-download/) | PS 游戏与系统更新下载（国内有节点，建议直连） | 8 | 2026-12-11 | [playstation-download.list](./playstation-download/playstation-download.list) |
@@ -168,6 +170,7 @@
 | [群晖 DDNS](./synology-ddns/) | 群晖官方 DDNS 域名（访问自己的 NAS） | 13 | 2026-12-11 | [synology-ddns.list](./synology-ddns/synology-ddns.list) |
 | [群晖（中国）](./synology-cn/) | 群晖中国站、账户与 QuickConnect 中国区 | 2 | 2026-12-11 | [synology-cn.list](./synology-cn/synology-cn.list) |
 | [蓝奏云](./lanzou/) | 蓝奏云网页版、上传下载与分享链接 | 34 | 2026-12-16 | [lanzou.list](./lanzou/lanzou.list) |
+| [铁威马](./terramaster/) | 铁威马官网、账号、系统更新、远程访问 | 8 | 2026-12-28 | [terramaster.list](./terramaster/terramaster.list) |
 | [阿里云盘](./aliyun-drive/) | 阿里云盘网页版、客户端与上传下载 | 4 | 2026-12-16 | [aliyun-drive.list](./aliyun-drive/aliyun-drive.list) |
 
 ## 下载

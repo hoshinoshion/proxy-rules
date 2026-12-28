@@ -1,0 +1,15 @@
+# NAME: Epic Games 游戏下载
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# DOMAIN: 11
+# TOTAL: 11
+epicgames-download1-1251447533.file.myqcloud.com
+cdn1-epicgames-1251447533.file.myqcloud.com
+epicgames-download1.akamaized.net
+egdownload.fastly-edge.com
+fastly-download.epicgames.com
+download.epicgames.com
+download2.epicgames.com
+download3.epicgames.com
+download4.epicgames.com
+egs-cloudfront-chunks.epicgamescdn.com
+cloudflare.epicgamescdn.com

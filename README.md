@@ -137,7 +137,7 @@ rules:
 
 另外，**xAI 要写在 X（Twitter）之前**：`grok.x.com` 收在 xAI 规则里，X 规则的 `x.com` 会覆盖它。X 网页和 App 里的 Grok 走 `x.com` 的接口，跟着 X 规则走。
 
-**游戏平台的下载规则要写在平台规则之前**：Steam、PlayStation 的游戏下载在国内有 CDN 节点，单独拆成直连规则（任天堂下载在国内没有节点，不拆）：
+**游戏平台的下载规则要写在平台规则之前**：Steam、PlayStation、Epic Games 的游戏下载在国内有 CDN 节点，单独拆成直连规则（任天堂下载在国内没有节点，不拆）：
 
 ```yaml
 rules:
@@ -146,6 +146,8 @@ rules:
   - RULE-SET,steam,Steam                   # 商店、社区（社区常要代理）
   - RULE-SET,playstation-download,DIRECT   # 游戏与系统更新下载：先于 PlayStation
   - RULE-SET,playstation,PlayStation
+  - RULE-SET,epic-games-download,DIRECT     # 游戏下载：先于 Epic Games
+  - RULE-SET,epic-games,Epic Games
   - RULE-SET,nintendo,Nintendo
 ```
 

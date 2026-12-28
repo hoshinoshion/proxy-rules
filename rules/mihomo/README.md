@@ -12,7 +12,7 @@
 | `<规则>.mrs` | `domain` | 仅域名的二进制格式，只有「地区」分类的大型规则提供（它们不提供 classical） |
 | `<规则>_domain.mrs`、`<规则>_ipcidr.mrs` | `domain`、`ipcidr` | 与对应 txt 内容相同的二进制格式，只有条目上千的规则提供 |
 
-共 167 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 170 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -145,6 +145,8 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
+| [Epic Games](./epic-games/) | Epic 商店、账号、Fortnite、虚幻引擎 | 61 | 2026-12-28 | [epic-games.yaml](./epic-games/epic-games.yaml) · [epic-games_domain.txt](./epic-games/epic-games_domain.txt) · [epic-games_ipcidr.txt](./epic-games/epic-games_ipcidr.txt) |
+| [Epic Games 游戏下载](./epic-games-download/) | Epic 游戏下载（国内有节点，建议直连） | 11 | 2026-12-28 | [epic-games-download.yaml](./epic-games-download/epic-games-download.yaml) · [epic-games-download_domain.txt](./epic-games-download/epic-games-download_domain.txt) |
 | [Nintendo](./nintendo/) | Nintendo 账号、Switch 网络服务、eShop | 42 | 2026-12-11 | [nintendo.yaml](./nintendo/nintendo.yaml) · [nintendo_domain.txt](./nintendo/nintendo_domain.txt) |
 | [PlayStation](./playstation/) | PSN 登录、商店、PS Plus、联机 | 8 | 2026-12-11 | [playstation.yaml](./playstation/playstation.yaml) · [playstation_domain.txt](./playstation/playstation_domain.txt) |
 | [PlayStation 游戏下载](./playstation-download/) | PS 游戏与系统更新下载（国内有节点，建议直连） | 8 | 2026-12-11 | [playstation-download.yaml](./playstation-download/playstation-download.yaml) · [playstation-download_domain.txt](./playstation-download/playstation-download_domain.txt) |
@@ -176,6 +178,7 @@
 | [群晖 DDNS](./synology-ddns/) | 群晖官方 DDNS 域名（访问自己的 NAS） | 13 | 2026-12-11 | [synology-ddns.yaml](./synology-ddns/synology-ddns.yaml) · [synology-ddns_domain.txt](./synology-ddns/synology-ddns_domain.txt) |
 | [群晖（中国）](./synology-cn/) | 群晖中国站、账户与 QuickConnect 中国区 | 2 | 2026-12-11 | [synology-cn.yaml](./synology-cn/synology-cn.yaml) · [synology-cn_domain.txt](./synology-cn/synology-cn_domain.txt) |
 | [蓝奏云](./lanzou/) | 蓝奏云网页版、上传下载与分享链接 | 34 | 2026-12-16 | [lanzou.yaml](./lanzou/lanzou.yaml) · [lanzou_domain.txt](./lanzou/lanzou_domain.txt) |
+| [铁威马](./terramaster/) | 铁威马官网、账号、系统更新、远程访问 | 8 | 2026-12-28 | [terramaster.yaml](./terramaster/terramaster.yaml) · [terramaster_domain.txt](./terramaster/terramaster_domain.txt) |
 | [阿里云盘](./aliyun-drive/) | 阿里云盘网页版、客户端与上传下载 | 4 | 2026-12-16 | [aliyun-drive.yaml](./aliyun-drive/aliyun-drive.yaml) · [aliyun-drive_domain.txt](./aliyun-drive/aliyun-drive_domain.txt) |
 
 ## 下载

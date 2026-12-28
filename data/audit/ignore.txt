@@ -725,3 +725,13 @@ synology,d2f0395ykn6hxb.cloudfront.net  # 仅 blackmatrix7 收录，群晖官方
 youtube,jnn-pa.googleapis.com  # Google 各产品共用的反机器人验证，已在 Google 规则里；不复查
 facebook,fbcdn-a.akamaihd.net  # 保留现有条目：Facebook 专用的 Akamai 主机，解析时有时无
 jetbrains-cn,sentry.io  # 官网的 Sentry 项目主机已在 JetBrains 规则里；不复查；子域名已复查：o245151.ingest.us
+
+# 2026-12-28 新增 Epic Games、铁威马
+epic-games,helpshift.com  # 客服平台本身，多家共用；不复查
+epic-games,sketchfab.com  # 2026-08 已售予 KitBash；不复查
+epic-games,artstation.com  # 2026-08 已售予 KitBash；不复查
+epic-games,superawesome.com  # 2023 年已从 Epic 剥离（KWS 仍属 Epic，域名 kidswebservices.com）；不复查
+epic-games,hyprsense.com  # 收购后已停用，没有地址记录
+epic-games,spyjinx.com  # 游戏已取消，域名不再使用 Epic 的注册商和 DNS，首页 404；不复查
+epic-games,epicgames-download1.akamaized.net  # 在 epic-games-download 规则里；不复查
+epic-games,egdownload.fastly-edge.com  # 在 epic-games-download 规则里；不复查
