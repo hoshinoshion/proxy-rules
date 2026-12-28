@@ -739,5 +739,5 @@ epic-games,egdownload.fastly-edge.com  # 在 epic-games-download 规则里；不
 
 # 2026-12-28 新增 Rockstar Games
 rockstar-games,arkoselabs.com  # 人机验证平台本身，多家共用；不复查
-rockstar-games,take2games.com  # 母公司 Take-Two 的官网，2K 等品牌共用；商店用到的主机已单独收录；不复查
-rockstar-games,tebex.io  # 游戏服务器商店平台，多家共用；不复查
+rockstar-games,take2games.com  # 母公司 Take-Two 的官网，2K 等品牌共用；商店用到的主机已单独收录；不复查；子域名已复查：www
+rockstar-games,tebex.io  # 游戏服务器商店平台，多家共用；不复查；子域名已复查：js、pay、portal

@@ -6673,6 +6673,14 @@
           "match": "(^|\\.)(rockstargames\\.com|rsg\\.(sc|ms)|cfx\\.re|cfx-services\\.net|fivem\\.net|redm\\.net)$|(^cfx-[a-z]+|-cfx-re|-rockstargames-com)\\.akamaized\\.net$"
         },
         {
+          "title": "citizenfx/fivem（客户端下载的文件清单）",
+          "page": "https://github.com/citizenfx/fivem/blob/master/code/client/launcher/GameCache.cpp",
+          "url": "https://raw.githubusercontent.com/citizenfx/fivem/master/code/client/launcher/GameCache.cpp",
+          "format": "text",
+          "family": "cfx-official",
+          "match": "(^|\\.)(rockstargames\\.com|rsg\\.(sc|ms)|cfx\\.re|cfx-services\\.net|fivem\\.net|redm\\.net)$|(^cfx-[a-z]+|-cfx-re|-rockstargames-com)\\.akamaized\\.net$"
+        },
+        {
           "title": "citizenfx/fivem（崩溃上报）",
           "page": "https://github.com/citizenfx/fivem/blob/master/code/client/launcher/MiniDump.cpp",
           "url": "https://raw.githubusercontent.com/citizenfx/fivem/master/code/client/launcher/MiniDump.cpp",

@@ -76,7 +76,7 @@ rules:
 ## 注意事项
 
 - **看情况**：能直连时不必代理；启动器登录、Social Club 或 GTA Online 云服务连接不稳定时，再把本规则指向代理。
-- **游戏下载没有单独拆成规则**：没有找到 Rockstar 在国内的下载节点。本规则走代理时下载也会走代理，消耗较多流量；想让下载直连，就在本规则之前为 `patches.rockstargames.com`、`gamedownloads.rockstargames.com`、`gamedownloads-rockstargames-com.akamaized.net` 和 `cfx-downloads.akamaized.net` 各加一条直连规则。通过 Steam、Epic Games 购买的游戏，本体由对应平台下载。
+- **游戏下载没有单独拆成规则**：没有找到 Rockstar 在国内的下载节点。本规则走代理时下载也会走代理，消耗较多流量；想让下载直连，就在本规则之前为 `patches.rockstargames.com`、`gamedownloads.rockstargames.com`、`gamedownloads-rockstargames-com.akamaized.net`，以及 FiveM、RedM 的 `runtime.fivem.net`、`cfx-content.akamaized.net`、`cfx-downloads.akamaized.net` 各加一条直连规则。通过 Steam、Epic Games 购买的游戏，本体由对应平台下载。
 - 本规则含 Rockstar 在线服务的自有网段（AS46555、AS202021）。GTA Online 的对局主要是玩家之间直接用 IP 连接，FiveM、RedM 的服务器由各服主自行托管，这些流量不在网段内，无法用本规则匹配。启动器与游戏联机使用 UDP 端口 6672、61455–61458，走代理时节点需要支持 UDP。
 - 不收母公司 Take-Two 的其他业务（2K、Zynga 等），只收 Rockstar 商店使用的两个 Take-Two 接口主机。也不收 Xsolla、Stripe、Tebex、Contentful 等多家共用的平台。
 
