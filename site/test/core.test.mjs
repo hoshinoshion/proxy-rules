@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { MAIN, REGIONS, addToAll, defaultPolicy, findIssues, findRedundant, findShared, firstMatch, generate, groupErrors, insertItem, matchList, nodeNames, parseHost, policyError, removeGroup, renameGroup, resolveGroups, setFirst, searchList, sortItems } from "../src/core.js";
+import { MAIN, PRESETS, REGIONS, SPECIAL, addToAll, defaultPolicy, findIssues, findRedundant, findShared, firstMatch, generate, groupErrors, insertItem, insertMember, matchList, nodeNames, parseHost, policyError, refreshFilters, removeGroup, renameGroup, resolveGroups, setFirst, searchList, sortItems } from "../src/core.js";
 
 const data = JSON.parse(readFileSync(new URL("../dist/data.json", import.meta.url)));
 const map = new Map(data.rules.map((r) => [r.id, r]));
@@ -177,7 +177,7 @@ test("策略组：地区组加进所有组，移除后不留引用", () => {
   let state = { items: [item("netflix"), item("telegram")], tail: false, final: "PROXY", groups: [], defaults: null };
   const before = members(state);
   for (const r of REGIONS.slice(0, 2)) state = { ...state, ...addToAll(state, { name: r.name, type: "url-test", members: [], all: true, filter: r.filter }) };
-  assert.deepEqual(members(state), { PROXY: "HK,TW", Netflix: "PROXY,HK,TW,DIRECT", Telegram: "PROXY,HK,TW,DIRECT", HK: "", TW: "" });
+  assert.deepEqual(members(state), { PROXY: "HK,JP", Netflix: "PROXY,HK,JP,DIRECT", Telegram: "PROXY,HK,JP,DIRECT", HK: "", JP: "" });
   assert.deepEqual(groupErrors(resolveGroups(state)), []);
   assert.deepEqual(nodeNames(resolveGroups(state)), []);
   state = { ...state, groups: setFirst(state.groups, resolveGroups(state).find((g) => g.name === "Netflix"), "HK") };
@@ -189,6 +189,36 @@ test("地区筛选：匹配常见节点名，不误伤", () => {
   const test = (code, name) => new RegExp(REGIONS.find((r) => r.name === code).filter).test(name);
   for (const [code, name] of [["HK", "HK01"], ["HK", "🇭🇰 香港 IEPL"], ["US", "US-LA 1"], ["US", "美国 02"], ["JP", "Tokyo JP_3"], ["SG", "Singapore"]]) assert.ok(test(code, name), name);
   for (const [code, name] of [["US", "RUSSIA 1"], ["US", "AUS 02"], ["SG", "MSG"]]) assert.ok(!test(code, name), name);
+});
+
+test("其他地区：不含前面几个地区的节点", () => {
+  const others = new RegExp(REGIONS.at(-1).filter);
+  assert.deepEqual(REGIONS.map((r) => r.name), ["HK", "JP", "US", "SG", "TW", "KR", "Others"]);
+  for (const name of ["英国 01", "🇩🇪 法兰克福", "RUSSIA 1", "AUS 02", "马来西亚 家宽"]) assert.ok(others.test(name), name);
+  for (const name of ["HK01", "🇯🇵 东京", "IEPL 美国 02", "狮城 1", "台灣", "Seoul 3"]) assert.ok(!others.test(name), name);
+});
+
+test("特殊节点：匹配家宽、星链、住宅、蜂窝等，不误伤", () => {
+  const special = new RegExp(SPECIAL.filter);
+  for (const name of ["美国家宽 01", "日本 星链", "US Starlink", "英国住宅", "香港 5G", "HK 4G 2", "台湾 商宽", "JP-ISP", "Residential 1"]) assert.ok(special.test(name), name);
+  for (const name of ["香港 01", "剩余流量：15G", "日本 5Gbps", "套餐 1.5G", "CRISP"]) assert.ok(!special.test(name), name);
+});
+
+test("节点组：不论勾选先后都按固定顺序排，不改变已选的默认选项", () => {
+  const add = (list, ...names) => names.reduce(insertMember, list);
+  assert.deepEqual(add([MAIN, "DIRECT"], "Special", "KR", "HK", "Others", "JP"), [MAIN, "HK", "JP", "KR", "Others", "Special", "DIRECT"]);
+  assert.deepEqual(add([], "JP", "HK"), ["HK", "JP"]);
+  assert.deepEqual(add(["Auto", "DIRECT"], "HK"), ["Auto", "HK", "DIRECT"]);
+  assert.deepEqual(add(["US", "PROXY", "JP", "DIRECT"], "HK"), ["US", "PROXY", "HK", "JP", "DIRECT"]);
+  const groups = [...PRESETS].reverse().map((p) => ({ name: p.name, type: "select", members: [], all: true, filter: p.filter }));
+  assert.deepEqual(names(resolveGroups({ items: [item("netflix")], tail: false, final: "PROXY", groups })), ["PROXY", "Netflix", ...PRESETS.map((p) => p.name)]);
+});
+
+test("早期版本保存的地区筛选换成现在的，自己改过的不动", () => {
+  const g = (filter) => ({ name: "JP", type: "select", members: [], all: true, filter });
+  const [old, own] = refreshFilters([g("(?<![A-Za-z])JP(?![A-Za-z])|日本|Japan"), g("日本")]);
+  assert.equal(old.filter, REGIONS[1].filter);
+  assert.equal(own.filter, "日本");
 });
 
 test("策略组：空组和循环引用报错", () => {

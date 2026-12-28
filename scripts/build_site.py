@@ -479,7 +479,7 @@ def guide_page(services: dict[str, b.Service]) -> str:
 <section id="config"><h2>生成配置</h2>
 <ul><li>在<a href="/rules/">规则列表</a>点加号，或在<a href="/config/">配置</a>页勾选，规则会自动排到合适的位置。</li>
 <li>策略填策略组名、<code>DIRECT</code> 或 <code>REJECT</code>。节点写在你自己的配置里。</li>
-<li>策略组共用一份默认设置，需要例外时再单独修改。</li>
+<li>分流组共用一份默认设置，需要例外时再单独修改。勾选的节点组会加进默认设置，各组都能选用。</li>
 <li>复制 Surge 配置时不含段名，粘贴到对应的段落里即可。</li>
 <li>选择只保存在当前浏览器。</li></ul>
 </section>
@@ -505,13 +505,17 @@ CONFIG_BODY = """<h1 class="offscreen">生成配置</h1>
 <ol id="list"></ol><p class="empty" id="blank">先选规则，或载入推荐配置</p>
 <div class="bulk" id="bulk"><label>代理规则统一走 <input id="bulk-policy" list="policies" value="PROXY" autocomplete="off"></label><button type="button" class="btn small" id="bulk-go">应用</button></div>
 <datalist id="policies"></datalist></div>
-<div id="view-groups" hidden><label class="check"><input type="checkbox" id="with-groups"> 生成策略组</label><div class="groups" id="groups"><div id="group-list"></div></div></div></section>
+<div id="view-groups" hidden><p class="empty" id="groups-blank">先选规则，或载入推荐配置</p>
+<div class="empty" id="groups-off">现在只生成规则，不含策略组 <button type="button" class="btn small" id="groups-on">生成策略组</button></div>
+<div id="groups"></div></div></section>
 <section class="out" aria-label="生成"><div class="seg" role="group" aria-label="代理工具"><button type="button" data-tool="mihomo">mihomo</button><button type="button" data-tool="surge">Surge</button></div>
-<details class="opts"><summary>选项</summary><div><label>链接 <select id="base"><option value="site">本站</option><option value="raw">GitHub raw</option><option value="cdn">jsDelivr</option></select></label>
-<label id="fmt-wrap">格式 <select id="format"><option value="classical">完整</option><option value="split">域名、IP 分开</option></select></label>
-<label class="check"><input type="checkbox" id="tail"> 结尾规则</label><label id="final-wrap">其余走 <input id="final" list="policies" autocomplete="off"></label></div></details>
+<div class="opts"><div class="fields"><label>链接<select id="base"><option value="site">本站</option><option value="raw">GitHub raw</option><option value="cdn">jsDelivr</option></select></label>
+<label id="fmt-wrap">格式<select id="format"><option value="classical">完整</option><option value="split">域名、IP 分开</option></select></label>
+<label>其余流量<input id="final" list="policies" autocomplete="off"></label></div>
+<div class="checks"><label class="check"><input type="checkbox" id="with-groups"> 策略组</label><label class="check"><input type="checkbox" id="tail"> 结尾规则</label></div></div>
 <div id="result"></div></section>
-</div></div>"""
+</div></div>
+<dialog id="editor" tabindex="-1" aria-labelledby="editor-title"></dialog>"""
 
 
 LOOKUP_BODY = f"""<div class="panes split"><aside class="side"><h1>查询域名</h1>
