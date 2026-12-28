@@ -104,7 +104,7 @@ FINAL,PROXY
 | 合集 | 细分规则 | 常见写法 |
 | --- | --- | --- |
 | [国内流媒体](rules/mihomo/streaming-cn/) | 哔哩哔哩、爱奇艺、优酷、腾讯视频、芒果TV、斗鱼、虎牙等国内平台 | 只写合集并设为 `DIRECT`；在海外看国内限定内容时指向回国节点 |
-| [海外流媒体](rules/mihomo/streaming-intl/) | Netflix、Disney+、BBC iPlayer、ABEMA 等所有需要代理的流媒体与直播平台 | 只写合集；限定地区的服务（如 BBC iPlayer、ABEMA）要走对应地区节点时，把它们的规则写在合集前面。同时用国内流媒体合集时，海外合集写在前面 |
+| [海外流媒体](rules/mihomo/streaming-intl/) | Netflix、Disney+、BBC iPlayer、ABEMA 等所有需要代理的流媒体与直播平台 | 只写合集；限定地区的服务（如 BBC iPlayer、ABEMA）要走对应地区节点时，把它们的规则写在合集前面。同时用国内流媒体合集时，海外合集写在前面；同时用 Google、Apple 合集时，海外合集通常写在后面，YouTube、Apple TV 会跟着写在前面的合集走 |
 | [Meta](rules/mihomo/meta/) | Facebook（含 Messenger）、Messenger、Instagram、WhatsApp、Threads、Meta AI（含 Muse）、Meta Quest | 只写 Meta；某个产品要单独走节点时把它写在 Meta 前面 |
 | [Google](rules/mihomo/google/) | YouTube、Google AI | AI 服务常要指定地区：`Google AI` → `YouTube` → `Google`。YouTube、Google AI 离不开 Google 的共用域名（登录、`gstatic.com` 等），所以 Google 合集本身也要走代理 |
 | [GitHub](rules/mihomo/github/) | GitHub Copilot | `GitHub Copilot` → `GitHub`；Copilot 也要用 GitHub 的登录和 `api.github.com`，GitHub 本身同样要能连通 |
@@ -284,7 +284,7 @@ rules/                     # 生成产物（勿手改）
 | mihomo | `https://rules.hoshinoshion.org/mihomo/<规则>.yaml`（其他格式把文件名换成规则目录里对应的文件名） |
 | Surge | `https://rules.hoshinoshion.org/surge/<规则>.list`（`cn`、`intl` 为 `.txt`） |
 
-**排序检查**：配置生成页的先后关系由构建脚本根据规则内容和包含关系计算，新增规则后自动更新。计算结果与规则说明不一致时，在 `build_site.py` 的 `ORDER_OVERRIDES` 里指定；构建日志中出现「互相覆盖」或「形成循环」的警告时也在这里处理。
+**排序检查**：配置生成页的先后关系由构建脚本根据规则内容和包含关系计算，新增规则后自动更新。计算结果与规则说明不一致时，在 `build_site.py` 的 `ORDER_OVERRIDES` 里指定；两个合集只因为包含同一个规则而重叠时（如 Google 和海外流媒体都包含 YouTube），先后只是默认顺序，写反不算错误。构建日志中出现「互相覆盖」或「形成循环」的警告时也在这里处理。
 
 **推荐配置**：配置生成页「推荐配置」载入的规则和策略写在 `build_site.py` 的 `RECOMMENDED`。
 

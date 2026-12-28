@@ -1,6 +1,6 @@
 // 配置生成页
 import { copy, load, loadData, save, toast } from "/app.js";
-import { BUILTIN, DEFAULTS, GROUP_TYPES, MAIN, REGIONS, addToAll, defaultPolicy, findIssues, findRedundant, generate, groupErrors, insertItem, mainGroup, nodeNames, policyError, removeGroup, renameGroup, resolveGroups, setFirst, sortItems } from "/core.js";
+import { BUILTIN, DEFAULTS, GROUP_TYPES, MAIN, REGIONS, addToAll, defaultPolicy, findIssues, findRedundant, findShared, generate, groupErrors, insertItem, mainGroup, nodeNames, policyError, removeGroup, renameGroup, resolveGroups, setFirst, sortItems } from "/core.js";
 
 const $ = (id) => document.getElementById(id);
 const h = (tag, props = {}, ...kids) => {
@@ -335,7 +335,7 @@ function recommend() {
   };
   openGroups.clear();
   apply({
-    items: sortItems(data.recommended.map(([id, policy]) => ({ id, policy })), data.map, data.order),
+    items: sortItems(data.recommended.map(([id, policy]) => ({ id, policy })), data.map, data.order, true),
     tail: true, final: "PROXY", withGroups: true, defaults: null,
     groups: [{ name: "PROXY", type: "select", members: ["Auto"], all: true, filter: "" }, { name: "Auto", type: "url-test", members: [], all: true, filter: "" }],
   });
@@ -355,7 +355,14 @@ function renderChecks() {
     const fix = h("button", { type: "button", className: "btn small primary", textContent: "一键修正" });
     fix.addEventListener("click", () => { setItems(sortItems(state.items, data.map, data.order)); toast("已修正顺序"); $("sort").focus(); });
     out.push(h("div", { className: "note warn" }, h("div", { className: "head" }, h("strong", { textContent: `${issues.length} 处顺序有问题` }), fix),
-      h("ul", {}, ...issues.map((x) => h("li", { textContent: `「${name(x.before)}」应在「${name(x.after)}」之前：${x.why}` })))));
+      h("ul", {}, ...issues.map((x) => h("li", { textContent: `「${name(x.before)}」应在「${name(x.after)}」之前：${x.text}` })))));
+  }
+  const shared = findShared(state.items, data.order);
+  if (shared.length) {
+    out.push(h("div", { className: "note" }, ...shared.map((x) => {
+      const names = x.ids.map(name).join("、");
+      return h("div", { textContent: `${names} 会跟着写在前面的「${name(x.first)}」走；想跟着「${name(x.second)}」走，调换两者即可` });
+    })));
   }
   if (redundant.length) {
     const drop = h("button", { type: "button", className: "btn small", textContent: "全部移除" });

@@ -81,7 +81,7 @@ rules:
 ## 注意事项
 
 - 适合让所有海外流媒体走同一个节点。不少服务**只允许特定地区观看**（如 BBC iPlayer 限英国、ABEMA 限日本、myTV SUPER 限香港、动画疯限台湾），需要不同地区的服务请把它们的单独规则写在本合集**前面**，各自指向对应地区的节点。
-- 不含音乐（Spotify、Apple Music 等，见音乐分类）和抖音、TikTok（见社交分类）。YouTube、Apple TV 也分别包含在 Google、Apple 合集里，想让它们跟着本合集走时把本合集写在 Google、Apple 前面。
+- 不含音乐（Spotify、Apple Music 等，见音乐分类）和抖音、TikTok（见社交分类）。YouTube、Apple TV 也分别包含在 Google、Apple 合集里，会跟着写在前面的合集走：通常把本合集写在 Google、Apple 后面；想让它们走本合集的策略，把 [YouTube](../youtube/)、[Apple TV](../apple-tv/) 单独写在最前面，或把本合集写在 Google、Apple 前面。
 - 部分服务和新闻规则共用域名（如 FOX、Now TV、9Now），同时使用新闻规则时把本合集写在新闻规则前面。
 
 ## 数据来源
