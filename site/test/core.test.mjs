@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { MAIN, PRESETS, REGIONS, SPECIAL, addToAll, defaultPolicy, findIssues, findRedundant, findShared, firstMatch, generate, groupErrors, insertItem, insertMember, matchList, nodeNames, parseHost, policyError, refreshFilters, removeGroup, renameGroup, resolveGroups, setFirst, searchList, sortItems } from "../src/core.js";
+import { MAIN, PRESETS, REGIONS, SPECIAL, addToAll, defaultPolicy, directFirst, findIssues, findRedundant, findShared, firstMatch, generate, groupErrors, insertItem, insertMember, matchList, nodeNames, parseHost, policyError, refreshFilters, removeGroup, renameGroup, resolveGroups, setFirst, searchList, sortItems } from "../src/core.js";
 
 const data = JSON.parse(readFileSync(new URL("../dist/data.json", import.meta.url)));
 const map = new Map(data.rules.map((r) => [r.id, r]));
@@ -177,7 +177,7 @@ test("策略组：地区组加进所有组，移除后不留引用", () => {
   let state = { items: [item("netflix"), item("telegram")], tail: false, final: "PROXY", groups: [], defaults: null };
   const before = members(state);
   for (const r of REGIONS.slice(0, 2)) state = { ...state, ...addToAll(state, { name: r.name, type: "url-test", members: [], all: true, filter: r.filter }) };
-  assert.deepEqual(members(state), { PROXY: "HK,JP", Netflix: "PROXY,HK,JP,DIRECT", Telegram: "PROXY,HK,JP,DIRECT", HK: "", JP: "" });
+  assert.deepEqual(members(state), { PROXY: "HK,JP", Netflix: "DIRECT,PROXY,HK,JP", Telegram: "DIRECT,PROXY,HK,JP", HK: "", JP: "" });
   assert.deepEqual(groupErrors(resolveGroups(state)), []);
   assert.deepEqual(nodeNames(resolveGroups(state)), []);
   state = { ...state, groups: setFirst(state.groups, resolveGroups(state).find((g) => g.name === "Netflix"), "HK") };
@@ -204,12 +204,19 @@ test("特殊节点：匹配家宽、星链、住宅、蜂窝等，不误伤", ()
   for (const name of ["香港 01", "剩余流量：15G", "日本 5Gbps", "套餐 1.5G", "CRISP"]) assert.ok(!special.test(name), name);
 });
 
-test("节点组：按勾选的先后排列，在 DIRECT 之前", () => {
+test("节点组：按勾选的先后排列，分流组里 DIRECT 在最前", () => {
   let state = { items: [item("netflix")], tail: false, final: "PROXY", groups: [], defaults: null };
   for (const code of ["US", "Special", "HK"]) state = { ...state, ...addToAll(state, { name: code, type: "select", members: [], all: true, filter: PRESETS.find((p) => p.name === code).filter }) };
-  assert.deepEqual(members(state), { PROXY: "US,Special,HK", Netflix: "PROXY,US,Special,HK,DIRECT", US: "", Special: "", HK: "" });
+  assert.deepEqual(members(state), { PROXY: "US,Special,HK", Netflix: "DIRECT,PROXY,US,Special,HK", US: "", Special: "", HK: "" });
   assert.deepEqual(names(resolveGroups(state)), ["PROXY", "US", "Special", "HK", "Netflix"]);
   assert.deepEqual(insertMember(["PROXY", "DIRECT", "REJECT"], "JP"), ["PROXY", "JP", "DIRECT", "REJECT"]);
+});
+
+test("早期版本保存的默认设置把 DIRECT 移到最前，调整过的不动", () => {
+  const d = (...members) => ({ type: "select", members, all: false, filter: "" });
+  assert.deepEqual(directFirst(d(MAIN, "HK", "DIRECT")).members, ["DIRECT", MAIN, "HK"]);
+  assert.deepEqual(directFirst(d("HK", MAIN, "DIRECT")).members, ["HK", MAIN, "DIRECT"]);
+  assert.equal(directFirst(null), null);
 });
 
 test("早期版本保存的地区筛选换成现在的，自己改过的不动", () => {

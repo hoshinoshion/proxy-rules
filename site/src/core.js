@@ -133,7 +133,7 @@ export function policyError(policy) {
 export const GROUP_TYPES = { select: "手动选择", "url-test": "自动测速", fallback: "故障转移", "load-balance": "负载均衡" };
 export const BUILTIN = new Set(["DIRECT", "REJECT", "REJECT-DROP"]);
 export const MAIN = "@main"; // 默认设置里代表主策略组，主策略组改名后不用跟着改
-export const DEFAULTS = { type: "select", members: [MAIN, "DIRECT"], all: false, filter: "" };
+export const DEFAULTS = { type: "select", members: ["DIRECT", MAIN], all: false, filter: "" };
 
 const region = (code, names) => ({ name: code, label: names[0], filter: [`(?<![A-Za-z])${code}(?![A-Za-z])`, ...names].join("|") });
 export const REGIONS = [
@@ -163,7 +163,7 @@ export function refreshFilters(groups) {
   });
 }
 
-/** 主策略组：其余流量走的那个组，其他组默认把它放在第一个。 */
+/** 主策略组：其余流量走的那个组，其他组默认都能选到它。 */
 export const mainGroup = (final) => (final.trim() && !BUILTIN.has(final.trim()) ? final.trim() : "PROXY");
 
 const toFirst = (members, first) => (members.includes(first) ? [first, ...members.filter((m) => m !== first)] : members);
@@ -206,9 +206,15 @@ export function setFirst(groups, g, first) {
   return [...groups.filter((x) => x.name !== g.name), next];
 }
 
-/** 把 name 加进成员：按加入的先后排，放在 DIRECT、REJECT 之前。 */
+/** 早期版本的默认设置把 DIRECT 排在最后，保存过的换成现在的顺序；自己调整过的不动。 */
+export function directFirst(defaults) {
+  const members = defaults?.members;
+  return members?.[0] === MAIN && members.at(-1) === "DIRECT" ? { ...defaults, members: ["DIRECT", ...members.slice(0, -1)] } : defaults;
+}
+
+/** 把 name 加进成员：按加入的先后排，放在后面的 DIRECT、REJECT 之前；排在第一个的是默认选项，不动。 */
 export function insertMember(members, name) {
-  const i = members.findIndex((m) => BUILTIN.has(m));
+  const i = members.findIndex((m, k) => k && BUILTIN.has(m));
   return i < 0 ? [...members, name] : [...members.slice(0, i), name, ...members.slice(i)];
 }
 

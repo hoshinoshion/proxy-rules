@@ -1,6 +1,6 @@
 // 配置生成页
 import { copy, load, loadData, save, toast } from "/app.js";
-import { BUILTIN, DEFAULTS, GROUP_TYPES, MAIN, PRESETS, SPECIAL, addToAll, defaultPolicy, findIssues, findRedundant, findShared, generate, groupErrors, insertItem, insertMember, isPreset, mainGroup, nodeNames, policyError, refreshFilters, removeGroup, renameGroup, resolveGroups, setFirst, sortItems } from "/core.js";
+import { BUILTIN, DEFAULTS, GROUP_TYPES, MAIN, PRESETS, SPECIAL, addToAll, defaultPolicy, directFirst, findIssues, findRedundant, findShared, generate, groupErrors, insertItem, insertMember, isPreset, mainGroup, nodeNames, policyError, refreshFilters, removeGroup, renameGroup, resolveGroups, setFirst, sortItems } from "/core.js";
 
 const $ = (id) => document.getElementById(id);
 const h = (tag, props = {}, ...kids) => {
@@ -505,6 +505,7 @@ try {
   // 早期版本默认用中文规则名作策略组名，换成现在的英文名
   state.items = known.map((x) => (x.policy === data.map.get(x.id).name ? { ...x, policy: defaultPolicy(data.map.get(x.id)) } : x));
   state.groups = refreshFilters(state.groups);
+  if (!state.directFirst) Object.assign(state, { defaults: directFirst(state.defaults), directFirst: true }); // 只换一次，之后以用户的调整为准
   renderPicker();
   renderList();
   for (const id of ["base", "format", "final"]) {
