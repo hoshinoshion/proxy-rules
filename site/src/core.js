@@ -194,8 +194,8 @@ export function resolveGroups({ items, tail, final, groups, defaults }) {
     g.members.forEach(visit);
   };
   for (const name of [...used, ...own.keys()]) visit(name);
-  // 主策略组、规则用到的组、自己新加的组、预设的节点组；同一类按出现的先后
-  const place = (g) => (g.name === main ? 0 : isPreset(g) ? 3 : g.used ? 1 : 2);
+  // 主策略组最前，然后是节点组（自己新加的、预设的），最后是规则用到的组；同一类按出现的先后
+  const place = (g) => (g.name === main ? 0 : isPreset(g) ? 2 : g.used ? 3 : 1);
   return [...out.values()].sort((a, b) => place(a) - place(b));
 }
 
@@ -214,7 +214,8 @@ export function insertMember(members, name) {
 
 /** 添加一个组，同时放进默认设置和主策略组，所有组都能选到它。 */
 export function addToAll(state, group) {
-  const main = resolveGroups({ ...state, tail: true, final: mainGroup(state.final) })[0];
+  const name = mainGroup(state.final);
+  const main = resolveGroups({ ...state, tail: true, final: name }).find((g) => g.name === name);
   const { used, follow, ...rest } = main;
   const defaults = state.defaults || DEFAULTS;
   return {

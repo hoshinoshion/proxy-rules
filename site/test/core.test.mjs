@@ -145,7 +145,7 @@ test("策略组：默认组、引用到的组、节点名", () => {
   const state = { items, tail: false, final: "PROXY", groups: [] };
   assert.deepEqual(names(resolveGroups(state)), ["PROXY", "Netflix"]);
   const custom = resolveGroups({ ...state, groups: [{ name: "Netflix", type: "select", members: ["Auto", "JP 01"], all: false, filter: "" }, auto] });
-  assert.deepEqual(names(custom), ["Netflix", "Auto"]);
+  assert.deepEqual(names(custom), ["Auto", "Netflix"]);
   assert.deepEqual(nodeNames(custom), ["JP 01"]);
   assert.equal(custom.find((g) => g.name === "Auto").used, false);
 });
@@ -208,7 +208,7 @@ test("节点组：按勾选的先后排列，在 DIRECT 之前", () => {
   let state = { items: [item("netflix")], tail: false, final: "PROXY", groups: [], defaults: null };
   for (const code of ["US", "Special", "HK"]) state = { ...state, ...addToAll(state, { name: code, type: "select", members: [], all: true, filter: PRESETS.find((p) => p.name === code).filter }) };
   assert.deepEqual(members(state), { PROXY: "US,Special,HK", Netflix: "PROXY,US,Special,HK,DIRECT", US: "", Special: "", HK: "" });
-  assert.deepEqual(names(resolveGroups(state)), ["PROXY", "Netflix", "US", "Special", "HK"]);
+  assert.deepEqual(names(resolveGroups(state)), ["PROXY", "US", "Special", "HK", "Netflix"]);
   assert.deepEqual(insertMember(["PROXY", "DIRECT", "REJECT"], "JP"), ["PROXY", "JP", "DIRECT", "REJECT"]);
 });
 
