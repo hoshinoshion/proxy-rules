@@ -410,7 +410,7 @@ suffix,crumbs.wtf  # pt-plugins
 suffix,jptvts.us  # pt-plugins
 suffix,lsv3.net  # prowlarr
 
-# 自动发现 2026-12-28：多个独立来源一致收录，待审
+# 自动发现 2026-12-28：多个独立来源一致收录
 suffix,vultu.org  # prowlarr, pt-plugins
 suffix,bookvault.cc  # prowlarr
 suffix,portail.pepetorrent.org  # prowlarr

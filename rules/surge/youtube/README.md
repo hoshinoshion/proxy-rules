@@ -16,8 +16,8 @@ YouTube（含 YouTube Music、YouTube Kids、YouTube TV、YouTube Studio）网�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
-| DOMAIN-SUFFIX | 177 |
+| DOMAIN | 1 |
+| DOMAIN-SUFFIX | 178 |
 | **合计** | **179** |
 
 ## 文件

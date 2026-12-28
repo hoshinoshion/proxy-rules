@@ -1,11 +1,12 @@
 # NAME: 优酷
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 2
-# DOMAIN-SUFFIX: 8
+# DOMAIN: 3
+# DOMAIN-SUFFIX: 9
 # PROCESS-NAME: 1
-# TOTAL: 11
+# TOTAL: 13
 DOMAIN,ykimg.alicdn.com
 DOMAIN,funtee.com
+DOMAIN,wenyu.jubao.alibaba.com
 DOMAIN-SUFFIX,youku.com
 DOMAIN-SUFFIX,youku.tv
 DOMAIN-SUFFIX,youkuhonor.com
@@ -14,4 +15,5 @@ DOMAIN-SUFFIX,ykimg.com
 DOMAIN-SUFFIX,tudou.com
 DOMAIN-SUFFIX,soku.com
 DOMAIN-SUFFIX,kumiao.com
+DOMAIN-SUFFIX,9xsecndns.cn
 PROCESS-NAME,com.youku.phone

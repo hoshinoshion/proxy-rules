@@ -1,10 +1,9 @@
 # NAME: YouTube
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 2
-# DOMAIN-SUFFIX: 177
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 178
 # TOTAL: 179
 yt3.googleusercontent.com
-jnn-pa.googleapis.com
 +.withyoutube.com
 +.youtu.be
 +.youtube
@@ -131,6 +130,7 @@ jnn-pa.googleapis.com
 +.youtube.ni
 +.youtube.nl
 +.youtube.no
++.youtube.co.nl
 +.youtube.co.nz
 +.youtube.com.om
 +.youtube.com.pa

@@ -16,17 +16,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 15 |
+| DOMAIN | 16 |
 | DOMAIN-SUFFIX | 5 |
 | DOMAIN-KEYWORD | 1 |
 | PROCESS-NAME | 1 |
-| **合计** | **22** |
+| **合计** | **23** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [prime-video.list](./prime-video.list) | RULE-SET | 22 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/prime-video/prime-video.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/prime-video/prime-video.list) |
+| [prime-video.list](./prime-video.list) | RULE-SET | 23 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/prime-video/prime-video.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/prime-video/prime-video.list) |
 
 ## 使用
 

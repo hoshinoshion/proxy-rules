@@ -16,14 +16,14 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 42 |
-| **合计** | **42** |
+| DOMAIN-SUFFIX | 43 |
+| **合计** | **43** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [cctv.list](./cctv.list) | RULE-SET | 42 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/cctv/cctv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/cctv/cctv.list) |
+| [cctv.list](./cctv.list) | RULE-SET | 43 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/cctv/cctv.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/cctv/cctv.list) |
 
 ## 使用
 

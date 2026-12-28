@@ -16,8 +16,8 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [国内流媒体](./streaming-cn/)（合集） | 国内流媒体与直播合集，建议直连 | 180 | 2026-12-15 | [streaming-cn.list](./streaming-cn/streaming-cn.list) |
-| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 661 | 2026-12-15 | [streaming-intl.list](./streaming-intl/streaming-intl.list) |
+| [国内流媒体](./streaming-cn/)（合集） | 国内流媒体与直播合集，建议直连 | 185 | 2026-12-15 | [streaming-cn.list](./streaming-cn/streaming-cn.list) |
+| [海外流媒体](./streaming-intl/)（合集） | 海外流媒体与直播合集（含港澳台） | 662 | 2026-12-15 | [streaming-intl.list](./streaming-intl/streaming-intl.list) |
 | [9Now](./9now/) | 澳大利亚 9Now | 4 | 2026-12-16 | [9now.list](./9now/9now.list) |
 | [ABEMA](./abema/) | 日本网络电视 ABEMA | 16 | 2026-12-15 | [abema.list](./abema/abema.list) |
 | [Apple TV](./apple-tv/) | Apple TV App 与网页版的播放接口 | 9 | 2026-12-10 | [apple-tv.list](./apple-tv/apple-tv.list) |
@@ -48,7 +48,7 @@
 | [Paramount+](./paramount-plus/) | Paramount+ | 9 | 2026-12-15 | [paramount-plus.list](./paramount-plus/paramount-plus.list) |
 | [Peacock](./peacock/) | 美国 Peacock | 4 | 2026-12-15 | [peacock.list](./peacock/peacock.list) |
 | [Pluto TV](./pluto-tv/) | 免费流媒体 Pluto TV | 4 | 2026-12-15 | [pluto-tv.list](./pluto-tv/pluto-tv.list) |
-| [Prime Video](./prime-video/) | 亚马逊 Prime Video | 22 | 2026-12-10 | [prime-video.list](./prime-video/prime-video.list) |
+| [Prime Video](./prime-video/) | 亚马逊 Prime Video | 23 | 2026-12-10 | [prime-video.list](./prime-video/prime-video.list) |
 | [Stan](./stan/) | 澳大利亚 Stan | 2 | 2026-12-16 | [stan.list](./stan/stan.list) |
 | [Tubi](./tubi/) | 免费流媒体 Tubi | 6 | 2026-12-15 | [tubi.list](./tubi/tubi.list) |
 | [TVB Anywhere](./tvb-anywhere/) | TVB 海外版 TVB Anywhere、encoreTVB | 4 | 2026-12-15 | [tvb-anywhere.list](./tvb-anywhere/tvb-anywhere.list) |
@@ -58,18 +58,18 @@
 | [ViuTV](./viutv/) | 香港 ViuTV 直播与点播 | 4 | 2026-12-10 | [viutv.list](./viutv/viutv.list) |
 | [WeTV](./wetv/) | 腾讯视频海外版 WeTV | 6 | 2026-12-15 | [wetv.list](./wetv/wetv.list) |
 | [YouTube](./youtube/) | YouTube、YouTube Music 等，含视频 CDN | 179 | 2026-12-10 | [youtube.list](./youtube/youtube.list) |
-| [优酷](./youku/) | 优酷，含土豆、酷喵 | 11 | 2026-12-15 | [youku.list](./youku/youku.list) |
+| [优酷](./youku/) | 优酷，含土豆、酷喵 | 13 | 2026-12-15 | [youku.list](./youku/youku.list) |
 | [咪咕视频](./migu-video/) | 中国移动咪咕视频 | 4 | 2026-12-15 | [migu-video.list](./migu-video/migu-video.list) |
 | [哔哩哔哩](./bilibili/) | B 站中国大陆主站，含国际版 App、漫画、猫耳FM | 57 | 2026-12-10 | [bilibili.list](./bilibili/bilibili.list) |
 | [哔哩哔哩国际版（BStation）](./bilibili-intl/) | B 站海外版 bilibili.tv（BStation） | 9 | 2026-12-10 | [bilibili-intl.list](./bilibili-intl/bilibili-intl.list) |
 | [四季线上 4gTV](./4gtv/) | 台湾四季线上 4gTV | 2 | 2026-12-15 | [4gtv.list](./4gtv/4gtv.list) |
-| [央视频 / CCTV](./cctv/) | 央视网、央视频 | 42 | 2026-12-15 | [cctv.list](./cctv/cctv.list) |
+| [央视频 / CCTV](./cctv/) | 央视网、央视频 | 43 | 2026-12-15 | [cctv.list](./cctv/cctv.list) |
 | [巴哈姆特](./bahamut/) | 巴哈姆特论坛与动画疯 | 8 | 2026-12-16 | [bahamut.list](./bahamut/bahamut.list) |
 | [有线 Fantv](./fantv/) | 香港有线 Fantv | 2 | 2026-12-16 | [fantv.list](./fantv/fantv.list) |
 | [爱奇艺](./iqiyi/) | 爱奇艺中国大陆版 | 19 | 2026-12-15 | [iqiyi.list](./iqiyi/iqiyi.list) |
 | [爱奇艺国际版（iQIYI）](./iqiyi-intl/) | 爱奇艺海外版 iq.com | 6 | 2026-12-15 | [iqiyi-intl.list](./iqiyi-intl/iqiyi-intl.list) |
 | [腾讯视频](./tencent-video/) | 腾讯视频 | 12 | 2026-12-15 | [tencent-video.list](./tencent-video/tencent-video.list) |
-| [芒果TV](./mgtv/) | 芒果TV，含国际版 | 6 | 2026-12-15 | [mgtv.list](./mgtv/mgtv.list) |
+| [芒果TV](./mgtv/) | 芒果TV，含国际版 | 7 | 2026-12-15 | [mgtv.list](./mgtv/mgtv.list) |
 
 ## 直播
 
@@ -88,7 +88,7 @@
 | [YY 直播](./yy/) | YY 直播 | 9 | 2026-12-15 | [yy.list](./yy/yy.list) |
 | [斗鱼](./douyu/) | 斗鱼直播 | 11 | 2026-12-10 | [douyu.list](./douyu/douyu.list) |
 | [网易 CC 直播](./cc-live/) | 网易 CC 直播 | 3 | 2026-12-15 | [cc-live.list](./cc-live/cc-live.list) |
-| [虎牙](./huya/) | 虎牙直播 | 6 | 2026-12-16 | [huya.list](./huya/huya.list) |
+| [虎牙](./huya/) | 虎牙直播 | 7 | 2026-12-16 | [huya.list](./huya/huya.list) |
 
 ## 音乐
 
@@ -103,9 +103,9 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 210 | 2026-12-09 | [meta.list](./meta/meta.list) |
+| [Meta](./meta/)（合集） | Meta 全家合集，含 Meta 自有 IP 段 | 211 | 2026-12-09 | [meta.list](./meta/meta.list) |
 | [Discord](./discord/) | Discord 网页、客户端与语音服务器 | 35 | 2026-12-09 | [discord.list](./discord/discord.list) |
-| [Facebook](./facebook/) | Facebook，含 Messenger | 30 | 2026-12-09 | [facebook.list](./facebook/facebook.list) |
+| [Facebook](./facebook/) | Facebook，含 Messenger | 31 | 2026-12-09 | [facebook.list](./facebook/facebook.list) |
 | [Instagram](./instagram/) | Instagram 网页、客户端、API 与图片视频 CDN | 15 | 2026-12-09 | [instagram.list](./instagram/instagram.list) |
 | [Messenger](./messenger/) | Messenger 网页版、客户端与短链 | 6 | 2026-12-09 | [messenger.list](./messenger/messenger.list) |
 | [Meta AI](./meta-ai/) | Meta AI 助手、Muse 智能体、Vibes、Llama | 13 | 2026-12-16 | [meta-ai.list](./meta-ai/meta-ai.list) |
@@ -113,7 +113,7 @@
 | [Reddit](./reddit/) | Reddit 网页与 App | 12 | 2026-12-16 | [reddit.list](./reddit/reddit.list) |
 | [Telegram](./telegram/) | Telegram 客户端、网页版与官方 IP 段 | 40 | 2026-12-09 | [telegram.list](./telegram/telegram.list) |
 | [Threads](./threads/) | Threads 网页与客户端 | 3 | 2026-12-09 | [threads.list](./threads/threads.list) |
-| [TikTok](./tiktok/) | TikTok 国际版与字节海外基础设施 | 61 | 2026-12-09 | [tiktok.list](./tiktok/tiktok.list) |
+| [TikTok](./tiktok/) | TikTok 国际版与字节海外基础设施 | 62 | 2026-12-09 | [tiktok.list](./tiktok/tiktok.list) |
 | [WhatsApp](./whatsapp/) | WhatsApp 消息、通话、媒体文件与网页版 | 11 | 2026-12-09 | [whatsapp.list](./whatsapp/whatsapp.list) |
 | [X（Twitter）](./x/) | X（Twitter）网页、App、API 与 CDN | 43 | 2026-12-10 | [x.list](./x/x.list) |
 | [抖音](./douyin/) | 抖音中国大陆版与字节国内基础设施 | 84 | 2026-12-16 | [douyin.list](./douyin/douyin.list) |
@@ -174,7 +174,7 @@
 
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
-| [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 169 | 2026-12-14 | [pt-zh.list](./pt-zh/pt-zh.list) |
+| [中文 PT 站](./pt-zh/) | M-Team、HDSky 等中文 PT | 168 | 2026-12-14 | [pt-zh.list](./pt-zh/pt-zh.list) |
 | [公开 Tracker](./public-tracker/) | 公开 BT Tracker 服务器 | 285 | 2026-12-14 | [public-tracker.list](./public-tracker/public-tracker.list) |
 | [外文 PT 站](./pt-intl/) | PTP、BTN、RED 等外文 PT | 379 | 2026-12-14 | [pt-intl.list](./pt-intl/pt-intl.list) |
 | [种子与磁力搜索站](./torrent-sites/) | 海盗湾、1337x、Nyaa、动漫花园等 | 150 | 2026-12-14 | [torrent-sites.list](./torrent-sites/torrent-sites.list) |
@@ -224,7 +224,7 @@
 | 名称 | 说明 | 规则数 | 探索时间 | 文件 |
 | --- | --- | --- | --- | --- |
 | [Apple](./apple/)（合集） | Apple 全家合集，建议直连 | 67 | 2026-12-10 | [apple.list](./apple/apple.list) |
-| [Google](./google/)（合集） | Google 全家合集，含 YouTube、Google AI | 1312 | 2026-12-10 | [google.list](./google/google.list) |
+| [Google](./google/)（合集） | Google 全家合集，含 YouTube、Google AI | 1313 | 2026-12-10 | [google.list](./google/google.list) |
 | [Microsoft](./microsoft/)（合集） | 微软全家合集，建议直连 | 296 | 2026-12-11 | [microsoft.list](./microsoft/microsoft.list) |
 | [App Store](./app-store/) | App Store 商店页面与购买（不含下载） | 9 | 2026-12-10 | [app-store.list](./app-store/app-store.list) |
 | [Apple News](./apple-news/) | Apple News 内容与地区定位接口 | 8 | 2026-12-10 | [apple-news.list](./apple-news/apple-news.list) |

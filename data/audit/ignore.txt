@@ -48,7 +48,7 @@ netflix,us-west-2.amazonaws.com  # AWS 区域域名，范围过大
 *,facesounds.com
 *,faciometrics.com
 *,freeb.com
-*,freebasics.com
+*,freebasics.com  # 子域名已复查：account、api、beta
 *,freebasics.net
 *,freebs.com
 *,freindfeed.com
@@ -60,8 +60,8 @@ netflix,us-west-2.amazonaws.com  # AWS 区域域名，范围过大
 *,friendfeedmedia.com
 *,gameroom.com
 *,groups.com
-*,i.org
-*,internet.org  # Free Basics，只在合作运营商网络里零资费访问，经代理访问没有意义；子域名已复查：account、beta、connect、edge、img（2026-12）
+*,i.org  # 子域名已复查：assets、beta
+*,internet.org  # Free Basics，只在合作运营商网络里零资费访问，经代理访问没有意义；子域名已复查：account、beta、connect、edge、img、cdn、chat（2026-12）
 *,klik.me
 *,liverail.com
 *,liverail.tv
@@ -128,7 +128,7 @@ blue-archive-global,nxm-na-bagl.nexon.com  # 同上
 # Meta AI：AI 专门列表里同时收录的 Meta 账号 / 开发者站点，已由 Meta 合集覆盖，不放进 Meta AI 规则（2026-12 添加 Muse 时加入）
 meta-ai,atmeta.com  # Meta 内部 / 账号相关，见 Meta 合集
 meta-ai,developer.meta.com  # Meta 开发者站点，AI 部分已跳转到 dev.meta.ai（meta.ai 已覆盖）
-facebook,meta.com  # 已在 Meta 合集里（Meta 账号、Quest 等共用），不放进 Facebook 子规则
+facebook,meta.com  # 已在 Meta 合集里（Meta 账号、Quest 等共用），不放进 Facebook 子规则；子域名已复查：about、accounts、www
 
 # 2026-12-09 复查品牌保护判断时确认：根域名只跳转，子域名虽解析到 Meta，但都是指回主站的镜像或已停止的产品
 *,facebook-hardware.com  # 品牌保护（Meta 硬件在 meta.com）；子域名已复查：api、graph
@@ -137,7 +137,7 @@ facebook,meta.com  # 已在 Meta 合集里（Meta 账号、Quest 等共用），
 *,fbthirdpartypixel.com  # 品牌保护，没有找到任何使用记录；子域名已复查：www
 *,viewpointsfromfacebook.com  # Viewpoints 调研应用，已停运；子域名已复查：api、graph
 *,facebook-program.com  # 同上（跳转到 viewpoints.fb.com）；子域名已复查：graph
-*,workplace.com  # Workplace from Meta 已于 2026 年 6 月关闭，首页跳转到 meta.com；子域名已复查：api、gateway、graph
+*,workplace.com  # Workplace from Meta 已于 2026 年 6 月关闭，首页跳转到 meta.com；子域名已复查：api、gateway、graph、fb、tpbankvn
 *,sportstream.com  # 不属于 Meta（子域名在 AWS 上）；子域名已复查：api
 
 # 2026-12 新增 Telegram、Discord、巴哈姆特、TikTok、抖音、特斯拉时排除的上游条目。
@@ -148,11 +148,11 @@ telegram,api.imem.app  # 第三方客户端 iMe 的接口；不复查
 telegram,api.swiftgram.app  # 第三方客户端 Swiftgram 的接口；不复查
 telegram,nicegram  # 关键词：第三方客户端 Nicegram，关键词容易误伤
 telegram,telegram  # 关键词：会误伤大量带 telegram 字样的第三方网站
-bahamut,hinet.net  # 中华电信 HiNet 的网域，只收动画疯专用的 gamer-cds 主机；不复查
+bahamut,hinet.net  # 中华电信 HiNet 的网域，只收动画疯专用的 gamer-cds 主机；不复查；子域名已复查：gamer-cds.cdn、gamer2-cds.cdn
 bahamut,digicert.com  # 证书颁发机构，多方共用；不复查
 bahamut,gvt1.com  # Google 的下载 CDN，多方共用；不复查
 tiktok,capcut.com  # CapCut 是字节跳动的另一个产品，不是 TikTok；不复查
-tiktok,capcutapi.com  # 同上；不复查
+tiktok,capcutapi.com  # 同上；不复查；子域名已复查：mon-sg、mon-va、mssdk-sg、mssdk-va
 tiktok,capcutapi.us  # 同上；不复查
 tiktok,capcutstatic.com  # 同上；不复查
 tiktok,marscode.com  # 字节跳动 MarsCode（编程工具）；不复查
@@ -185,17 +185,17 @@ douyin,ixiguavideo.com  # 同上；不复查
 *,bn5x.net  # Impact 联盟营销跳转（只排除共用平台本身，服务专属的子域名照收）；不复查
 *,youboranqs01.com  # NPAW 播放统计；不复查
 *,execute-api.us-east-1.amazonaws.com  # AWS 区域域名，范围过大
-*,execute-api.ap-southeast-1.amazonaws.com  # AWS 区域域名，范围过大
+*,execute-api.ap-southeast-1.amazonaws.com  # AWS 区域域名，范围过大；子域名已复查：44wilhpljf
 *,cognito-identity.us-east-1.amazonaws.com  # AWS 区域域名，范围过大
 *,mobileanalytics.us-east-1.amazonaws.com  # AWS 区域域名，范围过大
 *,s3-ap-southeast-1.amazonaws.com  # AWS 区域域名，范围过大
 *,llnwd.net  # Limelight（Edgio）共用 CDN；不复查
-*,llnwi.net  # 同上（只排除共用平台本身，服务专属的子域名照收）；不复查
+*,llnwi.net  # 同上（只排除共用平台本身，服务专属的子域名照收）；不复查；子域名已复查：dca-ll-livedazn-dznlivejp.s、hbomaxdash.s
 *,players.brightcove.net  # Brightcove 视频平台，多方共用；不复查
-*,boltdns.net  # Brightcove 的 CDN；不复查
+*,boltdns.net  # Brightcove 的 CDN；不复查；子域名已复查：cf-images.ap-southeast-1.prod
 prime-video,www.amazon.com  # 亚马逊购物主站，不收（见 prime-video.txt 的 @note）
 prime-video,fls-na.amazon.com  # 亚马逊全站共用的日志上报，不是 Prime Video 专用
-prime-video,media-amazon.com  # 亚马逊购物、IMDb 共用的图片 CDN，不限地区；不复查
+prime-video,media-amazon.com  # 亚马逊购物、IMDb 共用的图片 CDN，不限地区；不复查；子域名已复查：m
 prime-video,ssl-images-amazon.com  # 同上；不复查；子域名已复查：images-eu、images-fe、images-na
 prime-video,amazonprimevideo.cn  # 中国的 Prime Video 网站，已停止；不复查
 prime-video,amazonprimevideo.com.cn  # 同上；不复查
@@ -212,7 +212,7 @@ hbo-max,now-tv.com  # 同上；不复查
 hbo-max,now-ashare.com  # 同上；不复查
 hbo-max,cinemax.com  # Cinemax 有线电视频道官网，不是 HBO Max；不复查
 hbo-max,onwardsmg.com  # HBO GO 亚洲的代理运营商，服务已由 HBO Max 取代；不复查；子域名已复查：hbolb
-hbo-max,evergent.com  # 订阅计费服务商，多家共用（HBO Max 专属的 hbounify-prod 主机已收录）；不复查
+hbo-max,evergent.com  # 订阅计费服务商，多家共用；HBO Max 专属的 hbounify-prod 主机已 NXDOMAIN；不复查；子域名已复查：hbounify-prod
 dmm,ddo.jp  # 动态域名服务，多方共用；不复查
 dmm,akabeesoft2.com  # 游戏开发商官网，不是 DMM；不复查
 dmm,akabeesoft3.com  # 同上；不复查
@@ -226,7 +226,7 @@ dmm,wheel-soft.com  # 同上；不复查
 hbo-max,warnermediacdn.com  # 华纳集团多个网站共用的 CDN，只收 HBO Max 用到的具体主机；不复查
 hbo-max,com.hbo.hbonow  # 上游把 Android 包名误写成域名
 prime-video,com.amazon.avod.thirdpartyclient  # 上游把 Android 包名误写成域名
-prime-video,a2z.com  # 亚马逊设备与内部服务共用的域名，范围过大；不复查
+prime-video,a2z.com  # 亚马逊设备与内部服务共用的域名，范围过大；不复查；子域名已复查：video、prod.service.minerva.devices
 dmm,bluekai.com  # 广告（v2fly 标为 @ads）；不复查
 dmm,fout.jp  # 广告；不复查
 dmm,gmossp-sp.jp  # 广告；不复查
@@ -262,12 +262,12 @@ prime-video,primevideo.info  # 同上
 prime-video,primevideo.org  # 同上
 prime-video,primevideo.tv  # 同上
 prime-video,alexa.amazon.com  # Alexa，不是 Prime Video；不复查
-prime-video,siege-amazon.com  # 亚马逊各网站共用的前端资源；不复查
+prime-video,siege-amazon.com  # 亚马逊各网站共用的前端资源；不复查；子域名已复查：static
 viutv,user.name  # 网页脚本里的变量名，不是域名；不复查
-viutv,doubleclick.net  # Google 广告；不复查
-dmm,videomarket.jp  # VideoMarket 自己的网站；为 DMM TV 提供的 api-p 主机已 NXDOMAIN；子域名已复查：auth、help
-hbo-max,homeboxoffice.com  # HBO 公司名域名，不是 HBO Max 的流量
-hbo-max,maxgo.com  # Cinemax 的旧 App（MAX GO），不是 HBO Max
+viutv,doubleclick.net  # Google 广告；不复查；子域名已复查：ad、fls、g、bid.g、googleads.g、pubads.g、securepubads.g、connect.securepubads.g
+dmm,videomarket.jp  # VideoMarket 自己的网站；为 DMM TV 提供的 api-p 主机已 NXDOMAIN；子域名已复查：auth、help、api-p
+hbo-max,homeboxoffice.com  # HBO 公司名域名，不是 HBO Max 的流量；子域名已复查：api、beta、download、help
+hbo-max,maxgo.com  # Cinemax 的旧 App（MAX GO），不是 HBO Max；子域名已复查：metrics
 
 # 哔哩哔哩：部分规则仓库收录的第三方共用 CDN / 第三方网站
 bilibili,smtcdns.net  # 腾讯云共用 CDN，不只哔哩哔哩在用；不复查
@@ -296,15 +296,15 @@ google,ggoogle.com  # 拼写变体（品牌保护）；不复查
 google,googlee.com  # 拼写变体（品牌保护）；不复查
 google,xn--gogl-1nd42e.com  # 拼写变体（goοglе.com，希腊字母）；不复查
 google,oasisfeng.com  # 第三方（Greenify 作者）个人网站，NS 是 Google Cloud DNS 不代表属于 Google；不复查
-google,redhotlabs.com  # 归属无法确认（只有 Google Domains 的 NS，任何客户都能用）
-google,deja.com  # 旧品牌（Google Groups 前身），只跳转到 Google 账号页
+google,redhotlabs.com  # 归属无法确认（只有 Google Domains 的 NS，任何客户都能用）；子域名已复查：api、www
+google,deja.com  # 旧品牌（Google Groups 前身），只跳转到 Google 账号页；子域名已复查：web2
 google,neverware.com  # 旧品牌（CloudReady，已并入 ChromeOS Flex），只跳转
 google,teachparentstech.org  # 旧活动站，只跳转到 about.google
 google,accurateshooter.net  # DuckDuckGo 误归到 Google 的第三方射击论坛
-google,markerly.com  # 旧收购品牌，归属无法确认
-google,invitemedia.com  # 旧广告公司（2010 年被收购），只剩静态资源
+google,markerly.com  # 旧收购品牌，归属无法确认；子域名已复查：api、app、beta、dev
+google,invitemedia.com  # 旧广告公司（2010 年被收购），只剩静态资源；子域名已复查：adaptv.pixel、akamai、conversion-pixel、g-pixel、pixel
 google,anvato.com  # 旧收购品牌（已并入 Google Cloud），归属无法确认
-google,anvato.net  # 同上
+google,anvato.net  # 同上；子域名已复查：api
 google,getoutline.org  # Jigsaw 的 Outline VPN 官网，归属无法自动确认，也不是 Google 产品的流量
 google,shattered.io  # SHA-1 碰撞研究的展示站，非服务流量
 google-ai,www.google.com  # Google 共用（SukkaW 的人机验证 URL 规则里出现）；不复查
@@ -356,8 +356,8 @@ xai,public.blob.vercel-storage.com  # Vercel Blob 共用存储（插件图标）
 testflight,beta.apple.com  # Apple 系统测试版计划（Beta Software Program），不是 TestFlight；已在 Apple 合集的 apple.com 后缀里
 *,apple-pay.com  # 品牌保护，跳转到 apple.com
 *,icloud.jp  # 品牌保护，跳转到 icloud.com
-*,calendarserver.org  # Apple 开源项目官网
-*,foundationdb.org  # Apple 开源项目官网（下载在 GitHub）
+*,calendarserver.org  # Apple 开源项目官网；子域名已复查：static、www
+*,foundationdb.org  # Apple 开源项目官网（下载在 GitHub）；子域名已复查：www
 *,straightouttasomewhere.com  # 旧推广活动域名
 
 # 群晖：DDNS 域名在「群晖 DDNS」规则里，不放进群晖国际站规则
@@ -391,7 +391,7 @@ pikpak,test.com  # 示例域名；不复查
 pikpak,user.name  # 示例域名；不复查
 
 # Microsoft：用户决定不放进微软合集的子公司 / 游戏 / 独立平台（2026-12-11），以后单独做规则
-microsoft,linkedin.com  # LinkedIn，独立平台，用户决定不放进微软合集；不复查
+microsoft,linkedin.com  # LinkedIn，独立平台，用户决定不放进微软合集；不复查；子域名已复查：www
 microsoft,licdn.com  # LinkedIn 的 CDN；不复查
 microsoft,linkedinmobileapp.com  # LinkedIn；不复查
 microsoft,bizographics.com  # LinkedIn 广告；不复查
@@ -410,7 +410,7 @@ microsoft,nuance.com  # 子公司 Nuance，独立业务；不复查
 # Microsoft：Azure 客户共用的云服务 / CDN 域名，其下是各家客户自己的网站，不收整个域名（微软自用的具体主机单独收录）
 microsoft,azure.net  # 客户的 Key Vault、媒体服务等；不复查
 microsoft,azure-api.net  # 客户的 API 管理；不复查
-microsoft,azureedge.net  # Azure CDN 客户；不复查
+microsoft,azureedge.net  # Azure CDN 客户；不复查；子域名已复查：edgeassetservice、widgetcdn
 microsoft,azurefd.net  # Azure Front Door 客户；不复查
 microsoft,azurestaticapps.net  # 客户的静态网站；不复查
 microsoft,azurewebsites.net  # 客户的 App Service 网站；不复查
@@ -443,57 +443,57 @@ microsoft-cn,azure-dns-10.cn  # 同上；不复查
 
 # Microsoft：首次审计（2026-12-11 dry_run）复查后排除
 microsoft,buildmypinnedsite.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
-microsoft,gigjam.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,gigjam.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名；子域名已复查：api
 microsoft,hololens.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
 microsoft,imaginecup.pl  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
-microsoft,microsoft.fi  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
-microsoft,microsoft.it  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,microsoft.fi  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名；子域名已复查：web
+microsoft,microsoft.it  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名；子域名已复查：chat
 microsoft,revolution-computing.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
-microsoft,revolutionanalytics.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,revolutionanalytics.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名；子域名已复查：admin
 microsoft,staffhub.ms  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
 microsoft,start.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
 microsoft,wbd.ms  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
-microsoft,windowsmarketplace.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
-microsoft,windowsphone.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,windowsmarketplace.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名；子域名已复查：sdc、beta、img
+microsoft,windowsphone.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名；子域名已复查：www、beta、developers
 microsoft,winhec.net  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
 microsoft,winhec.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
 microsoft,windows.de  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
 microsoft,xamarin.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
-microsoft,live.jp  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
-microsoft,carpoint.ca  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,live.jp  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名；子域名已复查：m
+microsoft,carpoint.ca  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名；子域名已复查：www
 microsoft,carpoint.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
 microsoft,digitalwpc.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
 microsoft,livespacevision.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
-microsoft,livevz.net  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
-microsoft,messenger.fr  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
+microsoft,livevz.net  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名；子域名已复查：www
+microsoft,messenger.fr  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名；子域名已复查：www
 microsoft,mixer.com  # 旧品牌 / 停用产品 / 只跳转到微软主站的品牌保护域名
-microsoft,msn.at  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.be  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.ca  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.ch  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.de  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.dk  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.es  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.fi  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.fr  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.gr  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.it  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.jp  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.nl  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.pl  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.pt  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.ru  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.se  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.co.il  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.co.in  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.co.jp  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.co.kr  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.co.nz  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.co.uk  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.com.au  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.com.br  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.com.my  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
-microsoft,msn.com.tw  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转
+microsoft,msn.at  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：s
+microsoft,msn.be  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：s、video
+microsoft,msn.ca  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：adtag、business、m
+microsoft,msn.ch  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：s
+microsoft,msn.de  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：beta、s、video
+microsoft,msn.dk  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：media、s、video
+microsoft,msn.es  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：beta、s、video
+microsoft,msn.fi  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：s
+microsoft,msn.fr  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：beta、dev
+microsoft,msn.gr  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：www
+microsoft,msn.it  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：business、chat、video
+microsoft,msn.jp  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：www
+microsoft,msn.nl  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：m、s、www
+microsoft,msn.pl  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：video、www
+microsoft,msn.pt  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：www
+microsoft,msn.ru  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：video、www
+microsoft,msn.se  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：media、s、video
+microsoft,msn.co.il  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：business、chat
+microsoft,msn.co.in  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：admin、apps、m
+microsoft,msn.co.jp  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：help、m、video
+microsoft,msn.co.kr  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：m、static
+microsoft,msn.co.nz  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：beta、m、video、www
+microsoft,msn.co.uk  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：help、s
+microsoft,msn.com.au  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：www
+microsoft,msn.com.br  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：m、video
+microsoft,msn.com.my  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：s、video、www
+microsoft,msn.com.tw  # MSN 各国旧域名，首页跳转到 www.msn.com；残留子域名多为旧主机或跳转；子域名已复查：s、video
 microsoft,officeppe.net  # Office 预发布测试环境；不复查
 microsoft,spoppe.com  # SharePoint 预发布测试环境；不复查
 microsoft,sharepoint-df.com  # SharePoint 内部测试（dogfood）环境；不复查
@@ -506,16 +506,16 @@ microsoft,adnxs.com  # 已出售的广告业务 Xandr；不复查
 microsoft,mono-project.com  # 开源项目官网；不复查
 microsoft,uservoice.com  # 第三方反馈平台；不复查
 microsoft,3plearning.com  # 与微软无关的教育公司（DDG 归属有误）；不复查
-microsoft,detelefoonvanbritt.nl  # 营销活动旧站
-microsoft,digitaldemocracy.tv  # 营销活动旧站
+microsoft,detelefoonvanbritt.nl  # 营销活动旧站；子域名已复查：www
+microsoft,digitaldemocracy.tv  # 营销活动旧站；子域名已复查：www
 microsoft,doterracertifiedsite.com  # 与微软无关（托管在 Azure 上的客户站）；不复查
-microsoft,irbi.de  # 归属不明，无微软服务证据
-microsoft,liga-tippgemeinschaft.de  # 营销活动旧站
-microsoft,securitymap.de  # 营销活动旧站
+microsoft,irbi.de  # 归属不明，无微软服务证据；子域名已复查：www
+microsoft,liga-tippgemeinschaft.de  # 营销活动旧站；子域名已复查：www
+microsoft,securitymap.de  # 营销活动旧站；子域名已复查：www
 microsoft,edgesv.net  # 归属不明，无微软服务证据
-xbox,windows.net  # Azure 客户共用的存储等域名（微软自用主机单独收录）；不复查
+xbox,windows.net  # Azure 客户共用的存储等域名（微软自用主机单独收录）；不复查；子域名已复查：login、sts
 xbox,cloudapi.de  # Azure 德国云；不复查
-xbox,usgovcloudapi.net  # Azure 美国政府云；不复查
+xbox,usgovcloudapi.net  # Azure 美国政府云；不复查；子域名已复查：login
 microsoft-copilot,gateway.bingviz.microsoft.net  # 来源里有，2026-12 已 NXDOMAIN（microsoftapp.net 的同名主机仍在用）
 microsoft,atmrum.net  # 归属不明，无微软服务证据
 
@@ -555,8 +555,8 @@ nintendo,nintendo.ru  # 任天堂已退出俄罗斯市场
 *,geisha-wup.cdn.nintendo.net.edgekey.net  # Akamai CNAME 别名，客户端不会直接访问
 *,idbe-wup.cdn.nintendo.net.edgekey.net  # 同上
 *,ccs.cdn.wup.shop.nintendo.net.edgesuite.net  # 同上
-*,nintendoswitch.cn  # 腾讯国行 Switch，网络服务 2026-05-15 已停止
-*,nintendoswitch.com.cn  # 同上
+*,nintendoswitch.cn  # 腾讯国行 Switch，网络服务 2026-05-15 已停止；子域名已复查：www、n
+*,nintendoswitch.com.cn  # 同上；子域名已复查：api、dev、www
 *,nintendolabo.cn  # 同上
 
 # PlayStation：旧品牌
@@ -584,21 +584,21 @@ news-intl,link.theplatform.com  # Comcast 的视频平台（mpx），多家共�
 
 # 流媒体与直播规则（2026-12-15）：共用平台、同公司的其他服务
 paramount-plus,link.theplatform.com  # Comcast 的视频平台（mpx），多家共用；不复查
-discovery-plus,discovery.com  # Discovery 频道官网与 Discovery GO 等其他 App，不是 Discovery+；不复查
-discovery-plus,investigationdiscovery.com  # 同上；不复查
-discovery-plus,discoverylife.com  # 同上；不复查
-discovery-plus,uplynk.com  # Verizon 的共用视频平台；不复查
+discovery-plus,discovery.com  # Discovery 频道官网与 Discovery GO 等其他 App，不是 Discovery+；不复查；子域名已复查：corporate、go、us1-prod-direct.go
+discovery-plus,investigationdiscovery.com  # 同上；不复查；子域名已复查：us1-prod-direct、www
+discovery-plus,discoverylife.com  # 同上；不复查；子域名已复查：us1-prod-direct、www
+discovery-plus,uplynk.com  # Verizon 的共用视频平台；不复查；子域名已复查：content-ause1-ur-discovery1
 discovery-plus,getblueshift.com  # 第三方营销平台；不复查
 discovery-plus,litix.io  # Mux 的共用播放统计；不复查
 discovery-plus,fwmrm.net  # FreeWheel 广告平台；不复查
-discovery-plus,newrelic.com  # 共用统计服务；不复查
-discovery-plus,dplay.com  # Dplay 旧品牌，已并入 Discovery+ / HBO Max
-discovery-plus,dplay.dk  # 同上；子域名已复查：static（旧站静态资源）
-discovery-plus,dplay.fi  # 同上
-discovery-plus,dplay.no  # 同上；子域名已复查：static（旧站静态资源）
-discovery-plus,dplay.se  # 同上；子域名已复查：static（旧站静态资源）
-discovery-plus,dplay.jp  # 同上
-discovery-plus,discoveryplus.dk  # 丹麦 Discovery+ 2024-12 已关闭，并入 HBO Max
+discovery-plus,newrelic.com  # 共用统计服务；不复查；子域名已复查：mobile-collector
+discovery-plus,dplay.com  # Dplay 旧品牌，已并入 Discovery+ / HBO Max；子域名已复查：ssa、es、it
+discovery-plus,dplay.dk  # 同上；子域名已复查：static、www（旧站静态资源）
+discovery-plus,dplay.fi  # 同上；子域名已复查：ssa、www
+discovery-plus,dplay.no  # 同上；子域名已复查：static、www（旧站静态资源）
+discovery-plus,dplay.se  # 同上；子域名已复查：static、www（旧站静态资源）
+discovery-plus,dplay.jp  # 同上；子域名已复查：ssa、www
+discovery-plus,discoveryplus.dk  # 丹麦 Discovery+ 2024-12 已关闭，并入 HBO Max；子域名已复查：www
 discovery-plus,discoveryplus.es  # 西班牙 Discovery+ 2024-12 已关闭，并入 HBO Max；子域名已复查：www（跳转到 discoveryplus.com）
 discovery-plus,discoveryplus.fi  # 芬兰 Discovery+ 2024-12 已关闭，并入 HBO Max；子域名已复查：www（跳转到 discoveryplus.com）
 fox,uplynk.com  # Verizon 的共用视频平台，只收 FOX 专用主机；不复查
@@ -606,7 +606,7 @@ dazn,kochava.com  # 第三方归因平台；不复查；子域名已复查：con
 dazn,optimizely.com  # 第三方 A/B 测试平台；不复查；子域名已复查：logx
 dazn,intercom.io  # 第三方客服平台；不复查
 dazn,s.yimg.jp  # Yahoo! JAPAN 的共用静态资源；不复查
-twitch,rootonline.de  # 第三方 Twitch 扩展开发商；不复查
+twitch,rootonline.de  # 第三方 Twitch 扩展开发商；不复查；子域名已复查：twitch-ext
 abema,ameba.jp  # CyberAgent 的 Ameba 博客，不是 ABEMA；不复查
 abema,ameblo.jp  # 同上；不复查
 abema,amebame.com  # 同上；不复查
@@ -615,19 +615,19 @@ abema,amebaowndme.com  # 同上；不复查
 abema,dokusho-ojikan.jp  # CyberAgent 的电子书服务；不复查
 abema,winticket.jp  # CyberAgent 的竞轮投注服务；不复查
 abema,adx.promo  # CyberAgent 的广告服务；不复查
-tver,brightcove.com  # Brightcove 共用视频平台；不复查
+tver,brightcove.com  # Brightcove 共用视频平台；不复查；子域名已复查：edge.api
 tver,dogatch.jp  # TVer 运营的电视资讯站，不是视频；不复查
 tver,screens-lab.jp  # 同上；不复查
-tvb-anywhere,brightcove.com  # Brightcove 共用视频平台；不复查
-tvb-anywhere,jwplatform.com  # JW Player 共用视频平台；不复查
-tvb-anywhere,jwpsrv.com  # 同上；不复查
+tvb-anywhere,brightcove.com  # Brightcove 共用视频平台；不复查；子域名已复查：edge.api
+tvb-anywhere,jwplatform.com  # JW Player 共用视频平台；不复查；子域名已复查：content
+tvb-anywhere,jwpsrv.com  # 同上；不复查；子域名已复查：videos-f
 bbc-iplayer,bbc.co  # BBC 的品牌域名，不是 iPlayer 的播放主机（iPlayer 网页在国际外文媒体规则里）；不复查
 bbc-iplayer,bbci.co  # 同上；不复查
 bbc-iplayer,bbcchinese.com  # BBC 中文网，新闻网站；不复查
 niconico,socdm.com  # Supership 的广告平台；不复查
-kktv,kk.stream  # KKStream 视频平台，多家共用，只收 KKTV 专用主机；不复查
+kktv,kk.stream  # KKStream 视频平台，多家共用，只收 KKTV 专用主机；不复查；子域名已复查：kktv-theater
 friday-video,friday.tw  # friDay 购物等远传的其他服务，只收 video.friday.tw；不复查
-friday-video,fetnet.net  # 远传电信网域；不复查
+friday-video,fetnet.net  # 远传电信网域；不复查；子域名已复查：www
 hami-video,t.ssp.hinet.net  # 中华电信广告投放；不复查
 hami-video,efe8f8a4-abd5-44c9-bf5c-cd217442c52f.t.ssp.hinet.net  # 同上；不复查
 chzzk,apis.naver.com  # Naver 各服务共用接口；不复查
@@ -637,15 +637,15 @@ tencent-video,rdelivery.qq.com  # 腾讯共用配置下发；不复查
 tencent-video,ts.qq.com  # 腾讯共用主机；不复查
 tencent-video,yoo.gtimg.com  # 腾讯共用静态资源；不复查
 tencent-video,pgdt.gtimg.cn  # 腾讯广告；不复查
-tencent-video,cdntips.net  # 腾讯云共用 CDN；不复查
-tencent-video,tencent-cloud.net  # 腾讯云共用主机；不复查
-youku,alicdn.com  # 阿里巴巴共用 CDN，只收 ykimg.alicdn.com；不复查；子域名已复查：bixi、wwc
-youku,alibaba.com  # 阿里巴巴；不复查
+tencent-video,cdntips.net  # 腾讯云共用 CDN；不复查；子域名已复查：00713915daab0be43def5c338c02c80b.dlied1、17caa75e77d31e1f5a7841e0b3374569.dlied1
+tencent-video,tencent-cloud.net  # 腾讯云共用主机；不复查；子域名已复查：zhiyan、apd-pcdnvodstat.teg、ins-eeww7kom.ias
+youku,alicdn.com  # 阿里巴巴共用 CDN，只收 ykimg.alicdn.com；不复查；子域名已复查：bixi、wwc、aeis、assets、at、files、g、gw、hudong、img、liangcang-material、terms、dev.g
+youku,alibaba.com  # 阿里巴巴；不复查；子域名已复查：passport、service、e8h2ty.tdum
 mgtv,hnbntv.com  # 湖南有线，运营商；不复查
 mgtv,hunaniptv.com  # 湖南 IPTV，运营商；不复查
 cctv,cri.cn  # 中国国际广播电台，不是央视网；不复查
-cctv,cmgadx.com  # 总台广告平台；不复查
-u-next,unext.dev  # U-NEXT 的开发环境域名；不复查
+cctv,cmgadx.com  # 总台广告平台；不复查；子域名已复查：www
+u-next,unext.dev  # U-NEXT 的开发环境域名；不复查；子域名已复查：oauth.wf
 u-next,account.yumobile.jp  # y.u mobile（U-NEXT 旗下的手机通信服务），不是视频服务；不复查
 foxtel,foxsports.com.au  # Fox Sports 澳大利亚体育新闻网站，不是 Foxtel / Kayo 的播放服务；不复查；子域名已复查：www
 pandatv,local.livetv.ooh.co.kr  # 合作网盘站（ooh.co.kr）嵌入 PandaTV 的入口，CNAME 到 bktv.kr，本身已被 bktv.kr 覆盖；不复查
@@ -655,7 +655,7 @@ pandatv-jp,local.mlivetv.ooh.co.kr  # 同上（移动版）；不复查
 # 网盘规则（2026-12-16 新增时的审计结果）
 lanzou,lanzous.com  # 域名已停放（parklogic），不复查
 lanzou,wwentua.com  # 域名已停放（afternic），不复查
-dropbox,remotely-curious.com  # Dropbox 播客站，只跳转到 experience.dropbox.com
+dropbox,remotely-curious.com  # Dropbox 播客站，只跳转到 experience.dropbox.com；子域名已复查：www
 yandex,yandexadexchange.net  # 广告平台，在 ads 规则；不复查
 yandex,yandexcloud.net  # Yandex Cloud 客户的存储桶和应用；子域名已复查：ui-cdn（已单独收录）
 yandex,adfox.ru  # 广告平台；不复查
@@ -714,3 +714,14 @@ dazn,adsrvr.cn  # The Trade Desk 广告平台（中国），多家共用；不�
 dazn,conversionsapigateway.com  # Meta 转化 API 网关，多家网站共用；不复查；子域名已复查：gw
 dazn,snap-dev.net  # Snap 的开发环境域名，与 DAZN 无关；不复查
 dazn,user.name  # 网页脚本里的变量名，不是域名；不复查
+
+# 2026-12-28 每周审计
+telegram,mbrx.app  # 自建 PHP 后台，邮箱用 Yandex，没有任何指向 Telegram 的证据；不复查
+bilibili,sharejoytech.com  # 域名已转到 Gname，停在香港服务器上只返回 403，没有哔哩哔哩的痕迹；不复查
+youku,b82yxres.cn  # 根域名没有地址，www 的 CNAME（cname.tb.cn）已不存在；不复查
+youku,gamenow.club  # 阿里云普通客户的函数计算与 CDN，没有优酷的证据；不复查
+synology,synodns.com  # 使用第三方动态域名 ydns.io 的 DNS，指向英国家庭宽带，不是群晖的域名；不复查
+synology,d2f0395ykn6hxb.cloudfront.net  # 仅 blackmatrix7 收录，群晖官方文档没有列出，根路径 404，无法确认归属；不复查
+youtube,jnn-pa.googleapis.com  # Google 各产品共用的反机器人验证，已在 Google 规则里；不复查
+facebook,fbcdn-a.akamaihd.net  # 保留现有条目：Facebook 专用的 Akamai 主机，解析时有时无
+jetbrains-cn,sentry.io  # 官网的 Sentry 项目主机已在 JetBrains 规则里；不复查；子域名已复查：o245151.ingest.us

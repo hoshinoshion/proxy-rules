@@ -22,3 +22,6 @@ suffix,imgo.tv
 
 # 进程（Android 包名）
 process,com.hunantv.imgo.activity
+
+# 2026-12-28 审计待决定项，人工确认：网站备案号属于湖南快乐阳光（芒果TV），页面素材来自 img.mgtv.com
+suffix,tazai.com

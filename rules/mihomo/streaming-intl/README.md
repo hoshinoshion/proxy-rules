@@ -18,19 +18,19 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 177 |
-| DOMAIN-SUFFIX | 418 |
+| DOMAIN-SUFFIX | 419 |
 | DOMAIN-KEYWORD | 8 |
 | IP-CIDR | 16 |
 | IP-CIDR6 | 7 |
 | PROCESS-NAME | 35 |
-| **合计** | **661** |
+| **合计** | **662** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [streaming-intl.yaml](./streaming-intl.yaml) | classical | 661 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/streaming-intl/streaming-intl.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/streaming-intl/streaming-intl.yaml) |
-| [streaming-intl_domain.txt](./streaming-intl_domain.txt) | domain | 595 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/streaming-intl/streaming-intl_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/streaming-intl/streaming-intl_domain.txt) |
+| [streaming-intl.yaml](./streaming-intl.yaml) | classical | 662 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/streaming-intl/streaming-intl.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/streaming-intl/streaming-intl.yaml) |
+| [streaming-intl_domain.txt](./streaming-intl_domain.txt) | domain | 596 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/streaming-intl/streaming-intl_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/streaming-intl/streaming-intl_domain.txt) |
 | [streaming-intl_ipcidr.txt](./streaming-intl_ipcidr.txt) | ipcidr | 23 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/streaming-intl/streaming-intl_ipcidr.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/streaming-intl/streaming-intl_ipcidr.txt) |
 
 ## 使用

@@ -1,14 +1,15 @@
 # NAME: 国内流媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: bilibili, douyu, huya, iqiyi, youku, tencent-video, mgtv, cctv, migu-video, yy, cc-live
-# DOMAIN: 14
-# DOMAIN-SUFFIX: 150
+# DOMAIN: 15
+# DOMAIN-SUFFIX: 154
 # PROCESS-NAME: 16
-# TOTAL: 180
+# TOTAL: 185
 payload:
   - DOMAIN,upos-hz-mirrorakam.akamaized.net
   - DOMAIN,ykimg.alicdn.com
   - DOMAIN,funtee.com
+  - DOMAIN,wenyu.jubao.alibaba.com
   - DOMAIN,v.streaming.qq.com
   - DOMAIN,ios.video.mpush.qq.com
   - DOMAIN,video-public-1258344701.shiply-cdn.qq.com
@@ -84,6 +85,7 @@ payload:
   - DOMAIN-SUFFIX,huya.info
   - DOMAIN-SUFFIX,huyagame.cn
   - DOMAIN-SUFFIX,msstatic.com
+  - DOMAIN-SUFFIX,peiwanlu.com
   - DOMAIN-SUFFIX,iqiyi.com
   - DOMAIN-SUFFIX,qiyi.com
   - DOMAIN-SUFFIX,qy.net
@@ -110,6 +112,7 @@ payload:
   - DOMAIN-SUFFIX,tudou.com
   - DOMAIN-SUFFIX,soku.com
   - DOMAIN-SUFFIX,kumiao.com
+  - DOMAIN-SUFFIX,9xsecndns.cn
   - DOMAIN-SUFFIX,v.qq.com
   - DOMAIN-SUFFIX,video.qq.com
   - DOMAIN-SUFFIX,qqvideo.gtimg.com
@@ -119,6 +122,7 @@ payload:
   - DOMAIN-SUFFIX,hitv.com
   - DOMAIN-SUFFIX,hifuntv.com
   - DOMAIN-SUFFIX,imgo.tv
+  - DOMAIN-SUFFIX,tazai.com
   - DOMAIN-SUFFIX,cctv.com
   - DOMAIN-SUFFIX,cctv.cn
   - DOMAIN-SUFFIX,cctv.com.cn
@@ -161,6 +165,7 @@ payload:
   - DOMAIN-SUFFIX,xn--kprv4ewxfr9cpxcc7joo6apn8a.cn
   - DOMAIN-SUFFIX,xn--fiq53l6wcx3kp9bc7joo6apn8a.xn--fiqs8s
   - DOMAIN-SUFFIX,xn--kprv4ewxfr9cpxcc7joo6apn8a.xn--fiqs8s
+  - DOMAIN-SUFFIX,ottcn.com
   - DOMAIN-SUFFIX,miguvideo.com
   - DOMAIN-SUFFIX,migu.cn
   - DOMAIN-SUFFIX,cmvideo.cn

@@ -1,7 +1,7 @@
 # NAME: 中文 PT 站
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 169
-# TOTAL: 169
+# DOMAIN-SUFFIX: 168
+# TOTAL: 168
 payload:
   - DOMAIN-SUFFIX,52dic.vip
   - DOMAIN-SUFFIX,52pt.site
@@ -87,7 +87,6 @@ payload:
   - DOMAIN-SUFFIX,duckboobee.org
   - DOMAIN-SUFFIX,gamegamept.com
   - DOMAIN-SUFFIX,haidan.cc
-  - DOMAIN-SUFFIX,hdbao.cc
   - DOMAIN-SUFFIX,hdcity.work
   - DOMAIN-SUFFIX,hdvideo.top
   - DOMAIN-SUFFIX,hdwing.org

@@ -92,3 +92,6 @@ domain,roovza.skadsdk.appsflyersdk.com
 # 进程（Android 包名：TikTok、部分亚洲地区版本）
 process,com.zhiliaoapp.musically
 process,com.ss.android.ugc.trill
+
+# 2026-12-28 审计待决定项，人工确认：DoubleVerify 为 TikTok 单独设置的广告测量主机（dv.tech 是 DoubleVerify 的域名，本身不收）
+domain,tiktok.tps.dv.tech

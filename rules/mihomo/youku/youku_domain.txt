@@ -1,10 +1,11 @@
 # NAME: 优酷
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 2
-# DOMAIN-SUFFIX: 8
-# TOTAL: 10
+# DOMAIN: 3
+# DOMAIN-SUFFIX: 9
+# TOTAL: 12
 ykimg.alicdn.com
 funtee.com
+wenyu.jubao.alibaba.com
 +.youku.com
 +.youku.tv
 +.youkuhonor.com
@@ -13,3 +14,4 @@ funtee.com
 +.tudou.com
 +.soku.com
 +.kumiao.com
++.9xsecndns.cn
