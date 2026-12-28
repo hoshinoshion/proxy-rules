@@ -1,10 +1,10 @@
 # NAME: Google AI
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 39
-# DOMAIN-SUFFIX: 60
+# DOMAIN: 43
+# DOMAIN-SUFFIX: 62
 # DOMAIN-KEYWORD: 2
 # PROCESS-NAME: 3
-# TOTAL: 104
+# TOTAL: 110
 payload:
   - DOMAIN,geminiweb-pa.clients.google.com
   - DOMAIN,geminiweb-pa.clients6.google.com
@@ -45,6 +45,10 @@ payload:
   - DOMAIN,alkalimakersuite-pa.clients.google.com
   - DOMAIN,antigravity.static.usercontent.goog
   - DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
+  - DOMAIN,stitch.googleapis.com
+  - DOMAIN,alkalimakersuiteapplets.pa.clients.google.com
+  - DOMAIN,alkalimakersuiteapplets.pa.clients6.google.com
+  - DOMAIN,aisandbox-pa-webchannel.clients6.google.com
   - DOMAIN-SUFFIX,gemini.google
   - DOMAIN-SUFFIX,gemini.google.com
   - DOMAIN-SUFFIX,bard.google.com
@@ -105,6 +109,8 @@ payload:
   - DOMAIN-SUFFIX,openxla.org
   - DOMAIN-SUFFIX,teachablemachine.withgoogle.com
   - DOMAIN-SUFFIX,g.ai
+  - DOMAIN-SUFFIX,ai.dev
+  - DOMAIN-SUFFIX,stitch.google.com
   - DOMAIN-KEYWORD,discoveryengine
   - DOMAIN-KEYWORD,aiplatform.googleapis.com
   - PROCESS-NAME,Antigravity

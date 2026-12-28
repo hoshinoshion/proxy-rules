@@ -157,3 +157,13 @@ domain,alkalicore-pa.clients.google.com  # v2fly, vpsdance
 domain,alkalimakersuite-pa.clients.google.com  # v2fly, vpsdance
 domain,antigravity.static.usercontent.goog  # v2fly, vpsdance
 domain,webchannel-alkalimakersuite-pa.clients.google.com  # v2fly, vpsdance
+
+# 自动发现 2026-12-28：多个独立来源一致收录，待审
+suffix,ai.dev  # v2fly, vpsdance
+suffix,stitch.google.com  # v2fly, vpsdance
+domain,stitch.googleapis.com  # v2fly, vpsdance
+domain,alkalimakersuiteapplets.pa.clients.google.com  # v2fly, vpsdance
+domain,alkalimakersuiteapplets.pa.clients6.google.com  # v2fly, vpsdance
+
+# 自动发现 2026-12-28：单一来源收录，已自动验证归属，待审
+domain,aisandbox-pa-webchannel.clients6.google.com  # vpsdance；IP 142.251.33.202 属于本服务 ASN

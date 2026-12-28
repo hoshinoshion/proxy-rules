@@ -1,8 +1,8 @@
 # NAME: 海外域名
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 100
-# DOMAIN-SUFFIX: 26432
-# TOTAL: 26532
+# DOMAIN-SUFFIX: 26488
+# TOTAL: 26588
 yangzhi.app
 time.chu.nrc.ca
 time.nrc.ca
@@ -2938,6 +2938,7 @@ rss.4040940.xyz
 .aniscartujo.com
 .ankarazirvesi2018.com
 .annamilk.com
+.anntw.com
 .annualpelvicexam.com
 .anobii.com
 .anon-v.com
@@ -3152,6 +3153,7 @@ rss.4040940.xyz
 .asiansmaster.com
 .asianwifeporn.com
 .asiaone.com
+.asiatimes.com
 .ask.com
 .asknudes.com
 .askstudent.com
@@ -3973,6 +3975,7 @@ rss.4040940.xyz
 .binance.com
 .binanceapi.com
 .binancecnt.com
+.binancefuture.com
 .binancezh.com
 .bing.com
 .bing123.com
@@ -4790,6 +4793,7 @@ rss.4040940.xyz
 .cherrysave.com
 .chess.com
 .chesscomfiles.com
+.chiangraitimes.com
 .chicagolandbmw.com
 .chicksonblackdicks.com
 .chickstagram.com
@@ -7562,6 +7566,7 @@ rss.4040940.xyz
 .guccimuseo.com
 .guccitimeless.com
 .gumroad.com
+.gunosy.com
 .gunsamerica.com
 .guochantube.com
 .guruofporn.com
@@ -8203,6 +8208,7 @@ rss.4040940.xyz
 .i-book.com
 .i-cable.com
 .i-cablecomm.com
+.i-meihua.com
 .i-scmp.com
 .i818hk.com
 .i91dz.com
@@ -8670,6 +8676,7 @@ rss.4040940.xyz
 .iyalc.com
 .iyouport.com
 .izmirautodeskegitimleri.com
+.j-cast.com
 .jabcomix.com
 .blog.jackjia.com
 .jade-net-home.com
@@ -9206,6 +9213,7 @@ rss.4040940.xyz
 .live.com
 .liveauction.com
 .livecamclips.com
+.news.livedoor.com
 .livefilestore.com
 .livehdcams.com
 .livejasmin.com
@@ -10414,6 +10422,7 @@ rss.4040940.xyz
 .newsmax.com
 .newsmaxtv.com
 .newsnowfox.com
+.newspicks.com
 .newssyndication.com
 .newstamago.com
 .newstatesman.com
@@ -10461,6 +10470,7 @@ rss.4040940.xyz
 .nickscipio.com
 .nicolepeters.com
 .niconico.com
+.nifty.com
 .mo.nightlife141.com
 .nijiclamp.com
 .nijidoujin.com
@@ -11955,6 +11965,7 @@ rss.4040940.xyz
 .redditspace.com
 .redditstatic.com
 .redditstatus.com
+.reddituploads.com
 .redfaptube.com
 .redgifs.com
 .redhat.com
@@ -12623,6 +12634,7 @@ rss.4040940.xyz
 .sling.com
 .slinginternational.com
 .slotbitches.com
+.slownews.com
 .slutload.com
 .slutmoonbeam.com
 .sluttyrat.com
@@ -12635,6 +12647,7 @@ rss.4040940.xyz
 .smartfea.com
 .app.smartmailcloud.com
 .smartnastran.com
+.smartnews.com
 .smartone.com
 .smartoneholdings.com
 .smartonerobotics.com
@@ -13212,6 +13225,8 @@ rss.4040940.xyz
 .thai69.com
 .thaichix.com
 .thaicuties.com
+.thaiexaminer.com
+.thaipbsworld.com
 .thanksloyalty.com
 .thawte.com
 .the-area.com
@@ -13949,6 +13964,7 @@ rss.4040940.xyz
 .ventureswell.com
 .veporn.com
 .vercel.com
+.vercel-analytics.com
 .vercel-dns.com
 .vercel-insights.com
 .vercel-status.com
@@ -14994,6 +15010,7 @@ rss.4040940.xyz
 .youtube.com
 .youtube-3rd-party.com
 .youtube-nocookie.com
+.youtubebrandcast.com
 .youtubecisco.com
 .youtubeeducation.com
 .youtubefanfest.com
@@ -15001,6 +15018,8 @@ rss.4040940.xyz
 .youtubego.com
 .youtubekids.com
 .youtubemobilesupport.com
+.youtubemusic.com
+.youtubetv.com
 .youversion.com
 .youversionapi.com
 .youwin.com
@@ -15188,6 +15207,7 @@ rss.4040940.xyz
 .mini.com.cy
 .starbucks.com.cy
 .visa.com.cy
+.youtube.com.cy
 .9k6v4y.cyou
 .aaapp.cyou
 .acgww.cyou
@@ -15651,6 +15671,7 @@ rss.4040940.xyz
 .dln1.ncdn.ec
 .pinterest.ec
 .gen.lib.rus.ec
+.youtube.ec
 .z-library.ec
 .airuniversity.af.edu
 .berkeley.edu
@@ -16246,6 +16267,7 @@ rss.4040940.xyz
 .goo.gl
 .google.gl
 .intel.gl
+.welib.gl
 .yahoo.gl
 .z-lib.gl
 .54647.global
@@ -16643,6 +16665,7 @@ rss.4040940.xyz
 .youtube.com.hn
 .google.hn
 .intel.hn
+.youtube.hn
 .maniakey.homes
 .pzforever01.homes
 .vpnrouter.homes
@@ -16802,6 +16825,7 @@ rss.4040940.xyz
 .volvotrucks.id
 .hudatoriq.web.id
 .womenwill.id
+.youtube.id
 .youtubego.id
 .adidas.ie
 .adidasspecialtysports.ie
@@ -17583,6 +17607,7 @@ rss.4040940.xyz
 .clyp.it
 .cnn.it
 .webex.co.it
+.youtube.co.it
 .dell.it
 .disney.it
 .disneymagicmoments.it
@@ -17734,6 +17759,7 @@ rss.4040940.xyz
 .bridgestone-business-service.jp
 .bsw.jp
 .bucketeer.jp
+.bunshun.jp
 .bushimo.jp
 .business-i.jp
 .businessinsider.jp
@@ -17768,7 +17794,9 @@ rss.4040940.xyz
 .centervillage.co.jp
 .chibabank.co.jp
 .chibakogyo-bank.co.jp
+.chibanippo.co.jp
 .chikubank.co.jp
+.chugoku-np.co.jp
 .chugokubank.co.jp
 .citibank.co.jp
 .coat.co.jp
@@ -17795,6 +17823,7 @@ rss.4040940.xyz
 .higobank.co.jp
 .hikosen.co.jp
 .hiroshimabank.co.jp
+.hokkaido-np.co.jp
 .hokkoku.co.jp
 .hokuetsubank.co.jp
 .hokutobank.co.jp
@@ -17826,7 +17855,9 @@ rss.4040940.xyz
 .kiyobank.co.jp
 .kk-whys.co.jp
 .knowswho.co.jp
+.kobe-np.co.jp
 .konami.co.jp
+.kyoto-np.co.jp
 .kyotobank.co.jp
 .logicool.co.jp
 .mastercard.co.jp
@@ -17848,12 +17879,15 @@ rss.4040940.xyz
 .nikkei-cnbc.co.jp
 .nikkeibp.co.jp
 .nintendo.co.jp
+.nishinippon.co.jp
 .nishinipponbank.co.jp
 .njpw.co.jp
+.news.ntv.co.jp
 .nvidia.co.jp
 .ogakikyoritsu.co.jp
 .oitabank.co.jp
 .okinawabank.co.jp
+.okinawatimes.co.jp
 .oricon.co.jp
 .paypay-bank.co.jp
 .pearson.co.jp
@@ -17904,17 +17938,20 @@ rss.4040940.xyz
 .starbucks.co.jp
 .surugabank.co.jp
 .tajimabank.co.jp
+.newsdig.tbs.co.jp
 .thomsonreuters.co.jp
 .tma.co.jp
 .tochigibank.co.jp
 .tohobank.co.jp
 .tohoku-bank.co.jp
+.tokyo-np.co.jp
 .tokyo-sports.co.jp
 .tomibank.co.jp
 .tottoribank.co.jp
 .toyobank.co.jp
 .travelex.co.jp
 .tsukubabank.co.jp
+.txbiz.tv-tokyo.co.jp
 .tver.co.jp
 .unext.co.jp
 .usj.co.jp
@@ -17943,6 +17980,7 @@ rss.4040940.xyz
 .dell.jp
 .denfaminicogamer.jp
 .dentry.jp
+.diamond.jp
 .dl-laby.jp
 .dlaf.jp
 .dlsite.jp
@@ -18029,11 +18067,13 @@ rss.4040940.xyz
 .intel.jp
 .ipadair.jp
 .ironna.jp
+.jbpress.ismedia.jp
 .jp-bank.japanpost.jp
 .jword.jp
 .kaipoke.jp
 .kakaotalk.jp
 .kamisama-day.jp
+.kanaloco.jp
 .kawaiikawaii.jp
 .kindle.jp
 .kindleoasis.jp
@@ -18144,6 +18184,7 @@ rss.4040940.xyz
 .potenza.jp
 .practicalmoneyskills.jp
 .prcm.jp
+.president.jp
 .pricesearch.jp
 .priconne-redive.jp
 .q10.jp
@@ -18244,6 +18285,7 @@ rss.4040940.xyz
 .google.com.kh
 .starbucks.com.kh
 .visa.com.kh
+.youtube.com.kh
 .google.ki
 .dell.com.kn
 .visa.com.kn
@@ -18437,6 +18479,7 @@ rss.4040940.xyz
 .swisssign.li
 .swisssign-group.li
 .swisstsa.li
+.youtube.li
 .18ww.life
 .2ch.life
 .92hm.life
@@ -18481,6 +18524,7 @@ rss.4040940.xyz
 .spotify.link
 .teensnow.link
 .tryst.link
+.vercel.link
 .viet69.link
 .vk.link
 .vnet.link
@@ -18724,6 +18768,7 @@ rss.4040940.xyz
 .ccav69.me
 .cloudn.me
 .mini.co.me
+.youtube.co.me
 .conair.me
 .dabr.me
 .dashly.me
@@ -21059,6 +21104,7 @@ rss.4040940.xyz
 .youtube.ng
 .12diasderegalosdeitunes.co.ni
 .visa.co.ni
+.youtube.co.ni
 .12diasderegalosdeitunes.com.ni
 .airbnb.com.ni
 .bmw.com.ni
@@ -21088,6 +21134,7 @@ rss.4040940.xyz
 .businessinsider.nl
 .calgon.nl
 .canon.nl
+.youtube.co.nl
 .dell.nl
 .dettol.nl
 .disney.nl
@@ -21324,6 +21371,7 @@ rss.4040940.xyz
 .dasaob.online
 .dbo-dengi.online
 .delets.online
+.delta-dubbing.online
 .dert.online
 .ero-labs.online
 .erolabs.online
@@ -22578,6 +22626,7 @@ rss.4040940.xyz
 .termux.org
 .tew.org
 .texttobuy.org
+.thaipublica.org
 .thechinacollection.org
 .themoviedb.org
 .theopportunityproject.org
@@ -23308,6 +23357,7 @@ rss.4040940.xyz
 .canon.rs
 .applecentar.co.rs
 .applepay.co.rs
+.youtube.co.rs
 .docs.rs
 .google.rs
 .hbo.rs
@@ -25267,11 +25317,13 @@ rss.4040940.xyz
 .businessweekly.com.tw
 .canon.com.tw
 .canon-se.com.tw
+.cdns.com.tw
 .chinatimes.com.tw
 .cht.com.tw
 .cmmedia.com.tw
 .cna.com.tw
 .cnbeta.com.tw
+.cnews.com.tw
 .cpc.com.tw
 .csc.com.tw
 .ctee.com.tw
@@ -25298,6 +25350,7 @@ rss.4040940.xyz
 .gamer.com.tw
 .gamez.com.tw
 .geforce.com.tw
+.globalnewstv.com.tw
 .gohappy.com.tw
 .google.com.tw
 .gputechconf.com.tw
@@ -25352,6 +25405,7 @@ rss.4040940.xyz
 .pchomepay.com.tw
 .pcstore.com.tw
 .piapp.com.tw
+.pinview.com.tw
 .pixinsight.com.tw
 .pubu.com.tw
 .python.com.tw
@@ -25373,6 +25427,7 @@ rss.4040940.xyz
 .superstation.com.tw
 .tagapie.com.tw
 .taiwannews.com.tw
+.taiwantimes.com.tw
 .toget.com.tw
 .treemall.com.tw
 .ttl.com.tw
@@ -25497,6 +25552,7 @@ rss.4040940.xyz
 .taiwansex.tw
 .taiwantoday.tw
 .takens.tw
+.taronews.tw
 .technews.tw
 .twgov.tw
 .uncyclopedia.tw

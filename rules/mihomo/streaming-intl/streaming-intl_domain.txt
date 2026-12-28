@@ -2,9 +2,9 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: netflix, disney-plus, hbo-max, prime-video, hulu, hulu-jp, apple-tv, youtube, viu, viutv, bahamut, dmm, bilibili-intl, paramount-plus, peacock, tubi, pluto-tv, discovery-plus, fox, crunchyroll, dazn, iqiyi-intl, wetv, bbc-iplayer, itvx, channel-4, hayu, abema, tver, u-next, niconico, nhk, mytv-super, tvb-anywhere, now-tv, fantv, kktv, litv, friday-video, 4gtv, hami-video, 9now, foxtel, stan, globoplay, twitch, soop, chzzk, pandatv, pandatv-jp, kick, 17live, bigo-live, twitcasting, showroom
 # ASN: AS2906, AS40027, AS55095
-# DOMAIN: 176
+# DOMAIN: 177
 # DOMAIN-SUFFIX: 418
-# TOTAL: 594
+# TOTAL: 595
 h-netflix.online-metrix.net
 e13252.dscg.akamaiedge.net
 cdn.registerdisney.go.com
@@ -53,6 +53,7 @@ hls-svod.itunes.apple.com
 tv.applemusic.com
 apple-tv-plus-press.apple.com
 yt3.googleusercontent.com
+jnn-pa.googleapis.com
 d1k2us671qcoau.cloudfront.net
 d2anahhhmp1ffz.cloudfront.net
 dfp6rglgjqszk.cloudfront.net

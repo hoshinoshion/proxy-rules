@@ -4,15 +4,19 @@
 
 ## 概要
 
-- 已加入：**7** 条（多来源一致，或单一来源但已验证归属）
-- 单一来源、待你决定：**20** 条
-- 已删除：**4** 条（域名已不存在）
+- 已加入：**23** 条（多来源一致，或单一来源但已验证归属）
+- 单一来源、待你决定：**13** 条
+- 已删除：**6** 条（域名已不存在）
 - 广告规则中上游已不再收录的条目：0 条（只报告）
 
 ## 忽略清单复查：被排除的域名下有在用的子域名
 
 这些域名在 `data/audit/ignore.txt` 里被当作品牌保护 / 旧品牌 / 无关域名排除，但下面的子域名能解析到与根域名不同的地址，可能是功能接口（muse.ai 与 api.muse.ai 就是这种情况）。逐个确认：属于该服务就把域名从忽略清单删掉并加进规则；确认无关就在该行注释里加「子域名已复查：www、api」，以后不再提示。
 
+- `*,freebasics.com`：account.freebasics.com（CNAME z-m.c10r.facebook.com）、api.freebasics.com（CNAME z-m.c10r.facebook.com）、beta.freebasics.com（CNAME star.c10r.facebook.com）
+- `*,i.org`：assets.i.org（CNAME z-m.c10r.facebook.com）、beta.i.org（CNAME star.c10r.facebook.com）
+- `*,internet.org`：cdn.internet.org（CNAME z-m.c10r.facebook.com）、chat.internet.org（CNAME z-m.c10r.facebook.com）
+- `*,workplace.com`：fb.workplace.com（CNAME secure.c10r.facebook.com，来源中列出）、tpbankvn.workplace.com（CNAME secure.c10r.facebook.com，来源中列出，首页跳转到 www.meta.com）
 - `hbo-max,homeboxoffice.com`：api.homeboxoffice.com（CNAME sigsci-api.hboaccess.com）、beta.homeboxoffice.com（IP 157.166.228.78）、download.homeboxoffice.com（CNAME hbob2b.vo.llnwd.net）、help.homeboxoffice.com（CNAME help1.nar.capgemini.com）
 - `hbo-max,maxgo.com`：metrics.maxgo.com（CNAME hbogo.com.122.2o7.net，来源中列出）
 - `google,redhotlabs.com`：api.redhotlabs.com（CNAME ghs.googlehosted.com）、www.redhotlabs.com（CNAME red-hot-games.firebaseapp.com）
@@ -74,73 +78,10 @@
 
 多来源收录但域名已不存在或已停放，未加入：`tv.abema`
 
-## Apple
-
-**待你决定**（只有一个来源收录，域名有效，但无法自动确认归属）：确认属于该服务就加进 `data/services/`，否则加进 `data/audit/ignore.txt`
-
-- `suffix,akadns.net`（acl4ssr；根域名没有地址记录，但子域名在用：ad.turn.com.akadns.net（IP 192.208.223.1，来源中列出）、adlanding.admarketplace.net.akadns.net（IP 44.247.162.137，来源中列出）、analytics.mobile-cdn.walmart.com.akadns.net（CNAME beacon-mobile.walmart.com.akadns.net，来源中列出））
-
-## Apple Music
-
-**已加入**（多个独立来源一致收录，或来自规则指定的逐站维护的站点库，括号内为来源）：
-
-- `domain,amp-api-edge.media.apple.com`（official-web、v2fly）
-
-## Box
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `assets.adobedtm.com`（忽略的是 `adobedtm.com`；来源：official-web）
-- `dpm.demdex.net`（忽略的是 `demdex.net`；来源：official-web）
-- `tt.omtrdc.net`（忽略的是 `omtrdc.net`；来源：official-web）
-- `cdn.tt.omtrdc.net`（忽略的是 `omtrdc.net`；来源：official-web）
-
-## Channel 4
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `app.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `cdn-pci.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `config.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `developers.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `develrc-app.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `dpm.demdex.net`（忽略的是 `demdex.net`；来源：official-web）
-- `logx.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `rum.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `www.channel4sales.com`（忽略的是 `channel4sales.com`；来源：official-web）
-- `prediction.cmab.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `channel4.com.sc.omtrdc.net`（忽略的是 `omtrdc.net`；来源：official-web）
-- `channel4.com.ssl.sc.omtrdc.net`（忽略的是 `omtrdc.net`；来源：official-web）
-
-## CHZZK（치지직）
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `o4508894542495744.ingest.us.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
-
-## Crunchyroll
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `privacyportal-cdn.onetrust.com`（忽略的是 `onetrust.com`；来源：official-web）
-
 ## DAZN
 
-**待你决定**（只有一个来源收录，域名有效，但无法自动确认归属）：确认属于该服务就加进 `data/services/`，否则加进 `data/audit/ignore.txt`
-
-- `domain,adsrvr.cn`（official-web；根域名没有地址记录，但子域名在用：auth.adsrvr.cn（CNAME deskui-911513279.ap-southeast-1.elb.amazonaws.com）、www.adsrvr.cn（CNAME sc-1i7n.cn-shanghai.oss-adns.aliyuncs.com））
-- `domain,akamaized.net`（official-web；根域名没有地址记录，但子域名在用：bahamut.akamaized.net（CNAME a1126.v.akamai.net，来源中列出）、dcalivedazn.akamaized.net（CNAME a671.dscw16.akamai.net，来源中列出）、dcblivedazn.akamaized.net（CNAME a782.dscw16.akamai.net，来源中列出））
-- `domain,cloudfront.net`（official-web；根域名没有地址记录，但子域名在用：d1otoma47x30pg.cloudfront.net（IP 18.161.6.10，来源中列出）、d1sgwhnao7452x.cloudfront.net（IP 3.163.19.11，来源中列出）、d20xtzwzcl0ceb.cloudfront.net（IP 52.84.182.201，来源中列出））
-- `domain,conversionsapigateway.com`（official-web；根域名没有地址记录，但子域名在用：gw.conversionsapigateway.com（CNAME sgw.conversionsapigateway.com，来源中列出））
-- `domain,snap-dev.net`（official-web；根域名没有地址记录，但子域名在用：accounts.snap-dev.net（CNAME staging-us-central1-gcp.api.sc-gw.com）、app.snap-dev.net（CNAME ghs.googlehosted.com）、web.snap-dev.net（CNAME d17bjgcdj96awh.cloudfront.net））
-- `domain,user.name`（official-web；根域名没有地址记录，但子域名在用：www.user.name（IP 195.90.222.40））
-
 **来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
 
-- `app.onetrust.com`（忽略的是 `onetrust.com`；来源：official-web）
-- `control.kochava.com`（忽略的是 `kochava.com`；来源：v2fly）
-- `geolocation.onetrust.com`（忽略的是 `onetrust.com`；来源：official-web）
-- `logx.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web、v2fly）
 - `dca-ll-livedazn-dznlivejp.s.llnwi.net`（忽略的是 `llnwi.net`；来源：sukka、v2fly）
 
 ## Discovery+
@@ -149,7 +90,6 @@
 
 - `content-ause1-ur-discovery1.uplynk.com`（忽略的是 `uplynk.com`；来源：acl4ssr、v2fly）
 - `corporate.discovery.com`（忽略的是 `discovery.com`；来源：acl4ssr、official-web、v2fly）
-- `docs.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
 - `es.dplay.com`（忽略的是 `dplay.com`；来源：yt-dlp）
 - `go.discovery.com`（忽略的是 `discovery.com`；来源：acl4ssr、v2fly、yt-dlp）
 - `it.dplay.com`（忽略的是 `dplay.com`；来源：yt-dlp）
@@ -164,15 +104,7 @@
 - `www.dplay.no`（忽略的是 `dplay.no`；来源：yt-dlp）
 - `www.dplay.se`（忽略的是 `dplay.se`；来源：yt-dlp）
 - `www.investigationdiscovery.com`（忽略的是 `investigationdiscovery.com`；来源：yt-dlp）
-- `o1025743.ingest.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
 - `us1-prod-direct.go.discovery.com`（忽略的是 `discovery.com`；来源：acl4ssr、v2fly、yt-dlp）
-
-## Disney+
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `assets.adobedtm.com`（忽略的是 `adobedtm.com`；来源：acl4ssr、official-web）
-- `disney.my.sentry.io`（忽略的是 `sentry.io`；来源：acl4ssr）
 
 ## DMM
 
@@ -184,14 +116,13 @@
 
 **来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
 
-- `docs.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
 - `www.remotely-curious.com`（忽略的是 `remotely-curious.com`；来源：official-web）
 
 ## Facebook
 
-**已删除**（海外 Cloudflare、Google 与国内阿里、DNSPod 解析器复查均确认不存在）：
+**待你决定**（只有一个来源收录，域名有效，但无法自动确认归属）：确认属于该服务就加进 `data/services/`，否则加进 `data/audit/ignore.txt`
 
-- `domain,fbcdn-a.akamaihd.net`
+- `suffix,fbcdn-a.akamaihd.net`（v2fly；解析正常，但无法自动确认归属）
 
 **来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
 
@@ -199,59 +130,29 @@
 - `accounts.meta.com`（忽略的是 `meta.com`；来源：official-web、v2fly）
 - `www.meta.com`（忽略的是 `meta.com`；来源：official-web、v2fly）
 
-## Foxtel
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `assets.adobedtm.com`（忽略的是 `adobedtm.com`；来源：official-web）
-- `servedby.flashtalking.com`（忽略的是 `flashtalking.com`；来源：official-web）
-- `www.flashtalking.com`（忽略的是 `flashtalking.com`；来源：official-web）
-- `www.foxsports.com.au`（忽略的是 `foxsports.com.au`；来源：official-web）
-
 ## friDay 影音
 
 **来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
 
-- `counter.visualon.info`（忽略的是 `visualon.info`；来源：official-web）
-- `lm.visualon.info`（忽略的是 `visualon.info`；来源：official-web）
 - `www.fetnet.net`（忽略的是 `fetnet.net`；来源：official-web、v2fly）
-
-## Globoplay
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `ab.g.globo`（忽略的是 `g.globo`；来源：official-web）
-- `mab.g.globo`（忽略的是 `g.globo`；来源：official-web）
-- `ab.qa.globoi.com`（忽略的是 `globoi.com`；来源：official-web）
-- `horizon-schemas.qa.globoi.com`（忽略的是 `globoi.com`；来源：official-web）
-- `horizon-track.qa.globoi.com`（忽略的是 `globoi.com`；来源：official-web）
-- `mab.qa.globoi.com`（忽略的是 `globoi.com`；来源：official-web）
-- `goidc.authentication.qa.globoi.com`（忽略的是 `globoi.com`；来源：official-web）
-- `img.video.dev.globoi.com`（忽略的是 `globoi.com`；来源：official-web）
-- `security.video.dev.globoi.com`（忽略的是 `globoi.com`；来源：official-web）
 
 ## Google
 
 多来源收录但域名已不存在或已停放，未加入：`app-measurement.net`
 
-## Hami Video
+## Google AI
 
-**待你决定**（只有一个来源收录，域名有效，但无法自动确认归属）：确认属于该服务就加进 `data/services/`，否则加进 `data/audit/ignore.txt`
+**已加入**（多个独立来源一致收录，或来自规则指定的逐站维护的站点库，括号内为来源）：
 
-- `domain,unlock.do`（official-web；根域名没有地址记录，但子域名在用：admin.unlock.do（IP 66.241.124.176）、api.unlock.do（IP 66.241.125.90））
+- `suffix,ai.dev`（v2fly、vpsdance）
+- `suffix,stitch.google.com`（v2fly、vpsdance）
+- `domain,stitch.googleapis.com`（v2fly、vpsdance）
+- `domain,alkalimakersuiteapplets.pa.clients.google.com`（v2fly、vpsdance）
+- `domain,alkalimakersuiteapplets.pa.clients6.google.com`（v2fly、vpsdance）
 
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
+**已加入**（只有一个来源收录，但已自动验证属于该服务）：
 
-- `chat.cht.com.tw`（忽略的是 `cht.com.tw`；来源：official-web）
-- `hamibuy.cht.com.tw`（忽略的是 `cht.com.tw`；来源：official-web）
-- `www.cht.com.tw`（忽略的是 `cht.com.tw`；来源：official-web）
-
-## hayu
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `dpm.demdex.net`（忽略的是 `demdex.net`；来源：official-web）
-- `nbcuniversal.sc.omtrdc.net`（忽略的是 `omtrdc.net`；来源：official-web）
+- `domain,aisandbox-pa-webchannel.clients6.google.com`（vpsdance；IP 142.251.33.202 属于本服务 ASN）
 
 ## HBO Max
 
@@ -264,7 +165,9 @@
 
 **已删除**（海外 Cloudflare、Google 与国内阿里、DNSPod 解析器复查均确认不存在）：
 
-- `suffix,whoer.live`
+- `suffix,ifconfig.so`
+- `suffix,miip.online`
+- `suffix,showmyip.pro`
 
 **DNS 异常，请人工确认**：
 
@@ -274,11 +177,21 @@
 
 多来源收录但域名已不存在或已停放，未加入：`vnd.itv.vod.playlist`
 
-## Kick
+## JetBrains AI
+
+**DNS 异常，请人工确认**：
+
+- `eks.intellij.net`：本身解析不到（NXDOMAIN），但它是子域名后缀，下级域名可能仍在使用，未删除
+
+## JetBrains（中国）
+
+**DNS 异常，请人工确认**：
+
+- `cdn.jetbrains.com`：本身解析不到（NXDOMAIN），但它是子域名后缀，下级域名可能仍在使用，未删除
 
 **来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
 
-- `cdn-au.onetrust.com`（忽略的是 `onetrust.com`；来源：official-web）
+- `o245151.ingest.us.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
 
 ## KKTV
 
@@ -289,10 +202,6 @@
 ## LiTV
 
 多来源收录但域名已不存在或已停放，未加入：`litvfreemobile-hichannel.cdn.hinet.net`
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `cdn.prod.uidapi.com`（忽略的是 `uidapi.com`；来源：official-web）
 
 ## Messenger
 
@@ -316,50 +225,7 @@
 
 **来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
 
-- `app.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `cdn3.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `develrc-app.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `logx.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
 - `n.nintendoswitch.cn`（忽略的是 `nintendoswitch.cn`；来源：switchbrew、v2fly）
-- `rum.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `a5740182066954240.cdn.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `prediction.cmab.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `api.au1.odp.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `api.eu1.odp.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `o4507091576815616.ingest.us.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
-
-## PandaTV（日本）
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `o4506109302538240.ingest.us.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
-
-## PandaTV（韩国）
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `o4506109302538240.ingest.us.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
-
-## Peacock
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `assets.adobedtm.com`（忽略的是 `adobedtm.com`；来源：official-web）
-- `cdn-pci.optimizely.com`（忽略的是 `optimizely.com`；来源：official-web）
-- `sdk.iad-03.braze.com`（忽略的是 `braze.com`；来源：official-web）
-
-## PikPak
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `o447951.ingest.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
-- `o4504926511693824.ingest.us.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
-
-## PlayStation
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `assets.adobedtm.com`（忽略的是 `adobedtm.com`；来源：official-web）
 
 ## Prime Video
 
@@ -370,30 +236,6 @@
 - `video.a2z.com`（忽略的是 `a2z.com`；来源：v2fly）
 - `global.wetfs.insights.video.a2z.com`（忽略的是 `a2z.com`；来源：official-web）
 - `prod.service.minerva.devices.a2z.com`（忽略的是 `a2z.com`；来源：v2fly）
-
-## Qobuz
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `o530045.ingest.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
-
-## SHOWROOM
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `o429542.ingest.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
-
-## SOOP（原 AfreecaTV）
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `www.bizafreeca.com`（忽略的是 `bizafreeca.com`；来源：official-web）
-
-## Steam
-
-**已加入**（多个独立来源一致收录，或来自规则指定的逐站维护的站点库，括号内为来源）：
-
-- `suffix,video.st.dl.eccdnx.com`（official-web、v2fly）
 
 ## Steam 游戏下载
 
@@ -421,13 +263,6 @@
 - `mssdk-sg.capcutapi.com`（忽略的是 `capcutapi.com`；来源：official-web、v2fly）
 - `mssdk-va.capcutapi.com`（忽略的是 `capcutapi.com`；来源：official-web、v2fly）
 
-## Tubi
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `privacyportal.onetrust.com`（忽略的是 `onetrust.com`；来源：official-web）
-- `sdk.iad-01.braze.com`（忽略的是 `braze.com`；来源：official-web）
-
 ## TVB Anywhere
 
 **来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
@@ -452,10 +287,7 @@
 
 **来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
 
-- `docs.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
-- `o217707.ingest.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
 - `oauth.wf.unext.dev`（忽略的是 `unext.dev`；来源：official-web）
-- `o217707.ingest.us.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
 
 ## ViuTV
 
@@ -473,44 +305,36 @@
 - `pubads.g.doubleclick.net`（忽略的是 `doubleclick.net`；来源：official-web）
 - `securepubads.g.doubleclick.net`（忽略的是 `doubleclick.net`；来源：official-web）
 - `connect.securepubads.g.doubleclick.net`（忽略的是 `doubleclick.net`；来源：official-web）
-- `o4508617444818944.ingest.us.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
-
-## xAI
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `docs.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
-- `o4508179396558848.ingest.us.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
-- `ptht05hbb1ssoooe.public.blob.vercel-storage.com`（忽略的是 `public.blob.vercel-storage.com`；来源：official-web）
 
 ## Xbox
 
 **来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
 
-- `assets.adobedtm.com`（忽略的是 `adobedtm.com`；来源：official-web）
-- `docs.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
 - `login.usgovcloudapi.net`（忽略的是 `usgovcloudapi.net`；来源：official-web）
 - `login.windows.net`（忽略的是 `windows.net`；来源：official-web）
 - `sts.windows.net`（忽略的是 `windows.net`；来源：official-web）
-- `o741402.ingest.sentry.io`（忽略的是 `sentry.io`；来源：official-web）
 
-## YY 直播
+## YouTube
 
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
+**已加入**（多个独立来源一致收录，或来自规则指定的逐站维护的站点库，括号内为来源）：
 
-- `www.rmzxb.com.cn`（忽略的是 `rmzxb.com.cn`；来源：official-web）
+- `domain,jnn-pa.googleapis.com`（official-web、v2fly）
+
+**待你决定**（只有一个来源收录，域名有效，但无法自动确认归属）：确认属于该服务就加进 `data/services/`，否则加进 `data/audit/ignore.txt`
+
+- `suffix,youtube.co.nl`（v2fly；IP 142.250.73.142 属于本服务 ASN，但首页只是跳转到 www.youtube.com，可能是品牌保护域名）
 
 ## 中文 PT 站
 
 **已加入**（多个独立来源一致收录，或来自规则指定的逐站维护的站点库，括号内为来源）：
 
-- `suffix,stageabove.top`（pt-plugins）
+- `suffix,pt.ourhelp.club`（pt-plugins）
 
 多来源收录但域名已不存在或已停放，未加入：`cspt.date`、`marchcms.org`、`pt.xingyungept.cn`
 
 **上游显示已关站**（PT-depiler 标记关站，且同一注册域名下已没有站点在用）：确认后从源文件删除；仍在用就把它加进 `data/audit/ignore.txt`
 
-- `suffix,pt.aling.de`：PT-depiler 标记 alingpt 已关站
+- `suffix,hdbao.cc`：PT-depiler 标记 hdbao 已关站
 
 ## 优酷
 
@@ -522,9 +346,27 @@
 
 **来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
 
-- `bixi.alicdn.com`（忽略的是 `alicdn.com`；来源：official-web）
-- `wwc.alicdn.com`（忽略的是 `alicdn.com`；来源：v2fly）
+- `aeis.alicdn.com`（忽略的是 `alicdn.com`；来源：official-web）
+- `assets.alicdn.com`（忽略的是 `alicdn.com`；来源：official-web）
+- `at.alicdn.com`（忽略的是 `alicdn.com`；来源：official-web）
+- `files.alicdn.com`（忽略的是 `alicdn.com`；来源：official-web）
+- `g.alicdn.com`（忽略的是 `alicdn.com`；来源：official-web）
+- `gw.alicdn.com`（忽略的是 `alicdn.com`；来源：official-web）
+- `hudong.alicdn.com`（忽略的是 `alicdn.com`；来源：official-web）
+- `img.alicdn.com`（忽略的是 `alicdn.com`；来源：official-web）
+- `liangcang-material.alicdn.com`（忽略的是 `alicdn.com`；来源：official-web）
+- `passport.alibaba.com`（忽略的是 `alibaba.com`；来源：official-web）
+- `service.alibaba.com`（忽略的是 `alibaba.com`；来源：official-web）
+- `terms.alicdn.com`（忽略的是 `alicdn.com`；来源：official-web）
+- `dev.g.alicdn.com`（忽略的是 `alicdn.com`；来源：official-web）
 - `e8h2ty.tdum.alibaba.com`（忽略的是 `alibaba.com`；来源：v2fly）
+- `wenyu.jubao.alibaba.com`（忽略的是 `alibaba.com`；来源：official-web）
+
+## 公开 Tracker
+
+**已删除**（海外 Cloudflare、Google 与国内阿里、DNSPod 解析器复查均确认不存在）：
+
+- `domain,60-fps.org`
 
 ## 加密货币交易所与钱包
 
@@ -532,26 +374,17 @@
 
 - `zklighter.elliot.ai`：本身解析不到（NXDOMAIN），但它是子域名后缀，下级域名可能仍在使用，未删除
 
-## 咪咕视频
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `m.cmcc-vr.com`（忽略的是 `cmcc-vr.com`；来源：official-web）
-- `webapi.cmcc-vr.com`（忽略的是 `cmcc-vr.com`；来源：official-web）
-
 ## 哔哩哔哩
 
 **待你决定**（只有一个来源收录，域名有效，但无法自动确认归属）：确认属于该服务就加进 `data/services/`，否则加进 `data/audit/ignore.txt`
 
 - `domain,sharejoytech.com`（v2fly；解析正常，但无法自动确认归属）
 
-## 国际中文媒体
+## 国际外文媒体
 
 **已删除**（海外 Cloudflare、Google 与国内阿里、DNSPod 解析器复查均确认不存在）：
 
-- `suffix,matters.town`
-
-## 国际外文媒体
+- `suffix,seasidestory.tokyo`
 
 **DNS 异常，请人工确认**：
 
@@ -561,9 +394,9 @@
 
 **已加入**（多个独立来源一致收录，或来自规则指定的逐站维护的站点库，括号内为来源）：
 
-- `suffix,crumbs.wtf`（pt-plugins）
-- `suffix,jptvts.us`（pt-plugins）
-- `suffix,lsv3.net`（prowlarr）
+- `suffix,vultu.org`（prowlarr、pt-plugins）
+- `suffix,bookvault.cc`（prowlarr）
+- `suffix,portail.pepetorrent.org`（prowlarr）
 
 多来源收录但域名已不存在或已停放，未加入：`borgzelle.borg`
 
@@ -586,9 +419,9 @@
 
 ## 微软中国
 
-**待你决定**（只有一个来源收录，域名有效，但无法自动确认归属）：确认属于该服务就加进 `data/services/`，否则加进 `data/audit/ignore.txt`
+**已删除**（海外 Cloudflare、Google 与国内阿里、DNSPod 解析器复查均确认不存在）：
 
-- `domain,portal.partner.microsoftonline.cdnsvc.com`（microsoft-official；解析正常，但无法自动确认归属）
+- `domain,portal.partner.microsoftonline.cdnsvc.com`
 
 ## 测速（国内）
 
@@ -598,15 +431,8 @@
 
 **来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
 
-- `disney.my.sentry.io`（忽略的是 `sentry.io`；来源：acl4ssr）
 - `44wilhpljf.execute-api.ap-southeast-1.amazonaws.com`（忽略的是 `execute-api.ap-southeast-1.amazonaws.com`；来源：acl4ssr）
 - `cf-images.ap-southeast-1.prod.boltdns.net`（忽略的是 `boltdns.net`；来源：acl4ssr）
-
-## 爱奇艺国际版（iQIYI）
-
-**来源明确列出、但落在忽略域名下的子域名**（上级域名被排除不代表子域名无用，请确认；无关就在忽略清单该行注释里加「子域名已复查：<前缀>」）：
-
-- `www.nadou.ai`（忽略的是 `nadou.ai`；来源：official-web）
 
 ## 特斯拉
 
@@ -624,15 +450,20 @@
 
 **已加入**（多个独立来源一致收录，或来自规则指定的逐站维护的站点库，括号内为来源）：
 
-- `suffix,btmulu.net`（prowlarr、pt-plugins）
+- `suffix,97d.org`（prowlarr、pt-plugins）
+- `suffix,darkfox.rocks`（prowlarr、pt-plugins）
+- `suffix,oxtorrent.rocks`（prowlarr、pt-plugins）
+- `suffix,sharkibox.mom`（prowlarr、pt-plugins）
+- `suffix,torrentsome278.com`（prowlarr、pt-plugins）
+- `suffix,torrenttip258.top`（prowlarr、pt-plugins）
+- `suffix,vidlox.rocks`（prowlarr、pt-plugins）
+- `suffix,wikibox.rocks`（prowlarr、pt-plugins）
+- `suffix,4cgdqndp.8800594.xyz`（prowlarr、pt-plugins）
+- `suffix,c17ckwm5.8800593.xyz`（prowlarr、pt-plugins）
+- `suffix,lweacggi.8800592.xyz`（prowlarr、pt-plugins）
+- `suffix,m4a7gbc5.8800591.xyz`（prowlarr、pt-plugins）
 
-**已删除**（海外 Cloudflare、Google 与国内阿里、DNSPod 解析器复查均确认不存在）：
-
-- `suffix,tpb.party`
-
-**上游显示已关站**（PT-depiler 标记关站，且同一注册域名下已没有站点在用）：确认后从源文件删除；仍在用就把它加进 `data/audit/ignore.txt`
-
-- `suffix,tr4ker.net`：PT-depiler 标记 tr4ker 已关站
+多来源收录但域名已不存在或已停放，未加入：`tpb.party`
 
 ## 群晖
 
@@ -647,6 +478,7 @@
 
 - `ipfs.anonymize.com`：本身解析不到（NXDOMAIN），但它是子域名后缀，下级域名可能仍在使用，未删除
 - `ipfs.eternum.io`：本身解析不到（NXDOMAIN），但它是子域名后缀，下级域名可能仍在使用，未删除
+- `ipfs.runfission.com`：本身解析不到（NXDOMAIN），但它是子域名后缀，下级域名可能仍在使用，未删除
 
 ## 腾讯视频
 
@@ -679,8 +511,8 @@
 
 | 列表 | 上次 | 本次 | 新增 | 删除 |
 | --- | --- | --- | --- | --- |
-| `cn` | 110261 | 110106 | 18 | 173 |
-| `intl` | 26485 | 26532 | 47 | 0 |
+| `cn` | 110106 | 109997 | 12 | 121 |
+| `intl` | 26532 | 26588 | 56 | 0 |
 
 - GFWList 收录、从 cn 去掉的：42 条
 - 两边都有的同一域名：75 条 felixonmars 收录，留在 cn；3 条留在 intl
@@ -688,6 +520,6 @@
 - 丢弃的 v2fly keyword / regexp 条目：cn 3、intl 151
 - 嵌套（推荐 intl 写在 cn 前）：cn 里被 intl 后缀覆盖的 82 条会走代理；intl 里位于 cn 后缀之下的 15 条靠写在前面生效
 
-- `cn` 抽样 300 条查 DNS（阿里 / DNSPod）：查到 300 条，不存在 5 条（1.7%）：`boyoucy.com`、`cqmsdq.com`、`dapingshidai.com`、`nwcdcloud.com.cn`、`sh-hywin.com`
-- `intl` 抽样 300 条查 DNS（Cloudflare / Google）：查到 300 条，不存在 18 条（6.0%）：`5q5zu9f1.me`、`aplleipods.com`、`attuverseonline.com`、`badasianpussy.com`、`beijing1989.com`、`chinesexxxporn.net`、`come29.xyz`、`dojin-dl.com`、`gossipfuli6883.xyz`、`hentai-chan.live`、`jingpin.org`、`keepmovingwithmovefree.com`、`kouwobb.com`、`otaku55.xyz`、`pornohut.info`、`ppb-mod.buzz`、`trydurex.net`、`zdnet.redvideo.io`
+- `cn` 抽样 300 条查 DNS（阿里 / DNSPod）：查到 300 条，不存在 4 条（1.3%）：`315che.com`、`fat999.com`、`opahnet.com`、`secooart.com`
+- `intl` 抽样 300 条查 DNS（Cloudflare / Google）：查到 300 条，不存在 20 条（6.7%）：`91gay.me`、`avh.world`、`avxlive.icu`、`chugokubank.co.jp`、`cyber-bay.info`、`ebayclassifiedsgroup.info`、`gaozs18.buzz`、`gfsale.com`、`kimogirl.cc`、`ku77.xyz`、`maturewomenanal.com`、`men18.net`、`okinawabank.co.jp`、`phimsexhentai.me`、`sdnice.one`、`sexwenheav.shop`、`steam.naeu.qtlglb.com`、`stin31.ru`、`syhacked.com`、`xianjian.tw`
 

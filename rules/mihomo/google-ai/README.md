@@ -16,18 +16,18 @@ Google 的全部 AI 服务：Gemini（网页版、App、Workspace 侧边栏）�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 39 |
-| DOMAIN-SUFFIX | 60 |
+| DOMAIN | 43 |
+| DOMAIN-SUFFIX | 62 |
 | DOMAIN-KEYWORD | 2 |
 | PROCESS-NAME | 3 |
-| **合计** | **104** |
+| **合计** | **110** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [google-ai.yaml](./google-ai.yaml) | classical | 104 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/google-ai/google-ai.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/google-ai/google-ai.yaml) |
-| [google-ai_domain.txt](./google-ai_domain.txt) | domain | 99 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/google-ai/google-ai_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/google-ai/google-ai_domain.txt) |
+| [google-ai.yaml](./google-ai.yaml) | classical | 110 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/google-ai/google-ai.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/google-ai/google-ai.yaml) |
+| [google-ai_domain.txt](./google-ai_domain.txt) | domain | 105 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/google-ai/google-ai_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/google-ai/google-ai_domain.txt) |
 
 ## 使用
 

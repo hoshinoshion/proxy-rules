@@ -16,16 +16,16 @@ YouTube（含 YouTube Music、YouTube Kids、YouTube TV、YouTube Studio）网�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 1 |
+| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 177 |
-| **合计** | **178** |
+| **合计** | **179** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [youtube.yaml](./youtube.yaml) | classical | 178 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/youtube/youtube.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/youtube/youtube.yaml) |
-| [youtube_domain.txt](./youtube_domain.txt) | domain | 178 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/youtube/youtube_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/youtube/youtube_domain.txt) |
+| [youtube.yaml](./youtube.yaml) | classical | 179 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/youtube/youtube.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/youtube/youtube.yaml) |
+| [youtube_domain.txt](./youtube_domain.txt) | domain | 179 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/youtube/youtube_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/youtube/youtube_domain.txt) |
 
 ## 使用
 

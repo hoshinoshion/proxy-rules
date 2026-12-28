@@ -1,8 +1,8 @@
 # NAME: 种子与磁力搜索站
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 135
-# TOTAL: 138
+# DOMAIN-SUFFIX: 147
+# TOTAL: 150
 DOMAIN,dmhy.org
 DOMAIN,www.dmhy.org
 DOMAIN,share.dmhy.org
@@ -141,3 +141,15 @@ DOMAIN-SUFFIX,iwnczqz9.8800592.xyz
 DOMAIN-SUFFIX,k1dmgrpo.8800593.xyz
 DOMAIN-SUFFIX,u7ngg047.8800591.xyz
 DOMAIN-SUFFIX,btmulu.net
+DOMAIN-SUFFIX,97d.org
+DOMAIN-SUFFIX,darkfox.rocks
+DOMAIN-SUFFIX,oxtorrent.rocks
+DOMAIN-SUFFIX,sharkibox.mom
+DOMAIN-SUFFIX,torrentsome278.com
+DOMAIN-SUFFIX,torrenttip258.top
+DOMAIN-SUFFIX,vidlox.rocks
+DOMAIN-SUFFIX,wikibox.rocks
+DOMAIN-SUFFIX,4cgdqndp.8800594.xyz
+DOMAIN-SUFFIX,c17ckwm5.8800593.xyz
+DOMAIN-SUFFIX,lweacggi.8800592.xyz
+DOMAIN-SUFFIX,m4a7gbc5.8800591.xyz

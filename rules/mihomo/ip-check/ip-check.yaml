@@ -1,8 +1,8 @@
 # NAME: IP 查询与检测（海外）
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 109
-# DOMAIN-SUFFIX: 1521
-# TOTAL: 1630
+# DOMAIN-SUFFIX: 1518
+# TOTAL: 1627
 payload:
   - DOMAIN,2ip.kamensky-lab.ru
   - DOMAIN,2ip.telecom24.link
@@ -466,7 +466,6 @@ payload:
   - DOMAIN-SUFFIX,ifconfig.pro
   - DOMAIN-SUFFIX,ifconfig.ro
   - DOMAIN-SUFFIX,ifconfig.rs
-  - DOMAIN-SUFFIX,ifconfig.so
   - DOMAIN-SUFFIX,ifconfig.su
   - DOMAIN-SUFFIX,ifconfig.top
   - DOMAIN-SUFFIX,ifconfig.tw
@@ -1077,7 +1076,6 @@ payload:
   - DOMAIN-SUFFIX,miip.link
   - DOMAIN-SUFFIX,miip.live
   - DOMAIN-SUFFIX,miip.mx
-  - DOMAIN-SUFFIX,miip.online
   - DOMAIN-SUFFIX,miip.top
   - DOMAIN-SUFFIX,miip.uy
   - DOMAIN-SUFFIX,mijnip.be
@@ -1398,7 +1396,6 @@ payload:
   - DOMAIN-SUFFIX,showmyip.me
   - DOMAIN-SUFFIX,showmyip.one
   - DOMAIN-SUFFIX,showmyip.online
-  - DOMAIN-SUFFIX,showmyip.pro
   - DOMAIN-SUFFIX,showmyip.site
   - DOMAIN-SUFFIX,showmyip.xyz
   - DOMAIN-SUFFIX,showmyipaddress.com

@@ -165,3 +165,17 @@ suffix,u7ngg047.8800591.xyz  # prowlarr, pt-plugins
 
 # 自动发现 2026-12-21：多个独立来源一致收录，待审
 suffix,btmulu.net  # prowlarr, pt-plugins
+
+# 自动发现 2026-12-28：多个独立来源一致收录，待审
+suffix,97d.org  # prowlarr, pt-plugins
+suffix,darkfox.rocks  # prowlarr, pt-plugins
+suffix,oxtorrent.rocks  # prowlarr, pt-plugins
+suffix,sharkibox.mom  # prowlarr, pt-plugins
+suffix,torrentsome278.com  # prowlarr, pt-plugins
+suffix,torrenttip258.top  # prowlarr, pt-plugins
+suffix,vidlox.rocks  # prowlarr, pt-plugins
+suffix,wikibox.rocks  # prowlarr, pt-plugins
+suffix,4cgdqndp.8800594.xyz  # prowlarr, pt-plugins
+suffix,c17ckwm5.8800593.xyz  # prowlarr, pt-plugins
+suffix,lweacggi.8800592.xyz  # prowlarr, pt-plugins
+suffix,m4a7gbc5.8800591.xyz  # prowlarr, pt-plugins

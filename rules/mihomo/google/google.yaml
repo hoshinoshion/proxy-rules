@@ -3,12 +3,12 @@
 # INCLUDES: youtube, google-ai
 # IP-LIST: data/ip/google.txt
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 907
+# DOMAIN-SUFFIX: 908
 # DOMAIN-KEYWORD: 2
 # IP-CIDR: 299
 # IP-CIDR6: 98
 # PROCESS-NAME: 3
-# TOTAL: 1311
+# TOTAL: 1312
 payload:
   - DOMAIN,avail.googleflights.net
   - DOMAIN,qpx.googleflights.net
@@ -919,6 +919,7 @@ payload:
   - DOMAIN-SUFFIX,tfhub.dev
   - DOMAIN-SUFFIX,openxla.org
   - DOMAIN-SUFFIX,g.ai
+  - DOMAIN-SUFFIX,ai.dev
   - DOMAIN-KEYWORD,discoveryengine
   - DOMAIN-KEYWORD,aiplatform.googleapis.com
   - IP-CIDR,8.8.4.0/24,no-resolve
