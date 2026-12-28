@@ -4,7 +4,7 @@
 
 每个规则目录下有一个 `<规则>.list`，用 `RULE-SET` 引用，包含全部规则类型。`PROCESS-NAME` 规则只在 Surge for Mac 上生效，iOS 会忽略。「地区」分类的大型规则改为提供 `<规则>.txt`，用 `DOMAIN-SET` 引用。
 
-共 170 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
+共 171 个规则。点击名称进入规则目录查看说明、订阅链接和配置示例。
 
 ## 广告
 
@@ -142,6 +142,7 @@
 | [Nintendo](./nintendo/) | Nintendo 账号、Switch 网络服务、eShop | 42 | 2026-12-11 | [nintendo.list](./nintendo/nintendo.list) |
 | [PlayStation](./playstation/) | PSN 登录、商店、PS Plus、联机 | 8 | 2026-12-11 | [playstation.list](./playstation/playstation.list) |
 | [PlayStation 游戏下载](./playstation-download/) | PS 游戏与系统更新下载（国内有节点，建议直连） | 8 | 2026-12-11 | [playstation-download.list](./playstation-download/playstation-download.list) |
+| [Rockstar Games](./rockstar-games/) | R 星账号、启动器、GTA Online、FiveM | 44 | 2026-12-28 | [rockstar-games.list](./rockstar-games/rockstar-games.list) |
 | [Steam](./steam/) | Steam 商店、社区、登录与 Valve 联机 | 61 | 2026-12-11 | [steam.list](./steam/steam.list) |
 | [Steam 游戏下载](./steam-download/) | Steam 游戏下载（国内有节点，建议直连） | 16 | 2026-12-11 | [steam-download.list](./steam-download/steam-download.list) |
 | [Xbox](./xbox/) | Xbox 网络、商店、Game Pass、云游戏 | 13 | 2026-12-11 | [xbox.list](./xbox/xbox.list) |

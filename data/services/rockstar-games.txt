@@ -1,0 +1,74 @@
+# Rockstar Games
+@name: Rockstar Games
+@category: 游戏
+@desc: Rockstar Games（R 星）：Rockstar 账号与 Social Club、Rockstar Games Launcher、官方商店、GTA Online 与 Red Dead Online 等在线服务、游戏下载与更新，以及旗下的 Cfx.re（FiveM、RedM）
+@summary: R 星账号、启动器、GTA Online、FiveM
+@url: https://www.rockstargames.com
+@explored: 2026-12-28
+@note: **看情况**：能直连时不必代理；启动器登录、Social Club 或 GTA Online 云服务连接不稳定时，再把本规则指向代理。
+@note: **游戏下载没有单独拆成规则**：没有找到 Rockstar 在国内的下载节点。本规则走代理时下载也会走代理，消耗较多流量；想让下载直连，就在本规则之前为 `patches.rockstargames.com`、`gamedownloads.rockstargames.com`、`gamedownloads-rockstargames-com.akamaized.net`，以及 FiveM、RedM 的 `runtime.fivem.net`、`cfx-content.akamaized.net`、`cfx-downloads.akamaized.net` 各加一条直连规则。通过 Steam、Epic Games 购买的游戏，本体由对应平台下载。
+@note: 本规则含 Rockstar 在线服务的自有网段（AS46555、AS202021）。GTA Online 的对局主要是玩家之间直接用 IP 连接，FiveM、RedM 的服务器由各服主自行托管，这些流量不在网段内，无法用本规则匹配。启动器与游戏联机使用 UDP 端口 6672、61455–61458，走代理时节点需要支持 UDP。
+@note: 不收母公司 Take-Two 的其他业务（2K、Zynga 等），只收 Rockstar 商店使用的两个 Take-Two 接口主机。也不收 Xsolla、Stripe、Tebex、Contentful 等多家共用的平台。
+@source: 官方：[Rockstar Games Launcher 连接故障排除](https://support.rockstargames.com/articles/5TJiNBz5NDPYL638tqDfBk)（联机端口，人工核对）、[Rockstar 支持](https://support.rockstargames.com/)（人工核对）、[citizenfx/fivem](https://github.com/citizenfx/fivem)（FiveM、RedM 官方源代码里的服务器地址）
+@source: [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/rockstar)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Rockstar)、[AdGuard 屏蔽服务列表](https://github.com/AdguardTeam/HostlistsRegistry/blob/main/assets/services.json)（`rockstar_games`）
+@source: 社区：[GameNative](https://github.com/utkarshdalal/GameNative)（开源启动器的 Rockstar 登录与云存档接口）、[Galaxy-Plugin-Rockstar](https://github.com/tylerbrawl/Galaxy-Plugin-Rockstar)（GOG Galaxy 插件，游戏清单地址）、[xiao-mantou/hosts](https://github.com/xiao-mantou/hosts/blob/HEAD/GTAOnline)（GTA Online 使用的主机名）、[trickest/inventory](https://github.com/trickest/inventory/tree/main/Rockstar%20Games)（Rockstar 子域名清单，人工核对）
+@source: 游戏下载缓存项目：[uklans/cache-domains](https://github.com/uklans/cache-domains/blob/master/rockstar.txt)（LanCache 用来识别 Rockstar 下载流量的域名）
+@source: IP：[ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks)（Rockstar 在线服务的 RSOE-NA、RSOE-EU）
+@source: 官方网页版：[www.rockstargames.com](https://www.rockstargames.com/)、[store.rockstargames.com](https://store.rockstargames.com/)、[signin.rockstargames.com](https://signin.rockstargames.com/)、[circolocorecords.com](https://circolocorecords.com/)、[fivem.net](https://fivem.net/)、[cfx.re](https://cfx.re/)、[marketplace.cfx.re](https://marketplace.cfx.re/) 等
+
+# 官网、商店、账号、Social Club、启动器、游戏在线服务（*.ros）、更新下载（patches / gamedownloads）
+suffix,rockstargames.com
+# 静态资源、官方短链接
+suffix,rsg.sc
+suffix,rsg.ms
+# Akamai 上的图片与网页脚本、视频、下载
+domain,media-rockstargames-com.akamaized.net
+domain,videos-rockstargames-com.akamaized.net
+domain,gamedownloads-rockstargames-com.akamaized.net
+# Rockstar North、CircoLoco Records（Rockstar 的唱片厂牌）、GTA VI 原声专辑官网（华纳音乐运营）
+suffix,rockstarnorth.com
+suffix,circolocorecords.com
+suffix,gtavi-thealbum.com
+
+# Cfx.re：FiveM、RedM（论坛、管理后台、资源市场、服务器列表、客户端更新）
+suffix,cfx.re
+suffix,cfx-services.net
+suffix,fivem.net
+suffix,redm.net
+suffix,redm.gg
+domain,cfx-downloads.akamaized.net
+domain,cfx-content.akamaized.net
+domain,forum-cfx-re.akamaized.net
+
+# 旧域名与游戏短域名（跳转到 rockstargames.com 的对应页面）
+suffix,rockstar.com
+suffix,rockstarwarehouse.com
+suffix,lifeinvader.com
+suffix,bawsaq.com
+suffix,grandtheftauto.com
+suffix,gta4.com
+suffix,gtaiv.com
+suffix,gta5.com
+suffix,gtav.com
+suffix,gtavi.com
+suffix,gtasanandreas.com
+suffix,vicecity.com
+suffix,reddeadredemption.com
+suffix,reddeadonline.com
+suffix,maxpayne.com
+suffix,maxpayne3.com
+
+# Rockstar 商店使用的 Take-Two 接口与统计主机
+domain,api.t2gp.take2games.com
+domain,beacon.take2games.com
+# 登录人机验证（Arkose Labs 的 Rockstar 专用主机）
+domain,rockstar-api.arkoselabs.com
+# GTA VI 原声专辑商店的客服（Zendesk）
+domain,gtavithealbum.zendesk.com
+# 错误上报（官网、商店与 Cfx.re 的 Sentry 项目主机）
+domain,o432808.ingest.sentry.io
+domain,o432808.ingest.us.sentry.io
+
+# Rockstar 在线服务自有网段（RSOE-NA、RSOE-EU）
+asn,46555
+asn,202021

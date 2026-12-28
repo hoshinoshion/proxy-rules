@@ -1,0 +1,10 @@
+# NAME: Rockstar Games
+# REPO: https://github.com/hoshinoshion/proxy-rules
+# ASN: AS46555, AS202021
+# IP-CIDR: 5
+# TOTAL: 5
+104.255.104.0/22
+164.153.136.0/22
+185.56.64.0/22
+192.81.240.0/21
+198.133.210.0/24
