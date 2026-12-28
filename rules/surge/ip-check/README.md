@@ -16,14 +16,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 109 |
-| DOMAIN-SUFFIX | 1521 |
-| **合计** | **1630** |
+| DOMAIN-SUFFIX | 1518 |
+| **合计** | **1627** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [ip-check.list](./ip-check.list) | RULE-SET | 1630 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/ip-check/ip-check.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/ip-check/ip-check.list) |
+| [ip-check.list](./ip-check.list) | RULE-SET | 1627 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/ip-check/ip-check.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/ip-check/ip-check.list) |
 
 ## 使用
 

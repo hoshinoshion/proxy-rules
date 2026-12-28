@@ -104,7 +104,6 @@ suffix,dubhe.site  # prowlarr, pt-plugins
 suffix,duckboobee.org  # prowlarr, pt-plugins
 suffix,gamegamept.com  # prowlarr, pt-plugins
 suffix,haidan.cc  # prowlarr, pt-plugins
-suffix,hdbao.cc  # prowlarr, pt-plugins
 suffix,hdcity.work  # prowlarr, pt-plugins
 suffix,hdvideo.top  # prowlarr, pt-plugins
 suffix,hdwing.org  # prowlarr, pt-plugins
@@ -194,3 +193,6 @@ suffix,our.kelu.ovh  # pt-plugins
 
 # 自动发现 2026-12-21：多个独立来源一致收录，待审
 suffix,stageabove.top  # pt-plugins
+
+# 自动发现 2026-12-28：多个独立来源一致收录
+suffix,pt.ourhelp.club  # pt-plugins

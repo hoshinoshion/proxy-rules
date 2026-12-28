@@ -367,7 +367,6 @@ suffix,ifconfig.pm
 suffix,ifconfig.pro
 suffix,ifconfig.ro
 suffix,ifconfig.rs
-suffix,ifconfig.so
 suffix,ifconfig.su
 suffix,ifconfig.top
 suffix,ifconfig.tw
@@ -978,7 +977,6 @@ suffix,miip.info
 suffix,miip.link
 suffix,miip.live
 suffix,miip.mx
-suffix,miip.online
 suffix,miip.top
 suffix,miip.uy
 suffix,mijnip.be
@@ -1299,7 +1297,6 @@ suffix,showmyip.live
 suffix,showmyip.me
 suffix,showmyip.one
 suffix,showmyip.online
-suffix,showmyip.pro
 suffix,showmyip.site
 suffix,showmyip.xyz
 suffix,showmyipaddress.com

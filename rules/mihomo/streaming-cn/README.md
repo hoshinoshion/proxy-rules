@@ -17,17 +17,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 14 |
-| DOMAIN-SUFFIX | 150 |
+| DOMAIN | 15 |
+| DOMAIN-SUFFIX | 154 |
 | PROCESS-NAME | 16 |
-| **合计** | **180** |
+| **合计** | **185** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [streaming-cn.yaml](./streaming-cn.yaml) | classical | 180 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/streaming-cn/streaming-cn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/streaming-cn/streaming-cn.yaml) |
-| [streaming-cn_domain.txt](./streaming-cn_domain.txt) | domain | 164 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/streaming-cn/streaming-cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/streaming-cn/streaming-cn_domain.txt) |
+| [streaming-cn.yaml](./streaming-cn.yaml) | classical | 185 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/streaming-cn/streaming-cn.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/streaming-cn/streaming-cn.yaml) |
+| [streaming-cn_domain.txt](./streaming-cn_domain.txt) | domain | 169 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/streaming-cn/streaming-cn_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/streaming-cn/streaming-cn_domain.txt) |
 
 ## 使用
 

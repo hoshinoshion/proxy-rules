@@ -1,10 +1,10 @@
 # NAME: TikTok
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 8
+# DOMAIN: 9
 # DOMAIN-SUFFIX: 50
 # DOMAIN-KEYWORD: 1
 # PROCESS-NAME: 2
-# TOTAL: 61
+# TOTAL: 62
 DOMAIN,p16-tiktokcdn-com.akamaized.net
 DOMAIN,tiktokcdn-eu.com.ttdns3.com
 DOMAIN,ttlivecdn.com.c.bytefcdn-oversea.com
@@ -13,6 +13,7 @@ DOMAIN,roovza-launches.appsflyersdk.com
 DOMAIN,roovza.inapps.appsflyersdk.com
 DOMAIN,roovza.launches.appsflyersdk.com
 DOMAIN,roovza.skadsdk.appsflyersdk.com
+DOMAIN,tiktok.tps.dv.tech
 DOMAIN-SUFFIX,tiktok.com
 DOMAIN-SUFFIX,tiktokv.com
 DOMAIN-SUFFIX,tiktokv.us

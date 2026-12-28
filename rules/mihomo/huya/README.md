@@ -16,16 +16,16 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN-SUFFIX | 5 |
+| DOMAIN-SUFFIX | 6 |
 | PROCESS-NAME | 1 |
-| **合计** | **6** |
+| **合计** | **7** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [huya.yaml](./huya.yaml) | classical | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/huya/huya.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/huya/huya.yaml) |
-| [huya_domain.txt](./huya_domain.txt) | domain | 5 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/huya/huya_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/huya/huya_domain.txt) |
+| [huya.yaml](./huya.yaml) | classical | 7 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/huya/huya.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/huya/huya.yaml) |
+| [huya_domain.txt](./huya_domain.txt) | domain | 6 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/huya/huya_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/huya/huya_domain.txt) |
 
 ## 使用
 

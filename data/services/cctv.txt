@@ -59,3 +59,6 @@ suffix,xn--fiq53l90et9fpncc7joo6apn8a.cn
 suffix,xn--kprv4ewxfr9cpxcc7joo6apn8a.cn
 suffix,xn--fiq53l6wcx3kp9bc7joo6apn8a.xn--fiqs8s
 suffix,xn--kprv4ewxfr9cpxcc7joo6apn8a.xn--fiqs8s
+
+# 2026-12-28 审计待决定项，人工确认：央视网旗下未来电视（NewTV）的官网
+suffix,ottcn.com

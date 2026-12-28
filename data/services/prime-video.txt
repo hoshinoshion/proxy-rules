@@ -46,3 +46,6 @@ domain,atv-ext-fe.amazon.com
 
 # 进程（Android 包名）
 process,com.amazon.avod.thirdpartyclient
+
+# 2026-12-28 审计待决定项，人工确认：Prime Video 网页版的播放数据上报主机（a2z.com 本身不收）
+domain,global.wetfs.insights.video.a2z.com

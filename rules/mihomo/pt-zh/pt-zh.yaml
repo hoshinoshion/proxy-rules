@@ -87,7 +87,6 @@ payload:
   - DOMAIN-SUFFIX,duckboobee.org
   - DOMAIN-SUFFIX,gamegamept.com
   - DOMAIN-SUFFIX,haidan.cc
-  - DOMAIN-SUFFIX,hdbao.cc
   - DOMAIN-SUFFIX,hdcity.work
   - DOMAIN-SUFFIX,hdvideo.top
   - DOMAIN-SUFFIX,hdwing.org
@@ -171,3 +170,4 @@ payload:
   - DOMAIN-SUFFIX,pt.zhixing.bjtu.edu.cn
   - DOMAIN-SUFFIX,our.kelu.ovh
   - DOMAIN-SUFFIX,stageabove.top
+  - DOMAIN-SUFFIX,pt.ourhelp.club

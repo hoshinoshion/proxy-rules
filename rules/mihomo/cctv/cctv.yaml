@@ -1,7 +1,7 @@
 # NAME: 央视频 / CCTV
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 42
-# TOTAL: 42
+# DOMAIN-SUFFIX: 43
+# TOTAL: 43
 payload:
   - DOMAIN-SUFFIX,cctv.com
   - DOMAIN-SUFFIX,cctv.cn
@@ -45,3 +45,4 @@ payload:
   - DOMAIN-SUFFIX,xn--kprv4ewxfr9cpxcc7joo6apn8a.cn
   - DOMAIN-SUFFIX,xn--fiq53l6wcx3kp9bc7joo6apn8a.xn--fiqs8s
   - DOMAIN-SUFFIX,xn--kprv4ewxfr9cpxcc7joo6apn8a.xn--fiqs8s
+  - DOMAIN-SUFFIX,ottcn.com

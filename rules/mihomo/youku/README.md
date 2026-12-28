@@ -16,17 +16,17 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 2 |
-| DOMAIN-SUFFIX | 8 |
+| DOMAIN | 3 |
+| DOMAIN-SUFFIX | 9 |
 | PROCESS-NAME | 1 |
-| **合计** | **11** |
+| **合计** | **13** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [youku.yaml](./youku.yaml) | classical | 11 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/youku/youku.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/youku/youku.yaml) |
-| [youku_domain.txt](./youku_domain.txt) | domain | 10 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/youku/youku_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/youku/youku_domain.txt) |
+| [youku.yaml](./youku.yaml) | classical | 13 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/youku/youku.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/youku/youku.yaml) |
+| [youku_domain.txt](./youku_domain.txt) | domain | 12 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/youku/youku_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/youku/youku_domain.txt) |
 
 ## 使用
 
@@ -68,7 +68,7 @@ rules:
 ## 注意事项
 
 - 优酷是国内服务，**一般设为直连**；身在海外看「仅限中国大陆」的内容时，把本规则指向回国节点。
-- 不收阿里巴巴共用的 `alicdn.com`、`alibaba.com`（只收优酷专用的 `ykimg.alicdn.com`），也不收部分规则仓库里来源不明的域名和阿里云 IP 段。
+- 不收阿里巴巴共用的 `alicdn.com`、`alibaba.com`（只收优酷专用的 `ykimg.alicdn.com`、`wenyu.jubao.alibaba.com`），也不收部分规则仓库里来源不明的域名和阿里云 IP 段。
 
 ## 数据来源
 

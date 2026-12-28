@@ -1,12 +1,13 @@
 # NAME: 国内流媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: bilibili, douyu, huya, iqiyi, youku, tencent-video, mgtv, cctv, migu-video, yy, cc-live
-# DOMAIN: 14
-# DOMAIN-SUFFIX: 150
-# TOTAL: 164
+# DOMAIN: 15
+# DOMAIN-SUFFIX: 154
+# TOTAL: 169
 upos-hz-mirrorakam.akamaized.net
 ykimg.alicdn.com
 funtee.com
+wenyu.jubao.alibaba.com
 v.streaming.qq.com
 ios.video.mpush.qq.com
 video-public-1258344701.shiply-cdn.qq.com
@@ -82,6 +83,7 @@ dd.163.com
 +.huya.info
 +.huyagame.cn
 +.msstatic.com
++.peiwanlu.com
 +.iqiyi.com
 +.qiyi.com
 +.qy.net
@@ -108,6 +110,7 @@ dd.163.com
 +.tudou.com
 +.soku.com
 +.kumiao.com
++.9xsecndns.cn
 +.v.qq.com
 +.video.qq.com
 +.qqvideo.gtimg.com
@@ -117,6 +120,7 @@ dd.163.com
 +.hitv.com
 +.hifuntv.com
 +.imgo.tv
++.tazai.com
 +.cctv.com
 +.cctv.cn
 +.cctv.com.cn
@@ -159,6 +163,7 @@ dd.163.com
 +.xn--kprv4ewxfr9cpxcc7joo6apn8a.cn
 +.xn--fiq53l6wcx3kp9bc7joo6apn8a.xn--fiqs8s
 +.xn--kprv4ewxfr9cpxcc7joo6apn8a.xn--fiqs8s
++.ottcn.com
 +.miguvideo.com
 +.migu.cn
 +.cmvideo.cn

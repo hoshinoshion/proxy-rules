@@ -24,3 +24,6 @@ suffix,msstatic.com
 
 # 进程（Android 包名）
 process,com.duowan.kiwi
+
+# 2026-12-28 审计待决定项，人工确认：虎牙旗下的小鹿电竞 / 陪玩，官网署名广州虎牙，与 huya.com 用同一组服务器和 DNS
+suffix,peiwanlu.com

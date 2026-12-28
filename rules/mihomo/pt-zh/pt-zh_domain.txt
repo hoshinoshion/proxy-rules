@@ -86,7 +86,6 @@
 +.duckboobee.org
 +.gamegamept.com
 +.haidan.cc
-+.hdbao.cc
 +.hdcity.work
 +.hdvideo.top
 +.hdwing.org
@@ -170,3 +169,4 @@
 +.pt.zhixing.bjtu.edu.cn
 +.our.kelu.ovh
 +.stageabove.top
++.pt.ourhelp.club

@@ -1,11 +1,10 @@
 # NAME: 公开 Tracker
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN: 216
+# DOMAIN: 215
 # DOMAIN-SUFFIX: 70
-# TOTAL: 286
+# TOTAL: 285
 0d.kebhana.mx
 1337.abcvg.info
-60-fps.org
 6ahddutb1ucc3cp.ru
 admin.52ywp.com
 alltorrents.net

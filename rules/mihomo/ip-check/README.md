@@ -16,16 +16,16 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 109 |
-| DOMAIN-SUFFIX | 1521 |
-| **合计** | **1630** |
+| DOMAIN-SUFFIX | 1518 |
+| **合计** | **1627** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [ip-check.yaml](./ip-check.yaml) | classical | 1630 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check/ip-check.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check/ip-check.yaml) |
-| [ip-check_domain.txt](./ip-check_domain.txt) | domain | 1630 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check/ip-check_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check/ip-check_domain.txt) |
-| [ip-check_domain.mrs](./ip-check_domain.mrs) | domain（mrs） | 1630 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check/ip-check_domain.mrs) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check/ip-check_domain.mrs) |
+| [ip-check.yaml](./ip-check.yaml) | classical | 1627 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check/ip-check.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check/ip-check.yaml) |
+| [ip-check_domain.txt](./ip-check_domain.txt) | domain | 1627 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check/ip-check_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check/ip-check_domain.txt) |
+| [ip-check_domain.mrs](./ip-check_domain.mrs) | domain（mrs） | 1627 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/ip-check/ip-check_domain.mrs) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/ip-check/ip-check_domain.mrs) |
 
 ## 使用
 

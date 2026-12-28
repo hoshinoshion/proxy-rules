@@ -16,17 +16,17 @@ Google 的全部 AI 服务：Gemini（网页版、App、Workspace 侧边栏）�
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 39 |
-| DOMAIN-SUFFIX | 60 |
+| DOMAIN | 43 |
+| DOMAIN-SUFFIX | 62 |
 | DOMAIN-KEYWORD | 2 |
 | PROCESS-NAME | 3 |
-| **合计** | **104** |
+| **合计** | **110** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [google-ai.list](./google-ai.list) | RULE-SET | 104 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/google-ai/google-ai.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/google-ai/google-ai.list) |
+| [google-ai.list](./google-ai.list) | RULE-SET | 110 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/google-ai/google-ai.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/google-ai/google-ai.list) |
 
 ## 使用
 

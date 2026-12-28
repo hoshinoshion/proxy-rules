@@ -1,12 +1,13 @@
 # NAME: 芒果TV
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 5
+# DOMAIN-SUFFIX: 6
 # PROCESS-NAME: 1
-# TOTAL: 6
+# TOTAL: 7
 payload:
   - DOMAIN-SUFFIX,mgtv.com
   - DOMAIN-SUFFIX,hunantv.com
   - DOMAIN-SUFFIX,hitv.com
   - DOMAIN-SUFFIX,hifuntv.com
   - DOMAIN-SUFFIX,imgo.tv
+  - DOMAIN-SUFFIX,tazai.com
   - PROCESS-NAME,com.hunantv.imgo.activity

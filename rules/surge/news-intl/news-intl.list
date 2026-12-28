@@ -1,8 +1,8 @@
 # NAME: 国际外文媒体
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 7
-# DOMAIN-SUFFIX: 1140
-# TOTAL: 1147
+# DOMAIN-SUFFIX: 1139
+# TOTAL: 1146
 DOMAIN,asahishimbun.sc.omtrdc.net
 DOMAIN,vod-dash-ww-live.akamaized.net
 DOMAIN,vod-thumb-ww-live.akamaized.net
@@ -961,7 +961,6 @@ DOMAIN-SUFFIX,sankei.jp
 DOMAIN-SUFFIX,sankeibiz.jp
 DOMAIN-SUFFIX,sankeishop.jp
 DOMAIN-SUFFIX,sanspo.com
-DOMAIN-SUFFIX,seasidestory.tokyo
 DOMAIN-SUFFIX,seiron-sankei.com
 DOMAIN-SUFFIX,tvnaviweb.jp
 DOMAIN-SUFFIX,zakzak.co.jp

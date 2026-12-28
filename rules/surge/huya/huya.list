@@ -1,11 +1,12 @@
 # NAME: 虎牙
 # REPO: https://github.com/hoshinoshion/proxy-rules
-# DOMAIN-SUFFIX: 5
+# DOMAIN-SUFFIX: 6
 # PROCESS-NAME: 1
-# TOTAL: 6
+# TOTAL: 7
 DOMAIN-SUFFIX,huya.com
 DOMAIN-SUFFIX,huya.com.cn
 DOMAIN-SUFFIX,huya.info
 DOMAIN-SUFFIX,huyagame.cn
 DOMAIN-SUFFIX,msstatic.com
+DOMAIN-SUFFIX,peiwanlu.com
 PROCESS-NAME,com.duowan.kiwi

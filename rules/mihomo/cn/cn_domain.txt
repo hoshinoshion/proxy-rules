@@ -1,8 +1,8 @@
 # NAME: 国内域名
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # DOMAIN: 8
-# DOMAIN-SUFFIX: 110096
-# TOTAL: 110104
+# DOMAIN-SUFFIX: 109987
+# TOTAL: 109995
 app.moegirl.org.cn
 storage.moegirl.org.cn
 izattime.qcomgeo2.com
@@ -549,6 +549,7 @@ time.xtracloud.net
 +.91sem.cc
 +.91tvb.cc
 +.92txt.cc
++.950k835945.cc
 +.9560.cc
 +.95dns.cc
 +.96160.cc
@@ -4719,7 +4720,6 @@ time.xtracloud.net
 +.0576qq.com
 +.0577-it.com
 +.0577cnw.com
-+.0577gyy.com
 +.0577hr.com
 +.0577job.com
 +.0577qiche.com
@@ -6012,7 +6012,6 @@ time.xtracloud.net
 +.191game.com
 +.192ly.com
 +.192sm.com
-+.1934xjzy.com
 +.1937china.com
 +.1937cn.com
 +.193839.com
@@ -6141,7 +6140,6 @@ time.xtracloud.net
 +.1mushroom.com
 +.1mutian.com
 +.1mxian.com
-+.1n1v97c96h.com
 +.1nami.com
 +.1nmob.com
 +.1nongjing.com
@@ -6297,7 +6295,6 @@ time.xtracloud.net
 +.21cake.com
 +.21cccc.com
 +.21ccnn.com
-+.21cd.com
 +.21cloudbox.com
 +.21cn.com
 +.21cnentmail.com
@@ -6533,7 +6530,6 @@ time.xtracloud.net
 +.25mao.com
 +.25nc.com
 +.25pp.com
-+.25q7ekcc67.com
 +.25rk.com
 +.25tmw.com
 +.25un.com
@@ -6697,7 +6693,6 @@ time.xtracloud.net
 +.2te.com
 +.2tianxin.com
 +.2tx.com
-+.2umj.com
 +.2v8d.com
 +.2v9t3xf9z2.com
 +.2w.com
@@ -7407,7 +7402,6 @@ time.xtracloud.net
 +.3dmgame.com
 +.3dmjiasu.com
 +.3dmomoda.com
-+.3dmxku.com
 +.3doe.com
 +.3dsjw.com
 +.3dsnail.com
@@ -7729,7 +7723,6 @@ time.xtracloud.net
 +.45inst.com
 +.45io.com
 +.45it.com
-+.45ns.com
 +.45r.com
 +.45te.com
 +.45win.com
@@ -8416,7 +8409,6 @@ time.xtracloud.net
 +.51yes.com
 +.51yey.com
 +.51yhdai.com
-+.51yhzp.com
 +.51yidun.com
 +.51yilu.com
 +.51yip.com
@@ -8849,7 +8841,6 @@ time.xtracloud.net
 +.56156.com
 +.5629.com
 +.56360.com
-+.56506666.com
 +.5654.com
 +.565882.com
 +.566job.com
@@ -9702,7 +9693,6 @@ time.xtracloud.net
 +.7172737.com
 +.7176.com
 +.717c.com
-+.717down.com
 +.71908.com
 +.7192.com
 +.719400.com
@@ -10212,7 +10202,6 @@ time.xtracloud.net
 +.848.com
 +.849558.com
 +.84ke.com
-+.84ktv.com
 +.84ny.com
 +.85229666.com
 +.85253000.com
@@ -11303,7 +11292,6 @@ time.xtracloud.net
 +.a5idc.com
 +.a5lt.com
 +.a5xiazai.com
-+.a6api.com
 +.a6h8.com
 +.a766.com
 +.a777998.com
@@ -11905,7 +11893,6 @@ time.xtracloud.net
 +.ahgssh.com
 +.ahguangbo.com
 +.ahgyrn.com
-+.ahgzedu.com
 +.ahhaige.com
 +.ahhanmi.com
 +.ahhaoze.com
@@ -12088,7 +12075,6 @@ time.xtracloud.net
 +.aibaoxian.com
 +.aibase.com
 +.aibeike.com
-+.aibiaomei.com
 +.aibiaow.com
 +.aibilun.com
 +.aibo123.com
@@ -12175,7 +12161,6 @@ time.xtracloud.net
 +.aier0771.com
 +.aier0775.com
 +.aierchina.com
-+.aierfano.com
 +.aierhb.com
 +.aierhs.com
 +.aierlz.com
@@ -12355,7 +12340,6 @@ time.xtracloud.net
 +.aiqianxq.com
 +.aiqibaba.com
 +.aiqicha.com
-+.aiqiche.com
 +.aiqin.com
 +.aiqisoft.com
 +.aiqiyi.com
@@ -12502,6 +12486,7 @@ time.xtracloud.net
 +.aixuejun.com
 +.aixuekku.com
 +.aixuetang.com
++.aixuex8.com
 +.aixuexi.com
 +.aixyy.com
 +.aixzu.com
@@ -13283,7 +13268,6 @@ time.xtracloud.net
 +.anneijun.com
 +.annelhair.com
 +.annil.com
-+.annoron.com
 +.annto.com
 +.annuoxun.com
 +.anoah.com
@@ -13421,7 +13405,6 @@ time.xtracloud.net
 +.anyelse.com
 +.anyew.com
 +.anyforprint.com
-+.anyforweb.com
 +.anyihua.com
 +.anyimai.com
 +.anyizn.com
@@ -14043,12 +14026,10 @@ time.xtracloud.net
 +.atacchina.com
 +.atanyu.com
 +.ataokeji.com
-+.atbug.com
 +.atc-sh.com
 +.atcc360.com
 +.atchip.com
 +.atcloudbox.com
-+.atcontainer.com
 +.atcpu.com
 +.atengyun.com
 +.atfeng.com
@@ -15193,7 +15174,6 @@ time.xtracloud.net
 +.bbaod.com
 +.bbaqw.com
 +.bbb1415.com
-+.bbbaaa.com
 +.bbbao.com
 +.bbbcdns.com
 +.bbbtgo.com
@@ -15301,7 +15281,6 @@ time.xtracloud.net
 +.bchrt.com
 +.bcitb.com
 +.bcjkcloud.com
-+.bclcraft.com
 +.bcmcdn.com
 +.bcpcn.com
 +.bcpharma.com
@@ -16687,7 +16666,6 @@ time.xtracloud.net
 +.bjpcyd.com
 +.bjpfh.com
 +.bjpifu.com
-+.bjpinweixuan.com
 +.bjpmhyxh.com
 +.bjpowernode.com
 +.bjppa.com
@@ -16930,7 +16908,6 @@ time.xtracloud.net
 +.blackbirdsport.com
 +.blackdir.com
 +.blackdragon.com
-+.blackeep.com
 +.blackint3.com
 +.blackluxury.com
 +.blackshark.com
@@ -17401,7 +17378,6 @@ time.xtracloud.net
 +.boway.com
 +.boweifeng.com
 +.bowenkj.com
-+.bowerp.com
 +.bowok.com
 +.bowu66.com
 +.box-anchor.com
@@ -17590,7 +17566,6 @@ time.xtracloud.net
 +.bsh-safety.com
 +.bsh-tech.com
 +.bshare.com
-+.bshark.com
 +.bshgem.com
 +.bshmzx.com
 +.bshsrl.com
@@ -17649,7 +17624,6 @@ time.xtracloud.net
 +.btcha.com
 +.btcqingbao.com
 +.btcside.com
-+.btcwatch.com
 +.btcxue.com
 +.btd56.com
 +.btdair.com
@@ -18156,7 +18130,6 @@ time.xtracloud.net
 +.c4ys.com
 +.c4yx.com
 +.c50forum.com
-+.c54sauo3y85m2g.com
 +.c5game.com
 +.c5iot.com
 +.c6133f7f98120d7f.com
@@ -18188,7 +18161,6 @@ time.xtracloud.net
 +.ca168.com
 +.ca315.com
 +.ca39.com
-+.ca9ce6rv872ce1.com
 +.caaa-spacechina.com
 +.caaad.com
 +.caacbook.com
@@ -18454,7 +18426,6 @@ time.xtracloud.net
 +.cankao100.com
 +.cankaoshouce.com
 +.cankaoxiaoxi.com
-+.cankaoxx.com
 +.canlanjy.com
 +.canonpumps.com
 +.canpopo.com
@@ -19665,7 +19636,6 @@ time.xtracloud.net
 +.cgufo.com
 +.cguiw.com
 +.cgutech.com
-+.cgvoo.com
 +.cgwang.com
 +.cgwenjian.com
 +.cgwic.com
@@ -19920,7 +19890,6 @@ time.xtracloud.net
 +.chapangzhan.com
 +.chappell1811.com
 +.char123.com
-+.charcaius.com
 +.charge-mobile.com
 +.chargedot.com
 +.chargerlink.com
@@ -21276,7 +21245,6 @@ time.xtracloud.net
 +.chn-das.com
 +.chn0769.com
 +.chn112.com
-+.chnart.com
 +.chnau99999.com
 +.chnboxing.com
 +.chnbsg.com
@@ -24565,7 +24533,6 @@ time.xtracloud.net
 +.ctfile.com
 +.ctfmall.com
 +.ctfo.com
-+.ctftools.com
 +.ctfund.com
 +.ctgapp.com
 +.ctgcdn.com
@@ -29268,7 +29235,6 @@ time.xtracloud.net
 +.elelx.com
 +.elemecdn.com
 +.element3ds.com
-+.elementaw.com
 +.elementfresh.com
 +.elephant-base.com
 +.elephantrobotics.com
@@ -29435,7 +29401,6 @@ time.xtracloud.net
 +.enguo.com
 +.enianteam.com
 +.enicn.com
-+.eniu.com
 +.enjerr.com
 +.enjlink.com
 +.enjoy1992.com
@@ -29487,6 +29452,7 @@ time.xtracloud.net
 +.ens4.com
 +.enshide.com
 +.enshijob.com
++.enshiparking.com
 +.ensignworld.com
 +.enstylement.com
 +.ent001.com
@@ -29893,7 +29859,6 @@ time.xtracloud.net
 +.europapa.com
 +.europewatch.com
 +.eursell.com
-+.eusercenter.com
 +.eusoftbank.com
 +.euwan.com
 +.ev123.com
@@ -29912,7 +29877,6 @@ time.xtracloud.net
 +.eveclerdx.com
 +.evefashion.com
 +.event-lightning.com
-+.eventown.com
 +.ever9527.com
 +.everbright.com
 +.everbright21.com
@@ -29968,7 +29932,6 @@ time.xtracloud.net
 +.ew-wirestripping.com
 +.ew80.com
 +.ew80yun.com
-+.ew9z.com
 +.ewang.com
 +.ewaninfo.com
 +.ewarecomputer.com
@@ -31253,7 +31216,6 @@ time.xtracloud.net
 +.firstpvm.com
 +.firsunbioscience.com
 +.fiscan007.com
-+.fisdhu.com
 +.fish2bird.com
 +.fish3000.com
 +.fishcn.com
@@ -32542,7 +32504,6 @@ time.xtracloud.net
 +.fzjxr.com
 +.fzjxw.com
 +.fzkjg.com
-+.fzl7.com
 +.fzlft.com
 +.fzlol.com
 +.fzlzdz.com
@@ -33678,7 +33639,6 @@ time.xtracloud.net
 +.getpm.com
 +.getrebuild.com
 +.getsays.com
-+.getsurfboard.com
 +.gettopacoustic.com
 +.getui.com
 +.gewala.com
@@ -35680,7 +35640,6 @@ time.xtracloud.net
 +.guwenxuexi.com
 +.guwu121.com
 +.guxiang.com
-+.guxunw.com
 +.guyizisha.com
 +.guyuehe.com
 +.guyuehome.com
@@ -35789,7 +35748,6 @@ time.xtracloud.net
 +.gxbaidutg.com
 +.gxbaikuang.com
 +.gxbakj.com
-+.gxbaozhiyue.com
 +.gxbasic.com
 +.gxbbwsw.com
 +.gxbbwyl.com
@@ -37219,7 +37177,6 @@ time.xtracloud.net
 +.gxzhenghua.com
 +.gxzhenhang.com
 +.gxzhgz.com
-+.gxzhicui.com
 +.gxzhihui.com
 +.gxzhisai.com
 +.gxzhiyuanxing.com
@@ -39039,7 +38996,6 @@ time.xtracloud.net
 +.hbrdt.com
 +.hbrebond.com
 +.hbriso.com
-+.hbrmhospital.com
 +.hbrsksw.com
 +.hbruiao.com
 +.hbrunfeng.com
@@ -39827,7 +39783,6 @@ time.xtracloud.net
 +.hewascreen.com
 +.hewebgl.com
 +.heweifurniture.com
-+.hewukeji.com
 +.hexaamc.com
 +.hexagonsemi.com
 +.hexchip.com
@@ -39939,6 +39894,7 @@ time.xtracloud.net
 +.hfhouse.com
 +.hfhuamei.com
 +.hfi-health.com
++.hfjiyuan.com
 +.hfjnxh.com
 +.hfjscn.com
 +.hfjsj.com
@@ -41399,7 +41355,6 @@ time.xtracloud.net
 +.hotdb.com
 +.hoteamsoft.com
 +.hoteastday.com
-+.hotelbaijin.com
 +.hotelcis.com
 +.hotelgg.com
 +.hotelincn.com
@@ -41924,7 +41879,6 @@ time.xtracloud.net
 +.huacolor.com
 +.huada120.com
 +.huadachem.com
-+.huadan.com
 +.huadehyd.com
 +.huaderack.com
 +.huadian360.com
@@ -42182,7 +42136,6 @@ time.xtracloud.net
 +.huaqiaobang.com
 +.huaqidigital.com
 +.huaqin.com
-+.huaqinchi.com
 +.huaqingtax.com
 +.huaqiu.com
 +.huaraytech.com
@@ -42458,7 +42411,6 @@ time.xtracloud.net
 +.huichenglawyer.com
 +.huichengy.com
 +.huichewang.com
-+.huichongduo.com
 +.huichuangjialife.com
 +.huichuangzhanlan.com
 +.huida18.com
@@ -42901,7 +42853,6 @@ time.xtracloud.net
 +.huyanbao.com
 +.huyanjie.com
 +.huyaos.com
-+.huyaruanwen.com
 +.huyatvns.com
 +.huyayue.com
 +.huyn.com
@@ -43851,7 +43802,6 @@ time.xtracloud.net
 +.iappsign.com
 +.iappstoday.com
 +.iapptry.com
-+.iars-wuhan.com
 +.iask.com
 +.iask-media.com
 +.iat-auto.com
@@ -47051,7 +47001,6 @@ time.xtracloud.net
 +.jiehunmishu.com
 +.jiejichengshi.com
 +.jiekenmould.com
-+.jiekon.com
 +.jieku.com
 +.jielaigroup.com
 +.jiele.com
@@ -47800,7 +47749,6 @@ time.xtracloud.net
 +.jiuyangongshe.com
 +.jiuyaowangluo.com
 +.jiuyejia.com
-+.jiuyew.com
 +.jiuyezhinan.com
 +.jiuyf.com
 +.jiuyi120.com
@@ -52280,6 +52228,7 @@ time.xtracloud.net
 +.lattebank.com
 +.lattecake.com
 +.lattefinance.com
++.lattoflex-cn.com
 +.laungee.com
 +.laupqc.com
 +.laurelfilms.com
@@ -53723,7 +53672,6 @@ time.xtracloud.net
 +.liulantao.com
 +.liulian.com
 +.liulianga.com
-+.liuliangcanmou.com
 +.liuliangdada.com
 +.liulianggo.com
 +.liuliangguo.com
@@ -53733,7 +53681,6 @@ time.xtracloud.net
 +.liulishuo.com
 +.liulixuexiao.com
 +.liulj.com
-+.liumapp.com
 +.liumeinet.com
 +.liumuzulin.com
 +.liumx.com
@@ -54716,7 +54663,6 @@ time.xtracloud.net
 +.luodian.com
 +.luoganpump.com
 +.luohanacademy.com
-+.luojiadeyi.com
 +.luojilab.com
 +.luojiweiye.com
 +.luokuang.com
@@ -55081,7 +55027,6 @@ time.xtracloud.net
 +.lylme.com
 +.lylxjxc.com
 +.lymarathon.com
-+.lymxj.com
 +.lymy1684.com
 +.lynjoy.com
 +.lynkco.com
@@ -55727,7 +55672,6 @@ time.xtracloud.net
 +.mantewei.com
 +.mantusy.com
 +.manulife-sinochem.com
-+.manuscripk.com
 +.manwahholdings.com
 +.manxiu-law.com
 +.manyacan.com
@@ -56098,6 +56042,7 @@ time.xtracloud.net
 +.mcyz.com
 +.mczhihui.com
 +.mczsok.com
++.mczytech.com
 +.mczyz.com
 +.md5ma.com
 +.mdaehx.com
@@ -57346,7 +57291,6 @@ time.xtracloud.net
 +.mkadept.com
 +.mkb0898.com
 +.mkf.com
-+.mki7rxcwmfe7c.com
 +.mkjump.com
 +.mkkcn.com
 +.mklimg.com
@@ -57562,7 +57506,6 @@ time.xtracloud.net
 +.modevol.com
 +.modian.com
 +.modianverse.com
-+.modificatiy.com
 +.modooplay.com
 +.modouwangluo.com
 +.modstart.com
@@ -57647,7 +57590,6 @@ time.xtracloud.net
 +.mokamrp.com
 +.mokatyper.com
 +.mokayuedu.com
-+.mokeyjay.com
 +.mokxing.com
 +.molbase.com
 +.molcoo.com
@@ -60143,7 +60085,6 @@ time.xtracloud.net
 +.nndegas.com
 +.nndims.com
 +.nndj168.com
-+.nndjxcl.com
 +.nndssk.com
 +.nnduyi.com
 +.nndya.com
@@ -60731,7 +60672,6 @@ time.xtracloud.net
 +.nuoshell.com
 +.nuoshou2023.com
 +.nuosike.com
-+.nuoxun.com
 +.nuoyasite.com
 +.nuozhensh.com
 +.nuptec.com
@@ -63148,7 +63088,6 @@ time.xtracloud.net
 +.pqyhigh.com
 +.pqylow.com
 +.pqymiddle.com
-+.pqyvzr56aceitx.com
 +.pqzhichan.com
 +.pr020.com
 +.pr027.com
@@ -64700,7 +64639,6 @@ time.xtracloud.net
 +.qjwhzs.com
 +.qjxgold.com
 +.qjxns.com
-+.qjystang.com
 +.qjzl.com
 +.qjzyy.com
 +.qk365.com
@@ -64930,7 +64868,6 @@ time.xtracloud.net
 +.qqq937.com
 +.qqqiyemail.com
 +.qqqiyeyouxiang.com
-+.qqqmmm.com
 +.qqrain.com
 +.qqread.com
 +.qqrizhi.com
@@ -65814,7 +65751,6 @@ time.xtracloud.net
 +.rabbitpre.com
 +.rabbitserve.com
 +.rabschina.com
-+.race604.com
 +.racent.com
 +.racetigertiming.com
 +.racing-china.com
@@ -66745,7 +66681,6 @@ time.xtracloud.net
 +.roudns.com
 +.rouexdmv.com
 +.roujiaosuo.com
-+.roukabz.com
 +.roundexpo.com
 +.roundyule.com
 +.rouruan.com
@@ -67948,7 +67883,6 @@ time.xtracloud.net
 +.scrmtech.com
 +.scrqw.com
 +.scrumcn.com
-+.scs-jianyu.com
 +.scscms.com
 +.scsddyf.com
 +.scsdzzx.com
@@ -68197,7 +68131,6 @@ time.xtracloud.net
 +.sdhydl.com
 +.sdhynytc.com
 +.sdhzgs.com
-+.sdi23.com
 +.sdiandian.com
 +.sdiccapital.com
 +.sdicgdny.com
@@ -68661,7 +68594,6 @@ time.xtracloud.net
 +.senmiaoliuxue.com
 +.senmiaoschool.com
 +.senmuse.com
-+.senorsen.com
 +.senpian.com
 +.sense-hk.com
 +.senseagro.com
@@ -69146,7 +69078,6 @@ time.xtracloud.net
 +.shanghaivet.com
 +.shanghaiwater.com
 +.shanghaiweicon.com
-+.shanghaixuejia.com
 +.shanghaiyinyang.com
 +.shanghaiyk.com
 +.shanghaiyouxi.com
@@ -69767,7 +69698,6 @@ time.xtracloud.net
 +.shibeiou.com
 +.shibeixuan.com
 +.shicaidai.com
-+.shicaizhanlan.com
 +.shicehao.com
 +.shichangbu.com
 +.shicheng6.com
@@ -73755,7 +73685,6 @@ time.xtracloud.net
 +.sz-hyauto.com
 +.sz-hzt.com
 +.sz-iso.com
-+.sz-jiahong.com
 +.sz-jlc.com
 +.sz-kaito.com
 +.sz-keli.com
@@ -74874,7 +74803,6 @@ time.xtracloud.net
 +.taotaoit.com
 +.taotian.com
 +.taou.com
-+.taourl.com
 +.taoxiangyoushu.com
 +.taoxiaolu.com
 +.taoxie.com
@@ -75074,7 +75002,6 @@ time.xtracloud.net
 +.tcping8.com
 +.tcrcb.com
 +.tcrcsc.com
-+.tcs-y.com
 +.tcsasac.com
 +.tcsdk.com
 +.tcsdzz.com
@@ -75262,6 +75189,7 @@ time.xtracloud.net
 +.tegoushe.com
 +.tegvzpvz.com
 +.tehang.com
++.tehd2r.com
 +.tehlin-bj.com
 +.tehub.com
 +.tehuituan.com
@@ -75970,7 +75898,6 @@ time.xtracloud.net
 +.tianqihoubao.com
 +.tianqiip.com
 +.tianqijun.com
-+.tianqilithium.com
 +.tianqistatic.com
 +.tianqiweiqi.com
 +.tianqiyubao3.com
@@ -78351,7 +78278,6 @@ time.xtracloud.net
 +.ukpathway.com
 +.ukqu.com
 +.ukrainevisacenter.com
-+.ukubang.com
 +.ukusk12.com
 +.ukvisacenterd.com
 +.ulab360.com
@@ -81685,7 +81611,6 @@ time.xtracloud.net
 +.willwin91.com
 +.wimetro.com
 +.wimiar.com
-+.win-haoxiang-win.com
 +.win-man.com
 +.win007.com
 +.win1032.com
@@ -82564,7 +82489,6 @@ time.xtracloud.net
 +.wtobj.com
 +.wtoip.com
 +.wtojob.com
-+.wtoutiao.com
 +.wtown.com
 +.wtqianming.com
 +.wts999.com
@@ -83015,7 +82939,6 @@ time.xtracloud.net
 +.wxpayui.com
 +.wxpmc.com
 +.wxqcgc.com
-+.wxqxbxg.com
 +.wxrb.com
 +.wxrc.com
 +.wxrcgz.com
@@ -84634,7 +84557,6 @@ time.xtracloud.net
 +.xinchengbio.com
 +.xinchengge13.com
 +.xinchengyue.com
-+.xincheping.com
 +.xinchess.com
 +.xinchong.com
 +.xinchuanbo.com
@@ -84987,7 +84909,6 @@ time.xtracloud.net
 +.xintiaogroup.com
 +.xintiaolv.com
 +.xintiaoyouxi.com
-+.xintongwang.com
 +.xintuan.com
 +.xintucdn.com
 +.xintuosoft.com
@@ -85714,7 +85635,6 @@ time.xtracloud.net
 +.xn--ykr169cm1pskt.com
 +.xn--z4q559dueav8q.com
 +.xn--z63a11k.com
-+.xn121.com
 +.xna8.com
 +.xncjdx.com
 +.xndxfz.com
@@ -86048,7 +85968,6 @@ time.xtracloud.net
 +.xuebaclass.com
 +.xuebangsoft.com
 +.xuebasou.com
-+.xuecaijie.com
 +.xueche.com
 +.xuechebu.com
 +.xuechu123.com
@@ -87928,7 +87847,6 @@ time.xtracloud.net
 +.yigoonet.com
 +.yigouu.com
 +.yiguanba.com
-+.yiguanghuagong.com
 +.yiguo.com
 +.yihafo.com
 +.yihaishijia.com
@@ -88225,7 +88143,6 @@ time.xtracloud.net
 +.yinmakeji.com
 +.yinmaojx.com
 +.yinmishu.com
-+.yinongtao.com
 +.yinpiao.com
 +.yinqiao.com
 +.yinqiaogroup.com
@@ -88242,6 +88159,7 @@ time.xtracloud.net
 +.yinuochina.com
 +.yinuofuli.com
 +.yinuotech.com
++.yinxhu.com
 +.yinxiang.com
 +.yinxiangart.com
 +.yinxianggame.com
@@ -88292,6 +88210,7 @@ time.xtracloud.net
 +.yiqi.com
 +.yiqi35.com
 +.yiqi4.com
++.yiqiaigc.com
 +.yiqianbao.com
 +.yiqianlian.com
 +.yiqiao88.com
@@ -91334,6 +91253,7 @@ time.xtracloud.net
 +.zen-est.com
 +.zencheer.com
 +.zengenti.com
++.zengjt.com
 +.zengjunpeng.com
 +.zengjunyin.com
 +.zenglong3d.com
@@ -91799,7 +91719,6 @@ time.xtracloud.net
 +.zhangyuecdn.com
 +.zhangyupeng.com
 +.zhangzepower.com
-+.zhangzhengfan.com
 +.zhangzhongpei.com
 +.zhangzhongyun.com
 +.zhangzidao.com
@@ -92374,7 +92293,6 @@ time.xtracloud.net
 +.zhiyoubao.com
 +.zhiyousx.com
 +.zhiys.com
-+.zhiyu-china.com
 +.zhiyuan-robot.com
 +.zhiyuanbang.com
 +.zhiyuanshijie.com
@@ -92775,7 +92693,6 @@ time.xtracloud.net
 +.zhugeculture.com
 +.zhugefang.com
 +.zhugeio.com
-+.zhugejianzhi.com
 +.zhugexuetang.com
 +.zhuhai-holitel.com
 +.zhuhaidutyfree.com
@@ -95213,7 +95130,6 @@ time.xtracloud.net
 +.sm0.fun
 +.springx.fun
 +.sric.fun
-+.studyhub.fun
 +.sysy.fun
 +.tangyoufushi.fun
 +.tideswing.fun
@@ -95621,7 +95537,6 @@ time.xtracloud.net
 +.zuber.im
 +.zuker.im
 +.22mt.in
-+.6du.in
 +.baifang.in
 +.cmcc.in
 +.daoru.in
@@ -95857,7 +95772,6 @@ time.xtracloud.net
 +.wxdw.info
 +.xbeta.info
 +.xbiqugu.info
-+.xclient.info
 +.xddxs.info
 +.xdnsvip.info
 +.xhj.info
@@ -95960,7 +95874,6 @@ time.xtracloud.net
 +.sxjd.ink
 +.syf.ink
 +.t1.ink
-+.terrabbs.ink
 +.touchgal.ink
 +.tql.ink
 +.tracker.ink
@@ -97791,7 +97704,6 @@ time.xtracloud.net
 +.aotrip.net
 +.apcdns.net
 +.apdcdn.net
-+.apifabric.net
 +.apimkt.net
 +.apipost.net
 +.apitd.net
@@ -100220,7 +100132,6 @@ time.xtracloud.net
 +.hidna.net
 +.hifar.net
 +.hifidiy.net
-+.hifime.net
 +.higgmm.net
 +.higoldgroup.net
 +.hiido.net
@@ -100800,7 +100711,6 @@ time.xtracloud.net
 +.jiangbeiyiyuan.net
 +.jiangguo.net
 +.jianghaiqu.net
-+.jiangmama.net
 +.jiangsuedu.net
 +.jiankang123.net
 +.jianke.net
@@ -101297,7 +101207,6 @@ time.xtracloud.net
 +.less-more.net
 +.lettercloud.net
 +.letvapp.net
-+.leux.net
 +.lewangame.net
 +.lexiang-asset.net
 +.lexiangla.net
@@ -105553,7 +105462,6 @@ time.xtracloud.net
 +.chinazy.org
 +.chinca.org
 +.chinese315.org
-+.chineseafs.org
 +.chineseconsulate.org
 +.chineseembassy.org
 +.chineselighting.org
@@ -105742,7 +105650,6 @@ time.xtracloud.net
 +.dayifund.org
 +.dayup.org
 +.dcstack.org
-+.de-moe.org
 +.debian-cdn.org
 +.deepin.org
 +.deepinos.org
@@ -106309,7 +106216,6 @@ time.xtracloud.net
 +.lujiazuiforum.org
 +.lukiwod.org
 +.luobotou.org
-+.luxurychina.org
 +.lvshunmuseum.org
 +.lvye.org
 +.lwshanghai.org
@@ -107586,7 +107492,6 @@ time.xtracloud.net
 +.yangqi.show
 +.lao.si
 +.17lai.site
-+.51read.site
 +.52etf.site
 +.57yy.site
 +.5web.site
@@ -107631,6 +107536,7 @@ time.xtracloud.net
 +.gxhs.site
 +.hamu.site
 +.hanschen.site
++.haobird.site
 +.hiyun.site
 +.hootnews.site
 +.hsfzxjy.site
@@ -107786,7 +107692,6 @@ time.xtracloud.net
 +.yoghourt.space
 +.yyds.space
 +.kiwifarms.st
-+.satellitestress.st
 +.1633.store
 +.16688.store
 +.52code.store
@@ -108245,7 +108150,6 @@ time.xtracloud.net
 +.ctlife.tv
 +.czgd.tv
 +.cztv.tv
-+.dachun.tv
 +.dandanjiang.tv
 +.danmaku.tv
 +.daoran.tv
@@ -108531,7 +108435,6 @@ time.xtracloud.net
 +.188.vip
 +.190.vip
 +.197232.vip
-+.199238.vip
 +.1law.vip
 +.21191.vip
 +.225image.vip
@@ -108598,7 +108501,6 @@ time.xtracloud.net
 +.99ku.vip
 +.9ka.vip
 +.a-map.vip
-+.a6api.vip
 +.addog.vip
 +.aimeifen.vip
 +.airmart.vip
@@ -108632,7 +108534,6 @@ time.xtracloud.net
 +.bth.vip
 +.buyhot.vip
 +.bxcc.vip
-+.c4752e8a51.vip
 +.caigeqiu.vip
 +.ccoco.vip
 +.cdn-gw-dv.vip
@@ -109104,7 +109005,6 @@ time.xtracloud.net
 +.artverse.work
 +.banban.work
 +.baoming.work
-+.baosiwushidhex.work
 +.bihu.work
 +.bj-tencentclb.work
 +.bjjr-tencentclb.work
@@ -109177,7 +109077,6 @@ time.xtracloud.net
 +.in-tencentclb.work
 +.ivon.work
 +.jingxiang.work
-+.jiniu.work
 +.jkt-tencentclb.work
 +.jnec-tencentclb.work
 +.joomla.work
@@ -109304,7 +109203,6 @@ time.xtracloud.net
 +.346g4247o9.world
 +.53q517g14c.world
 +.672m1z9ogj.world
-+.7z4bz6e2cp.world
 +.81241g43cj.world
 +.aidoctor.world
 +.c5b6bpoq7q.world
@@ -109314,11 +109212,9 @@ time.xtracloud.net
 +.dongdong.world
 +.goodschool.world
 +.j1j5q683cj.world
-+.jc615cezcq.world
 +.jzq9pzcz8b.world
 +.p96q3p1m93.world
 +.q38519je8o.world
-+.q96bq8m39p.world
 +.wsjqnmmrmv.world
 +.yima.world
 +.zcloud.world
@@ -109360,7 +109256,6 @@ time.xtracloud.net
 +.023zhang.xin
 +.027119.xin
 +.027ar51848.xin
-+.0289kh1448.xin
 +.02tf6d18201.xin
 +.02z97426404.xin
 +.030.xin
@@ -109478,7 +109373,6 @@ time.xtracloud.net
 +.0leb5s268.xin
 +.0lircg1235.xin
 +.0m7eaq04292.xin
-+.0mbvyf1437.xin
 +.0me14c18373.xin
 +.0mfqi124198.xin
 +.0mk9ht2449.xin
@@ -109575,6 +109469,7 @@ time.xtracloud.net
 +.ytoluohan.xin
 +.yunyin.xin
 +.zeusai.xin
++.zjxingyun.xin
 +.xn--uis47lp2cp2g.xn--3bst00m
 +.0858.xn--3ds443g
 +.xn--1lq90iba455sxghy10a.xn--3ds443g
@@ -109874,7 +109769,6 @@ time.xtracloud.net
 +.eco-system.xyz
 +.edgetls.xyz
 +.elsz5.xyz
-+.emergencyexit.xyz
 +.erdangame.xyz
 +.everstar.xyz
 +.exia.xyz
@@ -109908,7 +109802,6 @@ time.xtracloud.net
 +.iemnet.xyz
 +.ifeehei.xyz
 +.iguazutraffic.xyz
-+.illl.xyz
 +.ispecial.xyz
 +.javaer.xyz
 +.javbuy.xyz
@@ -109934,7 +109827,6 @@ time.xtracloud.net
 +.langxi.xyz
 +.laoge.xyz
 +.lhguomy.xyz
-+.liheiat.xyz
 +.lingkou.xyz
 +.linkh5.xyz
 +.litilala.xyz
@@ -109953,7 +109845,6 @@ time.xtracloud.net
 +.midongtech.xyz
 +.mikumikumi.xyz
 +.mingqu.xyz
-+.mk5.xyz
 +.moeyy.xyz
 +.mojy.xyz
 +.moxfive.xyz

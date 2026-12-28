@@ -2,13 +2,13 @@
 # REPO: https://github.com/hoshinoshion/proxy-rules
 # INCLUDES: netflix, disney-plus, hbo-max, prime-video, hulu, hulu-jp, apple-tv, youtube, viu, viutv, bahamut, dmm, bilibili-intl, paramount-plus, peacock, tubi, pluto-tv, discovery-plus, fox, crunchyroll, dazn, iqiyi-intl, wetv, bbc-iplayer, itvx, channel-4, hayu, abema, tver, u-next, niconico, nhk, mytv-super, tvb-anywhere, now-tv, fantv, kktv, litv, friday-video, 4gtv, hami-video, 9now, foxtel, stan, globoplay, twitch, soop, chzzk, pandatv, pandatv-jp, kick, 17live, bigo-live, twitcasting, showroom
 # ASN: AS2906, AS40027, AS55095
-# DOMAIN: 176
-# DOMAIN-SUFFIX: 418
+# DOMAIN: 177
+# DOMAIN-SUFFIX: 419
 # DOMAIN-KEYWORD: 8
 # IP-CIDR: 16
 # IP-CIDR6: 7
 # PROCESS-NAME: 35
-# TOTAL: 660
+# TOTAL: 662
 DOMAIN,h-netflix.online-metrix.net
 DOMAIN,e13252.dscg.akamaiedge.net
 DOMAIN,cdn.registerdisney.go.com
@@ -43,6 +43,7 @@ DOMAIN,atv-ps-fe.amazon.co.jp
 DOMAIN,atv-ext.amazon.com
 DOMAIN,atv-ext-eu.amazon.com
 DOMAIN,atv-ext-fe.amazon.com
+DOMAIN,global.wetfs.insights.video.a2z.com
 DOMAIN,assetshuluimcom-a.akamaihd.net
 DOMAIN,live-mediashield-ava-hulustream-com.akamaized.net
 DOMAIN,cws-hulu.conviva.com
@@ -375,6 +376,7 @@ DOMAIN-SUFFIX,youtube.com.ni
 DOMAIN-SUFFIX,youtube.ni
 DOMAIN-SUFFIX,youtube.nl
 DOMAIN-SUFFIX,youtube.no
+DOMAIN-SUFFIX,youtube.co.nl
 DOMAIN-SUFFIX,youtube.co.nz
 DOMAIN-SUFFIX,youtube.com.om
 DOMAIN-SUFFIX,youtube.com.pa

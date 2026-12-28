@@ -17,14 +17,14 @@
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 8 |
-| DOMAIN-SUFFIX | 110096 |
-| **合计** | **110104** |
+| DOMAIN-SUFFIX | 109987 |
+| **合计** | **109995** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [cn.txt](./cn.txt) | DOMAIN-SET | 110104 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/cn/cn.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/cn/cn.txt) |
+| [cn.txt](./cn.txt) | DOMAIN-SET | 109995 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/cn/cn.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/cn/cn.txt) |
 
 ## 使用
 

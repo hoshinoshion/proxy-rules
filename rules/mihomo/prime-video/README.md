@@ -16,18 +16,18 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 15 |
+| DOMAIN | 16 |
 | DOMAIN-SUFFIX | 5 |
 | DOMAIN-KEYWORD | 1 |
 | PROCESS-NAME | 1 |
-| **合计** | **22** |
+| **合计** | **23** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [prime-video.yaml](./prime-video.yaml) | classical | 22 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/prime-video/prime-video.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/prime-video/prime-video.yaml) |
-| [prime-video_domain.txt](./prime-video_domain.txt) | domain | 20 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/prime-video/prime-video_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/prime-video/prime-video_domain.txt) |
+| [prime-video.yaml](./prime-video.yaml) | classical | 23 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/prime-video/prime-video.yaml) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/prime-video/prime-video.yaml) |
+| [prime-video_domain.txt](./prime-video_domain.txt) | domain | 21 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/mihomo/prime-video/prime-video_domain.txt) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/mihomo/prime-video/prime-video_domain.txt) |
 
 ## 使用
 

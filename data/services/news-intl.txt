@@ -1023,7 +1023,6 @@ suffix,sankei.jp
 suffix,sankeibiz.jp
 suffix,sankeishop.jp
 suffix,sanspo.com
-suffix,seasidestory.tokyo
 suffix,seiron-sankei.com
 suffix,tvnaviweb.jp
 suffix,zakzak.co.jp

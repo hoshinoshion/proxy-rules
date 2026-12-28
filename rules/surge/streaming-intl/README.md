@@ -17,19 +17,19 @@
 
 | 类型 | 数量 |
 | --- | --- |
-| DOMAIN | 176 |
-| DOMAIN-SUFFIX | 418 |
+| DOMAIN | 177 |
+| DOMAIN-SUFFIX | 419 |
 | DOMAIN-KEYWORD | 8 |
 | IP-CIDR | 16 |
 | IP-CIDR6 | 7 |
 | PROCESS-NAME | 35 |
-| **合计** | **660** |
+| **合计** | **662** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [streaming-intl.list](./streaming-intl.list) | RULE-SET | 660 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/streaming-intl/streaming-intl.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/streaming-intl/streaming-intl.list) |
+| [streaming-intl.list](./streaming-intl.list) | RULE-SET | 662 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/streaming-intl/streaming-intl.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/streaming-intl/streaming-intl.list) |
 
 ## 使用
 

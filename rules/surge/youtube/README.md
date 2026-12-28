@@ -17,14 +17,14 @@ YouTube（含 YouTube Music、YouTube Kids、YouTube TV、YouTube Studio）网�
 | 类型 | 数量 |
 | --- | --- |
 | DOMAIN | 1 |
-| DOMAIN-SUFFIX | 177 |
-| **合计** | **178** |
+| DOMAIN-SUFFIX | 178 |
+| **合计** | **179** |
 
 ## 文件
 
 | 文件 | 类型 | 条数 | 订阅链接 |
 | --- | --- | --- | --- |
-| [youtube.list](./youtube.list) | RULE-SET | 178 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/youtube/youtube.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/youtube/youtube.list) |
+| [youtube.list](./youtube.list) | RULE-SET | 179 | [GitHub](https://raw.githubusercontent.com/hoshinoshion/proxy-rules/main/rules/surge/youtube/youtube.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/hoshinoshion/proxy-rules@main/rules/surge/youtube/youtube.list) |
 
 ## 使用
 

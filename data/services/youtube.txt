@@ -151,6 +151,7 @@ suffix,youtube.com.ni
 suffix,youtube.ni
 suffix,youtube.nl
 suffix,youtube.no
+suffix,youtube.co.nl
 suffix,youtube.co.nz
 suffix,youtube.com.om
 suffix,youtube.com.pa

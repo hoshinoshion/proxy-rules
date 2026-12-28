@@ -85,7 +85,6 @@ suffix,zhuqiy.com
 suffix,zone-torrent.net
 domain,0d.kebhana.mx
 domain,1337.abcvg.info
-domain,60-fps.org
 domain,6ahddutb1ucc3cp.ru
 domain,admin.52ywp.com
 domain,alltorrents.net
