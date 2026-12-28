@@ -194,8 +194,8 @@ export function resolveGroups({ items, tail, final, groups, defaults }) {
     g.members.forEach(visit);
   };
   for (const name of [...used, ...own.keys()]) visit(name);
-  // 和页面一致，节点组在分流组前面：自己新加的组、预设的节点组、主策略组、规则用到的组；同一类按出现的先后
-  const place = (g) => (g.name === main ? 2 : isPreset(g) ? 1 : g.used ? 3 : 0);
+  // 主策略组最前，然后是节点组（自己新加的、预设的），最后是规则用到的组；同一类按出现的先后
+  const place = (g) => (g.name === main ? 0 : isPreset(g) ? 2 : g.used ? 3 : 1);
   return [...out.values()].sort((a, b) => place(a) - place(b));
 }
 
