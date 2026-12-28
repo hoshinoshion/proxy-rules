@@ -97,7 +97,7 @@ function show(host, { rules, map, order }, lists) {
   }
   const out = [h("section", {}, h("h2", { textContent: "你的配置" }), mine)];
 
-  const sorted = sortItems(rules.filter((r) => matches.has(r.id)).map((r) => ({ id: r.id, policy: defaultPolicy(r) })), map, order).map((x) => map.get(x.id));
+  const sorted = sortItems(rules.filter((r) => matches.has(r.id)).map((r) => ({ id: r.id, policy: defaultPolicy(r) })), map, order, true).map((x) => map.get(x.id));
   const list = h("section", {}, h("h2", { textContent: "匹配的规则" }));
   list.append(sorted.length
     ? h("ul", { className: "matches" }, ...sorted.map((r) => h("li", {}, ruleName(r), entry(matches.get(r.id)), addButton(r))))

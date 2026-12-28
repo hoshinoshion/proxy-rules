@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { MAIN, REGIONS, addToAll, defaultPolicy, findIssues, findRedundant, firstMatch, generate, groupErrors, insertItem, matchList, nodeNames, parseHost, policyError, removeGroup, renameGroup, resolveGroups, setFirst, searchList, sortItems } from "../src/core.js";
+import { MAIN, REGIONS, addToAll, defaultPolicy, findIssues, findRedundant, findShared, firstMatch, generate, groupErrors, insertItem, matchList, nodeNames, parseHost, policyError, removeGroup, renameGroup, resolveGroups, setFirst, searchList, sortItems } from "../src/core.js";
 
 const data = JSON.parse(readFileSync(new URL("../dist/data.json", import.meta.url)));
 const map = new Map(data.rules.map((r) => [r.id, r]));
@@ -37,6 +37,56 @@ test("逐个加入规则时放到合适的位置", () => {
   let items = [];
   for (const id of ["cn", "meta", "steam", "ads", "netflix", "intl", "instagram", "steam-download", "lan"]) items = insertItem(items, item(id), map, data.order);
   assert.deepEqual(ids(items), ["lan", "ads", "instagram", "meta", "steam-download", "steam", "netflix", "intl", "cn"]);
+});
+
+const insertAll = (...list) => list.reduce((items, id) => insertItem(items, item(id), map, data.order), []);
+
+test("合集之间只因为包含同一个规则而重叠：默认顺序，写反不算错", () => {
+  const shared = (items) => findShared(items, data.order).map((x) => `${x.ids}:${x.first}`);
+  for (const [a, child] of [["google", "youtube"], ["apple", "apple-tv"]]) {
+    const good = [item(a, "A"), item("streaming-intl", "S")];
+    const swapped = [...good].reverse();
+    assert.deepEqual(issues(good), []);
+    assert.deepEqual(issues(swapped), []);
+    assert.deepEqual(shared(good), [`${child}:${a}`]);
+    assert.deepEqual(shared(swapped), [`${child}:streaming-intl`]);
+    assert.deepEqual(shared([item(child, "C"), ...good]), [], "单独选了就不用说明");
+    assert.deepEqual(shared([item(a, "A"), item("streaming-intl", "A ")]), [], "策略相同时不说明");
+    assert.deepEqual(sortItems(swapped, map, data.order), swapped, "自动排序保留用户的选择");
+    assert.deepEqual(ids(sortItems(swapped, map, data.order, true)), [a, "streaming-intl"]);
+    assert.deepEqual(insertAll(a, "streaming-intl").map((x) => x.id), [a, "streaming-intl"]);
+    assert.deepEqual(insertAll("streaming-intl", a).map((x) => x.id), [a, "streaming-intl"]);
+  }
+  // 修正其他问题时不会顺带调换
+  const items = [item("google", "G"), item("streaming-intl", "S"), item("anthropic", "A")];
+  assert.deepEqual(ids(sortItems(items, map, data.order)), ["anthropic", "google", "streaming-intl"]);
+});
+
+test("重叠的部分已被前面的规则匹配时不提示", () => {
+  assert.deepEqual(issues([item("apple-music", "M"), item("streaming-intl", "S")]), ["streaming-intl<apple-music"]);
+  assert.deepEqual(issues([item("apple-tv", "T"), item("apple-music", "M"), item("streaming-intl", "S")]), []);
+  assert.deepEqual(issues([item("streaming-intl", "S"), item("google", "G"), item("youtube", "Y")]), ["youtube<streaming-intl"]);
+});
+
+test("提示说明后果，策略名首尾的空格不影响比较", () => {
+  const [x] = findIssues([item("streaming-intl", "S"), item("netflix", "N")], map, data.order);
+  assert.equal(x.text, "现在会走「海外流媒体」的策略，单独设置不生效");
+  assert.deepEqual(issues([item("streaming-intl", "S"), item("netflix", "S ")]), []);
+  assert.deepEqual(ids(findRedundant([item("netflix", "S "), item("streaming-intl", "S")], map, data.order)), ["netflix"]);
+});
+
+test("逐个加入规则时不会产生顺序错误", () => {
+  assert.deepEqual(ids(insertAll("google", "netflix", "streaming-intl")), ["google", "netflix", "streaming-intl"]);
+  assert.deepEqual(ids(insertAll("apple-music", "spotify", "netflix", "streaming-intl")), ["netflix", "streaming-intl", "apple-music", "spotify"]);
+  assert.deepEqual(ids(insertAll("apple", "streaming-intl", "apple-music")), ["streaming-intl", "apple-music", "apple"]);
+  assert.deepEqual(ids(insertAll("apple-tv", "apple", "streaming-intl", "apple-music")), ["apple-tv", "apple-music", "apple", "streaming-intl"]);
+  // 所有互相有先后要求的规则，按任意顺序加入两个、再加第三个（每个规则策略都不同）
+  const linked = [...new Set(data.order.filter((c) => c.hosts || c.prefer).flatMap((c) => [c.before, c.after]))];
+  for (const a of linked) for (const b of linked) for (const c of linked) {
+    if (new Set([a, b, c]).size < 3) continue;
+    const items = [a, b, c].reduce((list, id) => insertItem(list, item(id, id), map, data.order), []);
+    if (issues(items).length) assert.fail(`${a}、${b}、${c}：${issues(items)}`);
+  }
 });
 
 test("无关规则保持用户排的顺序", () => {
@@ -78,7 +128,9 @@ test("默认配置里只有英文", () => {
 const names = (groups) => groups.map((g) => g.name);
 
 test("推荐配置：顺序正确、没有多余的规则，策略组齐全", () => {
-  const items = sortItems(data.recommended.map(([id, policy]) => ({ id, policy })), map, data.order);
+  const items = sortItems(data.recommended.map(([id, policy]) => ({ id, policy })), map, data.order, true);
+  assert.ok(ids(items).indexOf("google") < ids(items).indexOf("streaming-intl"));
+  assert.deepEqual(findShared(items, data.order), []);
   assert.deepEqual(issues(items), []);
   assert.deepEqual(findRedundant(items, map, data.order), []);
   const groups = resolveGroups({ items, tail: true, final: "PROXY", groups: [] });

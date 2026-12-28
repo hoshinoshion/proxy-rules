@@ -3,34 +3,51 @@
 
 export const defaultPolicy = (rule) => rule.target;
 
-/** 去掉因为同时选了某个规则而不适用的约束（见 build_site.py 的 ORDER_UNLESS）。 */
-const active = (order, items) => order.filter((c) => !c.unless || !items.some((x) => x.id === c.unless));
+/** 对当前选择适用的约束，不含偏好（见 build_site.py 的 ORDER_UNLESS 和 order_constraints）。 */
+const active = (order, items) => order.filter((c) => !c.prefer && (!c.unless || !items.some((x) => x.id === c.unless)));
 
 const position = (items) => new Map(items.map((x, i) => [x.id, i]));
 
-/** 顺序写错且策略不同的地方。策略相同时先后不影响结果，不提示。 */
+const samePolicy = (a, b) => a.policy.trim() === b.policy.trim();
+
+/** 顺序写错且策略不同的地方，text 说明后果。策略相同，或重叠的部分已被更前面的规则匹配时，先后不影响结果，不提示。 */
 export function findIssues(items, rules, order) {
   const pos = position(items);
-  const policy = new Map(items.map((x) => [x.id, x.policy]));
+  const name = (id) => rules.get(id).name;
   const out = [];
-  for (const { before, after, why } of active(order, items)) {
-    if (!pos.has(before) || !pos.has(after) || policy.get(before) === policy.get(after)) continue;
-    if (pos.get(before) > pos.get(after)) out.push({ before, after, why });
+  for (const { before, after, hosts, covers } of active(order, items)) {
+    const [i, j] = [pos.get(before), pos.get(after)];
+    if (i === undefined || j === undefined || i < j || samePolicy(items[i], items[j])) continue;
+    if (covers?.every((ids) => ids.some((id) => pos.get(id) < j))) continue;
+    out.push({ before, after, text: hosts ? `${hosts.trimEnd()} 现在会走「${name(after)}」的策略` : `现在会走「${name(after)}」的策略，单独设置不生效` });
   }
   // 固定位置的规则：局域网、广告在前，海外域名、国内域名在后
   const tier = (x) => rules.get(x.id).tier;
   const first = new Map();
   items.forEach((x, i) => {
     if (tier(x) >= 2) return;
-    const wrong = items.slice(0, i).find((y) => tier(y) > tier(x) && y.policy !== x.policy);
-    if (wrong) first.set(x.id, { before: x.id, after: wrong.id, why: `「${rules.get(x.id).name}」应放在最前面` });
+    const wrong = items.slice(0, i).find((y) => tier(y) > tier(x) && !samePolicy(x, y));
+    if (wrong) first.set(x.id, { before: x.id, after: wrong.id, text: `「${name(x.id)}」应放在最前面` });
   });
   items.forEach((x, i) => {
     if (tier(x) <= 2) return;
-    const wrong = items.slice(i + 1).find((y) => tier(y) < tier(x) && tier(y) >= 2 && y.policy !== x.policy);
-    if (wrong) first.set(x.id, { before: wrong.id, after: x.id, why: `「${rules.get(x.id).name}」是兜底规则，应放在最后` });
+    const wrong = items.slice(i + 1).find((y) => tier(y) < tier(x) && tier(y) >= 2 && !samePolicy(x, y));
+    if (wrong) first.set(x.id, { before: wrong.id, after: x.id, text: `「${name(x.id)}」是兜底规则，应放在最后` });
   });
   return [...out, ...first.values()];
+}
+
+/** 两个合集都包含、又没有单独选的规则会跟着哪个合集走。只是说明，不算顺序错误。 */
+export function findShared(items, order) {
+  const pos = position(items);
+  const out = [];
+  for (const { before, after, prefer } of order) {
+    const [i, j] = [pos.get(before), pos.get(after)];
+    if (!prefer || i === undefined || j === undefined || samePolicy(items[i], items[j])) continue;
+    const ids = prefer.filter((id) => !pos.has(id));
+    if (ids.length) out.push({ ids, first: i < j ? before : after, second: i < j ? after : before });
+  }
+  return out;
 }
 
 /** 已被合集包含、策略又相同，删掉也不影响结果的规则。 */
@@ -40,27 +57,51 @@ export function findRedundant(items, rules, order) {
   const out = [];
   for (const parent of items) {
     for (const id of rules.get(parent.id).includes) {
-      if (!pos.has(id) || items[pos.get(id)].policy !== parent.policy) continue;
+      if (!pos.has(id) || !samePolicy(items[pos.get(id)], parent)) continue;
       const child = items[pos.get(id)];
       // 夹在中间的其他规则会抢走这部分流量时，单独写出来是有用的（如 Windows 更新要先于 Xbox）
       const needed = order.some((c) => c.before === id && c.after !== parent.id && pos.has(c.after)
-        && pos.get(c.after) < pos.get(parent.id) && items[pos.get(c.after)].policy !== child.policy);
+        && pos.get(c.after) < pos.get(parent.id) && !samePolicy(items[pos.get(c.after)], child));
       if (!needed && !out.some((x) => x.id === id)) out.push({ id, parent: parent.id });
     }
   }
   return out;
 }
 
-/** 按约束排序，尽量保持用户现有的先后。 */
-export function sortItems(items, rules, order) {
-  order = active(order, items);
+/** 排序时遵守的先后，返回 Map（规则 id → 要写在它后面的规则）。
+ *  prefer 决定偏好的方向：传入一条偏好，返回 [前, 后]，不需要时返回空。和必须遵守的先后冲突时放弃偏好。 */
+function edges(items, rules, order, prefer) {
+  const has = new Set(items.map((x) => x.id));
+  const hard = active(order, items).filter((c) => has.has(c.before) && has.has(c.after));
+  const later = new Map(items.map((x) => [x.id, new Set()]));
+  // before 包含的更细的规则已接走重叠部分时，这条不必遵守（只看 before 包含的规则，避免两条互相抵消）
+  const inner = ({ before, after }, id) => rules.get(before).includes.includes(id) && hard.some((c) => c.before === id && c.after === after);
+  for (const c of hard) if (!c.covers?.every((ids) => ids.some((id) => inner(c, id)))) later.get(c.before).add(c.after);
+  for (const c of order) {
+    const pair = c.prefer && has.has(c.before) && has.has(c.after) && prefer(c);
+    if (pair && !reach(later, pair[1]).has(pair[0])) later.get(pair[0]).add(pair[1]);
+  }
+  return later;
+}
+
+/** 从 id 出发，直接或间接要写在它后面的规则。 */
+function reach(later, id) {
+  const seen = new Set();
+  const todo = [id];
+  while (todo.length) for (const x of later.get(todo.pop())) if (!seen.has(x)) { seen.add(x); todo.push(x); }
+  return seen;
+}
+
+/** 按约束排序，尽量保持用户现有的先后。defaults 为 true 时偏好也恢复成默认方向，用于没有用户顺序可参考的场合。 */
+export function sortItems(items, rules, order, defaults = false) {
+  const pos = position(items);
+  const later = edges(items, rules, order, ({ before, after }) => (defaults || pos.get(before) < pos.get(after) ? [before, after] : [after, before]));
   const out = [];
   const tiers = [...new Set(items.map((x) => rules.get(x.id).tier))].sort((a, b) => a - b);
   for (const t of tiers) {
     const left = items.filter((x) => rules.get(x.id).tier === t);
     while (left.length) {
-      const ids = new Set(left.map((x) => x.id));
-      const blocked = new Set(order.filter((c) => ids.has(c.before) && ids.has(c.after)).map((c) => c.after));
+      const blocked = new Set(left.flatMap((x) => [...later.get(x.id)]));
       const i = left.findIndex((x) => !blocked.has(x.id)); // 构建时已确认约束没有循环，一定找得到
       out.push(...left.splice(i, 1));
     }
@@ -68,13 +109,15 @@ export function sortItems(items, rules, order) {
   return out;
 }
 
-/** 新规则的插入位置：排在必须后于它的第一个规则之前，没有时排在同类最后。不改动已有规则的顺序。 */
+/** 新规则的插入位置：排在必须后于它的第一个规则之前，没有时排在同类最后。
+ *  应先于它的规则如果写在这个位置之后，一并移到它前面；其他规则的顺序不变。 */
 export function insertItem(items, item, rules, order) {
-  const tier = rules.get(item.id).tier;
-  const later = new Set(active(order, [...items, item]).filter((c) => c.before === item.id).map((c) => c.after));
-  let i = items.findIndex((x) => later.has(x.id) || rules.get(x.id).tier > tier);
+  const later = edges([...items, item], rules, order, ({ before, after }) => (before === item.id || after === item.id) && [before, after]);
+  const { tier } = rules.get(item.id);
+  let i = items.findIndex((x) => later.get(item.id).has(x.id) || rules.get(x.id).tier > tier);
   if (i < 0) i = items.length;
-  return [...items.slice(0, i), item, ...items.slice(i)];
+  const early = items.slice(i).filter((x) => reach(later, x.id).has(item.id));
+  return [...items.slice(0, i), ...early, item, ...items.slice(i).filter((x) => !early.includes(x))];
 }
 
 export function policyError(policy) {

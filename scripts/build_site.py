@@ -34,7 +34,7 @@ RECOMMENDED = {
     "YouTube": ["youtube"],
     "Netflix": ["netflix"],
     "Spotify": ["spotify"],
-    "Streaming": ["streaming-intl"],
+    "Streaming": ["apple-tv", "streaming-intl"],  # Apple 直连，Apple TV 要单独写出来
     "Telegram": ["telegram"],
     "Social": ["x", "meta", "discord"],
     "PROXY": ["google", "github", "steam", "intl"],
@@ -77,61 +77,84 @@ def warn(text: str) -> None:
 # 排序约束
 # ---------------------------------------------------------------------------
 
-def overlaps(a: b.Service, c: b.Service) -> tuple[list[str], list[str]]:
-    """a 的域名里会被 c 匹配到的部分：(被 c 更宽的条目覆盖的, 两边完全相同的)。"""
-    c_domain, c_suffix = set(c.domain), set(c.suffix)
-    wider, same = [], []
-    for kind, items in (("domain", a.domain), ("suffix", a.suffix)):
-        for e in items:
-            if e in (c_suffix if kind == "suffix" else c_domain):
-                same.append(e)
-            elif e in c_suffix or b.covered(e, c_suffix) or any(k in e for k in c.keyword):
-                wider.append(e)
-    return wider, same
+def covers(c: b.Service, kind: str, e: str, c_domain: set[str], c_suffix: set[str]) -> str:
+    """c 会不会匹配到条目 e：same 表示收录了相同的条目，wider 表示被更宽的条目覆盖，空表示不会。"""
+    if e in (c_suffix if kind == "suffix" else c_domain):
+        return "same"
+    return "wider" if e in c_suffix or b.covered(e, c_suffix) or any(k in e for k in c.keyword) else ""
 
 
 def order_constraints(services: dict[str, b.Service]) -> list[dict]:
-    """算出哪些规则必须写在哪些规则之前。cn / intl / lan / ads 的位置由 TIERS 决定，不在这里比对。"""
-    included = {i: set(b.Target.closure(s, services, "includes")) for i, s in services.items()}
-    out = []
+    """算出哪些规则必须写在哪些规则之前。cn / intl / lan / ads 的位置由 TIERS 决定，不在这里比对。
 
-    def add(first: str, then: str, why: str) -> None:
-        c = {"before": first, "after": then, "why": why}
-        if (first, then) in ORDER_UNLESS:
-            c["unless"] = ORDER_UNLESS[first, then]
+    每条约束除了 before、after、why，还有：
+      hosts   重叠的域名，用于提示；没有时表示 before 全部包含在 after 里
+      covers  重叠的部分还会被哪些规则匹配。每组里都有一个规则写在 after 前面时，before 和 after 的先后不影响结果
+      prefer  重叠的部分都属于这些规则，而两边都包含它们，先后只是偏好：默认 before 在前，写反不算错
+    """
+    included = {i: set(b.Target.closure(s, services, "includes")) for i, s in services.items()}
+    normal = [s for s in services.values() if s.id not in TIERS]
+    sets = {s.id: (set(s.domain), set(s.suffix)) for s in normal}
+    out, prefer = [], []
+
+    def overlaps(a: b.Service, c: b.Service) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+        """a 的域名里会被 c 匹配到的部分：(被 c 更宽的条目覆盖的, 两边完全相同的)。"""
+        found = {"wider": [], "same": [], "": []}
+        for kind, items in (("domain", a.domain), ("suffix", a.suffix)):
+            for e in items:
+                found[covers(c, kind, e, *sets[c.id])].append((kind, e))
+        return found["wider"], found["same"]
+
+    def add(first: b.Service, then: b.Service, entries: list[tuple[str, str]]) -> None:
+        c = {"before": first.id, "after": then.id}
+        if entries:
+            c["hosts"] = entries[0][1] + (f" 等 {len(entries)} 条" if len(entries) > 1 else " ")
+            c["why"] = f"{c['hosts']}也会被「{then.name}」匹配"
+            groups = {frozenset(s.id for s in normal if s.id not in (first.id, then.id) and covers(s, *e, *sets[s.id]))
+                      for e in entries}
+        else:
+            c["why"] = f"「{then.name}」包含「{first.name}」的全部规则"
+            groups = {frozenset(i for i in sets if first.id in included[i] and i != then.id)}
+        if all(groups):  # 有一条没有其他规则匹配，就一定受先后影响
+            c["covers"] = sorted(sorted(g) for g in groups if not any(o < g for o in groups))
+        if (first.id, then.id) in ORDER_UNLESS:
+            c["unless"] = ORDER_UNLESS[first.id, then.id]
         out.append(c)
 
-    normal = [s for s in services.values() if s.id not in TIERS]
     for i, x in enumerate(normal):
         for y in normal[i + 1:]:
-            if y.id in included[x.id]:
-                x, y = y, x
-                add(x.id, y.id, f"「{y.name}」包含「{x.name}」的全部规则")
-                x, y = y, x
-                continue
-            if x.id in included[y.id]:
-                add(x.id, y.id, f"「{y.name}」包含「{x.name}」的全部规则")
+            if y.id in included[x.id] or x.id in included[y.id]:
+                add(*((y, x) if y.id in included[x.id] else (x, y)), [])
                 continue
             x_wider, x_same = overlaps(x, y)
-            y_wider, _ = overlaps(y, x)
+            y_wider, y_same = overlaps(y, x)
             nx, ny = len(x.domain + x.suffix), len(y.domain + y.suffix)
-            if (x.id, y.id) in ORDER_OVERRIDES or (y.id, x.id) in ORDER_OVERRIDES:
-                first, then = (x, y) if (x.id, y.id) in ORDER_OVERRIDES else (y, x)
-                shared = x_same or x_wider or y_wider
+            override = (x.id, y.id) in ORDER_OVERRIDES or (y.id, x.id) in ORDER_OVERRIDES
+            entries = x_wider + x_same + y_wider
+            shared = [i for i in sorted(included[x.id] & included[y.id])
+                      if any(covers(services[i], *e, *sets[i]) for e in entries)]
+            if not override and entries and all(any(covers(services[i], *e, *sets[i]) for i in shared) for e in entries):
+                # 包含规则少的是某个服务自己的合集（如 Google），多的是跨服务的合集（如海外流媒体），前者默认在前
+                first, then = (x, y) if len(included[x.id]) <= len(included[y.id]) else (y, x)
+                names = "、".join(services[i].name for i in shared)
+                prefer.append({"before": first.id, "after": then.id, "prefer": shared,
+                               "why": f"两者都包含 {names}，{names} 会跟着写在前面的走"})
+                continue
+            if override:
+                x_first = (x.id, y.id) in ORDER_OVERRIDES
             elif x_wider and y_wider:
-                first, then, shared = (x, y, x_wider) if len(x_wider) >= len(y_wider) else (y, x, y_wider)
-                warn(f"{x.id} 和 {y.id} 互相覆盖（{x_wider[0]} / {y_wider[0]}），暂按 {first.id} 在前，"
+                x_first = len(x_wider) >= len(y_wider)
+                warn(f"{x.id} 和 {y.id} 互相覆盖（{x_wider[0][1]} / {y_wider[0][1]}），暂按 {x.id if x_first else y.id} 在前，"
                      "请按规则说明在 ORDER_OVERRIDES 里指定顺序")
             elif x_wider or y_wider:
-                first, then, shared = (x, y, x_wider) if x_wider else (y, x, y_wider)
+                x_first = bool(x_wider)
             elif x_same and max(nx, ny) >= SPECIFIC_RATIO * min(nx, ny):
-                first, then = (x, y) if nx < ny else (y, x)
-                shared = x_same
+                x_first = nx < ny
             else:
                 continue
-            more = f" 等 {len(shared)} 条" if len(shared) > 1 else " "
-            add(first.id, then.id, f"{shared[0]}{more}也会被「{then.name}」匹配")
-    return drop_cycles(out, included)
+            if found := (x_wider + x_same if x_first else y_wider + y_same) or entries:
+                add(*((x, y) if x_first else (y, x)), found)
+    return drop_cycles(out, included) + prefer
 
 
 def drop_cycles(constraints: list[dict], included: dict[str, set[str]]) -> list[dict]:
@@ -393,14 +416,17 @@ def rule_page(s: b.Service, services: dict[str, b.Service], files: dict, constra
     usage = "".join(f"<div><h3>{TOOL_LABEL[t.id]}</h3>" + md_block(
         [l for x in t.usage(s, files[t.id][s.id]) for l in x.split("\n")], services) + "</div>" for t in b.TARGETS)
 
-    before = [x for x in constraints if x["before"] == s.id]
-    after = [x for x in constraints if x["after"] == s.id]
+    before = [x for x in constraints if x["before"] == s.id and "prefer" not in x]
+    after = [x for x in constraints if x["after"] == s.id and "prefer" not in x]
+    prefer = [x for x in constraints if s.id in (x["before"], x["after"]) and "prefer" in x]
     order = []
     if s.id in TIERS:
         order.append({"lan": "写在所有规则的最前面。", "ads": "写在最前面，只排在局域网规则之后。",
                       "intl": f"写在所有服务规则之后、{link('cn')}之前。", "cn": f"写在所有服务规则和{link('intl')}之后。"}[s.id])
     order += [f"写在「{link(x['after'])}」之前：{esc(x['why'])}。" for x in before]
     order += [f"写在「{link(x['before'])}」之后：{esc(x['why'])}。" for x in after]
+    order += [f"通常写在「{link(x['after'])}」之前：{esc(x['why'])}。" if x["before"] == s.id
+              else f"通常写在「{link(x['before'])}」之后：{esc(x['why'])}。" for x in prefer]
     order_html = ("<section><h2>顺序</h2><p>和这些规则策略不同时，注意先后：</p>"
                   + ("<details><summary>" + f"共 {len(order)} 条</summary>" if len(order) > 8 else "")
                   + "<ul>" + "".join(f"<li>{x}</li>" for x in order) + "</ul>"
